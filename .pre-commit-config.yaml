@@ -1,0 +1,9 @@
+---
+
+repos:
+  - repo: local
+    hooks:
+      - id: comment-ratchet
+        name: comment ratchet (no new code comments; comment-baseline.json only shrinks)
+        entry: python3 scripts/comment_ratchet.py
+        language: system
