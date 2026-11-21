@@ -1,9 +1,3 @@
-{%- comment -%}
-  Page metadata line, shown once under the top navigation bar (page_nav.html includes this
-  on its first call only). Front matter keys: last_updated (YYYY-MM-DD), talk_stop,
-  stop_minutes, checked_against. Falls back to the site build date. Uses nav_slide and deck,
-  which page_nav.html assigns before including this.
-{%- endcomment -%}
 {%- unless page_meta_done -%}
 {%- assign page_meta_done = true -%}
 {%- assign meta_date = page.last_updated | default: site.time | date: "%Y-%m-%d" -%}

@@ -1,10 +1,3 @@
-{%- comment -%}
-  Previous, next, table of contents and the matching talk slide, shown at the top and bottom
-  of every page. Reading order comes from _data/pages.yml. The slide comes from the page's
-  "slide" front matter key (a slide number or slide id from _data/slides.yml) if it has one,
-  otherwise from the first slide _data/slides.yml maps to the page's section, taken from the
-  /sections/<NN-slug>/ prefix of the page URL. The landing page links the title slide.
-{%- endcomment -%}
 {%- assign order = site.data.pages -%}
 {%- assign here = nil -%}
 {%- for entry in order -%}
