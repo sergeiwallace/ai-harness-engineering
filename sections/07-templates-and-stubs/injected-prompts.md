@@ -2,7 +2,7 @@
 title: "Injected prompts"
 parent: "Templates, prompt stubs and injected prompts"
 nav_order: 2
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "4"
 stop_minutes: "6"
 ---
@@ -221,6 +221,55 @@ Without this step, an injection that typed but never submitted looks the same as
 3. Every caller gets it together.
 4. One test of the injector covers all callers.
 
+## Self-healing injection
+
+The four parts above work until the input box is not in the state the injector expects. Three cases broke real injections: text left in the box from an earlier reply, a confirmation dialog that had not finished drawing, and a command that was typed and submitted but recorded differently from what was sent. The library now checks for each before and after it types.
+
+![A flow across four steps: check the input box is empty, with no leftover text and no dialog still settling; type behind a fence that stops if the screen changes; press Enter as its own key; read the transcript to see whether the command landed as intended. Not ready types nothing and keeps text that is not its own. Landed is done. A mismatch or a missing command is reported so it can be sent again.]({{ '/assets/images/07-templates-and-stubs/self-healing-injection.svg' | relative_url }}){: style="width:100%"}
+
+*Figure 2. Checks before and after the library types.*
+
+### Before it sends
+
+| Check | Why |
+|---|---|
+| The input box is empty | A box of blank rows can still hold a draft above the visible area; blank is not the same as empty |
+| No text left over from an earlier attempt | Typing below leftover text joins the two into one command nobody meant |
+| Any confirmation dialog has settled | Pressing Enter while a dialog is still drawing answers the dialog, not the command |
+| The screen has not changed while typing | A fence compares the pane before and after each chunk and stops on a difference |
+
+When the box is not ready, the library types nothing. If it has to undo its own typing, it deletes only the text it typed and keeps anything that was there before.
+
+### After it sends
+
+The library reads the session's transcript and compares what was recorded with what it meant to send:
+
+| Result | Meaning | Next step |
+|---|---|---|
+| Landed | The transcript holds the command exactly as sent | Done |
+| Mismatch | Something was recorded, but not what was sent | Reported with the recorded text and where it first differs |
+| Missing | Nothing that resembles the command was recorded | Reported, so the command can be sent again |
+| Delivered as text | A slash command arrived as a plain message | Reported as a mismatch |
+
+The library never retries on its own after Enter was pressed. A success it could not observe, followed by a retry, is a double submission. A retry happens only once the report shows nothing landed.
+
+### Worked example: leftover text blocks every later compaction
+
+1. A save-state prompt is typed into a session whose box had just read as empty, and the box draws `/compact/save-state`: a `/compact` the library had not typed sat in front of it. Where it came from was never found.
+2. The old library pressed filler keys looking for the end of its own text, until the draft scrolled out of view.
+3. Its undo then saw only blank rows, could not prove they were its own, and deleted nothing.
+4. Readiness read the blank rows as an empty box, so every later `/compact` was typed below the leftover text and refused. The session could no longer compact.
+
+The fixes, one per step:
+
+```text
+walk     refuses at once when the last drawn row is not part of what it typed
+undo     deletes only its own text and keeps the head that was there before
+ready    a box of several blank rows is not empty
+```
+
+Each fix landed with a test that failed on the old code, so every caller of the library got all three together.
+
 ## Verification in practice
 
 ### What to check
@@ -255,6 +304,9 @@ Without this step, an injection that typed but never submitted looks the same as
 | Injection loop | A waker re-wakes a session that is working | Inject only when idle, and rate-limit |
 | Dry run arms a real one | A test of the injector types for real | Test against a scratch pane, never a live session |
 | Native route already did it | The session gets the same wake-up twice | Skip the terminal route for background work the session started, and when a message covers the case |
+| Leftover text in the box | The payload joins an old draft into one wrong command | Treat any leftover as not ready; delete only your own text |
+| Enter during a dialog | The keystroke answers the dialog | Wait for the dialog to settle before Enter |
+| Retry after an unseen success | The command runs twice | Read the transcript; retry only when nothing landed |
 
 > Warning: never type into another person's or another session's live pane by hand to "help". Use the library, with its target check and its verify step, or send a message.
 
@@ -283,6 +335,6 @@ Without this step, an injection that typed but never submitted looks the same as
 - Channels: [Claude Code docs: Push events into a running session with channels](https://code.claude.com/docs/en/channels.md), verified 2026-11-09.
 - Built-in commands in scheduled `/loop` fires arrive as text: [Claude Code docs: scheduled tasks and /loop](https://code.claude.com/docs/en/scheduled-tasks.md), verified 2026-11-09.
 - `tmux send-keys -l` and `capture-pane -p`: the tmux manual page.
-- The injection library, its four parts and its callers are from the author's own harness, described conceptually. The transcripts are illustrations written for this page.
+- The injection library, its four parts, its callers and its checks before and after sending are from the author's own harness, described conceptually. The transcripts are illustrations written for this page.
 
 {% include page_nav.html %}
