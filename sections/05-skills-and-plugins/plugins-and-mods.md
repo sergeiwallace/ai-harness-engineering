@@ -2,7 +2,7 @@
 title: "Plugins, marketplaces and mods"
 parent: "Skills, commands and plugins"
 nav_order: 3
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -137,7 +137,7 @@ Where a plugin loads:
 Every enabled plugin costs context on every turn:
 
 - Each model-invocable skill and agent keeps its name and description loaded.
-- Each MCP tool adds its name and schema.
+- Each MCP server adds its tool names, and the full schemas unless tool search loads them on demand ([Claude Code plugins overview](https://code.claude.com/docs/en/plugins/overview.md)).
 - A hook that injects text adds it on every event it fires on.
 
 ### Worked example: an audit
@@ -149,7 +149,7 @@ Every enabled plugin costs context on every turn:
 | docs-helper | 6 | 2 | 12 | Never | Disable |
 | old-linter | 2 | 0 | 0 | Never | Uninstall |
 
-Disabling the two unused plugins removes eight skill descriptions, two agent descriptions and twelve tool schemas from every turn.
+Disabling the two unused plugins removes eight skill descriptions, two agent descriptions and twelve tool names from every turn, and their schemas too where tool search is not loading them on demand.
 
 ## Mods
 
@@ -220,8 +220,8 @@ In my harness one core plugin serves the same read-only tools to Claude Code and
 
 ## Sources
 
-- Plugins, marketplaces, the hooks module and mods: [Claude Code plugins overview](https://code.claude.com/docs/en/plugins/overview.md) and [Claude Code mods overview](https://code.claude.com/docs/en/plugins/mods/overview.md), verified 2026-11-08.
-- `/plugin`, `/reload-plugins`, `/skill-doctor`: [Claude Code commands reference](https://code.claude.com/docs/en/commands.md), verified 2026-11-09.
+- Plugins, marketplaces, the hooks module and mods: [Claude Code plugins overview](https://code.claude.com/docs/en/plugins/overview.md) and [Claude Code mods overview](https://code.claude.com/docs/en/plugins/mods/overview.md), verified 2026-12-02, including the MCP tool-search note on per-turn cost.
+- `/plugin`, `/reload-plugins`, `/skill-doctor`: [Claude Code commands reference](https://code.claude.com/docs/en/commands.md), verified 2026-12-02.
 - The shared library, core plugin and context pane are from the author's own harness, described conceptually. The example plugin, marketplace, audit and tool code are illustrations written for this page.
 
 {% include page_nav.html %}
