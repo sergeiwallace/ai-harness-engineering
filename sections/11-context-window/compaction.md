@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /sections/11-context-window/detail.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -19,7 +19,7 @@ This page covers:
 
 - What survives, and when to compact.
 - The three ways to shrink a conversation, and how to steer the summary.
-- How to write state so nothing important depends on the summary.
+- How to write state so nothing important depends on the summary, and why the task list must be one list.
 - How to resume automatically, and the edge cases.
 
 The [section overview]({{ '/sections/11-context-window/' | relative_url }}) is the short version. Sub-topic pages cover [a context supervisor]({{ '/sections/11-context-window/context-supervisor.html' | relative_url }}) that automates the routine, and [context in Claude Code and Codex]({{ '/sections/11-context-window/claude-code-and-codex-context.html' | relative_url }}).
@@ -158,6 +158,24 @@ Both survive compaction, and they answer different questions. A short tracker co
 
 </details>
 
+## One task list
+
+The state note says what the session was in the middle of. The task list says what the tasks are. After a compaction the session rebuilds its picture from both, so the task list has to be one list.
+
+Claude Code has a built-in task list, and a harness often has its own tracker as well. With both, the two drift: a task closed in one stays open in the other, and the session that reads them after a compaction cannot tell which is true. My harness keeps tasks only in Beads, an open-source issue tracker built for agents, with a board for the person, and it no longer turns the client's built-in task list on.
+
+![Sessions claim, update and close tasks in one tracker, and the person reads the same tasks on a board. After a compaction the session reads its in-progress list from the tracker. The client's built-in task list is not turned on, so there is no second list to keep in step.]({{ '/assets/images/11-context-window/one-task-record.svg' | relative_url }}){: style="width:100%"}
+
+*One task record: the session writes to it, the board shows it, and the session reads it back after a compaction.*
+
+### Example: two lists after a compaction
+
+1. Before compacting, a session closes the export task in the tracker but forgets the built-in list, where it stays in progress.
+2. After compaction, the resume message says "read the in-progress tasks".
+3. The built-in list shows the export task in progress, so the session reopens finished work.
+
+With one list there is nothing to reconcile. The resume message names the tracker's in-progress list, and the session reads exactly what it left.
+
 ## Resuming
 
 After compaction the session needs to rebuild its working picture. Two layers make that a fixed routine:
@@ -215,6 +233,7 @@ A `SessionStart` hook with the `compact` matcher runs after every compaction, an
 - A save-state skill that writes the current state before compaction, and a resume message the next context reads.
   - It records the task, decisions, git state, what is next, and any feedback from me in that session.
   - The resume message lists the plan doc, memory files and in-progress tasks to read.
+- One task record: tasks live only in the tracker, and the client's built-in task list is not turned on.
 - A hook-driven supervisor that runs the save before compacting, so saving does not depend on the agent remembering ([a context supervisor]({{ '/sections/11-context-window/context-supervisor.html' | relative_url }})).
 
 To start: one notes file the agent updates before each compaction, and a `SessionStart` hook on `compact` that prints it.
@@ -227,12 +246,14 @@ To start: one notes file the agent updates before each compaction, and a `Sessio
 | Trusting the summary for exact errors and decisions | The state note |
 | A resume that depends on the agent remembering | A `SessionStart` hook on `compact` |
 | A stale state note | Check the branch and last commit against it before working |
+| Two task lists | Keep one; turn the other off |
 | A `paths:` rule that vanishes | Move must-hold rules to the root `CLAUDE.md` |
 
 ## Sources
 
 - What survives compaction, `/compact`, `/autocompact`, `/rewind`, `/clear`, idle compaction: [Explore the context window (Claude Code docs)](https://code.claude.com/docs/en/context-window.md), verified 2026-11-09.
 - `SessionStart` hook with the `compact` matcher: [Automate actions with hooks (Claude Code docs)](https://code.claude.com/docs/en/hooks-guide.md), verified 2026-11-09.
+- Beads, the issue tracker: [steveyegge/beads on GitHub](https://github.com/steveyegge/beads), not re-verified for this page. Keeping tasks in it alone, with the built-in task list off: from the author's own harness, described conceptually.
 - `/goal` cleared on an unrecoverable context overflow: [Keep Claude working toward a goal (Claude Code docs)](https://code.claude.com/docs/en/goal.md), verified 2026-11-09.
 
 {% include page_nav.html %}

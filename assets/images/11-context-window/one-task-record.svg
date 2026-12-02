@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1180" height="330" viewBox="0 0 1180 330" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>One task record</title>
+<desc>Sessions read and write tasks in one tracker, and the person reads the same tasks on a board. The client&#x27;s built-in task list is not turned on, so nothing has to be kept in step. After a compaction the session reads its in-progress list from the tracker.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1180" height="330" fill="#f5f6f8"/>
+<path d="M290,88 L420,88" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M740,88 L870,88" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M290,252 L520,135" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="30" y="40" width="260" height="95" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="160" y="72.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Session</text>
+<text x="160" y="93.5" font-size="16" fill="#15181d" text-anchor="middle">claims, updates and</text>
+<text x="160" y="114.5" font-size="16" fill="#15181d" text-anchor="middle">closes tasks</text>
+<rect x="420" y="40" width="320" height="95" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="580" y="83" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Tracker</text>
+<text x="580" y="104" font-size="16" fill="#15181d" text-anchor="middle">the one task list</text>
+<rect x="870" y="40" width="280" height="95" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="1010" y="83" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Board</text>
+<text x="1010" y="104" font-size="16" fill="#15181d" text-anchor="middle">the person&#x27;s view</text>
+<rect x="30" y="205" width="260" height="95" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="160" y="237.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">After compaction</text>
+<text x="160" y="258.5" font-size="16" fill="#15181d" text-anchor="middle">the session reads its</text>
+<text x="160" y="279.5" font-size="16" fill="#15181d" text-anchor="middle">in-progress list</text>
+<rect x="420" y="205" width="730" height="95" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="785" y="248" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Client&#x27;s built-in task list</text>
+<text x="785" y="269" font-size="16" fill="#15181d" text-anchor="middle">not turned on: no second list to keep in step</text>
+</svg>
