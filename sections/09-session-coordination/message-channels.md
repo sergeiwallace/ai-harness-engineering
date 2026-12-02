@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /sections/09-session-coordination/advanced.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -21,6 +21,7 @@ This page covers:
 - How to order them as one primary channel with fallbacks.
 - How to probe a target before sending, and how to confirm delivery.
 - The last-resort channel, and what each extra channel costs.
+- Waking idle sessions on events instead of a timer, with a health check and a fallback.
 
 The [section overview]({{ '/sections/09-session-coordination/' | relative_url }}) is the short version. The sub-topic page [SendMessage and ListAgents]({{ '/sections/09-session-coordination/sendmessage-and-listagents.html' | relative_url }}) covers the built-in channel in depth.
 
@@ -146,6 +147,52 @@ Typing into a session's terminal reaches a session that no other channel reaches
 
 Put those guards in the library that does the typing, so every caller gets them.
 
+## Waking idle sessions on events
+
+A session waiting for messages can check its inbox on a timer. Each check is a model turn, so a quiet session pays for every check whether or not anything arrived. Event wake replaces the timer: an idle session stays asleep until something addressed to it arrives, and that event wakes it.
+
+![A flow from an event, such as a message, an assigned task or a merged change, to a dispatcher that asks whether it is addressed to this session and new. Yes wakes that one session; no leaves it asleep, to see the item at its next natural turn. A health check watches the dispatcher: if the heartbeat is stale or a session's watch does not answer a probe, sessions fall back to checking on a timer and the coordinator is told once.]({{ '/assets/images/09-session-coordination/event-wake.svg' | relative_url }}){: style="width:100%"}
+
+*Event wake, with its health check and fallback.*
+
+### Who an event wakes
+
+A dispatcher outside the model receives every event and decides which session, if any, gets a turn:
+
+| Event | Wakes |
+|---|---|
+| A message addressed to the session | That session |
+| A task assigned to the session | That session |
+| A change it was waiting on merged | That session |
+| A harness update to install | Only the one session that installs updates on that machine; the others see a notice at their next turn |
+| A broadcast for information | Nobody; each session sees it at its next turn |
+
+Two rules keep the wakes rare:
+
+- An event wakes a session once. An unchanged item, a re-render of the same inbox or a removed item is not new.
+- The text of a message never grants a wake. A sender writing "urgent" changes nothing; who the message is addressed to does.
+
+### The health check and the fallback
+
+A session with no timer hears nothing if the event path breaks, so the path is checked:
+
+1. The dispatcher rewrites a heartbeat file on every pass. A heartbeat older than a few minutes means the dispatcher has stalled.
+2. Periodically, the dispatcher touches a probe file each session watches. The session's hook answers without starting a turn, which proves the watch is still in place at no cost.
+3. If either check fails, the affected sessions go back to checking on a timer, and the coordinator is told once.
+4. When both checks pass again, the timer is dropped.
+
+### Worked example: one morning on one machine
+
+```text
+09:12  message for docs-rework       -> wakes docs-rework only
+09:40  task assigned to export-fix   -> wakes export-fix only
+10:05  harness update merged         -> wakes the installing session; others get a notice next turn
+10:30  dispatcher heartbeat stale    -> sessions fall back to the timer; coordinator told once
+10:41  heartbeat fresh, probes OK    -> timer dropped
+```
+
+Between those lines, no session took a turn. With a timer, every idle session would have taken one on each tick all morning.
+
 ## What each extra channel costs
 
 Each extra channel adds its own probes, fallbacks and failures. A channel is a small system of its own:
@@ -174,6 +221,8 @@ Long-running sessions across machines still need the channels on this page. The 
   - Each channel is probed for the target before use.
 - A last-resort channel that types a prompt into a stuck session's terminal.
   - It refuses a terminal a person is typing in.
+- Event wake: an idle session sleeps until a message, task or merged change addressed to it arrives.
+  - A heartbeat and a watch probe check the event path; when either fails, sessions fall back to a timer and the coordinator is told once.
 - Replies addressed to the sender on the incoming message.
   - Replying to an id remembered from earlier once woke a session that had already finished.
 
@@ -188,6 +237,7 @@ To start: use `SendMessage` alone, and ask for a reply on every message that mat
 | A probe that checks the channel | Probe whether the target reads it |
 | A fallback nobody exercises | A scheduled test send, or drop the channel |
 | A slash command sent as a message | Type it into the terminal through a guarded library |
+| An inbox checked on a timer | Wake on events, with a health check that falls back to the timer |
 
 ## Sources
 
