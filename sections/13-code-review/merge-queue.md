@@ -154,8 +154,8 @@ To start: turn on your Git host's merge queue for one repository, require one ch
 
 ## Sources
 
-- [GitHub docs: Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), not re-verified for this page.
-- [Mergify docs: Merge queue](https://docs.mergify.com/merge-queue/), not re-verified for this page.
+- [GitHub docs: Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), read 2026-12-02: required checks run on the change applied to the latest target branch, and a change whose checks fail is removed from the queue.
+- [Mergify docs: Merge queue](https://docs.mergify.com/merge-queue/), read 2026-12-02: each queued change is tested on top of the ones ahead of it against the latest main, with priority rules and a pause.
 - The readiness status, the pause causes, the fallback switch and the worked example: from the author's own harness, described conceptually. The transcripts are illustrations written for this page.
 
 {% include page_nav.html %}

@@ -253,7 +253,7 @@ To start: one notes file the agent updates before each compaction, and a `Sessio
 
 - What survives compaction, `/compact`, `/autocompact`, `/rewind`, `/clear`, idle compaction: [Explore the context window (Claude Code docs)](https://code.claude.com/docs/en/context-window.md), verified 2026-11-09.
 - `SessionStart` hook with the `compact` matcher: [Automate actions with hooks (Claude Code docs)](https://code.claude.com/docs/en/hooks-guide.md), verified 2026-11-09.
-- Beads, the issue tracker: [steveyegge/beads on GitHub](https://github.com/steveyegge/beads), not re-verified for this page. Keeping tasks in it alone, with the built-in task list off: from the author's own harness, described conceptually.
+- Beads, an issue tracker for coding agents: [gastownhall/beads on GitHub](https://github.com/gastownhall/beads), read 2026-12-02; the older steveyegge/beads address now redirects there. Keeping tasks in it alone, with the built-in task list off: from the author's own harness, described conceptually.
 - `/goal` cleared on an unrecoverable context overflow: [Keep Claude working toward a goal (Claude Code docs)](https://code.claude.com/docs/en/goal.md), verified 2026-11-09.
 
 {% include page_nav.html %}
