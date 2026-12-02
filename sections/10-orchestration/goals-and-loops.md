@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /sections/10-orchestration/detail.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -22,6 +22,7 @@ This page covers:
 - Stop hooks, the enforced version of a goal.
 - `/loop` and scheduled tasks.
 - How each one ends.
+- Backlog pickup: what a session does when its own work is finished.
 
 The [section overview]({{ '/sections/10-orchestration/' | relative_url }}) is the short version. The sub-topic page [hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}) covers loops that keep only improvements.
 
@@ -255,11 +256,66 @@ Left: task 5 waits on a credential only a person can renew;
 Next: renew the credential, then rerun task 5.
 ```
 
+## Backlog pickup: the next task without a prompt
+
+A goal ends when its condition is met. What the session does next is a separate question. Left alone, it waits for the person. Backlog pickup answers it in the harness: a session whose own work is finished takes the next ready task from the tracker by itself, highest priority first, and is reminded until nothing it may work on is left.
+
+![A flow from own work settled, to a script that finds a workable task, to a check that the task is still worth doing, to claiming and working it, and back for the next task. Nudges remind an idle session, first after two minutes and then less often. A task that is done, duplicated or stale is closed with evidence; an unclear one is held for the owner.]({{ '/assets/images/10-orchestration/backlog-pickup.svg' | relative_url }}){: style="width:100%"}
+
+*Figure 2. Backlog pickup, from a settled session to its next task.*
+
+### When a session picks up
+
+Two conditions, both checked by code at the end of each turn:
+
+1. The session is settled. It has no task in progress, every task it owns that is blocked records an attempt to unblock it, and none of its worktrees holds unlanded work.
+2. A script finds a task it may take.
+
+A session that is not settled but has work waiting is told what to finish first: land the change, or work the blocker and record the attempt.
+
+### What a session may take
+
+A script decides, so the session never reasons about eligibility itself:
+
+| Rule | Why |
+|---|---|
+| Its own repository's ready tasks come first | The session already has that context |
+| Personal repositories may share work when one runs dry | Idle capacity goes where work is |
+| A repository that belongs to someone else offers its work only to its own sessions | That work has its own owners and rules |
+| Tasks marked for a person, epics, and tasks needing approval are not offered | They are not a session's to start |
+| A task another live session updated recently is not offered | No two sessions on one task |
+
+### Grooming before claiming
+
+Before a session claims the top task, it checks the task is still worth doing:
+
+| Verdict | What happens |
+|---|---|
+| Relevant | The session claims it and works it |
+| Done, superseded, duplicate or stale | Closed, with the evidence in a comment |
+| Ambiguous | Held for the owner as a decision, and the session moves to the next task |
+
+### The reminders
+
+An idle session with work available gets a nudge two minutes after it goes idle, then every fifteen minutes, doubling up to an hour. The nudges stop on their own when the session claims a task or nothing workable is left, and start again when new work appears. Sub-agents never get them.
+
+### Example: an afternoon of pickup
+
+```text
+15:02  export-fix lands its change; no task in progress     -> settled
+15:02  turn ends; workable tasks found                       -> nudge: run pickup
+15:03  top task: "retry flaky upload test"                   -> already fixed on main; closed with the commit
+15:03  next: "add CSV header option"                         -> relevant; claimed
+16:40  change merged; next task is in another person's repository -> not offered
+16:40  nothing else workable                                 -> no nudge; session stays idle
+```
+
 ## Examples from my own harness
 
 - Goal templates, such as "work every task in progress to the end", started and ended through skills.
   - Starting through a skill means the condition always names the tracker's printed list as its evidence.
   - Ending through a skill means every run closes with the same report: what landed, what is blocked, what needs me.
+- Backlog pickup: a settled session takes the next workable task itself, checks it is still worth doing, and is nudged until nothing it may take is left.
 
 To start: one `/goal` with a clear finish condition, the printed output that proves it, and a turn clause.
 
@@ -273,12 +329,14 @@ To start: one `/goal` with a clear finish condition, the printed output that pro
 | A Stop hook that runs the full suite after every turn | Run it only when relevant files changed |
 | A loop that reports every check, including "nothing changed" | Report only changes |
 | A forgotten fixed loop | It expires after 7 days; cancel it sooner when the work is done |
+| A finished session waits for the person | Backlog pickup: take the next workable task, checked first |
 
 ## Sources
 
 - `/goal`, verdicts, settings and the comparison with `/loop` and Stop hooks: [Keep Claude working toward a goal (Claude Code docs)](https://code.claude.com/docs/en/goal.md), verified 2026-11-09.
 - Stop hook behaviour, `stop_hook_active` and the block cap: [Automate actions with hooks (Claude Code docs)](https://code.claude.com/docs/en/hooks-guide.md) and [Hooks reference (Claude Code docs)](https://code.claude.com/docs/en/hooks.md), verified 2026-11-09.
 - `/loop` and scheduled tasks: [Run prompts on a schedule (Claude Code docs)](https://code.claude.com/docs/en/scheduled-tasks.md), verified 2026-11-09.
+- Backlog pickup, its eligibility rules, grooming and nudges: from the author's own harness, described conceptually. The transcript is an illustration written for this page.
 - Opus 5.5 harness guidance: [Prompting Claude Opus 5.5 (Claude Platform docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), verified 2026-11-08.
 
 {% include page_nav.html %}
