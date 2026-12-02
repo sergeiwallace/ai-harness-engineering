@@ -4,7 +4,7 @@ nav_order: 29
 has_children: true
 has_toc: false
 permalink: /sections/19-chat-and-desktop-clients/
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -37,11 +37,11 @@ The short answer:
 | Surface | What it is | How much of a harness applies |
 |---|---|---|
 | Chat | A conversation in the web, desktop or mobile app | Instructions and habits; connectors and [MCP Apps]({{ '/sections/19-chat-and-desktop-clients/mcp-apps.html' | relative_url }}) |
-| Projects | Classic Projects share instructions and files across chats; new Projects (beta, Pro, Max and Ultra) run one cloud Claude Code thread per task | Project instructions and memory act as context files; cloud threads read `CLAUDE.md` but not the repository's skills or settings |
+| Projects | Classic Projects share instructions and files across chats; new Projects (public beta on Pro, Max, Ultra, Team and Enterprise; on Team and Enterprise an Owner turns it on) run one cloud Claude Code thread per task | Project instructions and memory act as context files; cloud threads read each repository's `CLAUDE.md`, rules, skills, agents and commands, but not its `.mcp.json` or its settings hooks, permission rules and `env` |
 | Cowork | "The same agentic architecture that powers Claude Code, with no terminal required", running in an isolated environment on Anthropic's servers, on desktop, web and mobile | Skills, plugins and connectors from your claude.ai settings; approval modes; not your local Claude Code hooks |
 | Code | Claude Code inside the desktop app | Almost the whole harness: the same engine, configuration, project memory and MCP servers as the terminal |
 | Claude Code on the web | Claude Code sessions that run in the cloud | The repository's harness; not the plugins in your local settings |
-| Mobile | The Claude apps on phones | Conversations, connectors and interactive apps; Remote Control can drive a Claude Code session on your machine (Pro, Max, Ultra, and Team or Enterprise if an Owner enables it; not with API keys, Bedrock, Vertex AI, Foundry or a gateway) |
+| Mobile | The Claude apps on phones | Conversations, connectors and interactive apps; Remote Control can drive a Claude Code session on your machine (Pro, Max, Ultra, and Team or Enterprise if an Owner enables it; not with API keys, Bedrock, Google Cloud's Agent Platform, Foundry or a gateway) |
 
 ## The three tiers
 
@@ -182,7 +182,8 @@ To start: copy the project instructions example above into a chat project and us
 
 ## Sources
 
-- Surfaces and what they share: [Claude Code docs: Platforms](https://code.claude.com/docs/en/platforms.md), verified 2026-11-08.
-- Plugins on claude.ai and cloud sessions: [Claude Code docs: Plugins](https://code.claude.com/docs/en/plugins/overview.md), verified 2026-11-08.
+- Surfaces and what they share: [Claude Code docs: Platforms](https://code.claude.com/docs/en/platforms.md), verified 2026-12-02.
+- New Projects availability and what cloud threads load: [Claude Code docs: Projects](https://code.claude.com/docs/en/claude-projects.md), read 2026-12-02. Provider names: [Claude Code docs: Feature availability](https://code.claude.com/docs/en/feature-availability.md), read 2026-12-02.
+- Plugins on claude.ai and cloud sessions: [Claude Code docs: Plugins](https://code.claude.com/docs/en/plugins/overview.md), verified 2026-12-02.
 
 {% include page_nav.html %}
