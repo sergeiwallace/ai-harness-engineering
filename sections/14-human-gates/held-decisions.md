@@ -3,7 +3,7 @@ title: "Held decisions and the review queue"
 parent: "Decision authority and escalation"
 grand_parent: "Human gates, decisions and alignment"
 nav_order: 1
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -119,8 +119,9 @@ The queue is the one place where every held decision waits. Its form matters les
 
 1. There is exactly one, and every agent writes to it.
    - A folder of decision files, a section of the plan document, or a label on issues.
-2. It starts with an index, newest first, with a path to each item.
+2. It starts with an index, with a path to each item, in an order that puts the most important answer first.
    - The person sees the size of the job before starting.
+   - Newest first is the simple order; [ordering by impact](#ordering-the-queue-by-impact) is the better one.
 3. The person knows to look there, because the agent says so once, at the end of a run.
 
 ```markdown
@@ -142,6 +143,41 @@ The queue is the one place where every held decision waits. Its form matters les
 | A paid evaluation batch, estimated $40 | spending | "Approved" |
 
 The person answers all three in ten minutes. The agents pick up the rulings the next morning and continue without asking anything else.
+
+## Ordering the queue by impact
+
+Newest first, or oldest first, tells the person nothing about which answer unblocks the most work. My harness orders every list of items waiting on me by impact, so the answer that frees the most work comes first, and changes that speed up everyone else's work rise to the top.
+
+![Four inputs, the tasks waiting on an item, the issues behind those tasks, the merges it gates and the highest priority among them, combine into an impact score whose weights come from a configuration file. The review queue lists items highest impact first, oldest first among equals, and each item shows why.]({{ '/assets/images/14-human-gates/impact-order.svg' | relative_url }}){: style="width:100%"}
+
+*Impact from four inputs; one list in that order.*
+
+### How impact is measured
+
+| Input | Counted from |
+|---|---|
+| Tasks waiting on it | Its own task, plus each blocked task whose block names this item |
+| Issues behind those tasks | The tasks that depend on the waiting ones |
+| Merges it gates | Pull requests or merges its title or question names |
+| Priority | The highest priority among the waiting tasks |
+
+- The weights live in a configuration file read on every rebuild, so changing the order needs no code change.
+- Equal impact falls back to oldest first.
+- Each item prints the reason for its place, so the order can be checked by eye.
+
+### Example: the same queue, two orders
+
+```markdown
+# Review queue (3 open), highest impact first
+
+| Opened | Decision | Impact | Path |
+|---|---|---|---|
+| 2026-11-08 | Allow the test runner a second slot during the day | blocks 6 tasks, gates 4 merges, top P0 | decisions/second-slot.md |
+| 2026-11-09 | Approve the paid evaluation batch (est. $40) | blocks 1 task, top P2 | decisions/eval-batch.md |
+| 2026-11-09 | Announce the API deprecation to users | blocks 1 task, top P3 | decisions/deprecation-notice.md |
+```
+
+Newest first, the test-slot question would sit last, and every merge it gates would wait while the person answered the other two.
 
 ## After the ruling
 
@@ -168,6 +204,7 @@ The agent closes the loop in four steps:
 - Every question that survives the authority test is written as a held decision, formatted with context, options and a recommendation, and followed by a plain explanation of the trade-off.
 - Each session keeps one aggregate review document listing everything I must review for its current goal, compiled from the held items and checked before it is shown to me.
 - A run that cannot finish ends with one exit report naming every held item by path, instead of questions spread across the chat.
+- Every list of items waiting on me is ordered by impact, with each item's reason printed beside it.
 
 To start: one folder, `decisions/`, with the template above, and a skill or command the agent runs to open a held decision, so the format and the queue index are built into the step. A context-file line pointing at the skill is the second layer.
 

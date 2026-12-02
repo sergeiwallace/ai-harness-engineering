@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /sections/14-human-gates/detail.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -32,6 +32,7 @@ With clear authority, agents run for hours:
 - [Who an agent escalates to](#who-an-agent-escalates-to)
   - [What an escalation message contains](#what-an-escalation-message-contains)
 - [Recording agent decisions](#recording-agent-decisions)
+- [Build first, review after it is live](#build-first-review-after-it-is-live)
 - [Worked examples](#worked-examples)
 - [Examples from my own harness](#examples-from-my-own-harness)
 - [Pitfalls](#pitfalls)
@@ -56,6 +57,8 @@ The authority test is a short set of questions an agent answers about a decision
 ![Decision path for any single action: outward, destructive, spending or architectural actions go to the person through a held decision; otherwise the agent investigates, decides and records why, unless a gate still applies.]({{ '/assets/images/14-human-gates/gate-flow.svg' | relative_url }}){: style="width:100%"}
 
 *The same test as a decision path.*
+
+In my harness, an architectural call (question 2) and a narrowing (question 3) no longer hold work before the build; the outward, destructive and spending acts in question 2 still do. See [Build first, review after it is live](#build-first-review-after-it-is-live).
 
 ### Question 1: did the person claim it?
 
@@ -172,6 +175,63 @@ Chosen: CSV. The stated users are analysts who open exports in a spreadsheet.
 Reversible: yes, the writer is one function.
 ```
 
+## Build first, review after it is live
+
+The authority test sends some decisions to the person before any work happens, and each of them waits for an answer. My harness has since changed the default. Unless the person asked for a gate, the agent decides, builds and ships, and the person reviews the result once it is live, from one review item.
+
+![A flow of five steps: decide, by investigating, choosing and recording why; build and test; merge and enable on the machines in scope; one review item listing every decision with narrowings first; the owner reviews the live result. From decide, a gate that applies, such as an outward, destructive or spending act, holds the work for the owner before the build. From the owner's review, a changed decision becomes new work.]({{ '/assets/images/14-human-gates/build-first.svg' | relative_url }}){: style="width:100%"}
+
+*Decide, build, ship, then one review of the live result.*
+
+### The order of work
+
+1. Decide every open question with the authority test and record why. When unsure, investigate first: a spike, a probe, a research run. Low confidence is a reason to research, never a reason to wait.
+2. Build, test, merge, and enable the result on the machines the request names, or on every machine when it names none.
+3. Write one review item for the whole piece of work. It lists every decision and every answered question, with any narrowing first.
+4. The person reviews the live result. A decision they change becomes new work.
+
+### What still holds work before the build
+
+| Still held | Examples |
+|---|---|
+| An act others see or that cannot be undone | spending money, deleting data, a send to an outside service, a public comment |
+| A gate the person asked for | "check with me before you build", an item they marked pending |
+| A design call above the model's tier | goes to a stronger model, not to the person |
+
+Architectural choices, which question 2 sends to the person, now go into the review item instead. A gate the person asked for is recognised from their words, never from a marker an agent wrote.
+
+### Declaring a narrowing
+
+An agent may narrow the original request for only two reasons: it cannot be built as asked, or it needs one of the acts that are still held. It says so in a line the review item lists first:
+
+```text
+Post-build review: request narrowed: "updated every minute": cannot be built:
+the source allows one call every five minutes
+```
+
+Any other narrowing, such as dropping a feature because it costs more than expected, is not available, and the agent keeps the requirement. A check compares the work with the stored request and fails a narrowing that has no such line.
+
+### Worked example: an export page
+
+The person asks for "an export page with CSV and Excel downloads, updated every minute".
+
+1. The agent decides to write Excel files through a maintained library rather than by hand, and CSV through the standard library, and records both reasons.
+2. It finds the data source allows one call every five minutes. It builds a page that reloads every minute from a cache and shows the data's age, and declares the narrowing.
+3. It builds, tests, merges and turns the page on.
+4. It writes the review item:
+
+```text
+Review: export page (live)
+Declared narrowing
+  "updated every minute": cannot be built: the source allows one call every five
+  minutes; built a one-minute reload from a cache that shows the data's age
+Decisions
+  1. Excel through a maintained library, not hand-written XML: fewer ways to get the format wrong
+  2. CSV through the standard library: no new dependency needed
+```
+
+5. The person reads it once, keeps decision 2 and the narrowing, and asks for decision 1 to use a library they already use elsewhere. That becomes a new task.
+
 ## Worked examples
 
 ### Example 1: a new dependency
@@ -213,7 +273,9 @@ Reversible: yes, the writer is one function.
 
 ## Examples from my own harness
 
-- A decision procedure every decision and blocker passes before it may reach me. It runs the investigation and the authority test, decides when the agent has authority, and re-runs after unblocking. A decision it resolves is never put to me for review.
+- A decision procedure every decision and blocker passes before it may reach me. It runs the investigation and the authority test, decides when the agent has authority, and re-runs after unblocking.
+- Build first, review after it is live: unless I asked for a gate, the agent builds on its own decisions, and they reach me only in the one review item written once the work is live.
+- A check that fails any narrowing of my request that the review item does not declare.
 - A model-tier floor: only the strongest models may resolve a design decision; smaller models ask the strongest session on the same machine.
 - Every escalated decision becomes a held decision in a review queue ([Held decisions and the review queue]({{ '/sections/14-human-gates/held-decisions.html' | relative_url }})).
 

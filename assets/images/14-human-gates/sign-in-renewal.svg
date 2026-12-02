@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1180" height="360" viewBox="0 0 1180 360" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Sign-ins that renew themselves</title>
+<desc>A watcher on each machine checks the model provider&#x27;s sign-in before it expires. When it is due, the watcher runs the login itself and verifies it by calling the service, and sessions keep working. A login that still fails goes to a coordinator session, never to the person as a prompt to sign in.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1180" height="360" fill="#f5f6f8"/>
+<path d="M290,97 L330,97" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M580,97 L620,97" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M870,97 L910,97" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M745,155 L745,230" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="770" y="200" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">fails</text>
+<rect x="30" y="40" width="260" height="115" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="160" y="82.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Watcher</text>
+<text x="160" y="103.5" font-size="16" fill="#15181d" text-anchor="middle">one per machine; checks</text>
+<text x="160" y="124.5" font-size="16" fill="#15181d" text-anchor="middle">before the expiry</text>
+<rect x="330" y="40" width="250" height="115" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="455" y="93" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Run the login</text>
+<text x="455" y="114" font-size="16" fill="#15181d" text-anchor="middle">itself, unattended</text>
+<rect x="620" y="40" width="250" height="115" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="745" y="93" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Verify</text>
+<text x="745" y="114" font-size="16" fill="#15181d" text-anchor="middle">by calling the service</text>
+<rect x="910" y="40" width="240" height="115" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="1030" y="93" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Sessions keep</text>
+<text x="1030" y="114" font-size="16" fill="#15181d" text-anchor="middle">working</text>
+<rect x="500" y="230" width="650" height="100" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="825" y="275.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Still failing</text>
+<text x="825" y="296.5" font-size="16" fill="#15181d" text-anchor="middle">goes to a coordinator session, not to the person</text>
+</svg>
