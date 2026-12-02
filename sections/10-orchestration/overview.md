@@ -4,7 +4,7 @@ nav_order: 20
 has_children: true
 has_toc: false
 permalink: /sections/10-orchestration/
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -119,7 +119,7 @@ Both kinds of orchestration need something that keeps the work going after the f
 | Mechanism | Next turn starts when | Stops when |
 |---|---|---|
 | `/goal <condition>` | The previous turn finishes | A small model judges the condition met or impossible, a turn fails on an error you must fix, or you run `/goal clear` |
-| `/loop [interval] [prompt]` | An interval elapses, or one Claude picks | You stop it, Claude ends a self-paced loop, or 7 days pass |
+| `/loop [interval] [prompt]` | An interval elapses, or one Claude picks | You stop it, Claude ends a self-paced loop, or 30 days pass |
 | A Stop hook | The previous turn finishes | Your own script or prompt decides |
 
 ### `/goal`
@@ -165,7 +165,7 @@ Exit code 2 from the hook keeps Claude working, with the hook's message as the r
 | `/loop check whether CI passed and address review comments` | Claude picks the next delay each time, between one minute and one hour |
 | `/loop` | Runs a built-in maintenance prompt, or your `.claude/loop.md` |
 
-Recurring loops expire 7 days after creation. For work that should run without an open session, Claude Code also has cloud and Desktop scheduled tasks.
+Recurring loops expire 30 days after creation (7 days before Claude Code v2.1.330). For work that should run without an open session, Claude Code also has cloud and Desktop scheduled tasks.
 
 ### Exit conditions and limits
 
@@ -224,7 +224,7 @@ To start: one `/goal` with a clear finish condition and a turn clause.
 ## Sources
 
 - `/goal` and Stop hooks: [Keep Claude working toward a goal (Claude Code docs)](https://code.claude.com/docs/en/goal.md), verified 2026-11-09.
-- `/loop` and scheduled tasks: [Run prompts on a schedule (Claude Code docs)](https://code.claude.com/docs/en/scheduled-tasks.md), verified 2026-11-09.
+- `/loop` and scheduled tasks: [Run prompts on a schedule (Claude Code docs)](https://code.claude.com/docs/en/scheduled-tasks.md), verified 2026-11-09; the 30-day expiry read 2026-12-02.
 - Dynamic workflows: [Orchestrate subagents at scale with dynamic workflows (Claude Code docs)](https://code.claude.com/docs/en/workflows.md), verified 2026-11-09.
 - LangGraph: [LangGraph overview (LangChain docs)](https://docs.langchain.com/oss/python/langgraph/overview), verified 2026-11-08.
 - Opus 5.5 harness guidance: [Prompting Claude Opus 5.5 (Claude Platform docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), verified 2026-11-08.

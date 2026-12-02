@@ -4,7 +4,7 @@ nav_order: 16
 has_children: true
 has_toc: false
 permalink: /sections/06-hooks-scripts-and-linters/
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -133,7 +133,7 @@ tag: v2.4.0 does not exist yet  OK
 
 A hook is a handler the client runs at a lifecycle event.
 
-- Claude Code's hooks reference lists 33 events; Codex has 14.
+- Claude Code's [hooks reference](https://code.claude.com/docs/en/hooks.md) lists 34 events (read 2026-12-02); Codex has 14.
 - A handler can be a shell command, an HTTP call, an MCP tool call, a prompt to a model or an agent. Shell commands are the most common.
 - Hooks are registered in a settings file: the user's, the project's or a plugin's.
 

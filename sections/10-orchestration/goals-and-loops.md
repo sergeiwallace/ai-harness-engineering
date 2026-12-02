@@ -37,7 +37,7 @@ The [section overview]({{ '/sections/10-orchestration/' | relative_url }}) is th
 | Approach | Next turn starts when | Stops when | Lives in |
 |---|---|---|---|
 | `/goal` | The previous turn finishes | A model judges the condition met or impossible, a turn fails on an error you must fix, or you clear it | The current session only |
-| `/loop` | An interval elapses, or one Claude picks | You stop it, Claude ends a self-paced loop, or 7 days pass | The current session; restored on resume |
+| `/loop` | An interval elapses, or one Claude picks | You stop it, Claude ends a self-paced loop, or 30 days pass | The current session; restored on resume |
 | Stop hook | The previous turn finishes | Your script or prompt allows the stop | A settings file; every session in its scope |
 
 Auto mode is a different thing: it approves tool calls inside a turn but never starts a new turn. It pairs with `/goal` for unattended runs.
@@ -219,7 +219,7 @@ Registered in `.claude/settings.json`:
 
 - A self-paced loop: press `Esc` while it waits, or let Claude end it when the work is done.
 - A fixed-interval loop: ask Claude to cancel it ("cancel the deploy check loop"); `Esc` does not stop it.
-- Any recurring task expires 7 days after creation, after one final run.
+- Any recurring task expires 30 days after creation, after one final run (7 days before Claude Code v2.1.330).
 
 ### Limits and behaviour
 
@@ -328,14 +328,14 @@ To start: one `/goal` with a clear finish condition, the printed output that pro
 | A Stop hook that blocks forever | Check `stop_hook_active`; the block cap is eight |
 | A Stop hook that runs the full suite after every turn | Run it only when relevant files changed |
 | A loop that reports every check, including "nothing changed" | Report only changes |
-| A forgotten fixed loop | It expires after 7 days; cancel it sooner when the work is done |
+| A forgotten fixed loop | It expires after 30 days; cancel it sooner when the work is done |
 | A finished session waits for the person | Backlog pickup: take the next workable task, checked first |
 
 ## Sources
 
 - `/goal`, verdicts, settings and the comparison with `/loop` and Stop hooks: [Keep Claude working toward a goal (Claude Code docs)](https://code.claude.com/docs/en/goal.md), verified 2026-11-09.
 - Stop hook behaviour, `stop_hook_active` and the block cap: [Automate actions with hooks (Claude Code docs)](https://code.claude.com/docs/en/hooks-guide.md) and [Hooks reference (Claude Code docs)](https://code.claude.com/docs/en/hooks.md), verified 2026-11-09.
-- `/loop` and scheduled tasks: [Run prompts on a schedule (Claude Code docs)](https://code.claude.com/docs/en/scheduled-tasks.md), verified 2026-11-09.
+- `/loop` and scheduled tasks: [Run prompts on a schedule (Claude Code docs)](https://code.claude.com/docs/en/scheduled-tasks.md), verified 2026-11-09; the 30-day expiry read 2026-12-02.
 - Backlog pickup, its eligibility rules, grooming and nudges: from the author's own harness, described conceptually. The transcript is an illustration written for this page.
 - Opus 5.5 harness guidance: [Prompting Claude Opus 5.5 (Claude Platform docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), verified 2026-11-08.
 
