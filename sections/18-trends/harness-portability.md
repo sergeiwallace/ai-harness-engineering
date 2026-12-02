@@ -2,7 +2,7 @@
 title: "Moving a harness between tools"
 parent: "Trends and model changes"
 nav_order: 2
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "13"
 ---
 
@@ -14,7 +14,7 @@ Until recently, a harness built for one coding agent stayed with that agent. Now
 
 - Skills share a format.
 - Context files have converged on a few names.
-- Codex can import a Claude Code setup.
+- Codex can import a Claude Code setup, and Claude Code can import a Codex, Gemini CLI or Cursor setup.
 
 Some parts still need rework when they move. This page sorts the parts of a harness by how well they travel, and walks through a move from Claude Code to Codex.
 
@@ -143,9 +143,9 @@ To start: take one hook you rely on, move its logic into a plain script, and mak
 
 ## Sources
 
-- Codex `/import`: [Codex docs: Developer commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), verified 2026-11-08.
-- Codex `AGENTS.md`: [Codex docs: AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), not re-checked for this page.
-- Codex hooks: [Codex docs: Hooks](https://learn.chatgpt.com/docs/hooks.md), not re-checked for this page.
-- Claude Code memory files and `@` imports: [Claude Code docs: Memory](https://code.claude.com/docs/en/memory.md), not re-checked for this page.
+- Codex `/import`: [Codex docs: Developer commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), verified 2026-12-02. Claude Code `/import` (not on cloud providers): [Claude Code docs: Commands](https://code.claude.com/docs/en/commands.md), read 2026-12-02.
+- Codex `AGENTS.md`: [Codex docs: AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), verified 2026-12-02.
+- Codex hooks: [Codex docs: Hooks](https://learn.chatgpt.com/docs/hooks.md), verified 2026-12-02.
+- Claude Code memory files and `@` imports: [Claude Code docs: Memory](https://code.claude.com/docs/en/memory.md), verified 2026-12-02.
 
 {% include page_nav.html %}

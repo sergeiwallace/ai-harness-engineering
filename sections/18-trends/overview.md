@@ -4,7 +4,7 @@ nav_order: 28
 has_children: true
 has_toc: false
 permalink: /sections/18-trends/
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "13"
 ---
 
@@ -142,7 +142,7 @@ At one person's scale the numbers are smaller, and the bottleneck moves in the s
 | Part | What changed |
 |---|---|
 | Skills | The Agent Skills format is shared, so a skill written for Claude Code can be read by other tools that support the standard |
-| Whole setups | Codex can import a Claude Code setup with `/import` |
+| Whole setups | Codex can import a Claude Code setup with `/import`, and Claude Code's own `/import` reads a Codex, Gemini CLI or Cursor setup |
 | Context files | Claude Code reads `CLAUDE.md`, Codex reads `AGENTS.md`, and one can point at the other |
 | Hooks and approvals | Still tool-specific; each needs rewriting for the target |
 
@@ -179,9 +179,9 @@ To start: the next time your model changes, run five tasks you know well on the 
 
 ## Sources
 
-- Context engineering: [Anthropic, Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), verified 2026-11-08.
-- Parallel agents in Claude Code: [Claude Code docs: Agents](https://code.claude.com/docs/en/agents.md), verified 2026-11-08.
-- Codex `/import`: [Codex docs: Developer commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), verified 2026-11-08.
-- Anthropic merged-changes figures and the bottleneck quote: [Anthropic, Redesigning source control](https://www.anthropic.com/research/redesigning-source-control), verified 2026-11-09.
+- Context engineering: [Anthropic, Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), verified 2026-12-02.
+- Parallel agents in Claude Code: [Claude Code docs: Agents](https://code.claude.com/docs/en/agents.md), verified 2026-12-02.
+- Codex `/import`: [Codex docs: Developer commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), verified 2026-12-02. Claude Code `/import`: [Claude Code docs: Commands](https://code.claude.com/docs/en/commands.md), read 2026-12-02.
+- Anthropic merged-changes figures and the bottleneck quote: [Anthropic, Redesigning source control](https://www.anthropic.com/research/redesigning-source-control), verified 2026-12-02.
 
 {% include page_nav.html %}
