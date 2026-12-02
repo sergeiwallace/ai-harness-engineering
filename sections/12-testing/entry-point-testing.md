@@ -4,7 +4,7 @@ parent: "Testing agent-written code"
 nav_order: 1
 redirect_from:
   - /sections/12-testing/detail.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -22,7 +22,8 @@ This page covers, in order:
 4. mocks, and when to use them
 5. the value gate for function-level tests, including property-based tests
 6. how to order spec, tests and code
-7. pitfalls.
+7. which tests run on a pull request, and the full suite on a schedule
+8. pitfalls.
 
 The next page, [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}), covers what happens when an agent cannot make such a test pass.
 
@@ -306,6 +307,73 @@ Each criterion gets one test, and the last line says how the whole feature is pr
 1. The agent stops and reports the conflict instead of choosing.
 2. The owner updates the criterion.
 3. The agent updates the affected test and records the reason (see [Test-edit-reason trailers]({{ '/sections/12-testing/test-edit-detection.html#a-commit-trailer' | relative_url }})).
+
+## Which tests run on a pull request
+
+Entry-point tests import the code they drive and read the fixtures they need. That makes it possible to work out, from a diff, which tests a change can affect, and to run only those on a pull request.
+
+![Changed files go to a selector that follows imports, fixtures, helpers and path rules. Three outcomes: run the selected tests on the pull request and its candidate, skip the run for a docs-only change, or refuse a change that selects nearly everything. Separately, the full suite runs twice a day on a pinned commit of main, and a red run becomes one issue for the authors of the commits it covers.]({{ '/assets/images/12-testing/selective-tests.svg' | relative_url }}){: style="width:100%"}
+
+*Selected tests on the pull request, the full suite on a schedule.*
+
+### How the selector chooses
+
+| Signal | A test is selected when |
+|:--|:--|
+| Imports | it imports a changed module, directly or through a helper in its own directory |
+| Fixtures | it uses a fixture defined in a changed shared fixture file |
+| Shared temporary paths | a changed fixture writes into a directory the test reads |
+| Path rules | a rule maps the changed path to it, for files no test imports, such as a configuration file |
+
+A selected test that is skipped, cancelled or times out counts as a failure, never a pass.
+
+### Worked example: one change, three outcomes
+
+#### A normal change
+
+An agent changes the export writer and the order fixture file:
+
+```text
+changed:  src/export/writer.py
+          tests/fixtures/orders.json
+selected: tests/export/test_cli_export.py        imports export.writer
+          tests/export/test_api_export.py        imports export.writer
+          tests/reports/test_monthly.py          reads fixtures/orders.json
+          tests/export/test_archive.py           same-directory helper imports export.writer
+run:      4 test files on the pull request
+```
+
+The fourth line is the case a plain import map misses: the test imports a local helper, and the helper imports the writer.
+
+#### A docs-only change
+
+```text
+changed:  docs/export.md
+selected: (none)
+run:      skipped, nothing to test
+```
+
+#### A hub change
+
+```text
+changed:  tests/conftest.py   (an autouse fixture every test uses)
+selected: nearly the whole suite
+result:   refused; choose one: split the change, repair the selector, or ask the owner
+```
+
+The pull request does not fall back to the full suite.
+
+### The full suite on a schedule
+
+Selection can miss a test. A scheduled run on `main` catches what it missed:
+
+1. Twice a day, the full suite runs on the commit `main` is at when the run starts. A newer schedule tick never cancels a run already going, so every run finishes.
+2. A red run opens one issue with the last green commit, the red commit, the commits between them and the failing tests.
+3. The issue goes to the author of each commit in that range. The first author in commit order bisects; the others watch.
+4. The issue closes when a fix or revert lands and the next scheduled run passes those tests.
+5. If selection missed the regression, the issue names the selector rule that should have picked the test, and it closes with a selector repair.
+
+The [merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) keeps merging meanwhile: a candidate whose own selected tests hit the same failure goes red by itself.
 
 ## Pitfalls
 
