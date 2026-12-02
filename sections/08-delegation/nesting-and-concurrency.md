@@ -180,7 +180,7 @@ The count is taken across every session on the machine, never per session. Six s
 
 ### The verdict
 
-A sampler runs every minute and records the machine's stall signals: how long tasks waited for memory, CPU and disk, swap activity, and how long it takes to start a trivial process. It writes one verdict, over a short and a long window:
+A sampler runs every minute and records the machine's stall signals. They include how long tasks waited for memory, CPU and disk, the swap rate, and how long a trivial process takes to start. It writes one verdict, over a short and a long window:
 
 | Verdict | When |
 |---|---|

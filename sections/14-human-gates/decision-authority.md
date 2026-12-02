@@ -274,7 +274,7 @@ Decisions
 ## Examples from my own harness
 
 - A decision procedure every decision and blocker passes before it may reach me. It runs the investigation and the authority test, decides when the agent has authority, and re-runs after unblocking.
-- Build first, review after it is live: unless I asked for a gate, the agent builds on its own decisions, and they reach me only in the one review item written once the work is live.
+- Build first, review after it is live: unless I asked for a gate, the agent builds on its own decisions. They reach me only in the one review item written once the work is live.
 - A check that fails any narrowing of my request that the review item does not declare.
 - A model-tier floor: only the strongest models may resolve a design decision; smaller models ask the strongest session on the same machine.
 - Every escalated decision becomes a held decision in a review queue ([Held decisions and the review queue]({{ '/sections/14-human-gates/held-decisions.html' | relative_url }})).

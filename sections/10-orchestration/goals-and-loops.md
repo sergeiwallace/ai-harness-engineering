@@ -258,7 +258,7 @@ Next: renew the credential, then rerun task 5.
 
 ## Backlog pickup: the next task without a prompt
 
-A goal ends when its condition is met. What the session does next is a separate question. Left alone, it waits for the person. Backlog pickup answers it in the harness: a session whose own work is finished takes the next ready task from the tracker by itself, highest priority first, and is reminded until nothing it may work on is left.
+A goal ends when its condition is met. What the session does next is a separate question. Left alone, it waits for the person. Backlog pickup answers it in the harness. A session whose own work is finished takes the next ready task from the tracker by itself, highest priority first. It is reminded until nothing it may work on is left.
 
 ![A flow from own work settled, to a script that finds a workable task, to a check that the task is still worth doing, to claiming and working it, and back for the next task. Nudges remind an idle session, first after two minutes and then less often. A task that is done, duplicated or stale is closed with evidence; an unclear one is held for the owner.]({{ '/assets/images/10-orchestration/backlog-pickup.svg' | relative_url }}){: style="width:100%"}
 

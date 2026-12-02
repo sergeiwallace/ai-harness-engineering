@@ -146,7 +146,7 @@ The person answers all three in ten minutes. The agents pick up the rulings the 
 
 ## Ordering the queue by impact
 
-Newest first, or oldest first, tells the person nothing about which answer unblocks the most work. My harness orders every list of items waiting on me by impact, so the answer that frees the most work comes first, and changes that speed up everyone else's work rise to the top.
+Newest first, or oldest first, tells the person nothing about which answer unblocks the most work. My harness orders every list of items waiting on me by impact, so the answer that frees the most work comes first. Changes that speed up everyone else's work rise to the top.
 
 ![Four inputs, the tasks waiting on an item, the issues behind those tasks, the merges it gates and the highest priority among them, combine into an impact score whose weights come from a configuration file. The review queue lists items highest impact first, oldest first among equals, and each item shows why.]({{ '/assets/images/14-human-gates/impact-order.svg' | relative_url }}){: style="width:100%"}
 

@@ -223,7 +223,13 @@ Without this step, an injection that typed but never submitted looks the same as
 
 ## Self-healing injection
 
-The four parts above work until the input box is not in the state the injector expects. Three cases broke real injections: text left in the box from an earlier reply, a confirmation dialog that had not finished drawing, and a command that was typed and submitted but recorded differently from what was sent. The library now checks for each before and after it types.
+The four parts above work until the input box is not in the state the injector expects. Three cases broke real injections:
+
+- text left in the box from an earlier reply
+- a confirmation dialog that had not finished drawing
+- a command that was submitted but recorded differently from what was sent.
+
+The library now checks for each before and after it types.
 
 ![A flow across four steps: check the input box is empty, with no leftover text and no dialog still settling; type behind a fence that stops if the screen changes; press Enter as its own key; read the transcript to see whether the command landed as intended. Not ready types nothing and keeps text that is not its own. Landed is done. A mismatch or a missing command is reported so it can be sent again.]({{ '/assets/images/07-templates-and-stubs/self-healing-injection.svg' | relative_url }}){: style="width:100%"}
 
@@ -255,7 +261,7 @@ The library never retries on its own after Enter was pressed. A success it could
 
 ### Worked example: leftover text blocks every later compaction
 
-1. A save-state prompt is typed into a session whose box had just read as empty, and the box draws `/compact/save-state`: a `/compact` the library had not typed sat in front of it. Where it came from was never found.
+1. A save-state prompt is typed into a session whose box had just read as empty. The box draws `/compact/save-state`: a `/compact` the library had not typed sits in front of it, and where it came from was never found.
 2. The old library pressed filler keys looking for the end of its own text, until the draft scrolled out of view.
 3. Its undo then saw only blank rows, could not prove they were its own, and deleted nothing.
 4. Readiness read the blank rows as an empty box, so every later `/compact` was typed below the leftover text and refused. The session could no longer compact.

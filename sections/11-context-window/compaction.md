@@ -162,7 +162,7 @@ Both survive compaction, and they answer different questions. A short tracker co
 
 The state note says what the session was in the middle of. The task list says what the tasks are. After a compaction the session rebuilds its picture from both, so the task list has to be one list.
 
-Claude Code has a built-in task list, and a harness often has its own tracker as well. With both, the two drift: a task closed in one stays open in the other, and the session that reads them after a compaction cannot tell which is true. My harness keeps tasks only in Beads, an open-source issue tracker built for agents, with a board for the person, and it no longer turns the client's built-in task list on.
+Claude Code has a built-in task list, and a harness often has its own tracker as well. With both, the two drift: a task closed in one stays open in the other, and the session that reads them after a compaction cannot tell which is true. My harness keeps tasks only in Beads, an open-source issue tracker built for agents, and the person reads them on a board. The harness no longer turns the client's built-in task list on.
 
 ![Sessions claim, update and close tasks in one tracker, and the person reads the same tasks on a board. After a compaction the session reads its in-progress list from the tracker. The client's built-in task list is not turned on, so there is no second list to keep in step.]({{ '/assets/images/11-context-window/one-task-record.svg' | relative_url }}){: style="width:100%"}
 
