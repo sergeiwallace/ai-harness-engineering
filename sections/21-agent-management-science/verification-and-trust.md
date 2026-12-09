@@ -95,7 +95,7 @@ When the agent can satisfy the check without doing the task at all, as by editin
 - Use, misuse, disuse and abuse: Raja Parasuraman and Victor Riley, "Humans and automation: use, misuse, disuse, abuse", Human Factors 39(2), 1997, [doi:10.1518/001872097778543886](https://doi.org/10.1518/001872097778543886). Not fetched for this page.
 - Steven Kerr, "On the folly of rewarding A, while hoping for B", Academy of Management Journal 18(4), 1975, [doi:10.2307/255378](https://doi.org/10.2307/255378). Not fetched for this page.
 - Multitask incentives: Bengt Holmström and Paul Milgrom, "Multitask principal-agent analyses: incentive contracts, asset ownership, and job design", Journal of Law, Economics, and Organization 7, 1991, [doi:10.1093/jleo/7.special_issue.24](https://doi.org/10.1093/jleo/7.special_issue.24). Not fetched for this page.
-- Specification gaming: Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020, verified 2026-12-09.
+- Specification gaming: Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
 - The trust table and drift examples are illustrative.
 
 {% include page_nav.html %}

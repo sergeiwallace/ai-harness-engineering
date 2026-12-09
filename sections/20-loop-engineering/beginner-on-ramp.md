@@ -102,7 +102,7 @@ To keep a session working toward a target over many turns, Claude Code has a `/g
 
 ## Sources
 
-- Starting a case set from 20 to 50 real failures, and comparing per case: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), 2026-01-09. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
+- Starting a case set from 20 to 50 real failures, and comparing per case: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
 - Binary pass or fail labels over rating scales: Hamel Husain and Shreya Shankar, [AI evals: everything you need to know](https://hamel.dev/blog/posts/evals-faq/), 2026. Checked accessible 2026-11-24; not re-fetched for this page.
 - The ticket example and prompt are illustrative.
 

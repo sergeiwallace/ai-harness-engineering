@@ -120,10 +120,10 @@ The final prompt keeps only the example, scores 35, and is shorter. Ablations ke
 
 ## Sources
 
-- Goodhart's original statement: C. A. E. Goodhart, "Problems of monetary management: the U.K. experience", Papers in Monetary Economics, Reserve Bank of Australia, 1975. Not fetched for this page.
-- The common wording of the law: Marilyn Strathern, "'Improving ratings': audit in the British University system", European Review 5(3), 1997, pages 305 to 321. Not fetched for this page.
+- Goodhart's original statement: C. A. E. Goodhart, "Problems of monetary management: the U.K. experience", Papers in Monetary Economics, Reserve Bank of Australia, 1975. Verified 2026-12-09.
+- The common wording of the law: Marilyn Strathern, "'Improving ratings': audit in the British University system", European Review 5(3), 1997, [its DOI record](https://doi.org/10.1002/%28SICI%291234-981X%28199707%295:3%3C305::AID-EURO184%3E3.0.CO;2-4). Verified 2026-12-09.
 - Four variants of Goodhart's law: David Manheim and Scott Garrabrant, [Categorizing variants of Goodhart's law](https://arxiv.org/abs/1803.04585), 2018. Not fetched for this page.
-- Specification gaming examples: Victoria Krakovna and colleagues, DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Not fetched for this page.
+- Specification gaming examples: Victoria Krakovna and colleagues, DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
 - Frontier models modifying tests and scoring code: Sydney Von Arx, Lawrence Chan and Beth Barnes, METR, [Recent frontier models are reward hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025-06-05. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
 - Impossible tasks and silent cheating: B. Ghosh, [Truthgate: checking coding agents against a record they cannot edit](https://arxiv.org/abs/2611.23335), 2026, single-author preprint. Checked accessible 2026-11-24; not re-fetched for this page.
 - Claimed improvements versus logged results: C. Shi and colleagues, [Open-Endedness Bench: measuring epistemic process from agent records](https://arxiv.org/abs/2610.02588), 2026, preprint. Checked accessible 2026-11-24; not re-fetched for this page.

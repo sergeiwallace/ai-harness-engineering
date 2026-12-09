@@ -161,8 +161,8 @@ After round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, a
 
 ## Sources
 
-- The human checkpoint that a script cannot replace, and the absence of a measured gate in loop 4: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
-- Capability and regression suites, repeated trials, held-out sets: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), 2026-01-09. Checked accessible 2026-11-24; not re-fetched for this page.
+- The human checkpoint that a script cannot replace, and the absence of a measured gate in loop 4: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
+- Capability and regression suites, repeated trials, held-out sets: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
 - Averages hiding per-example regressions, and overfitting to the tuning set: Dhruv Santhanam, LangChain, [What is eval-driven development?](https://www.langchain.com/blog/what-is-eval-driven-development), 2026-11-09. Checked accessible 2026-11-24; not re-fetched for this page.
 - Per-case comparison as the place the climb happens: Google Developers Blog, [Hill-climbing agent quality with Agents CLI evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026-10-28. Checked accessible 2026-11-24; not re-fetched for this page.
 - Paired comparisons and the statistics of eval results: Anthropic, [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals), 2024-11-19. Checked accessible 2026-11-24; not re-fetched for this page.

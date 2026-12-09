@@ -87,7 +87,7 @@ Two developments made the outer loops practical for small teams and individuals.
 
 ## Sources
 
-- The four loops: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
+- The four loops: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
 - Context engineering as the step after prompt engineering: Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), 2025. Not fetched for this page.
 - Progress files and a fixed feature list across sessions: Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), 2025-11-26. Checked accessible 2026-11-24; not re-fetched for this page.
 - Logs, metrics and traces exposed to the agent: Ryan Lopopolo, OpenAI, [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/), 2026-02-11. Checked accessible 2026-11-24; not re-fetched for this page.

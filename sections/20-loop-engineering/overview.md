@@ -97,8 +97,8 @@ Without them, the person approving a change sees a diff and an argument, and no 
 
 ## Sources
 
-- The four loops and their human checkpoints: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Checked accessible and read in full on 2026-11-24 in an earlier research pass; not re-fetched for this page.
-- An agent as a model using tools in a loop: Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), 2024-12-19. Checked accessible 2026-11-24; not re-fetched for this page.
+- The four loops and their human checkpoints: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
+- An agent as a model using tools in a loop: Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents), 2024-12-19. Verified 2026-12-09.
 - The documentation-agent example is illustrative, adapted from the article's own docs-agent example.
 
 {% include page_nav.html %}

@@ -88,11 +88,11 @@ This is the loop on [Self-improving harness research]({{ '/sections/17-building-
 
 ## Sources
 
-- Reflexion: Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan and Shunyu Yao, [Reflexion: language agents with verbal reinforcement learning](https://arxiv.org/abs/2303.11366), 2023. Not fetched for this page.
-- DSPy: Omar Khattab and colleagues, [DSPy: compiling declarative language model calls into self-improving pipelines](https://arxiv.org/abs/2310.03714), 2023. Not fetched for this page.
-- GEPA: Lakshya A Agrawal and colleagues, [GEPA: reflective prompt evolution can outperform reinforcement learning](https://arxiv.org/abs/2507.19457), 2025. Not fetched for this page.
-- AlphaEvolve: Google DeepMind, [AlphaEvolve: a Gemini-powered coding agent for designing advanced algorithms](https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), 2025. Not fetched for this page.
-- Darwin Gödel Machine: Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange and Jeff Clune, [Darwin Gödel Machine: open-ended evolution of self-improving agents](https://arxiv.org/abs/2505.22954), 2025. Not fetched for this page.
+- Reflexion: Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan and Shunyu Yao, [Reflexion: language agents with verbal reinforcement learning](https://arxiv.org/abs/2303.11366), 2023. Verified 2026-12-09.
+- DSPy: Omar Khattab and colleagues, [DSPy: compiling declarative language model calls into self-improving pipelines](https://arxiv.org/abs/2310.03714), 2023. Verified 2026-12-09.
+- GEPA: Lakshya A Agrawal and colleagues, [GEPA: reflective prompt evolution can outperform reinforcement learning](https://arxiv.org/abs/2507.19457), 2025. Verified 2026-12-09.
+- AlphaEvolve: Google DeepMind, [AlphaEvolve: a Gemini-powered coding agent for designing advanced algorithms](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), 2025. Verified 2026-12-09.
+- Darwin Gödel Machine: Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange and Jeff Clune, [Darwin Gödel Machine: open-ended evolution of self-improving agents](https://arxiv.org/abs/2505.22954), 2025. Verified 2026-12-09.
 - Harness evolution under matched budgets: Y. Wang and colleagues, [Rethinking the evaluation of harness evolution for agents](https://arxiv.org/abs/2607.12227), 2026, preprint. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
 - Modular edits versus full rewrites: D. Shah and N. Kathrotia, [Harnesses that improve themselves: a unifying framework for self-improving agent harnesses](https://arxiv.org/abs/2611.22299), 2026, preprint. Checked accessible 2026-11-24; not re-fetched for this page.
 - Proposals reviewed before they apply: GitHub, [Copilot Automations now learn from outcomes and self-improve](https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve), 2026-10-28. Checked accessible 2026-11-24; not re-fetched for this page.

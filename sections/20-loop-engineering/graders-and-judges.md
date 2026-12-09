@@ -143,13 +143,13 @@ A grader's verdict on one run is one sample. Run each case several times and rep
 
 ## Sources
 
-- Grade outcomes not paths; calibrate model graders against human experts; pass@k and pass^k: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), 2026-01-09. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
+- Grade outcomes not paths; calibrate model graders against human experts; pass@k and pass^k: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
 - Binary labels from one domain expert, train and test splits, true positive and true negative rates: Hamel Husain and Shreya Shankar, [AI evals: everything you need to know](https://hamel.dev/blog/posts/evals-faq/), 2026. Checked accessible 2026-11-24; not re-fetched for this page.
 - Criteria drift: Shreya Shankar, J.D. Zamfirescu-Pereira, Björn Hartmann, Aditya Parameswaran and Ian Arawjo, [Who validates the validators? Aligning LLM-assisted evaluation of LLM outputs with human preferences](https://arxiv.org/abs/2404.12272), 2024. Checked accessible 2026-11-24; not re-fetched for this page.
 - Separating the worker from the judge, and a judge talking itself out of real issues: Prithvi Rajasekaran, Anthropic, [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps), 2026-03-24. Checked accessible 2026-11-24; not re-fetched for this page.
 - Judge biases toward longer and first-shown answers, and atomic binary criteria: Anthropic, [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations), 2026-11-13. Checked accessible 2026-11-24; not re-fetched for this page.
 - A human-validated judge measuring the wrong construct: Bodhwani, Tran and Wei, [GAUGE: When not to trust LLM-as-a-judge in user-simulated evaluation of task-oriented agents](https://arxiv.org/abs/2609.12191), 2026, preprint. Checked accessible 2026-11-24; not re-fetched for this page.
-- Judges favouring answers from their own model: Lianmin Zheng and colleagues, [Judging LLM-as-a-judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), 2023. Not fetched for this page.
+- Judges favouring answers from their own model: Lianmin Zheng and colleagues, [Judging LLM-as-a-judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), 2023. Verified 2026-12-09.
 - The page-grading table, judge prompt and calibration numbers are illustrative.
 
 {% include page_nav.html %}
