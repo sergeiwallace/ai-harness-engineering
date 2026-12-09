@@ -21,7 +21,7 @@ When people and many agent sessions work on the same projects, the record of who
 
 ## One task store as the record
 
-A task store is a database of work items, each with a status, a priority, an owner and links to other items. The harness uses [Beads](https://github.com/gastownhall/beads), an open-source issue tracker built for coding agents. Agents read and write it through a command-line tool, and a web board shows the same data to the person.
+A task store is a database of work items, each with a status, a priority, an owner and links to other items. The harness uses [Beads](https://github.com/gastownhall/beads), an open-source issue tracker built for coding agents. Agents read and write it through its command-line tool. A separate web board, a different open-source project, shows the same data to the person.
 
 The rule is that the task store is the only record. A session does not keep its own to-do list in a notes file, and the coding tool's built-in task list is turned off. Two records drift apart within a day, and then nobody knows which one is right.
 
@@ -59,7 +59,7 @@ A shared store is shared state, and shared state fails in the ways distributed s
 - Keep identifiers inside the store's own rules. Short human-friendly numbers, such as `web-12`, were stored in a general-purpose field alongside each issue's hash identifier. Nothing enforced uniqueness on that field, so a collision could send an agent to update or close the wrong issue.
 - Do not put a shared append-only file in every commit. A ledger file that the commit hook appended to on almost every commit made two unrelated pull requests conflict on that one file. One file per identifier removed the conflicts.
 
-The Beads author also advises keeping the number of open issues small, on the order of a few hundred, so the ready list stays useful. The harness had nearly a thousand open tasks when it moved to Beads and triaged them during the move.
+In the harness's own experience, the ready list stays useful only while open issues number a few hundred at most. That is a working limit, not a published one. The harness had nearly a thousand open tasks when it moved to Beads and triaged them during the move.
 
 ## Claim before you start
 
@@ -127,8 +127,8 @@ A person asks a coordinator to fix a broken link checker in a documentation repo
 
 ## Sources
 
-- Beads, an issue tracker for coding agents: [gastownhall/beads on GitHub](https://github.com/gastownhall/beads), read 2026-12-02 for [Compaction and context]({{ '/sections/11-context-window/compaction.html' | relative_url }}).
-- The guidance to keep open issues to a few hundred is from the Beads author, as recorded in the harness's own research before the move. Not re-checked for this version.
+- Beads, its issue tracker and command-line tool: Steve Yegge and contributors, [Beads - A memory upgrade for your coding agent](https://github.com/gastownhall/beads), 2025, also cited in [Compaction and context]({{ '/sections/11-context-window/compaction.html' | relative_url }}). Verified 2026-12-09. The web board is a separate project and is not cited here.
+- The limit of a few hundred open issues: the harness's own experience, not a published limit.
 - The conflict count, the identifier collision and the ledger file: the author's own harness, described conceptually.
 
 {% include page_nav.html %}

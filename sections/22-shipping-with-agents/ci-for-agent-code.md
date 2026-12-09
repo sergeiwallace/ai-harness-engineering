@@ -104,10 +104,10 @@ Practices that keep a check meaningful:
 
 ## Sources
 
-- Continuous integration as a practice: Martin Fowler, "Continuous Integration", martinfowler.com, revised 2024, [martinfowler.com/articles/continuousIntegration.html](https://martinfowler.com/articles/continuousIntegration.html). Not re-checked for this version.
-- One pending run per concurrency group: [GitHub Actions docs: Control the concurrency of workflows and jobs](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs), read 2026-11-02 by the harness's own design work. Not re-checked for this version.
-- Ephemeral self-hosted runners and the security warning for public repositories: [GitHub Actions docs: Self-hosted runners](https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners). Not re-checked for this version.
-- cgroup v2 CPU weight and memory limits: [Linux kernel documentation: Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html), read 2026-11-02 by the harness's own design work. Not re-checked for this version.
+- Continuous integration as a practice: Martin Fowler, [Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html), martinfowler.com, 2024. Verified 2026-12-09.
+- One pending run per concurrency group: GitHub, [Control workflow concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency), GitHub Actions documentation. Verified 2026-12-09.
+- Ephemeral self-hosted runners and the security warning for public repositories: GitHub, [About self-hosted runners](https://docs.github.com/en/actions/concepts/runners/self-hosted-runners), GitHub Actions documentation. Verified 2026-12-09.
+- cgroup v2 CPU weight and memory limits: Tejun Heo, [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html), Linux kernel documentation, 2015. Verified 2026-12-09.
 - The run counts and the drain sequence: the author's own harness, described conceptually. The push transcript is illustrative.
 
 {% include page_nav.html %}

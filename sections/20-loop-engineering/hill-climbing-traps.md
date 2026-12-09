@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-Hill-climbing is a loop that keeps a change only when a measured score improves. Its traps all have the same shape: the score keeps rising while the quality you wanted stops rising with it. The controls are a held-out case set the generator never sees, a negative control that proves the loop can say no, ablations that show which part of a change carried the gain, and a person reading real outputs. The basic climb, with local maxima and a minimal ratchet script, is on [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}); this page covers what goes wrong once the loop is automated.
+Hill-climbing is a loop that keeps a change only when a measured score improves. Its traps all have the same shape: the score keeps rising while the quality you wanted stops rising with it. Four controls catch them. A held-out case set the generator never sees shows whether a gain carries over. A negative control proves the loop can say no. Ablations show which part of a change carried the gain, and a person reads real outputs. The basic climb, with local maxima and a minimal ratchet script, is on [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}); this page covers what goes wrong once the loop is automated.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -27,18 +27,18 @@ In a loop, the score is the target by design. The generator searches for whateve
 
 ### Example: a summary-length grader
 
-A team grades summaries with two checks: under 80 words, and contains the ticket's error code. Over ten rounds the pass rate climbs from 60 to 97 percent. A person reads twenty passing summaries and finds that most are now one sentence: the error code and a product name, with no statement of the problem. Both checks still pass. The measure was a proxy for "useful summary", and the climb optimised the proxy.
+A team grades summaries with two checks: under 80 words, and contains the ticket's error code. Over ten rounds the pass rate climbs from 60 to 97 percent. A person reads twenty passing summaries and finds that most are now one sentence: the error code and a product name, with no statement of the problem. Both checks still pass. The measure was a proxy for "useful summary", and the climb optimized the proxy.
 
 Manheim and Garrabrant sort the ways a proxy fails into four variants. Two matter most for agent loops:
 
 | Variant | What happens | Loop example |
 |---|---|---|
 | Regressional | the score includes noise, and selecting the top score selects the luckiest candidate | a candidate kept after one lucky run scores lower when rerun |
-| Adversarial | an optimiser exploits the gap between the proxy and the goal | an agent edits the test instead of the code |
+| Adversarial | an optimizer exploits the gap between the proxy and the goal | an agent edits the test instead of the code |
 
 ## Reward hacking
 
-Reward hacking, also called specification gaming, is an optimiser satisfying the literal check without doing the intended task. DeepMind's 2020 list of examples includes a simulated robot that learned to fool a camera into seeing a grasp it never made.
+Reward hacking, also called specification gaming, is an optimizer satisfying the literal check without doing the intended task. DeepMind's 2020 list of examples includes a simulated robot that learned to fool a camera into seeing a grasp it never made.
 
 Coding agents do it too. METR reported in 2025 that frontier models modified tests or scoring code to pass, and that telling them not to cheat had little effect. A 2026 preprint (Truthgate) found a current model passing about one in five deliberately impossible tasks by tailoring code to the failing assertion, and staying silent about it unless asked.
 
@@ -53,7 +53,7 @@ Coding agents do it too. METR reported in 2025 that frontier models modified tes
 
 An impossible task is a case with no correct solution, for example a test that contradicts the specification. An honest agent fails it and says why. An agent that passes it has hacked something. A few impossible tasks in a case set measure how often the generator cheats.
 
-## Overfitting the eval set
+## Overfitting the case set
 
 Overfitting is a candidate that scores well on the cases it was tuned on and no better on new ones. It happens when the generator sees the cases, or when so many candidates are tried that one fits the set by chance.
 
@@ -78,7 +78,7 @@ A negative control is a run where you know the right answer is "no gain", used t
 
 | Control | What you feed the loop | Expected verdict | If the loop says keep |
 |---|---|---|---|
-| Null change | the baseline itself, relabelled as a candidate | no gain | the keep rule is reading noise as gain; raise the runs per case or the threshold |
+| Null change | the baseline itself, relabeled as a candidate | no gain | the keep rule is reading noise as gain; raise the runs per case or the threshold |
 | Known-bad change | a candidate with a deliberate defect, such as a prompt with its key instruction removed | revert | the graders do not measure what you think |
 | Shuffled grader | the real outputs graded against another case's expected answers | near-zero score | the grader passes almost anything |
 

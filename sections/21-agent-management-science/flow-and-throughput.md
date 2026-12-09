@@ -55,15 +55,15 @@ A work-in-progress limit, or WIP limit, caps how many items may be in a step at 
 
 For agents, a WIP limit is a rule such as "at most 4 agent pull requests open at once". When 4 are open, the next agent waits, or works on something that does not need review, such as writing tests for an existing module.
 
-With the example above and a limit of 4, the average L cannot exceed 4. If review still runs at 3 an hour, Little's law puts the average W at about 1 hour 20 minutes. That holds only while the reviewer never runs out of work, so a WIP cap targets lower latency rather than guaranteeing it. Measure W again after setting the cap. A shorter wait also leaves less time for a change to conflict with other merged changes.
+With the example above and a limit of 4, the average L cannot exceed 4. If review still runs at 3 an hour, Little's law puts the average W at no more than 1 hour 20 minutes. That holds only while the reviewer never runs out of work, so a WIP cap targets lower latency rather than guaranteeing it. Measure W again after setting the cap. A shorter wait also leaves less time for a change to conflict with other merged changes.
 
-## Utilisation and queues
+## Utilization and queues
 
-A step that is busy all the time has a long queue. Queueing theory shows that waiting time rises steeply as a step's utilisation approaches 100 percent: at 50 percent busy, an item waits about as long as its own service time; at 90 percent, about nine times as long; at 95 percent, about nineteen times. Donald Reinertsen's book on product development flow builds much of its advice on this curve.
+A step that is busy all the time has a long queue. Queueing theory shows that the time an item waits in the queue, before its review starts, rises steeply as the step nears full load. The table below gives the multiples. Donald Reinertsen's book on product development flow builds much of its advice on this curve.
 
 These multiples come from the simplest queueing model, with random arrivals and service times. Real systems differ in the numbers, and the shape holds: keep the bottleneck below full load, or the queue in front of it grows faster than its load.
 
-| Review utilisation | Average wait, in review times |
+| Review utilization | Average wait in the queue before review starts, in review times |
 |---|---|
 | 50 percent | 1 |
 | 80 percent | 4 |
@@ -72,7 +72,7 @@ These multiples come from the simplest queueing model, with random arrivals and 
 
 ## The theory of constraints
 
-Eliyahu Goldratt's theory of constraints, introduced in his 1984 novel The Goal and developed in his later books, says the throughput of a system is set by its single slowest step, the constraint. Improving any other step does not raise throughput. Goldratt gives five focusing steps:
+Eliyahu Goldratt introduced the theory of constraints in his 1984 novel The Goal and developed it in later books. It says a system's throughput is set by its single slowest step, the constraint. Improving any other step does not raise throughput. Goldratt gives five focusing steps:
 
 1. Identify the constraint.
 2. Exploit it: make sure it never waits for work and never works on the wrong thing.
@@ -92,7 +92,7 @@ Eliyahu Goldratt's theory of constraints, introduced in his 1984 novel The Goal 
 
 ## Queues in the delivery pipeline
 
-A merge queue is a queue placed in front of the main branch. Each change is tested against the main branch as it will be after the changes ahead of it merge, so two changes that pass alone and conflict together do not both land. It turns many changes merging at once from a source of breakage into an ordered flow, with throughput set by how fast the queue's test run is. [Merge queues]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) covers how they work.
+A merge queue is a queue placed in front of the main branch. Each change is tested against the main branch as it will be after the changes ahead of it merge. Two changes that pass alone and conflict together therefore do not both land. Many changes merging at once become an ordered flow instead of a source of breakage. The queue's test run sets the throughput. [Merge queues]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) covers how they work.
 
 Batching matters at the same step. Reinertsen argues for small batches: a smaller change waits less, is reviewed faster, and when it fails, the cause is easier to find. An agent that produces one large change per day has the same total output as one that produces eight small ones, and much longer waits.
 
@@ -105,7 +105,7 @@ Every tool on this page needs numbers: arrival rate, service rate, wait time per
 | Pitfall | What happens | Instead |
 |---|---|---|
 | More agents to go faster | the queue at the bottleneck grows; delivery does not speed up | find the constraint first |
-| Optimising a step that is not the constraint | effort with no gain in throughput | improve the constraint |
+| Optimizing a step that is not the constraint | effort with no gain in throughput | improve the constraint |
 | Running the bottleneck at full load | waiting time grows steeply | leave slack at the constraint |
 | Large batches | long waits, hard-to-review changes | small changes, one concern each |
 | Guessing where time goes | the wrong step gets fixed | log entry and exit times per step |
@@ -114,9 +114,9 @@ Every tool on this page needs numbers: arrival rate, service rate, wait time per
 
 - Little's law: John D. C. Little, [A Proof for the Queuing Formula: L = λW](https://doi.org/10.1287/opre.9.3.383), Operations Research 9(3), 1961. Verified 2026-12-09.
 - The theory of constraints and the five focusing steps: Eliyahu M. Goldratt and Jeff Cox, [The Goal: A Process of Ongoing Improvement](https://northriverpress.com/the-goal-a-process-of-ongoing-improvement/), North River Press, 1984. Verified 2026-12-09.
-- Queues, utilisation and small batches: Donald G. Reinertsen, [The Principles of Product Development Flow: Second Generation Lean Product Development](https://books.google.com/books?id=1HlPPgAACAAJ), Celeritas Publishing, 2009. Verified 2026-12-09.
+- Queues, utilization and small batches: Donald G. Reinertsen, [The Principles of Product Development Flow: Second Generation Lean Product Development](https://books.google.com/books?id=1HlPPgAACAAJ), Celeritas Publishing, 2009. Verified 2026-12-09.
 - WIP limits in software kanban: David J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business, Blue Hole Press, 2010. Verified 2026-12-09.
-- The utilisation table uses the single-server queue with random arrivals and service times, where the average wait in the queue is ρ / (1 - ρ) service times for utilisation ρ; computed for this page.
+- The utilization table uses the single-server queue with random arrivals and service times, where the average wait in the queue is ρ / (1 - ρ) service times for utilization ρ; computed for this page.
 - The review and delivery examples are illustrative.
 
 {% include page_nav.html %}

@@ -29,7 +29,7 @@ Jensen and Meckling's 1976 paper defined an agency relationship as one person en
 | Bonding | the agent commits in advance to limits | permission rules, sandboxes, a tool allowlist |
 | Residual loss | what is lost when the agent's choices still differ from the principal's | rework when the agent solved a different problem than the one meant |
 
-The two sources of the gap are hidden information (the agent knows things the principal does not, or the reverse) and hidden action (the principal cannot observe how the work was done). With AI agents, hidden information mostly runs from principal to agent: you know the goal and the context, and the agent sees only its brief. Hidden action can be smaller than with people. A suitably instrumented harness can retain the agent's tool calls and their results, but that helps only if the trace is complete and someone reads it.
+The gap has two sources. Hidden information means one side knows things the other does not. Hidden action means the principal cannot observe how the work was done. With AI agents, hidden information mostly runs from principal to agent: you know the goal and the context, and the agent sees only its brief. Hidden action can be smaller than with people. A suitably instrumented harness can retain the agent's tool calls and their results, but that helps only if the trace is complete and someone reads it.
 
 ## The brief as a contract
 
@@ -84,6 +84,13 @@ A coordinator agent that briefs worker agents is a principal to them and an agen
 1. Pass the original request through unchanged, alongside the coordinator's own brief, so the worker can check the brief against the source.
 2. Ask each worker to report what it did not do, as well as what it did, so the coordinator can see a dropped requirement.
 
+#### Example: a requirement lost in the relay
+
+| | What the worker receives | What happens |
+|---|---|---|
+| Coordinator's summary only | "fix the empty dates in the export" | the worker rewrites the date column in a new format, and a downstream import breaks |
+| Summary plus the original ask | the summary, and "fix empty dates; keep the CSV date format unchanged" | the worker keeps the format, and reports that it did not touch the header row |
+
 [Agent profiles, sub-agents and delegation]({{ '/sections/08-delegation/' | relative_url }}) covers the mechanics of briefing sub-agents in Claude Code.
 
 ## Pitfalls
@@ -93,7 +100,7 @@ A coordinator agent that briefs worker agents is a principal to them and an agen
 | A brief with no evidence of done | the agent stops when it believes it is finished | name the check that proves it |
 | Steps with no intent | the agent follows them past the point they stop making sense | say what the steps are for |
 | No instruction for surprises | the agent guesses, confidently | name what to stop and report |
-| Re-summarising the request at each hand-off | requirements drop out one layer at a time | pass the original through |
+| Re-summarizing the request at each hand-off | requirements drop out one layer at a time | pass the original through |
 
 ## Sources
 

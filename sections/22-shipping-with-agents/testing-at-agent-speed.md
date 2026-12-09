@@ -107,9 +107,9 @@ Any session that meets a red test, old or new, fixes it in its own commit, or fi
 
 ## Sources
 
-- Linux pressure-stall information: [Linux kernel documentation: PSI](https://docs.kernel.org/accounting/psi.html). Not re-checked for this version.
-- Python audit hooks: [PEP 578, Python Runtime Audit Hooks](https://peps.python.org/pep-0578/). Not re-checked for this version.
-- Flaky tests at Google: John Micco, "Flaky Tests at Google and How We Mitigate Them", Google Testing Blog, 2016, [testing.googleblog.com](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html). Not re-checked for this version.
+- Linux pressure-stall information: Johannes Weiner, [PSI - Pressure Stall Information](https://docs.kernel.org/accounting/psi.html), Linux kernel documentation, 2018. Verified 2026-12-09.
+- Python audit hooks: Steve Dower, [Python Runtime Audit Hooks (PEP 578)](https://peps.python.org/pep-0578/), 2019. Verified 2026-12-09.
+- Flaky tests at Google: John Micco, Google, [Flaky Tests at Google and How We Mitigate Them](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html), Google Testing Blog, 2016. Verified 2026-12-09.
 - The measured pushes, the hub change, the always-run share and the load reading: the author's own harness, measured in November 2026 and described conceptually. The transcripts are illustrative.
 
 {% include page_nav.html %}

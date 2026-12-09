@@ -112,9 +112,9 @@ The sensitive-path list lives in one configuration file, which the merge tool an
 
 ## Sources
 
-- Trunk-based development: Paul Hammant, [trunkbaseddevelopment.com](https://trunkbaseddevelopment.com/). Not re-checked for this version.
-- The four DORA metrics: Nicole Forsgren, Jez Humble and Gene Kim, Accelerate: The Science of Lean Software and DevOps, IT Revolution Press, 2018. Not re-checked for this version.
-- Merge queues: [GitHub docs: Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) and [Mergify docs: Merge queue](https://docs.mergify.com/merge-queue/), both read 2026-12-02 for [Merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}).
+- Trunk-based development: Paul Hammant, [Trunk Based Development](https://trunkbaseddevelopment.com/). Verified 2026-12-09.
+- The four DORA metrics: Nicole Forsgren, Jez Humble and Gene Kim, [Accelerate: The Science of Lean Software and DevOps: Building and Scaling High Performing Technology Organizations](https://itrevolution.com/product/accelerate/), IT Revolution, 2018. Verified 2026-12-09.
+- Merge queues: GitHub, [Managing a merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), and Mergify, [Merge Queue](https://docs.mergify.com/merge-queue/), both also cited in [Merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}). Verified 2026-12-09.
 - Queues above full load: John D. C. Little, "A proof for the queuing formula: L = λW", Operations Research 9(3), 1961, [doi:10.1287/opre.9.3.383](https://doi.org/10.1287/opre.9.3.383). Verified 2026-12-09.
 - The three merge models, the six caught failures, the 2.5-second check and the backlog numbers: the author's own harness, described conceptually. The transcripts are illustrative.
 
