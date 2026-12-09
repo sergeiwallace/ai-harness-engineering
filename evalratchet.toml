@@ -1,0 +1,46 @@
+schema_version = 1
+
+[project]
+name = "ai-harness-engineering"
+cases_dir = "evals"
+records_dir = "~/.local/state/evalratchet/ai-harness-engineering"
+
+[[suites]]
+name = "site"
+kind = "regression"
+trials = 1
+runner = "command"
+split = "development"
+
+[[suites]]
+name = "deck"
+kind = "regression"
+trials = 1
+runner = "command"
+split = "development"
+
+[[suites]]
+name = "sources"
+kind = "regression"
+trials = 1
+runner = "command"
+split = "development"
+
+[[suites]]
+name = "measures"
+kind = "regression"
+trials = 1
+runner = "command"
+split = "development"
+
+[runners.command]
+timeout_s = 120
+
+[seal]
+tier = "score"
+exclude_paths = ["evals"]
+
+[admission]
+max_concurrency = 1
+vocabulary = ["eval", "test", "judge", "experiment", "rubric", "score", "compare", "benchmark",
+              "candidate", "arena"]
