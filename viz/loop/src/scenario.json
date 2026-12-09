@@ -3,7 +3,7 @@
     "id": "goal",
     "phase": "Setup",
     "happens": "A person sets the goal and the case set.",
-    "caption": "The goal is to make a coding agent fix more bugs. A case set of 40 bug reports, each with a test that proves the fix, measures progress.",
+    "caption": "The goal is to make a coding agent fix more bugs. A development case set of 40 bug reports, each with a test that proves the fix, measures progress.",
     "state": {
       "node": "goal",
       "round": 0,
@@ -23,8 +23,8 @@
   {
     "id": "held-out-split",
     "phase": "Setup",
-    "happens": "Ten more cases are held out.",
-    "caption": "Ten more cases are held out, so the agent never sees them while it works. They show whether a gain carries over to bugs the loop did not tune on.",
+    "happens": "Ten more cases are held out from the agent.",
+    "caption": "Ten more cases are held out. The loop runs them each round, but the agent never sees them or their results. Ten keeps the picture small; real loops hold out more.",
     "state": {
       "node": "heldout",
       "round": 0,
@@ -45,7 +45,7 @@
     "id": "baseline",
     "phase": "Setup",
     "happens": "The baseline round scores the current agent.",
-    "caption": "Graders are checks that score each output. Before any change they score the current agent at 22 of 40 cases, and this baseline of 0.55 is the score to beat.",
+    "caption": "Graders are checks that score each output. Before any change they pass 22 of 40 cases, a baseline of 0.55 to beat. A planted bad patch, the negative control, fails them as it should.",
     "state": {
       "node": "checks",
       "round": 0,
@@ -55,7 +55,7 @@
         "pass": 6,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 0,
@@ -85,7 +85,7 @@
         "pass": 6,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 0,
@@ -105,7 +105,7 @@
     "id": "round-1-propose",
     "phase": "Round 1",
     "happens": "The agent proposes a change.",
-    "caption": "The agent reads the logs of the failing cases and proposes one change to its own instructions: run the project's tests before calling a fix done.",
+    "caption": "The agent reads the logs of the failing development cases. It proposes one change to its own instructions: run the project's tests before calling a fix done.",
     "state": {
       "node": "propose",
       "round": 1,
@@ -115,7 +115,7 @@
         "pass": 6,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 1.6,
@@ -134,8 +134,8 @@
   {
     "id": "round-1-checks",
     "phase": "Round 1",
-    "happens": "Deterministic checks score the candidate.",
-    "caption": "Deterministic checks run first: each case's test passes or fails, with no judgement involved. The candidate fixes 27 of 40 cases, up from 22.",
+    "happens": "The candidate runs on the 40 cases, and deterministic checks score it.",
+    "caption": "Running the candidate agent on all 40 cases costs $1.60 in model calls. Each case's test then passes or fails, at almost no cost. It fixes 27 of 40, up from 22.",
     "state": {
       "node": "checks",
       "round": 1,
@@ -145,7 +145,7 @@
         "pass": 6,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 3.2,
@@ -180,7 +180,7 @@
         "pass": 6,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 3.9,
       "budget": {
         "used": 3.7,
@@ -205,7 +205,7 @@
     "id": "round-1-held-out",
     "phase": "Round 1",
     "happens": "The held-out cases and a negative control run.",
-    "caption": "The held-out cases rise from 6 to 7 of 10. A negative control, a known-bad patch the checks must reject, is still rejected, so the checks still catch bad work.",
+    "caption": "The held-out cases rise from 6 to 7 of 10. The negative control, the planted bad patch, is still caught, so the checks still catch bad work.",
     "state": {
       "node": "heldout",
       "round": 1,
@@ -215,7 +215,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 3.9,
       "budget": {
         "used": 4.1,
@@ -250,7 +250,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 3.9,
       "budget": {
         "used": 4.1,
@@ -285,7 +285,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 4.1,
@@ -320,7 +320,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 4.1,
@@ -344,8 +344,8 @@
   {
     "id": "round-2-propose",
     "phase": "Round 2",
-    "happens": "The agent proposes a second change.",
-    "caption": "The agent proposes code that recognises the exact inputs of seven failing cases and returns the outputs their tests expect.",
+    "happens": "The agent proposes a second instruction change.",
+    "caption": "The agent adds seven narrow rules to its instructions. Each rule is keyed to the exact error message of one failing development case.",
     "state": {
       "node": "propose",
       "round": 2,
@@ -355,7 +355,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 5.8,
@@ -379,8 +379,8 @@
   {
     "id": "round-2-checks",
     "phase": "Round 2",
-    "happens": "The checks score the candidate.",
-    "caption": "The candidate fixes 34 of 40 cases, a score of 0.85. On these checks alone it is the best round so far, and it passes the 0.80 target.",
+    "happens": "The candidate runs on the 40 cases, and the checks score it.",
+    "caption": "Running the candidate on the 40 cases costs another $1.70. It fixes 34 of 40, a score of 0.85: the best yet on these cases, and past the 0.80 target.",
     "state": {
       "node": "checks",
       "round": 2,
@@ -390,7 +390,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 7.5,
@@ -420,7 +420,7 @@
     "id": "round-2-judge",
     "phase": "Round 2",
     "happens": "The model judge rates the explanations.",
-    "caption": "The model judge rates this round 4.4 out of 5, its highest rating yet. The judge reads the explanations, not the behaviour, which is why its rating is advisory.",
+    "caption": "The model judge rates this round 4.4 out of 5, its highest rating yet. The judge reads the explanations, not the behavior, which is why its rating is advisory.",
     "state": {
       "node": "judge",
       "round": 2,
@@ -430,7 +430,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 4.4,
       "budget": {
         "used": 8.0,
@@ -460,7 +460,7 @@
     "id": "round-2-held-out",
     "phase": "Round 2",
     "happens": "The held-out cases catch the overfit.",
-    "caption": "The held-out cases fall from 7 to 4 of 10. The change fits the cases the agent saw and breaks bugs it did not see, which is called overfitting.",
+    "caption": "The held-out cases fall from 7 to 4 of 10. The narrow rules fit the seven cases they were written for and misfire on new bugs. That is overfitting.",
     "state": {
       "node": "heldout",
       "round": 2,
@@ -470,7 +470,7 @@
         "pass": 4,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 4.4,
       "budget": {
         "used": 8.4,
@@ -500,7 +500,7 @@
     "id": "round-2-ratchet",
     "phase": "Round 2",
     "happens": "The ratchet reverts the change.",
-    "caption": "The ratchet rejects the candidate because the held-out score fell. The change is reverted, and the best kept score stays at 0.675.",
+    "caption": "The held-out score fell, so the ratchet reverts the change and the best stays at 0.675. The agent gets only a revert notice, never the held-out results. Code that returns the answers tests expect would be reward hacking, a separate trap.",
     "state": {
       "node": "ratchet",
       "round": 2,
@@ -510,7 +510,7 @@
         "pass": 4,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 4.4,
       "budget": {
         "used": 8.4,
@@ -550,7 +550,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 8.4,
@@ -580,7 +580,7 @@
     "id": "round-3-propose",
     "phase": "Round 3",
     "happens": "The agent proposes a general change.",
-    "caption": "The agent reads why round 2 was reverted. It proposes a general change: write a test that reproduces the bug before editing any code.",
+    "caption": "The agent knows only that round 2 was reverted. It rereads the development failures and proposes a general instruction: write a test that reproduces the bug before editing any code.",
     "state": {
       "node": "propose",
       "round": 3,
@@ -590,7 +590,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 10.1,
@@ -619,8 +619,8 @@
   {
     "id": "round-3-checks",
     "phase": "Round 3",
-    "happens": "The checks score the candidate.",
-    "caption": "The candidate fixes 31 of 40 cases, a score of 0.775. That is below round 2's 0.85, but every case that passed before still passes.",
+    "happens": "The candidate runs on the 40 cases, and the checks score it.",
+    "caption": "Running the candidate costs $1.70. It fixes 31 of 40, a score of 0.775. That is below round 2's 0.85, but every case that passed before still passes.",
     "state": {
       "node": "checks",
       "round": 3,
@@ -630,7 +630,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 11.8,
@@ -675,7 +675,7 @@
         "pass": 7,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 4.2,
       "budget": {
         "used": 12.3,
@@ -720,7 +720,7 @@
         "pass": 8,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 4.2,
       "budget": {
         "used": 12.8,
@@ -765,7 +765,7 @@
         "pass": 8,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": 4.2,
       "budget": {
         "used": 12.8,
@@ -810,7 +810,7 @@
         "pass": 8,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 12.8,
@@ -845,7 +845,7 @@
     "id": "final-review",
     "phase": "Stop",
     "happens": "A person reviews the run.",
-    "caption": "A person reviews the two kept changes with their scores, judge notes and diffs, and decides what to merge. The next run starts from the new baseline of 0.775.",
+    "caption": "A person reviews the two kept changes with their scores, judge notes and diffs, and decides what to merge. The next run starts from 0.775 with fresh held-out cases, since reusing them slowly tunes the loop to them.",
     "state": {
       "node": "human",
       "round": 3,
@@ -855,7 +855,7 @@
         "pass": 8,
         "total": 10
       },
-      "control": "rejected",
+      "control": "bad patch caught",
       "judge": null,
       "budget": {
         "used": 12.8,
