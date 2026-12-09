@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1180" height="430" viewBox="0 0 1180 430" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Event wake for idle sessions</title>
+<desc>Events such as a message, an assigned task or a merged change reach a dispatcher. It wakes a session only when the event is addressed to that session and is new; otherwise the session stays asleep and sees the item at its next natural turn. A health check reads the dispatcher&#x27;s heartbeat and whether each session&#x27;s file watch answered a probe. When the check fails, sessions fall back to checking on a timer, and the coordinator is told once.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1180" height="430" fill="#f5f6f8"/>
+<path d="M290,97 L340,97" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M640,80 L700,60" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="665" y="58" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">yes</text>
+<path d="M640,115 L700,160" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="662" y="152" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">no</text>
+<path d="M450,337 L560,337" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="505" y="325" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">fails</text>
+<path d="M240,280 L440,155" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="300" y="215" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">watches</text>
+<rect x="30" y="40" width="260" height="115" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="160" y="82.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">An event</text>
+<text x="160" y="103.5" font-size="16" fill="#15181d" text-anchor="middle">a message, an assigned</text>
+<text x="160" y="124.5" font-size="16" fill="#15181d" text-anchor="middle">task, a merged change</text>
+<rect x="340" y="40" width="300" height="115" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="490" y="82.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Dispatcher</text>
+<text x="490" y="103.5" font-size="16" fill="#15181d" text-anchor="middle">addressed to this</text>
+<text x="490" y="124.5" font-size="16" fill="#15181d" text-anchor="middle">session, and new?</text>
+<rect x="700" y="20" width="450" height="80" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="925" y="66" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Wake that one session</text>
+<rect x="700" y="120" width="450" height="80" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="925" y="155.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Stay asleep</text>
+<text x="925" y="176.5" font-size="16" fill="#15181d" text-anchor="middle">seen at its next natural turn</text>
+<rect x="30" y="280" width="420" height="115" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="240" y="322.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Health check</text>
+<text x="240" y="343.5" font-size="16" fill="#15181d" text-anchor="middle">dispatcher heartbeat is fresh;</text>
+<text x="240" y="364.5" font-size="16" fill="#15181d" text-anchor="middle">the session&#x27;s watch answered a probe</text>
+<rect x="560" y="280" width="590" height="115" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="855" y="322.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Fall back to a timer</text>
+<text x="855" y="343.5" font-size="16" fill="#15181d" text-anchor="middle">sessions check on a schedule again,</text>
+<text x="855" y="364.5" font-size="16" fill="#15181d" text-anchor="middle">and the coordinator is told once</text>
+</svg>

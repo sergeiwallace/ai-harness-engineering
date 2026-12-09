@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1180" height="520" viewBox="0 0 1180 520" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Selective tests on pull requests, the full suite on main</title>
+<desc>The files a pull request changes go to a selector, which follows imports, the fixtures and helpers that tests read, and path rules. It has three outcomes: run the selected tests on the pull request; skip the run when there is nothing to test, such as a docs-only change; or refuse a change that would select nearly the whole suite, which is split, gets its selector repaired, or goes to the owner. Separately, the full suite runs on a schedule against a pinned commit of main, and a red run opens one issue for the authors of the commits it covers.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1180" height="520" fill="#f5f6f8"/>
+<path d="M250,198 L310,198" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M590,165 L660,73" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M590,198 L660,198" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M590,232 L660,327" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M450,455 L560,455" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="30" y="150" width="220" height="95" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="140" y="182.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Changed files</text>
+<text x="140" y="203.5" font-size="16" fill="#15181d" text-anchor="middle">from the</text>
+<text x="140" y="224.5" font-size="16" fill="#15181d" text-anchor="middle">pull request</text>
+<rect x="310" y="135" width="280" height="125" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="450" y="172" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Selector</text>
+<text x="450" y="193" font-size="16" fill="#15181d" text-anchor="middle">imports, fixtures and</text>
+<text x="450" y="214" font-size="16" fill="#15181d" text-anchor="middle">helpers tests read,</text>
+<text x="450" y="235" font-size="16" fill="#15181d" text-anchor="middle">path rules</text>
+<rect x="660" y="30" width="490" height="85" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="905" y="68" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Selected tests</text>
+<text x="905" y="89" font-size="16" fill="#15181d" text-anchor="middle">run on the pull request and its candidate</text>
+<rect x="660" y="155" width="490" height="85" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="905" y="193" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Nothing to test</text>
+<text x="905" y="214" font-size="16" fill="#15181d" text-anchor="middle">a docs-only change skips the run</text>
+<rect x="660" y="280" width="490" height="95" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="905" y="312.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Selects nearly everything</text>
+<text x="905" y="333.5" font-size="16" fill="#15181d" text-anchor="middle">refused: split it, repair the selector,</text>
+<text x="905" y="354.5" font-size="16" fill="#15181d" text-anchor="middle">or ask the owner</text>
+<rect x="30" y="410" width="420" height="90" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="240" y="450.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Scheduled full suite</text>
+<text x="240" y="471.5" font-size="16" fill="#15181d" text-anchor="middle">twice a day, on a pinned commit of main</text>
+<rect x="560" y="410" width="590" height="90" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="855" y="450.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">A red run</text>
+<text x="855" y="471.5" font-size="16" fill="#15181d" text-anchor="middle">one issue for the authors of the commits it covers</text>
+</svg>

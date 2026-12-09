@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /sections/05-skills-and-plugins/detail.html
   - /sections/05-skills-and-plugins/advanced.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -86,12 +86,12 @@ Give skills at different levels different names. When two levels define the same
 | `description` | Yes | What the skill does and when to use it. Always in the window. Up to 1,024 characters in the specification |
 | `disable-model-invocation` | No | `true`: only a person can start it |
 | `user-invocable` | No | `false`: only the model can start it; hidden from the menu |
-| `allowed-tools` | No | Tools the skill may use without asking for permission while it runs |
+| `allowed-tools` | No | Tools the skill may use without asking during the turn that runs it; the grant clears when you send your next message ([Claude Code skills documentation](https://code.claude.com/docs/en/skills.md)) |
 | `argument-hint` | No | Shown in the menu, such as `[issue-number]` |
 | `model` | No | Run the skill on a named model |
 | `context` | No | `fork` runs the skill in a separate sub-agent context |
 
-The two length limits come from the Agent Skills specification and were not re-checked for this page; a client can set its own.
+The two length limits come from the [Agent Skills specification](https://agentskills.io/specification), read 2026-12-02; a client can set its own. Claude Code shortens `description` plus `when_to_use` to 1,536 characters in its skill listing.
 
 - The [invocation page]({{ '/sections/05-skills-and-plugins/invocation-and-chaining.html' | relative_url }}#who-can-start-a-skill) covers the two invocation fields in depth.
 - The [descriptions sub-page]({{ '/sections/05-skills-and-plugins/skill-descriptions.html' | relative_url }}) covers `description`.
@@ -107,8 +107,8 @@ allowed-tools: Bash(gh issue view:*), Bash(git checkout:*), Bash(npm test:*)
 ---
 ```
 
-- `allowed-tools` lets the skill read the issue, make a branch and run the tests without a permission prompt at each call.
-- Anything outside that list still asks.
+- `allowed-tools` lets the skill read the issue, make a branch and run the tests without a permission prompt at each call, during the turn that runs the skill.
+- The grant clears when you send your next message, and anything outside that list still asks.
 - Keep the list narrow: `Bash(npm test:*)` allows the test command, where `Bash` alone would allow every shell command.
 
 ### The body
@@ -272,13 +272,13 @@ A skill is code written in prose, so check it the way you would check a script:
 - Work a script could do exactly, left to the model, gives a different answer each run.
 - A forked skill that needs earlier conversation produces a confident wrong result.
 - A skill from a stranger runs its injected commands as you.
-- An edited `SKILL.md` is not used until `/reload-skills` or a new session.
+- A new skill can miss the menu in a running session; run `/reload-skills`. An edited `SKILL.md` is picked up within the session, except in bare mode ([Claude Code skills documentation](https://code.claude.com/docs/en/skills.md)).
 
 ## Sources
 
-- Skills, frontmatter fields, arguments, injected command output and forked context: [Claude Code skills documentation](https://code.claude.com/docs/en/skills.md), verified 2026-11-09.
-- Agent Skills donation: [Anthropic, Donating Agent Skills to the Agentic AI Foundation](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation), verified 2026-11-08.
-- Codex skills: [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-11-08.
+- Skills, frontmatter fields, arguments, injected command output and forked context: [Claude Code skills documentation](https://code.claude.com/docs/en/skills.md), verified 2026-12-02, including the turn-scoped `allowed-tools` grant and the in-session pickup of edits. Length limits: [Agent Skills specification](https://agentskills.io/specification), read 2026-12-02.
+- Agent Skills donation: [Anthropic, Donating Agent Skills to the Agentic AI Foundation](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation), verified 2026-12-02.
+- Codex skills: [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-12-02.
 - The example skills and transcript are illustrations written for this page. The loading-layers diagram was drawn for this page.
 
 {% include page_nav.html %}

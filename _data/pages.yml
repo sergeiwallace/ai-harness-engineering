@@ -259,6 +259,9 @@
 - url: "/sections/13-code-review/verifying-findings.html"
   title: "Verifying review findings"
   level: 2
+- url: "/sections/13-code-review/merge-queue.html"
+  title: "Merge queue"
+  level: 1
 - url: "/sections/14-human-gates/"
   title: "Human gates, decisions and alignment"
   level: 0

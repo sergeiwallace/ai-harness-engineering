@@ -4,7 +4,7 @@ nav_order: 22
 has_children: true
 has_toc: false
 permalink: /sections/12-testing/
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "9"
 stop_minutes: "2"
 ---
@@ -28,7 +28,7 @@ This overview covers six testing practices for agent-written code, each with a w
 | [Keep the oracle honest](#oracle-integrity) | Forbid weakening tests, give the agent a way to report a bad one, flag test edits in the diff | [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}), then [Detecting test edits in a diff]({{ '/sections/12-testing/test-edit-detection.html' | relative_url }}) |
 | [Freeze the bug's test first](#bug-fix-regression-tests) | A regression test fails on the old code before it may pass on the fix | [The bug-fix regression test]({{ '/sections/12-testing/regression-tests.html' | relative_url }}) |
 | [Run the real system](#end-to-end-and-live-validation) | End-to-end and live runs, and screenshots for anything visual | [Browser automation]({{ '/sections/15-browser-automation/' | relative_url }}) |
-| [Scale the suite deliberately](#testing-at-scale) | Select tests from the diff and queue heavy runs | This page |
+| [Scale the suite deliberately](#testing-at-scale) | Select tests from the diff, run the full suite on a schedule, and queue heavy runs | This page, then [Which tests run on a pull request]({{ '/sections/12-testing/entry-point-testing.html#which-tests-run-on-a-pull-request' | relative_url }}) |
 
 <details markdown="1">
 <summary>Terms used in this section</summary>
@@ -374,9 +374,9 @@ Once several agents work in parallel, waiting for tests takes longer than writin
 | Lever | Problem it addresses | Subsection |
 |:--|:--|:--|
 | Test selection | Each change waits for the full suite | [Test selection from the diff](#test-selection-from-the-diff) |
+| Selective tests on pull requests, full suite on a schedule | The full suite on every pull request holds every merge | [Selective tests on pull requests](#selective-tests-on-pull-requests) |
 | Run queueing | Parallel full-suite runs overload a shared machine | [Heavy test runs on a shared machine](#heavy-test-runs-on-a-shared-machine) |
 
-<!-- IMAGE NEEDED: test impact analysis, changed source files mapped to the subset of tests that cover them; search: test impact analysis diagram, regression test selection -->
 
 ### Test selection from the diff
 
@@ -387,13 +387,28 @@ Running the full suite on every change does not scale. One alternative is a map 
    - Bare TDD instructions without the map raised regressions to 9.94%.
    - The study used two open-weight models, so the size of the effect may not carry over to frontier models.
 2. The push gate runs the mapped tests for the files the diff touches.
-   - In my harness the full suite then runs less often, on the merged result.
+   - In my harness the full suite no longer runs on pull requests at all; it runs on a schedule against `main`.
 
 | Edge case | Why selection can miss it | What to do |
 |:--|:--|:--|
 | A config or fixture file changed | No test imports it directly | Map data files to the tests that read them, or run the full suite |
-| A shared helper changed | Its callers' tests are many | Treat helpers as "run everything" paths |
+| A shared helper changed | Its callers' tests are many | Follow the helper's imports to the tests that use it; refuse a change that selects nearly everything |
 | A new file with no tests yet | The map has no entry | Fail the gate until the change adds or names a test |
+
+### Selective tests on pull requests
+
+A pull request runs only the tests its change can affect, and the whole suite runs on a schedule against `main`:
+
+- The selector starts from the files the pull request touches and follows imports, the fixtures and helpers those tests read, and path rules.
+- A change with nothing to test, such as a docs-only change, skips the run.
+- A change that would select nearly the whole suite, such as one to a shared fixture, is refused with three choices: split it, repair the selector, or ask the owner.
+- The full suite runs twice a day on a pinned commit of `main`. A red run opens one issue for the authors of the commits since the last green run.
+
+![Changed files go to a selector that follows imports, fixtures, helpers and path rules. Three outcomes: run the selected tests, skip the run when nothing needs testing, or refuse a change that selects nearly everything. Separately, a scheduled full suite on a pinned commit of main turns a red run into one issue for the authors of the commits it covers.]({{ '/assets/images/12-testing/selective-tests.svg' | relative_url }}){: style="width:100%"}
+
+*Selected tests on every pull request; the full suite on a schedule.*
+
+[Which tests run on a pull request]({{ '/sections/12-testing/entry-point-testing.html#which-tests-run-on-a-pull-request' | relative_url }}) has the worked example, and [Merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) shows where the selected tests run.
 
 ### Heavy test runs on a shared machine
 
@@ -475,7 +490,8 @@ The descriptions below are conceptual, one per layer where it applies:
 | A bug-fix procedure with numbered gates | 2 | Reproduce, root-cause, freeze the failing test, fix, verify in widening rings |
 | An oracle-integrity rule plus a test-edit flag tool | 1 and 3 | A pre-existing test is edited only with a stated reason in a commit trailer; the launcher runs the tool on every delegated branch |
 | Live end-to-end runs | 4 | Send real messages between real sessions and check they arrive |
-| A push gate that selects tests from the diff | 4 | Runs the mapped tests; the full suite runs on the merged result |
+| A push gate that selects tests from the diff | 4 | Runs the mapped tests; pull requests never run the full suite |
+| A scheduled full run on `main` | 4 | Runs the whole suite twice a day on a pinned commit and files a red run against the authors of the commits it covers |
 | A machine-wide test lock | 3 | Queues heavy runs on a shared machine |
 
 To start, write one end-to-end test per feature that runs the real entry point, and add the three-line policy to briefs that ask an agent to change code.

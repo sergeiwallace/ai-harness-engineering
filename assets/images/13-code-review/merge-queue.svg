@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1180" height="400" viewBox="0 0 1180 400" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>A merge queue for agent changes</title>
+<desc>A change marked ready on one exact commit joins the queue, where a priority label moves an urgent change to the front. The queue builds a candidate from main, every change queued ahead and this change, and runs the selected tests on that candidate. Green squashes the change onto main. Red sends it back to its author, and the changes behind it are retested without it. A new push takes the change out of the queue until it is marked ready again.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1180" height="400" fill="#f5f6f8"/>
+<path d="M270,88 L320,88" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M560,88 L610,88" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M870,88 L920,88" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1035,135 L1035,270" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1068" y="210" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">green</text>
+<path d="M950,135 L760,270" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="838" y="195" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">red</text>
+<path d="M175,270 L175,135" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="30" y="40" width="240" height="95" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="150" y="72.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Ready change</text>
+<text x="150" y="93.5" font-size="16" fill="#15181d" text-anchor="middle">marked ready on one</text>
+<text x="150" y="114.5" font-size="16" fill="#15181d" text-anchor="middle">exact commit</text>
+<rect x="320" y="40" width="240" height="95" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="440" y="72.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Queue</text>
+<text x="440" y="93.5" font-size="16" fill="#15181d" text-anchor="middle">in order; a priority</text>
+<text x="440" y="114.5" font-size="16" fill="#15181d" text-anchor="middle">label goes first</text>
+<rect x="610" y="40" width="260" height="95" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="740" y="72.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Candidate</text>
+<text x="740" y="93.5" font-size="16" fill="#15181d" text-anchor="middle">main + changes ahead</text>
+<text x="740" y="114.5" font-size="16" fill="#15181d" text-anchor="middle">+ this change</text>
+<rect x="920" y="40" width="230" height="95" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="1035" y="72.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Selected tests</text>
+<text x="1035" y="93.5" font-size="16" fill="#15181d" text-anchor="middle">run on the</text>
+<text x="1035" y="114.5" font-size="16" fill="#15181d" text-anchor="middle">candidate</text>
+<rect x="920" y="270" width="230" height="95" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="1035" y="313" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Merged</text>
+<text x="1035" y="334" font-size="16" fill="#15181d" text-anchor="middle">squashed onto main</text>
+<rect x="560" y="270" width="300" height="95" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="710" y="302.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Sent back</text>
+<text x="710" y="323.5" font-size="16" fill="#15181d" text-anchor="middle">the author fixes it; changes</text>
+<text x="710" y="344.5" font-size="16" fill="#15181d" text-anchor="middle">behind it are retested</text>
+<rect x="30" y="270" width="290" height="95" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="175" y="302.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">New push</text>
+<text x="175" y="323.5" font-size="16" fill="#15181d" text-anchor="middle">leaves the queue until</text>
+<text x="175" y="344.5" font-size="16" fill="#15181d" text-anchor="middle">marked ready again</text>
+</svg>

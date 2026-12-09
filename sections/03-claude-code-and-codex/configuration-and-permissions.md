@@ -2,7 +2,7 @@
 title: "Configuration and permissions"
 parent: "Claude Code and Codex basics"
 nav_order: 3
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "4"
 stop_minutes: "6"
 ---
@@ -98,11 +98,13 @@ Project local sits above shared project, so only your sessions change. To try it
 
 ## Permissions
 
-### What asks by default
+### What Manual mode asks for
 
-Before you write any rule, Claude Code already asks for some actions and not others.
+New interactive sessions in a terminal or the VS Code extension start in auto mode where it is available (v2.1.283 and later), and a classifier reviews actions instead of prompting. `claude -p` and the Agent SDK start in Manual mode ([Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md)).
 
-| Tool type | Example | Asks in the default mode | "Yes, and don't ask again" lasts |
+In Manual mode, before you write any rule, Claude Code already asks for some actions and not others.
+
+| Tool type | Example | Asks in Manual mode | "Yes, and don't ask again" lasts |
 |---|---|---|---|
 | Read-only | File reads, Grep | No, inside the working and added directories | not needed |
 | Bash commands | Shell execution | Yes, except a built-in set of read-only commands | Permanently, per repository and command |
@@ -301,14 +303,14 @@ See [Claude Code and Codex compared]({{ '/sections/03-claude-code-and-codex/clau
 | A personal "don't ask again" lands in the local file and cannot override a project `ask` rule | Change the project rule if the team agrees |
 | A deny rule misses the same program called another way | Back it with a PreToolUse hook |
 | A setting written to a file you cannot write to applies for the session only | Set it in the tool that generates the file |
-| A cloud session reads committed project settings only | Commit what the team relies on |
+| A cloud session reads only committed project settings, and only when it has one repository; Projects threads and multi-repository sessions apply none of its hooks or permission rules ([Claude Code: settings in cloud sessions](https://code.claude.com/docs/en/settings.md)) | Commit what the team relies on, and do not count on it in a Projects thread |
 | A committed allow rule seems ignored | Check that the folder was trusted |
 
 ## Sources
 
-- Settings files, precedence, merging, trust and troubleshooting: [Claude Code: settings files and precedence](https://code.claude.com/docs/en/settings.md), read 2026-11-09.
-- Default approvals, rule wildcards, compound commands, wrappers, workspace trust and modes: [Claude Code: configure permissions](https://code.claude.com/docs/en/permissions.md), read 2026-11-09; [Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md), verified 2026-11-09; `--permission-mode`: [Claude Code: CLI reference](https://code.claude.com/docs/en/cli-reference.md), read 2026-11-09.
-- Codex: [Codex: custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Codex: hooks](https://learn.chatgpt.com/docs/hooks.md), [Codex: subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents.md), [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-11-09.
+- Settings files, precedence, merging, trust and troubleshooting: [Claude Code: settings files and precedence](https://code.claude.com/docs/en/settings.md), read 2026-12-02.
+- Default approvals, rule wildcards, compound commands, wrappers, workspace trust and modes: [Claude Code: configure permissions](https://code.claude.com/docs/en/permissions.md), read 2026-12-02; [Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md), verified 2026-12-02, including the auto-mode start for new interactive sessions; `--permission-mode`: [Claude Code: CLI reference](https://code.claude.com/docs/en/cli-reference.md), read 2026-12-02.
+- Codex: [Codex: custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Codex: hooks](https://learn.chatgpt.com/docs/hooks.md), [Codex: subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents.md), [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-12-02.
 - Example files are illustrations written for this page.
 
 {% include page_nav.html %}

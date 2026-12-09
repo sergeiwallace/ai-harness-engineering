@@ -2,7 +2,7 @@
 title: "Nesting and concurrency"
 parent: "Agent profiles, sub-agents and delegation"
 nav_order: 3
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -12,7 +12,7 @@ last_updated: "2026-11-09"
 A lead agent can start several sub-agents at once, and a sub-agent can start sub-agents of its own.
 
 - Both multiply work, and both need limits: nesting limits how deep the tree of agents goes, and concurrency limits how many agents run at the same time on one machine.
-- This page covers the shapes delegation takes, the depth limit and what each level costs, three kinds of concurrency limit, and what a lead does when a launch is refused.
+- This page covers the shapes delegation takes, the depth limit and what each level costs, three kinds of concurrency limit, what a lead does when a launch is refused, and a machine budget with shared test slots.
 
 ![A sequence across five participants. The lead asks the launch checks to start a researcher at depth 1. The researcher asks for a search helper, which is allowed for its role, and the helper starts at depth 2, returns twelve matches, and the researcher answers the lead with sources. An engineer asks for a helper and is refused because its role may not start agents. The lead asks for a fifth engineer and is refused because four are running, so the lead works the item itself until an engineer reports and a slot frees.]({{ '/assets/images/08-delegation/fanout-bounds.png' | relative_url }}){: style="width:100%"}
 
@@ -139,6 +139,7 @@ Agents in separate [worktrees]({{ '/sections/08-delegation/worktree-isolation.ht
 2. Free capacity: launch.
 3. Busy: refuse, and the launching session does the item itself.
    - The check sees other people's sessions too, which a count limit cannot.
+   - [Machine budgets and shared test slots](#machine-budgets-and-shared-test-slots) shows one way to build it.
 
 ### What a refused launch means
 
@@ -158,6 +159,61 @@ A load average on its own mixes waiting on disk with waiting on CPU, and a slot 
 
 </details>
 
+## Machine budgets and shared test slots
+
+A load check needs something to compare against. A machine budget gives it that: a written limit for how much agent work the machine can carry, and a reading of its pressure signals at the moment of each launch.
+
+![A flow from a sampler that reads memory, CPU and disk stalls every minute, to one verdict: admit, look or hold. An agent launch goes ahead below the operating target, carries the reading up to the hard stop, and is refused on a hold. Test runs take slots from one pool every session shares; the first slot always runs, and extra slots open only while the machine is calm.]({{ '/assets/images/08-delegation/machine-budget.svg' | relative_url }}){: style="width:100%"}
+
+*Figure 2. One verdict, read by agent launches and by the test-slot pool.*
+
+### The budget
+
+| Part | What it is |
+|---|---|
+| Unit | One thing using a core-sized share of the machine: a working sub-agent, a long background job such as a test run, a worker in another client |
+| Operating target | The number of units the machine runs comfortably |
+| Hard stop | The number above which a launch is refused if the machine is also stalling |
+| Where it lives | A configuration file with one entry per measured machine, read at every launch |
+
+The count is taken across every session on the machine, never per session. Six sessions that each keep to three agents still put eighteen on one machine.
+
+### The verdict
+
+A sampler runs every minute and records the machine's stall signals. They include how long tasks waited for memory, CPU and disk, the swap rate, and how long a trivial process takes to start. It writes one verdict, over a short and a long window:
+
+| Verdict | When |
+|---|---|
+| Admit | No signal over its threshold |
+| Look | A signal over its threshold in the short window only, or the unit count at the operating target |
+| Hold | A signal over its threshold in both windows: a stall that persists. It clears only after a full long window reads clear |
+
+### What reads it
+
+| Reader | Admit | Look | Hold |
+|---|---|---|---|
+| An agent launch below the target | Goes ahead | Goes ahead | Refused |
+| An agent launch between target and hard stop | Goes ahead with the reading attached | Goes ahead with the reading attached | Refused |
+| A test run asking for a slot | The first slot, or an extra one | The first slot; an extra one only if the extra checks pass | The first slot only |
+
+- The first test slot always runs, whatever the verdict. Refusing it would stop every merge for as long as the stall lasts.
+- Each session may hold or wait for one test slot at a time, so one session cannot fill the queue.
+- The merge queue's own test runs draw from a separate pool, so they cannot starve the sessions' push gates, and the reverse.
+- When the sampler's reading is missing or stale, the launch check lets the launch through and says why in one line. A check that cannot read its input does not block work.
+
+### Example: a busy afternoon
+
+An illustrative machine with an operating target of 4 units and a hard stop of 5:
+
+```text
+14:00  units 3, verdict admit   -> a new engineer launches
+14:10  units 4, verdict look    -> a new researcher launches; the reading is attached to its brief
+14:20  units 5, verdict hold    -> memory stall in both windows; the next launch is refused
+                                   the lead works that item itself
+14:20  test slot request        -> first slot runs; a second session's request waits
+14:26  verdict admit            -> a full long window clear; the next launch goes ahead
+```
+
 ## Worked example: a migration with bounds
 
 A lead plans a database migration with these bounds: up to four engineers, researchers may start one level of helpers, engineers may not start agents, and a load check before each launch.
@@ -176,6 +232,8 @@ A lead plans a database migration with these bounds: up to four engineers, resea
   - A build check fails if a profile's stated authority and its tools disagree.
 - Before each launch, the harness reads the machine's contention with one shared check.
   - Busy: the launching session works its next item itself.
+- Each measured machine has a written budget, and a sampler writes one verdict a minute from its stall signals.
+  - Agent launches and the shared test-slot pool both read that verdict.
 - A coordinator's whitelist bounds which roles it may start, and a guard refuses anything outside it.
 
 ## Related pages
@@ -188,6 +246,6 @@ A lead plans a database migration with these bounds: up to four engineers, resea
 
 - Nesting depth and `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`: [Claude Code docs: sub-agents](https://code.claude.com/docs/en/sub-agents.md), verified 2026-11-09.
 - Agent teams, enabling them, task list, hooks and limitations: [Claude Code docs: Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams.md), verified 2026-11-09.
-- The role limits and the contention check are from the author's own harness, described conceptually. The examples are illustrations written for this page.
+- The role limits, the contention check, the machine budget and the test-slot pool are from the author's own harness, described conceptually. The examples are illustrations written for this page.
 
 {% include page_nav.html %}
