@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1200" height="520" viewBox="0 0 1200 520" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Five management problems and the concepts that address them</title>
+<desc>Five rows. Delegating with hidden information pairs with the principal-agent problem: a brief with the goal, limits and evidence of done. Too many direct reports pairs with span of control: a coordinator over a few workers. Checking work you cannot watch pairs with trust calibration: checks matched to measured reliability. Rewarding only what is measured pairs with multitask incentives: checks on what the grader leaves out. Work piling up pairs with Little's law and the theory of constraints: limit work in progress at the slowest step.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1200" height="520" fill="#f5f6f8"/>
+<text x="195.0" y="45" font-size="18" fill="#15181d" text-anchor="middle" font-weight="700">Problem</text>
+<text x="570.0" y="45" font-size="18" fill="#15181d" text-anchor="middle" font-weight="700">Concept</text>
+<text x="990.0" y="45" font-size="18" fill="#15181d" text-anchor="middle" font-weight="700">For agents</text>
+<rect x="30" y="70" width="330" height="66" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="195.0" y="109" font-size="16" fill="#15181d" text-anchor="middle">Delegating with hidden information</text>
+<rect x="390" y="70" width="360" height="66" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="570.0" y="109" font-size="16" fill="#15181d" text-anchor="middle">Principal-agent problem</text>
+<rect x="810" y="70" width="360" height="66" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="990.0" y="109" font-size="16" fill="#15181d" text-anchor="middle">A brief: goal, limits, evidence of done</text>
+<path d="M360,103 L390,103" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M750,103 L810,103" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="156" width="330" height="66" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="195.0" y="195" font-size="16" fill="#15181d" text-anchor="middle">Too many direct reports</text>
+<rect x="390" y="156" width="360" height="66" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="570.0" y="195" font-size="16" fill="#15181d" text-anchor="middle">Span of control</text>
+<rect x="810" y="156" width="360" height="66" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="990.0" y="195" font-size="16" fill="#15181d" text-anchor="middle">A coordinator over a few workers</text>
+<path d="M360,189 L390,189" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M750,189 L810,189" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="242" width="330" height="66" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="195.0" y="281" font-size="16" fill="#15181d" text-anchor="middle">Checking work you cannot watch</text>
+<rect x="390" y="242" width="360" height="66" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="570.0" y="281" font-size="16" fill="#15181d" text-anchor="middle">Trust calibration</text>
+<rect x="810" y="242" width="360" height="66" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="990.0" y="281" font-size="16" fill="#15181d" text-anchor="middle">Checks matched to measured reliability</text>
+<path d="M360,275 L390,275" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M750,275 L810,275" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="328" width="330" height="66" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="195.0" y="367" font-size="16" fill="#15181d" text-anchor="middle">Rewarding only what is measured</text>
+<rect x="390" y="328" width="360" height="66" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="570.0" y="367" font-size="16" fill="#15181d" text-anchor="middle">Multitask incentives</text>
+<rect x="810" y="328" width="360" height="66" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="990.0" y="367" font-size="16" fill="#15181d" text-anchor="middle">Checks on what the grader leaves out</text>
+<path d="M360,361 L390,361" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M750,361 L810,361" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="414" width="330" height="66" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="195.0" y="453" font-size="16" fill="#15181d" text-anchor="middle">Work piling up</text>
+<rect x="390" y="414" width="360" height="66" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="570.0" y="453" font-size="16" fill="#15181d" text-anchor="middle">Little&#39;s law, theory of constraints</text>
+<rect x="810" y="414" width="360" height="66" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="990.0" y="453" font-size="16" fill="#15181d" text-anchor="middle">Limit work in progress at the slowest step</text>
+<path d="M360,447 L390,447" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M750,447 L810,447" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+</svg>
