@@ -6,7 +6,7 @@ Governs `viz/loop/`, the source of the animated loop visualization, and its stat
 ## Decision
 
 The visualization is a plain Vite page with no UI framework. It draws the loop diagram and the
-round timeline as inline SVG, keeps every step in `viz/loop/src/scenario.json`, and animates the
+round timeline as inline SVG and keeps every step in `viz/loop/src/scenario.json`. It animates the
 change between steps with the vanilla `animate()` function from
 [Motion](https://motion.dev) (the `motion` package, MIT). Motion's React peers are optional, so
 the page does not load React.
