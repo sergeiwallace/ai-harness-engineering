@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1160" height="400" viewBox="0 0 1160 400" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Review as the bottleneck, with and without a work-in-progress limit</title>
+<desc>Two rows of the same four steps: agents write changes at 6 an hour, focused tests pass 6 an hour, a person reviews 3 an hour, and the merge queue lands 8 an hour. In the first row, with no limit, 12 changes wait before review, and each waits about 4 hours. In the second row, with a limit of 4 changes in progress, at most 4 wait, and each waits at most 1 hour 20 minutes. Throughput is 3 an hour in both rows, set by review.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1160" height="400" fill="#f5f6f8"/>
+<text x="30" y="48" font-size="16" fill="#15181d" font-weight="700">Without a limit</text>
+<rect x="30" y="60" width="170" height="70" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="115.0" y="89.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Agents write</text>
+<text x="115.0" y="111.0" font-size="15" fill="#15181d" text-anchor="middle">6 an hour</text>
+<rect x="250" y="60" width="170" height="70" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="335.0" y="89.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Focused tests</text>
+<text x="335.0" y="111.0" font-size="15" fill="#15181d" text-anchor="middle">6 an hour</text>
+<rect x="470" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="490" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="510" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="530" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="550" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="570" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="590" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="610" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="630" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="650" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="670" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="690" y="82" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="740" y="60" width="170" height="70" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="825.0" y="89.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Person reviews</text>
+<text x="825.0" y="111.0" font-size="15" fill="#15181d" text-anchor="middle">3 an hour</text>
+<rect x="960" y="60" width="170" height="70" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="1045.0" y="89.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Merge queue</text>
+<text x="1045.0" y="111.0" font-size="15" fill="#15181d" text-anchor="middle">8 an hour</text>
+<path d="M200,95 L250,95" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M420,95 L466,95" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M710,95 L740,95" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M910,95 L960,95" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<text x="470" y="148" font-size="14" fill="#15181d">12 waiting, 3 leave an hour: each waits about 4 hours</text>
+<text x="30" y="208" font-size="16" fill="#15181d" font-weight="700">With a limit of 4 in progress</text>
+<rect x="30" y="220" width="170" height="70" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="115.0" y="249.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Agents write</text>
+<text x="115.0" y="271.0" font-size="15" fill="#15181d" text-anchor="middle">6 an hour</text>
+<rect x="250" y="220" width="170" height="70" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="335.0" y="249.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Focused tests</text>
+<text x="335.0" y="271.0" font-size="15" fill="#15181d" text-anchor="middle">6 an hour</text>
+<rect x="470" y="242" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="490" y="242" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="510" y="242" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="530" y="242" width="16" height="26" rx="3" fill="#fdf1e3" stroke="#9a5b13" stroke-width="1.5"/>
+<rect x="740" y="220" width="170" height="70" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="825.0" y="249.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Person reviews</text>
+<text x="825.0" y="271.0" font-size="15" fill="#15181d" text-anchor="middle">3 an hour</text>
+<rect x="960" y="220" width="170" height="70" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="1045.0" y="249.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Merge queue</text>
+<text x="1045.0" y="271.0" font-size="15" fill="#15181d" text-anchor="middle">8 an hour</text>
+<path d="M200,255 L250,255" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M420,255 L466,255" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M558,255 L740,255" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M910,255 L960,255" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<text x="470" y="308" font-size="14" fill="#15181d">at most 4 waiting: each waits at most 1 hour 20 minutes</text>
+<text x="30" y="370" font-size="15" fill="#15181d">Little's law: waiting time = items in the system / throughput. Throughput is 3 an hour in both rows.</text>
+</svg>
