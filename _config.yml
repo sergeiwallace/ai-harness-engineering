@@ -38,6 +38,8 @@ exclude:
   - comment-directives.txt
   - comment-skip.txt
   - comment-skip.local.txt
+  - evalratchet.toml
+  - evals
 
 callouts:
   highlight:
