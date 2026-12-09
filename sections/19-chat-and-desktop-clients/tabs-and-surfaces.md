@@ -243,11 +243,11 @@ The Code tab in the desktop app and the VS Code extension also accept `/remote-c
 | Organisations with Zero Data Retention or the HIPAA configuration | Cannot enable it |
 | The `disableRemoteControl` setting | Turns it off |
 
-So on a company setup that reaches the model through an API key, a cloud provider or a gateway, Remote Control does not work; on a personal subscription it does, and on Team or Enterprise it depends on the admin settings.
+So on a company setup that reaches the model through an API key, a cloud provider or a gateway, Remote Control does not work. On a personal subscription it does, and on Team or Enterprise it depends on the admin settings.
 
 ### Security settings
 
-- Trusted Devices is off by default. On Team and Enterprise an Owner can require a verified device before anyone views or steers a Remote Control session from claude.ai, mobile or the desktop app (Organization settings, Capabilities, Remote sessions); on Pro, Max and Ultra you can turn on "Require trusted devices" yourself ([Claude Code docs: Remote Control, Trusted Devices](https://code.claude.com/docs/en/remote-control)).
+- Trusted Devices is off by default. On Team and Enterprise an Owner can require a verified device before anyone views or steers a Remote Control session from claude.ai, mobile or the desktop app (Organization settings, Capabilities, Remote sessions). On Pro, Max and Ultra you can turn on "Require trusted devices" yourself ([Claude Code docs: Remote Control, Trusted Devices](https://code.claude.com/docs/en/remote-control)).
 - Code and files stay on your machine; the remote surface sends messages and attachments to the local session, which downloads attached files as `@` references.
 
 ### Ways to work away from the terminal

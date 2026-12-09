@@ -166,7 +166,7 @@ Two patterns stand out:
 3. Accept that some judgement does not encode.
    - Keep a person on decisions where the answer depends on taste, and budget time for that review.
 4. Watch the work, and stop it when it drifts.
-   - Kent Beck describes the same job in agentic coding: "In augmented coding you care about the code, its complexity, the tests, & their coverage", and "I watched the intermediate results of the genie more carefully, ready to intervene & stop unproductive development."
+   - Kent Beck describes the same job in agentic coding: "In augmented coding you care about the code, its complexity, the tests, & their coverage". He also writes: "I watched the intermediate results of the genie more carefully, ready to intervene & stop unproductive development."
 5. Review the output, and not the agent's report of it.
    - In the case study, every report said the work was done; the problems were visible only in the pages themselves.
 

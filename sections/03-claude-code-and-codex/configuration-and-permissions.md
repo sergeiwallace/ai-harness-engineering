@@ -100,7 +100,7 @@ Project local sits above shared project, so only your sessions change. To try it
 
 ### What Manual mode asks for
 
-New interactive sessions in a terminal or the VS Code extension start in auto mode where it is available (v2.1.283 and later), and a classifier reviews actions instead of prompting. `claude -p` and the Agent SDK start in Manual mode ([Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md)).
+New interactive sessions in a terminal or the VS Code extension start in auto mode where it is available (v2.1.283 and later), and a classifier reviews actions instead of prompting. The `claude -p` command and the Agent SDK start in Manual mode ([Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md)).
 
 In Manual mode, before you write any rule, Claude Code already asks for some actions and not others.
 

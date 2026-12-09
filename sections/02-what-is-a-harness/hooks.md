@@ -278,7 +278,7 @@ Test both arms.
 
 ## Hooks in my harness
 
-Many of my harness's hooks came from the same pattern, which is the [systems approach]({{ '/sections/02-what-is-a-harness/' | relative_url }}#a-systems-approach-to-harness-engineering) in practice: an agent broke a written rule, and the fix went into the system as a hook, with the written rule kept as a second layer.
+Many of my harness's hooks came from the same pattern, which is the [systems approach]({{ '/sections/02-what-is-a-harness/' | relative_url }}#a-systems-approach-to-harness-engineering) in practice. An agent broke a written rule, and the fix went into the system as a hook, with the written rule kept as a second layer.
 
 - Today a rule that can be checked from the tool input goes to a hook first.
 - The refusal text repeats the rule at the moment it applies.

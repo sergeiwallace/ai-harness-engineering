@@ -13,7 +13,7 @@ stop_minutes: "6"
 
 # Claude Code and Codex compared
 
-This page sets the two clients side by side, building block by building block: what each one calls it, where it lives on disk, what the defaults and limits are, and what that means when one repository is used with both. It ends with which features need which sign-in.
+This page sets the two clients side by side, building block by building block. For each block it gives what each client calls it, where it lives on disk, and what the defaults and limits are. It then says what that means when one repository is used with both. It ends with which features need which sign-in.
 
 ## Contents
 {: .no_toc .text-delta }
