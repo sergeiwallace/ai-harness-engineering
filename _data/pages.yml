@@ -5,8 +5,8 @@
   title: "Talk slides"
   level: 0
 - url: "/talk/loop-engineering/"
-  title: "Loop engineering talk"
-  level: 1
+  title: "Loop engineering talk slides"
+  level: 0
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
@@ -270,52 +270,52 @@
   level: 0
 - url: "/sections/14-human-gates/decision-authority.html"
   title: "Decision authority and escalation"
-  level: 0
+  level: 1
 - url: "/sections/14-human-gates/held-decisions.html"
   title: "Held decisions and the review queue"
-  level: 0
+  level: 2
 - url: "/sections/14-human-gates/alignment-and-drift.html"
   title: "Alignment with the original request"
-  level: 0
+  level: 1
 - url: "/sections/14-human-gates/permission-rules.html"
   title: "Permission rules and auto mode"
-  level: 0
+  level: 1
 - url: "/sections/14-human-gates/gate-hooks.html"
   title: "Writing a gate hook"
-  level: 0
+  level: 2
 - url: "/sections/15-browser-automation/"
   title: "Browser automation and computer use"
   level: 0
 - url: "/sections/15-browser-automation/vendor-routes.html"
   title: "Claude in Chrome and computer use"
-  level: 0
+  level: 1
 - url: "/sections/15-browser-automation/cdp-and-playwright.html"
   title: "Driving a browser over CDP"
-  level: 0
+  level: 1
 - url: "/sections/15-browser-automation/background-profiles.html"
   title: "Background browser profiles"
-  level: 0
+  level: 2
 - url: "/sections/15-browser-automation/screenshots-as-evidence.html"
   title: "Screenshots as evidence"
-  level: 0
+  level: 1
 - url: "/sections/15-browser-automation/prompt-injection.html"
   title: "Untrusted page content"
-  level: 0
+  level: 1
 - url: "/sections/16-logging-and-evaluation/"
   title: "Logging, observability and evaluation"
   level: 0
 - url: "/sections/16-logging-and-evaluation/logging-and-observability.html"
   title: "Logging and observability"
-  level: 0
+  level: 1
 - url: "/sections/16-logging-and-evaluation/spend-and-budgets.html"
   title: "Spend tracking and budget checks"
-  level: 0
+  level: 2
 - url: "/sections/16-logging-and-evaluation/evaluating-changes.html"
   title: "Evaluating a harness change"
-  level: 0
+  level: 1
 - url: "/sections/16-logging-and-evaluation/pass-at-k.html"
   title: "pass@k and pass^k"
-  level: 0
+  level: 2
 - url: "/sections/17-building-a-harness/"
   title: "Building your own harness"
   level: 0
@@ -360,4 +360,49 @@
   level: 1
 - url: "/sections/19-chat-and-desktop-clients/tabs-and-surfaces.html"
   title: "Chat, Projects, Cowork, Code and mobile"
+  level: 1
+- url: "/sections/20-loop-engineering/"
+  title: "Loop engineering and eval-driven loops"
+  level: 0
+- url: "/sections/20-loop-engineering/beginner-on-ramp.html"
+  title: "Start here: loops without a custom harness"
+  level: 1
+- url: "/sections/20-loop-engineering/from-prompts-to-loops.html"
+  title: "From prompts to context to loops"
+  level: 1
+- url: "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html"
+  title: "Anatomy of an eval-driven loop"
+  level: 1
+- url: "/sections/20-loop-engineering/graders-and-judges.html"
+  title: "Graders and judges"
+  level: 1
+- url: "/sections/20-loop-engineering/hill-climbing-traps.html"
+  title: "Hill-climbing and its traps"
+  level: 1
+- url: "/sections/20-loop-engineering/self-improving-systems.html"
+  title: "Self-improving systems"
+  level: 1
+- url: "/sections/20-loop-engineering/long-running-autonomy.html"
+  title: "Long-running autonomy with a person in the loop"
+  level: 1
+- url: "/sections/20-loop-engineering/case-studies.html"
+  title: "Case studies"
+  level: 1
+- url: "/sections/21-agent-management-science/"
+  title: "Agent management science"
+  level: 0
+- url: "/sections/21-agent-management-science/delegation-and-briefs.html"
+  title: "Delegation and briefs"
+  level: 1
+- url: "/sections/21-agent-management-science/span-of-control.html"
+  title: "Span of control and coordinator structures"
+  level: 1
+- url: "/sections/21-agent-management-science/verification-and-trust.html"
+  title: "Verification, trust and incentives"
+  level: 1
+- url: "/sections/21-agent-management-science/flow-and-throughput.html"
+  title: "Flow and throughput"
+  level: 1
+- url: "/sections/21-agent-management-science/human-agent-teams.html"
+  title: "Splitting work between people and agents"
   level: 1
