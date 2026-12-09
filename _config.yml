@@ -38,6 +38,8 @@ exclude:
   - comment-directives.txt
   - comment-skip.txt
   - comment-skip.local.txt
+  - viz
+  - node_modules
 
 callouts:
   highlight:
