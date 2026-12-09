@@ -57,7 +57,7 @@ For agents, a WIP limit is a rule such as "at most 4 agent pull requests open at
 
 With the example above and a limit of 4, the average L cannot exceed 4. If review still runs at 3 an hour, Little's law puts the average W at no more than 1 hour 20 minutes. That holds only while the reviewer never runs out of work, so a WIP cap targets lower latency rather than guaranteeing it. Measure W again after setting the cap. A shorter wait also leaves less time for a change to conflict with other merged changes.
 
-## Utilisation and queues
+## Utilization and queues
 
 A step that is busy all the time has a long queue. Queueing theory shows that the time an item waits in the queue, before its review starts, rises steeply as the step nears full load. The table below gives the multiples. Donald Reinertsen's book on product development flow builds much of its advice on this curve.
 
@@ -105,7 +105,7 @@ Every tool on this page needs numbers: arrival rate, service rate, wait time per
 | Pitfall | What happens | Instead |
 |---|---|---|
 | More agents to go faster | the queue at the bottleneck grows; delivery does not speed up | find the constraint first |
-| Optimising a step that is not the constraint | effort with no gain in throughput | improve the constraint |
+| Optimizing a step that is not the constraint | effort with no gain in throughput | improve the constraint |
 | Running the bottleneck at full load | waiting time grows steeply | leave slack at the constraint |
 | Large batches | long waits, hard-to-review changes | small changes, one concern each |
 | Guessing where time goes | the wrong step gets fixed | log entry and exit times per step |
@@ -114,9 +114,9 @@ Every tool on this page needs numbers: arrival rate, service rate, wait time per
 
 - Little's law: John D. C. Little, [A Proof for the Queuing Formula: L = λW](https://doi.org/10.1287/opre.9.3.383), Operations Research 9(3), 1961. Verified 2026-12-09.
 - The theory of constraints and the five focusing steps: Eliyahu M. Goldratt and Jeff Cox, [The Goal: A Process of Ongoing Improvement](https://northriverpress.com/the-goal-a-process-of-ongoing-improvement/), North River Press, 1984. Verified 2026-12-09.
-- Queues, utilisation and small batches: Donald G. Reinertsen, [The Principles of Product Development Flow: Second Generation Lean Product Development](https://books.google.com/books?id=1HlPPgAACAAJ), Celeritas Publishing, 2009. Verified 2026-12-09.
+- Queues, utilization and small batches: Donald G. Reinertsen, [The Principles of Product Development Flow: Second Generation Lean Product Development](https://books.google.com/books?id=1HlPPgAACAAJ), Celeritas Publishing, 2009. Verified 2026-12-09.
 - WIP limits in software kanban: David J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business, Blue Hole Press, 2010. Verified 2026-12-09.
-- The utilisation table uses the single-server queue with random arrivals and service times, where the average wait in the queue is ρ / (1 - ρ) service times for utilisation ρ; computed for this page.
+- The utilization table uses the single-server queue with random arrivals and service times, where the average wait in the queue is ρ / (1 - ρ) service times for utilization ρ; computed for this page.
 - The review and delivery examples are illustrative.
 
 {% include page_nav.html %}

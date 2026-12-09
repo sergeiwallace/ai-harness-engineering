@@ -100,7 +100,7 @@ A coordinator agent that briefs worker agents is a principal to them and an agen
 | A brief with no evidence of done | the agent stops when it believes it is finished | name the check that proves it |
 | Steps with no intent | the agent follows them past the point they stop making sense | say what the steps are for |
 | No instruction for surprises | the agent guesses, confidently | name what to stop and report |
-| Re-summarising the request at each hand-off | requirements drop out one layer at a time | pass the original through |
+| Re-summarizing the request at each hand-off | requirements drop out one layer at a time | pass the original through |
 
 ## Sources
 

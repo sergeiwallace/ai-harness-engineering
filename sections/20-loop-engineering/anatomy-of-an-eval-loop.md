@@ -30,8 +30,8 @@ To watch these parts work over several rounds, open the [loop visualization]({{ 
 | Part | What it is | Example for a prompt that writes test names | Without it |
 |---|---|---|---|
 | Generator | whatever proposes the next candidate: an agent editing a prompt, a script trying settings, a person | an agent rewrites one sentence of the prompt each round | nothing new is proposed |
-| Case set | fixed inputs with a known way to judge each output, frozen for the whole climb | 40 functions, each with the behaviour its test must name | scores from different rounds measure different things |
-| Graders | the checks that turn an output into pass or fail | a regex that the name follows `test_<given>_<when>_<then>`, then a model judge asked whether the name states the behaviour | there is no way to tell a pass from a fail |
+| Case set | fixed inputs with a known way to judge each output, frozen for the whole climb | 40 functions, each with the behavior its test must name | scores from different rounds measure different things |
+| Graders | the checks that turn an output into pass or fail | a regex that the name follows `test_<given>_<when>_<then>`, then a model judge asked whether the name states the behavior | there is no way to tell a pass from a fail |
 | Ratchet | the keep-or-revert rule, applied per case against the best version so far | keep only if the pass count rises and no case that passed reliably now fails | a worse candidate can replace a better one |
 | Budget | a limit on money, time or rounds, checked before each round | at most 10 rounds and a set dollar amount of model calls | cost has no ceiling |
 | Stop rule | when the loop ends, decided before it starts | stop at 38 of 40, at the budget, or after 3 rounds with no gain | the loop runs until something looks like a gain |
@@ -151,14 +151,14 @@ The prompt that writes test names, 40 development cases and 10 held-out cases, 3
 |---|---|---|---|---|---|
 | 0 | baseline | 27 of 40 | | | baseline |
 | 1 | add two example names | 31 | 27 | 0 | keep |
-| 2 | ask for the behaviour before the name | 34 | 31 | 1 | hold; a 10-run confirmation fails the case 6 times, so revert |
+| 2 | ask for the behavior before the name | 34 | 31 | 1 | hold; a 10-run confirmation fails the case 6 times, so revert |
 | 3 | forbid the word "works" in names | 33 | 31 | 0 | keep |
 | 4 | name the three parts of the pattern | 35 | 33 | 0 | keep |
 | 5 | shorten the instructions | 35 | 35 | 0 | no gain, revert |
 
 Round 2 scored highest so far and was still reverted, because it broke a case that had always passed. Round 3 scored lower than round 2 and was kept, because the bar was round 1's 31.
 
-After round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, against 6 of 10 for the baseline. Two cases out of ten is consistent with a gain, but it does not establish one. A paired comparison over repeated trials, or a larger held-out set, would be needed before the team relies on it. A person also reads the five development cases that still fail, finds two whose expected behaviour is ambiguous, and fixes those cases before the next climb.
+After round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, against 6 of 10 for the baseline. Two cases out of ten is consistent with a gain, but it does not establish one. A paired comparison over repeated trials, or a larger held-out set, would be needed before the team relies on it. A person also reads the five development cases that still fail, finds two whose expected behavior is ambiguous, and fixes those cases before the next climb.
 
 ## Pitfalls
 
@@ -174,7 +174,7 @@ After round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, a
 
 - The human checkpoint that a script cannot replace, and the absence of a measured gate in loop 4: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
 - Capability and regression suites, repeated trials, held-out sets: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
-- Averages hiding per-example regressions, and overfitting to the tuning set: Dhruv Santhanam, LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026. Verified 2026-12-09.
+- Averages hiding per-example regressions, and overfitting to the development cases: Dhruv Santhanam, LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026. Verified 2026-12-09.
 - Per-case comparison as the place the climb happens: Google Developers Blog, [Hill-Climbing Agent Quality with Agents CLI Evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026. Verified 2026-12-09.
 - Paired comparisons and the statistics of eval results: Anthropic, [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals), 2024. Verified 2026-12-09.
 - The one-sided 95 percent upper confidence limit with zero failures is the exact binomial bound under independent trials with a fixed failure probability, computed for this page. The worked example is illustrative.

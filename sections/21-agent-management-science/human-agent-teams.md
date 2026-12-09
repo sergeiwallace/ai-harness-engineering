@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
 
-Give agents the work where their output can be checked. Keep people on the decisions that set direction, the acts that are hard to undo, and the judgement no check captures. The person's attention is the scarcest resource in a mixed team, so the split should spend it where nothing else can substitute for it. Write the split down per kind of work, as a level of automation, and change it as measured reliability changes.
+Give agents the work where their output can be checked. Keep people on the decisions that set direction, the acts that are hard to undo, and the judgment no check captures. The person's attention is the scarcest resource in a mixed team, so the split should spend it where nothing else can substitute for it. Write the split down per kind of work, as a level of automation, and change it as measured reliability changes.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -21,7 +21,7 @@ Give agents the work where their output can be checked. Keep people on the decis
 
 ## Comparative advantage
 
-David Ricardo's principle of comparative advantage, from trade economics, says two parties gain by each specialising in what costs them least. That holds even when one is better at everything. Applied to a team, the question is not "can the agent do this?" but "what does the person's hour cost, and what can only the person do with it?"
+David Ricardo's principle of comparative advantage, from trade economics, says two parties gain by each specializing in what costs them least. That holds even when one is better at everything. Applied to a team, the question is not "can the agent do this?" but "what does the person's hour cost, and what can only the person do with it?"
 
 ### Example: an hour of the person's time
 
@@ -36,7 +36,7 @@ The person could write the fix faster than reviewing two agent attempts. They st
 
 ## Levels of automation
 
-Human-factors research describes automation in levels, from the machine offering no help to the machine acting alone. Parasuraman, Sheridan and Wickens's 2000 model uses a ten-level scale and applies it separately to each of four stages of a task: gathering information, analysing it, deciding, and acting. The table below is this page's own four-level adaptation, inspired by their model. It is not their scale. A team can set one level for each kind of work:
+Human-factors research describes automation in levels, from the machine offering no help to the machine acting alone. Parasuraman, Sheridan and Wickens's 2000 model uses a ten-level scale and applies it separately to each of four stages of a task: gathering information, analyzing it, deciding, and acting. The table below is this page's own four-level adaptation, inspired by their model. It is not their scale. A team can set one level for each kind of work:
 
 | Level | The agent | The person | Example |
 |---|---|---|---|

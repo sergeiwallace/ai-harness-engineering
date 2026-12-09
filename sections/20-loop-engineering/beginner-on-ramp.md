@@ -23,7 +23,7 @@ You can run an eval-driven loop today in Claude Desktop or in the Claude Code CL
 
 | Term | Meaning | Example |
 |---|---|---|
-| Prompt | the instruction you give the model | "Summarise this support ticket in two sentences" |
+| Prompt | the instruction you give the model | "Summarize this support ticket in two sentences" |
 | Case | one input with a known good outcome | a ticket and the two facts a good summary must contain |
 | Check, or grader | a test applied to each output that returns pass or fail | "the summary names the product and the error code" |
 | Score | how many cases passed | 8 of 10 |
@@ -32,7 +32,7 @@ You can run an eval-driven loop today in Claude Desktop or in the Claude Code CL
 
 ## A loop by hand, in a chat app
 
-This example improves a prompt that summarises support tickets.
+This example improves a prompt that summarizes support tickets.
 
 1. Collect ten real tickets. For each, write the two facts a good summary must contain. Keep them in a document; this is your case set.
 2. Run the current prompt on all ten in a fresh chat each time, so earlier answers do not leak into later ones.
@@ -61,7 +61,7 @@ In the chat-app loop you are the grader. That works for ten cases and gets tirin
 |---|---|---|
 | Exact | the output is valid JSON | a script, or a spreadsheet formula |
 | Contains | the summary contains the ticket's error code | a script |
-| Model judge | "does this summary state the customer's actual problem?" | a second model, with your judgement checked against it on a sample |
+| Model judge | "does this summary state the customer's actual problem?" | a second model, with your judgment checked against it on a sample |
 
 Prefer the first two. A model judge is useful for questions a script cannot answer, and [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}) explains how to check that it agrees with you before you rely on it.
 

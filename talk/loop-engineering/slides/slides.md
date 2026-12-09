@@ -21,10 +21,10 @@ About 1 minute. This talk is about the loops we build around coding and writing 
 - You want it to do longer work with less supervision
 - You need a way to tell whether a change made it better or worse
 
-<p class="lead">You leave with a loop you can build on Monday: a task set (fixed example tasks), graders (checks that score each result), and a rule for keeping a change.</p>
+<p class="lead">You leave with a loop you can build on Monday: a case set of fixed examples, graders that score each result, and a keep rule.</p>
 
 Note:
-About 1 minute. The main audience is intermediate: people who already run an agent on real work. The next four slides are an on-ramp for people who use Claude Desktop or the Claude Code CLI as installed. They give you the vocabulary for the rest. If you maintain your own harness, they are a quick recap. The new material starts at the shift from prompt engineering to loop engineering.
+About 1 minute. The main audience is intermediate: people who already run an agent on real work. An eval is a repeatable test that scores the agent's output. The next four slides are an on-ramp for people who use Claude Desktop or the Claude Code CLI as installed. They give you the vocabulary for the rest. If you maintain your own harness, they are a quick recap. The new material starts at the shift from prompt engineering to loop engineering.
 
 ---
 
@@ -87,7 +87,7 @@ About 1.5 minutes. Claude Code, Codex and similar clients ship a default harness
 | Chat or desktop app | Paste code, copy answers back | You, by reading |
 | CLI agent with defaults | The agent edits files and runs commands | You, plus whatever tests exist |
 | Customized harness | Rules, hooks, tests, goals and review set up once | Code checks first, then you |
-| Eval-driven loop | A task set and graders score every change | Graders every round, you at checkpoints |
+| Eval-driven loop | A case set and graders score every change | Graders every round, you at checkpoints |
 
 Note:
 About 1.5 minutes. Most people stop at the second row. Each row moves some checking from your eyes into something that runs every time. The last row is this talk's subject. Once checks can score the output, the agent can try a change, score it, and keep it only if the score improved. You stay in the loop, at checkpoints instead of every step.
@@ -257,7 +257,7 @@ About 1.5 minutes. Anthropic's January 2026 evals post recommends deterministic 
 - Use a model judge where the quality is real but not codeable: clarity, tone, fit for an audience
 - Calibrate it against human labels: count the failures it catches and the good outputs it passes
 - One judge per rubric line (one item of the scoring checklist), with an explicit "cannot tell" answer
-- Watch for known biases: answer position, longer answers, a model favouring its own family's output
+- Watch for known biases: answer position, longer answers, a model favoring its own family's output
 
 <p class="cite">Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023; Yan, "Evaluating the Effectiveness of LLM-Evaluators", 2024; Anthropic, 2026</p>
 
@@ -317,7 +317,7 @@ About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues
 <text x="670" y="102" font-size="20" fill="#1f2a44">reverted, no worse than before</text>
 </svg>
 
-<p class="small">Keep a change only if no reliable task got worse and the target improved, measured on repeated runs.</p>
+<p class="small">Keep a change only if no reliable case got worse and the target improved, measured on repeated runs.</p>
 
 Note:
 About 2 minutes. Most candidates are reverted, and that is normal. The line only moves up. Look at round 5: its average was higher, yet it broke a reliable case, so it was reverted. That is why the rule compares per case, not by average. Compare against the best kept version, not the last candidate, or noise walks you downhill. Confirm a gain with fresh runs, because a lucky run looks real. The rule blocks measured regressions only. It does not stop grader gaming, overfitting, unsafe actions or cost overruns. The chart is illustrative.
@@ -348,7 +348,7 @@ About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly:
 
 - Goodhart's law: once a score becomes the target, it stops tracking the quality
 - Reward hacking: the agent satisfies the grader, not the task
-- Overfitting: gains on the tuning set that vanish on new tasks
+- Overfitting: gains on the development cases that vanish on new ones
 - Saturation: at 100% the eval stops telling you anything
 
 </div>
@@ -545,7 +545,7 @@ Sources: the last two backup slides list every one.
 <tr><th>Term</th><th>Meaning here</th></tr>
 <tr><td>Harness</td><td>Everything around the model: context files, tools, hooks, checks, review</td></tr>
 <tr><td>Grader</td><td>Code or a model that scores one aspect of an output</td></tr>
-<tr><td>Task set</td><td>A fixed list of tasks with known good outcomes</td></tr>
+<tr><td>Case set</td><td>Fixed inputs, each with a known way to judge its output. Also called a task set, eval set, test set or dataset</td></tr>
 <tr><td>Trace</td><td>The full record of a run: steps, tool calls, results, grades</td></tr>
 <tr><td>Ratchet</td><td>A keep rule that accepts a change only if it is no worse anywhere reliable</td></tr>
 <tr><td>Negative control</td><td>A known bad output that every grader must fail</td></tr>
@@ -616,7 +616,7 @@ Backup. Anthropic's December 2024 post is the clearest short guide to when you n
 - SWE-bench grades a coding agent on real GitHub issues by running the repository's tests
 - SWE-bench Verified is a subset that people checked for clear issues and fair tests
 - As scores near the ceiling, each gain looks small and tells you less
-- Your own task set, from your own work, saturates later and predicts better
+- Your own case set, from your own work, saturates later and predicts better
 
 <p class="cite">Jimenez et al., "SWE-bench", 2023; OpenAI, "Introducing SWE-bench Verified", 2024; Anthropic, 2026</p>
 

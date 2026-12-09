@@ -80,7 +80,7 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 
 ## Sources
 
-The deck cites these sources. Its diagrams are drawn for this talk; the four-loop diagram redraws the idea from the LangChain post, which states no licence for its own figures.
+The deck cites these sources. Its diagrams are drawn for this talk; the four-loop diagram redraws the idea from the LangChain post, which states no license for its own figures.
 
 - Sydney Runkle, LangChain, 2026, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering)
 - Erik Schluntz and Barry Zhang, Anthropic, 2024, [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
@@ -106,4 +106,4 @@ The deck cites these sources. Its diagrams are drawn for this talk; the four-loo
 - Lianmin Zheng et al., 2023, [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - David Manheim and Scott Garrabrant, 2018, [Categorizing Variants of Goodhart's Law](https://arxiv.org/abs/1803.04585)
 
-The deck's own licence and the third-party software it bundles, reveal.js under MIT, are listed in [THIRD-PARTY-NOTICES.txt]({{ "/talk/loop-engineering/slides/THIRD-PARTY-NOTICES.txt" | relative_url }}).
+The deck's own license and the third-party software it bundles, reveal.js under MIT, are listed in [THIRD-PARTY-NOTICES.txt]({{ "/talk/loop-engineering/slides/THIRD-PARTY-NOTICES.txt" | relative_url }}).
