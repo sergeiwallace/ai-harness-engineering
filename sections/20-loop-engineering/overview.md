@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 # Loop engineering and eval-driven loops
 
-Loop engineering is the design of the loops that run around a model: what starts a run, what checks the result, what happens to a result that fails the check, which changes are kept, and where a person looks. An eval-driven loop is a loop in which a measured score, not an impression, decides whether a change is kept.
+Loop engineering is the design of the loops that run around a model. It decides what starts a run, what checks the result, and what happens to a result that fails. It also decides which changes are kept and where a person looks. An eval-driven loop is a loop in which a measured score, not an impression, decides whether a change is kept.
 
 A model on its own answers one prompt. An agent is a model that calls tools in a loop until a task is done. Loop engineering adds further loops outside that one, so that the system checks its own work, runs without being asked, and improves from what it observes.
 
@@ -64,7 +64,7 @@ A team runs an agent that answers questions about its product documentation.
 1. Agent loop: the agent searches the docs, reads two pages and writes an answer.
 2. Verification loop: a script checks that every link in the answer resolves and that each quoted command appears in the docs. A broken link sends the answer back with the failing URL.
 3. Event-driven loop: a new question in the support channel starts a run, so nobody invokes the agent by hand.
-4. Hill-climbing loop: every week an analysis job reads the traces of failed answers, finds that twelve failures came from one outdated page, and opens a change to the search tool's index. The change ships only after the question set scores at least as well as last week's.
+4. Hill-climbing loop: every week an analysis job reads the traces of failed answers. It finds that twelve failures came from one outdated page, and opens a change to the search tool's index. The change ships only after the question set scores at least as well as last week's.
 
 ## What the article leaves to you
 

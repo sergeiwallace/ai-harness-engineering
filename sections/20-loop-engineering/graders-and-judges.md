@@ -52,7 +52,7 @@ Check the route only when the route is the requirement, for example "the agent m
 
 A judge is a prompt, and the same care applies as for any prompt. These rules come up across the practitioner and lab guidance:
 
-1. Ask one atomic question with a binary answer. "Does the summary state the customer's problem? yes or no" is gradable; "rate the summary from 1 to 10" is not, because two people (or two judge runs) read the scale differently.
+1. Ask one atomic question with a binary answer. "Does the summary state the customer's problem? yes or no" is gradable. "Rate the summary from 1 to 10" is not, because two people, or two judge runs, read the scale differently.
 2. Ask for the reason before the verdict, so the verdict follows from something you can read.
 3. Give it the rubric and examples of a pass and a fail, taken from real outputs.
 4. Keep the judge from a different model family than the generator where you can, and do not tell it which system produced the output. Judges tend to favour outputs like their own.
@@ -91,7 +91,7 @@ Calibrating a judge means measuring how often it agrees with a person who knows 
 | Judge: pass | true pass | missed failure |
 | Judge: fail | false alarm | caught failure |
 
-5. Report two rates. The true positive rate is the share of real failures the judge catches. The true negative rate is the share of good outputs it passes.
+5. Report two rates. Here a caught failure counts as the positive event, as in a defect detector. The true positive rate is the share of real failures the judge catches. The true negative rate is the share of good outputs it passes.
 
 #### Example: a judge for summaries
 

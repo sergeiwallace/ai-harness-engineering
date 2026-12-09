@@ -25,7 +25,7 @@ Span of control is the number of workers one manager directs. For agents, the sp
 
 ## Why span is limited
 
-V. A. Graicunas argued in 1933 that a manager's burden grows much faster than the number of direct reports, because the manager must also handle the relationships between them, and between groups of them. His count of relationships for n reports is n(2^(n-1) + n - 1):
+V. A. Graicunas argued in 1933 that a manager's burden grows much faster than the number of direct reports. The manager must also handle the relationships between them, and between groups of them. His count of relationships for n reports is n(2^(n-1) + n - 1). It grows exponentially because it counts the manager's relationship with every possible group of reports, and the number of groups doubles with each report added:
 
 | Reports | Relationships |
 |---|---|
@@ -50,8 +50,8 @@ The design rule follows: split work so tasks are independent, and give each work
 
 A coordinator has four documentation pages to write.
 
-1. Split by page, each worker in its own worktree: each worker writes one page; the coordinator checks four results and merges four branches that touch different files.
-2. Split by concern (one writes text, one diagrams, one examples, one citations), all on the same four pages: every page is touched by four workers, and the coordinator spends its time on merge conflicts and on text that refers to diagrams that changed.
+1. Split by page, each worker in its own worktree. Each worker writes one page. The coordinator checks four results and merges four branches that touch different files.
+2. Split by concern: one worker writes text, one diagrams, one examples, one citations, all on the same four pages. Every page is touched by four workers. The coordinator spends its time on merge conflicts and on text that refers to changed diagrams.
 
 The first split finishes faster with the same number of workers.
 
@@ -72,7 +72,7 @@ When one coordinator still runs out, add a layer: a coordinator per area, each o
 | Pipeline | each agent hands its output to the next | writing, then reviewing, then testing |
 | Peer sessions | several long-running sessions, each owning an area, coordinating by messages | ongoing work on several repositories |
 
-Anthropic's account of its multi-agent research system describes the orchestrator-and-workers pattern: a lead agent plans, starts sub-agents with detailed task descriptions, and combines their findings. A 2025 study of failures in multi-agent systems (MAST) groups many observed failures under misalignment between agents, such as one agent ignoring another's output or working from a different reading of the task, which are the interaction costs Graicunas described.
+Anthropic's account of its multi-agent research system describes the orchestrator-and-workers pattern: a lead agent plans, starts sub-agents with detailed task descriptions, and combines their findings. A 2025 study of failures in multi-agent systems (MAST) groups many observed failures under misalignment between agents. Examples are one agent ignoring another's output, or working from a different reading of the task. These are the interaction costs Graicunas described.
 
 ## Pitfalls
 

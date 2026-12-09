@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-Hill-climbing is a loop that keeps a change only when a measured score improves. Its traps all have the same shape: the score keeps rising while the quality you wanted stops rising with it. The controls are a held-out case set the generator never sees, a negative control that proves the loop can say no, ablations that show which part of a change carried the gain, and a person reading real outputs. The basic climb, with local maxima and a minimal ratchet script, is on [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}); this page covers what goes wrong once the loop is automated.
+Hill-climbing is a loop that keeps a change only when a measured score improves. Its traps all have the same shape: the score keeps rising while the quality you wanted stops rising with it. Four controls catch them. A held-out case set the generator never sees shows whether a gain carries over. A negative control proves the loop can say no. Ablations show which part of a change carried the gain, and a person reads real outputs. The basic climb, with local maxima and a minimal ratchet script, is on [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}); this page covers what goes wrong once the loop is automated.
 
 ## Contents
 {: .no_toc .text-delta }

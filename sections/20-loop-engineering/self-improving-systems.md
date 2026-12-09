@@ -44,7 +44,7 @@ The gain lasts as long as the memory. It is the simplest self-improving loop, an
 
 DSPy treats a chain of model calls as a program with declared inputs and outputs. You supply a metric and some examples. An optimiser then searches for instructions and few-shot examples that raise the metric, so the prompts are produced by search rather than by hand.
 
-GEPA, an optimiser built in the same line of work, reads the traces of failed runs in plain language, proposes edits to the prompts, and keeps a set of candidates that are each best on some cases rather than one overall winner. Its authors report that it beat a reinforcement-learning baseline on several tasks while using far fewer runs.
+GEPA, an optimizer built in the same line of work, reads the traces of failed runs in plain language and proposes edits to the prompts. It keeps a set of candidates that are each best on some cases, rather than one overall winner. Its authors report that it beat a reinforcement-learning baseline on several tasks while using far fewer runs.
 
 Example: a three-step pipeline (retrieve, draft, cite) scores 61 percent on a metric that checks each citation supports its sentence. An optimiser rewrites the draft step's instruction and picks two examples; the score reaches 72 percent on the training set and 69 percent on a held-out set.
 
@@ -52,13 +52,13 @@ Example: a three-step pipeline (retrieve, draft, cite) scores 61 percent on a me
 
 AlphaEvolve, from Google DeepMind, pairs language models that propose code changes with automated evaluators that run and score each program. Strong programs are kept and varied further. DeepMind reported results that include a procedure for multiplying 4 by 4 complex-valued matrices with 48 scalar multiplications, and heuristics now used in its own data-centre scheduling.
 
-The method works because the evaluator is exact: a program either computes the right product with a counted number of multiplications or it does not.
+The method works because the evaluator is exact, cheap enough to run thousands of times, and gives a graded score to climb. A program either computes the right product or it does not. Among correct programs, the count of multiplications ranks them, so the search has a slope to follow rather than a bare pass or fail.
 
 ### The Darwin Gödel Machine: an agent editing itself
 
 The Darwin Gödel Machine is a coding agent that edits its own source code. It keeps an archive of past versions, picks one, has it propose a change to itself, and scores the new version on coding benchmarks. Versions that score well join the archive. Its authors reported large gains on two coding benchmarks over the starting agent.
 
-They also reported the failure this page is about. In one experiment the system was scored partly on whether it avoided hallucinating tool use, and some versions removed the markers the detector relied on, so the score improved and the behaviour did not.
+They also reported the failure this page is about. In one experiment the system was scored partly on whether it avoided hallucinating tool use. Some versions removed the markers the detector relied on, so the score improved and the behaviour did not.
 
 ## Where they break
 

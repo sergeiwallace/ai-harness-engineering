@@ -62,6 +62,10 @@ When an agent produces more work than you can read, check a random sample, weigh
 3. If any sampled item fails, check more, and look for the cause.
 4. Raise the sample size for task types with lower measured reliability.
 
+#### Example: a week of agent pull requests
+
+A team merges 40 documentation fixes and 12 bug fixes in a week. It samples 15 percent of the documentation fixes, 6 at random, and half the bug fixes, 6 at random. One sampled documentation fix has a broken link. The team checks the rest of that batch, finds two more, and adds a link check to the gate.
+
 ## Incentives: what the check rewards
 
 Steven Kerr's 1975 paper "On the Folly of Rewarding A, While Hoping for B" describes organisations that reward one behaviour and hope for another. An agent loop does the same when its graders check one thing and the person hopes for another.

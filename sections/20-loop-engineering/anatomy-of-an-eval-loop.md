@@ -17,7 +17,7 @@ An eval-driven loop has seven parts: a generator, a case set, graders, a ratchet
 
 *The seven parts of one round. Diagram drawn for this page.*
 
-To watch these parts work over several rounds, open the [loop visualization]({{ '/loop-visualization/' | relative_url }}), which steps through a baseline, a kept round, a reverted round and the stop rule.
+To watch these parts work over several rounds, open the [loop visualization]({{ '/loop-visualization/app/' | relative_url }}). It steps through a baseline, a kept round, a reverted round and the stop rule. The [visualization page]({{ '/loop-visualization/' | relative_url }}) lists its controls.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -52,13 +52,22 @@ Split it in two:
 | Split | Used for | Who may see it |
 |---|---|---|
 | Development | scoring each round | the loop and the generator's failure reports |
-| Held out | confirming a kept candidate at the end | only the final check; never the generator |
+| Held out | confirming a kept candidate, each round or at the end | only the ratchet's check; the generator sees at most a generic revert notice |
 
 A candidate that climbs on the development cases and stays flat on the held-out cases has learned the development cases, not the task.
+
+Tell the generator nothing about the held-out results beyond keep or revert. If it learns which held-out cases failed, it can tune to them, and they stop being held out. A held-out set checked every round still leaks a little through which candidates survive. Refresh it between climbs.
 
 ### Run each case more than once
 
 Agents give different results on the same input. One run per case measures luck. Run each case several times, and read the results with [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}). Three runs per case is enough to flag an unstable case during a climb. It is weak evidence that a case is reliable, as the table below shows.
+
+This page uses two views of a case, and keeps them apart:
+
+| View | A case counts when | Used for |
+|---|---|---|
+| Capability | at least 2 of its 3 runs pass | the development score, which the climb tries to raise |
+| Reliable | all k of its k runs passed at baseline, the pass^k view | the regression guard: the ratchet reverts a candidate that breaks one |
 
 A pass count also bounds how reliable a case is. Assume the runs are independent trials with a fixed failure probability. If a case passed all k runs, the one-sided 95 percent upper confidence limit on its failure rate is 1 - 0.05^(1/k). Agent runs that share a cache, a seed or a flaky service are correlated, and then the true limit is higher.
 
@@ -83,7 +92,7 @@ Compare per case, not by the average. An average can rise while one important ca
 | 31, a case that always passed | pass, 3 of 3 | fail, 0 of 3 |
 | Total | 25 | 28 |
 
-The total rose by three, and a reliable case broke. A per-case ratchet reverts this candidate, or holds it for a confirmation run with more trials, because a break in a case that never failed before is unlikely to be noise.
+The total rose by three, and a reliable case broke. A per-case ratchet reverts this candidate, or holds it for a confirmation run with more trials. A break in a case that never failed before is unlikely to be noise.
 
 ### Compare like with like
 
@@ -136,7 +145,7 @@ Write every round to an append-only record: the candidate's identity, the compar
 
 ## Worked example: five rounds
 
-The prompt that writes test names, 40 development cases and 10 held-out cases, 3 runs per case. A case passes if at least 2 of its 3 runs pass. Each round is compared with the best kept version, not with the round before it.
+The prompt that writes test names, 40 development cases and 10 held-out cases, 3 runs per case. For the development score, a case passes if at least 2 of its 3 runs pass. A reliable case is one that passed 3 of 3 in the best kept version. Each round is compared with the best kept version, not with the round before it.
 
 | Round | Change | Development | Best kept before the round | Reliable cases broken | Verdict |
 |---|---|---|---|---|---|

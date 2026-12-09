@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-You can run an eval-driven loop today in Claude Desktop or in the Claude Code CLI as installed, with no hooks, plugins or scripts of your own. The loop needs three things you write down before you start: a set of examples with known good answers, a check you can apply to each answer, and a rule for which version to keep. This page builds one by hand, then shows what the CLI adds.
+You can run an eval-driven loop today in Claude Desktop or in the Claude Code CLI as installed, with no hooks, plugins or scripts of your own. Before you start, write down a set of examples with known good answers and a check you can apply to each answer. Also write the rule for which version to keep. This page builds one by hand, then shows what the CLI adds.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -78,9 +78,10 @@ Run score.py and record the baseline. Then, one change per round, edit
 prompt.txt, rerun score.py, and keep the change only if the score rises and
 no case that passed before now fails. Revert otherwise. Stop after 5 rounds
 or 2 rounds in a row with no gain, and print a table of rounds and scores.
+Edit only prompt.txt. Never edit score.py or the cases folder.
 ```
 
-4. Read the table, not only the final message. The agent's summary of its own work is not evidence; the scores the script printed are.
+4. Read the table, not only the final message. The agent's summary of its own work is not evidence; the scores the script printed are. Run `git diff --stat` to confirm that only `prompt.txt` changed. An agent that edits the scorer can raise the score without improving the prompt.
 
 To keep a session working toward a target over many turns, Claude Code has a `/goal` command; [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html' | relative_url }}) explains it.
 
