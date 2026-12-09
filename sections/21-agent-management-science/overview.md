@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 # Agent management science
 
-Running several AI agents is a management problem: you hand work to someone who knows less about your goals than you do, you check results you cannot fully observe, and you keep work moving through a limited supply of review time. Economics, organisation theory and operations research have studied each of these for decades, and their results transfer to agents with few changes. This section takes five of those results and shows what each means for briefs, coordinator structures, verification, throughput and the split of work between people and agents.
+Running several AI agents is a management problem. You hand work to someone who knows less about your goals than you do. You check results you cannot fully observe, and you keep work moving through a limited supply of review time. Economics, organisation theory and operations research have studied each of these for decades, and their results transfer to agents with few changes. This section takes five of those results and shows what each means for briefs, coordinator structures, verification, throughput and the split of work between people and agents.
 
 ![A table-like diagram with five rows. Each row pairs a management problem with the concept that addresses it and what it means for agents. Delegating with hidden information pairs with the principal-agent problem and means a brief with the goal, the limits and the evidence of done. Too many direct reports pairs with span of control and means a coordinator over a small number of workers. Checking unobservable work pairs with trust calibration and means verification matched to the agent's measured reliability. Rewarding the measurable pairs with multitask incentives and means checks on what the grader leaves out. Work piling up pairs with Little's law and the theory of constraints and means limiting work in progress at the slowest step, usually review.]({{ '/assets/images/21-agent-management-science/problems-and-concepts.svg' | relative_url }}){: style="width:100%"}
 
@@ -46,7 +46,7 @@ Three properties of human organisations are also properties of agent systems.
 | Effort is hard to observe | a manager sees outcomes, not every hour of work | a coordinator sees a final report, not every tool call |
 | Attention is limited | a manager can follow only so many reports | a coordinator's context window and a person's review time are both finite |
 
-The differences matter too. An agent does not have career interests, so incentive problems show up as specification gaming rather than shirking. An agent's work is fully logged, so verification can read the record instead of trusting the report. And agents are cheap to start, so the limit is almost never the number of workers; it is review capacity.
+The differences matter too. An agent does not have career interests, so incentive problems show up as specification gaming rather than shirking. A suitably instrumented harness can retain an agent's tool calls and their results, so verification can read that record instead of trusting the report. The trace still has to be checked for completeness, because reasoning the harness does not record, missing telemetry and editable logs all leave gaps. And agents are cheap to start, so the limit is almost never the number of workers; it is review capacity.
 
 ## Example: one evening with five agents
 
@@ -56,7 +56,7 @@ A person starts five agents on five bugs at 18:00.
 2. By 19:00 five pull requests wait for review, and the person reviews one every 20 minutes. The last waits until 20:40. [Flow and throughput]({{ '/sections/21-agent-management-science/flow-and-throughput.html' | relative_url }}).
 3. One pull request passes its tests because the agent changed the test. [Verification, trust and incentives]({{ '/sections/21-agent-management-science/verification-and-trust.html' | relative_url }}).
 
-None of these is a model problem. Each is a management problem with a known remedy.
+These examples mainly expose management failures rather than model limits, and each has a known remedy.
 
 ## Related pages elsewhere on this site
 

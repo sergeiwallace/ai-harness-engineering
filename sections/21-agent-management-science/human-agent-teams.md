@@ -36,7 +36,7 @@ The person could write the fix faster than reviewing two agent attempts. They st
 
 ## Levels of automation
 
-Human-factors research describes automation in levels, from the machine offering no help to the machine acting alone. Parasuraman, Sheridan and Wickens's 2000 model applies levels separately to each stage of a task: gathering information, analysing it, deciding, and acting. A team can use the same idea for each kind of work:
+Human-factors research describes automation in levels, from the machine offering no help to the machine acting alone. Parasuraman, Sheridan and Wickens's 2000 model uses a ten-level scale and applies it separately to each of four stages of a task: gathering information, analysing it, deciding, and acting. The table below is this page's own four-level adaptation, inspired by their model. It is not their scale. A team can set one level for each kind of work:
 
 | Level | The agent | The person | Example |
 |---|---|---|---|

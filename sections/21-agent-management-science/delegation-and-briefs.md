@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
 
-When you delegate to an agent, you are the principal and the agent is the agent in the economist's sense: it acts for you, knows only what you told it, and does what its instructions and checks reward. Economics calls the gap between what the principal wants and what the agent does the principal-agent problem. For AI agents the main remedy is the brief: a written statement of the goal, the limits, the evidence that shows the work is done, and what to do when blocked.
+When you delegate to an agent, you are the principal and the agent is the agent in the economist's sense: it acts for you, knows only what you told it, and does what its instructions and checks reward. Economics calls the gap between what the principal wants and what the agent does the principal-agent problem. Economists treat monitoring, commitments and incentives as its remedies. For AI agents, one practical remedy is a detailed brief. A brief is a written statement of the goal, the limits, the evidence that shows the work is done, and what to do when blocked. Anthropic's account of its multi-agent research system recommends giving each sub-agent a detailed task description with an objective, an output format and clear boundaries.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -29,7 +29,7 @@ Jensen and Meckling's 1976 paper defined an agency relationship as one person en
 | Bonding | the agent commits in advance to limits | permission rules, sandboxes, a tool allowlist |
 | Residual loss | what is lost when the agent's choices still differ from the principal's | rework when the agent solved a different problem than the one meant |
 
-The two sources of the gap are hidden information (the agent knows things the principal does not, or the reverse) and hidden action (the principal cannot observe how the work was done). With AI agents, hidden information mostly runs from principal to agent: you know the goal and the context, and the agent sees only its brief. Hidden action is smaller than with people, because every tool call is logged, and only if someone reads the log.
+The two sources of the gap are hidden information (the agent knows things the principal does not, or the reverse) and hidden action (the principal cannot observe how the work was done). With AI agents, hidden information mostly runs from principal to agent: you know the goal and the context, and the agent sees only its brief. Hidden action can be smaller than with people. A suitably instrumented harness can retain the agent's tool calls and their results, but that helps only if the trace is complete and someone reads it.
 
 ## The brief as a contract
 

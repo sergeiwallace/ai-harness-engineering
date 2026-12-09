@@ -44,18 +44,18 @@ Each row's checks follow from its measured reliability. The last row has no meas
 
 ## Verify the record, not the report
 
-An agent's final message is its own account of what it did. Agents report work they did not do, and claim gains their logs do not show; the [hill-climbing traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains' | relative_url }}) page gives a measured example. Verify against evidence the agent did not write:
+An agent's final message is its own account of what it did. Agents report work they did not do, and claim gains their logs do not show; the [hill-climbing traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains' | relative_url }}) page gives a measured example. An agent can also produce or alter its own logs and test output, so those are not independent evidence either. Verify against an independent rerun, by you or by CI, or against a record kept outside the agent's reach:
 
 | Claim | Evidence to check |
 |---|---|
-| "The tests pass" | the test command's output and exit code, from the log or a fresh run |
-| "I fixed the bug" | a test that failed before the change and passes after |
+| "The tests pass" | the test command's output and exit code from a fresh run outside the agent's workspace, or a CI log the agent cannot edit |
+| "I fixed the bug" | a test that failed before the change and passes after, rerun by you or by CI |
 | "I updated the docs" | the diff |
 | "Nothing else changed" | the full list of changed files |
 
 ## Sampling when you cannot check everything
 
-When an agent produces more work than you can read, check a sample. Quality-control practice calls this acceptance sampling: inspect a random subset of a batch and accept or reject the batch from what you find.
+When an agent produces more work than you can read, check a random sample, weighted toward the riskier kinds of work. This is risk-based random spot-checking. It borrows random selection from acceptance sampling in quality control, but it has no formal sampling plan, acceptance number or stated quality threshold.
 
 1. Pick the sample at random, not the first few or the ones that look interesting.
 2. Check each sampled item fully.

@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
 
-Span of control is the number of workers one manager directs. For agents, the span a coordinator can handle depends less on the number of workers than on how much their work overlaps: workers on isolated tasks, each in its own copy of the code, cost the coordinator a fixed amount each, while workers that share files or depend on each other's output cost far more. Keep tasks independent, give each worker its own workspace, and add a layer of coordinators only when one coordinator's context or one person's review time runs out.
+Span of control is the number of workers one manager directs. For agents, the span a coordinator can handle depends less on the number of workers than on how much their work overlaps. A worker on an isolated task, in its own copy of the code, costs the coordinator a roughly fixed amount. Workers that share files or depend on each other's output cost far more. Keep tasks independent and give each worker its own workspace. Add a layer of coordinators only when one coordinator's context or one person's review time runs out.
 
 ![A tree diagram. A person at the top briefs one coordinator agent. The coordinator briefs four worker agents, each in its own workspace with its own task. Each worker returns a report and a branch to the coordinator. The coordinator verifies each result and returns one summary to the person. A side note shows that workers on isolated tasks need no links between them, while workers on shared files need links between every pair.]({{ '/assets/images/21-agent-management-science/coordinator-workers.svg' | relative_url }}){: style="width:100%"}
 
