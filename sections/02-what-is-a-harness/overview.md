@@ -8,6 +8,7 @@ redirect_from:
   - /sections/02-ai-harnesses/
   - /sections/02-ai-harnesses/detail.html
   - /sections/02-ai-harnesses/advanced.html
+  - /sections/02-what-is-a-harness/detail.html
 last_updated: "2026-11-09"
 ---
 
