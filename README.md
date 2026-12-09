@@ -71,6 +71,18 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Verification, trust and incentives](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html)
   - [Flow and throughput](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/flow-and-throughput.html)
   - [Splitting work between people and agents](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/human-agent-teams.html)
+- [Shipping with agents](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/)
+  - [Tasks, claims and handoffs](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/tasks-claims-and-handoffs.html)
+  - [CI for agent-written code](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/ci-for-agent-code.html)
+  - [Merging at agent speed](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/merging-at-agent-speed.html)
+  - [Testing at agent speed](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/testing-at-agent-speed.html)
+  - [Isolation and cleanup](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/isolation-and-cleanup.html)
+  - [Review after it is live](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/review-after-live.html)
+- [Harness subsystems as packages](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/)
+  - [Adopt before you build](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/adopt-before-build.html)
+  - [Public packages, private config](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/public-packages-private-config.html)
+  - [Keeping private details out](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/private-detail-gate.html)
+  - [The packages](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/the-packages.html)
 
 ## Layout
 

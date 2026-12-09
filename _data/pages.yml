@@ -406,3 +406,39 @@
 - url: "/sections/21-agent-management-science/human-agent-teams.html"
   title: "Splitting work between people and agents"
   level: 1
+- url: "/sections/22-shipping-with-agents/"
+  title: "Shipping with agents"
+  level: 0
+- url: "/sections/22-shipping-with-agents/tasks-claims-and-handoffs.html"
+  title: "Tasks, claims and handoffs"
+  level: 1
+- url: "/sections/22-shipping-with-agents/ci-for-agent-code.html"
+  title: "CI for agent-written code"
+  level: 1
+- url: "/sections/22-shipping-with-agents/merging-at-agent-speed.html"
+  title: "Merging at agent speed"
+  level: 1
+- url: "/sections/22-shipping-with-agents/testing-at-agent-speed.html"
+  title: "Testing at agent speed"
+  level: 1
+- url: "/sections/22-shipping-with-agents/isolation-and-cleanup.html"
+  title: "Isolation and cleanup"
+  level: 1
+- url: "/sections/22-shipping-with-agents/review-after-live.html"
+  title: "Review after it is live"
+  level: 1
+- url: "/sections/23-harness-subsystems-as-packages/"
+  title: "Harness subsystems as packages"
+  level: 0
+- url: "/sections/23-harness-subsystems-as-packages/adopt-before-build.html"
+  title: "Adopt before you build"
+  level: 1
+- url: "/sections/23-harness-subsystems-as-packages/public-packages-private-config.html"
+  title: "Public packages, private config"
+  level: 1
+- url: "/sections/23-harness-subsystems-as-packages/private-detail-gate.html"
+  title: "Keeping private details out"
+  level: 1
+- url: "/sections/23-harness-subsystems-as-packages/the-packages.html"
+  title: "The packages"
+  level: 1
