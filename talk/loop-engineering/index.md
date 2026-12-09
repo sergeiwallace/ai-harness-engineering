@@ -1,0 +1,103 @@
+---
+title: "Loop engineering talk"
+parent: "Talk slides"
+nav_order: 1
+last_updated: "2026-12-09"
+---
+
+{% include page_nav.html %}
+
+# Loop engineering talk
+
+This deck is a 45-minute talk on loop engineering: the loops we build around a coding or writing agent, and in particular the eval-driven loop that scores each change and keeps only the ones that make the output better. It is for an intermediate technical audience, with a four-slide on-ramp for people who use Claude Desktop or the Claude Code CLI with the default setup. The talk runs about 42 minutes, then 3 minutes of questions, and the backup slides answer likely questions.
+
+{% assign deck_url = "/talk/loop-engineering/slides/" | relative_url %}
+
+[Present the slides]({{ deck_url }}){: .btn .btn-primary target="_blank" rel="noopener" }
+
+## Presenting from this site
+
+The slides open in a new tab. These keys work in the deck:
+
+| Key | What it does |
+|---|---|
+| F | Full screen; Esc leaves it |
+| Right arrow, Space | Next slide |
+| Left arrow | Previous slide |
+| Esc or O | Overview of every slide; click one to jump to it |
+| S | Speaker notes in a separate window, with a timer and the next slide |
+
+Every slide has a stable address made from its id, such as `talk/loop-engineering/slides/#/the-ratchet`. The lists below link every slide this way.
+
+## Main slides
+
+| # | Slide | Minutes |
+|---:|---|---:|
+| 1 | [Loop engineering]({{ deck_url }}#/title){:target="_blank" rel="noopener"} | 1 |
+| 2 | [Who this is for]({{ deck_url }}#/who-this-is-for){:target="_blank" rel="noopener"} | 1 |
+| 3 | [The agent loop]({{ deck_url }}#/the-agent-loop){:target="_blank" rel="noopener"} | 2 |
+| 4 | [What a harness is]({{ deck_url }}#/what-a-harness-is){:target="_blank" rel="noopener"} | 1.5 |
+| 5 | [From chat to a customized harness]({{ deck_url }}#/chat-to-harness){:target="_blank" rel="noopener"} | 1.5 |
+| 6 | [Three changes worth making this week]({{ deck_url }}#/first-steps){:target="_blank" rel="noopener"} | 1 |
+| 7 | [Prompt, context, loop]({{ deck_url }}#/prompt-context-loop){:target="_blank" rel="noopener"} | 1.5 |
+| 8 | [Four loops, stacked]({{ deck_url }}#/four-loops){:target="_blank" rel="noopener"} | 2 |
+| 9 | [Loops 1 and 2: do the work, then check it]({{ deck_url }}#/loops-one-and-two){:target="_blank" rel="noopener"} | 1.5 |
+| 10 | [Loops 3 and 4: run without you, then improve]({{ deck_url }}#/loops-three-and-four){:target="_blank" rel="noopener"} | 1.5 |
+| 11 | [A human belongs in every loop]({{ deck_url }}#/humans-in-every-loop){:target="_blank" rel="noopener"} | 1 |
+| 12 | [Anatomy of an eval-driven loop]({{ deck_url }}#/eval-loop-anatomy){:target="_blank" rel="noopener"} | 2 |
+| 13 | [Graders: deterministic first]({{ deck_url }}#/graders-deterministic-first){:target="_blank" rel="noopener"} | 1.5 |
+| 14 | [Model judges, and how to trust them]({{ deck_url }}#/model-judges){:target="_blank" rel="noopener"} | 1.5 |
+| 15 | [pass@k and pass^k]({{ deck_url }}#/pass-at-k){:target="_blank" rel="noopener"} | 1.5 |
+| 16 | [The ratchet keeps only gains]({{ deck_url }}#/the-ratchet){:target="_blank" rel="noopener"} | 2 |
+| 17 | [Where hill-climbing goes wrong]({{ deck_url }}#/hill-climbing-traps){:target="_blank" rel="noopener"} | 1.5 |
+| 18 | [Negative controls and ablations]({{ deck_url }}#/negative-controls-and-ablations){:target="_blank" rel="noopener"} | 1.5 |
+| 19 | [Self-improving agents in the research]({{ deck_url }}#/self-improving-agents){:target="_blank" rel="noopener"} | 1.5 |
+| 20 | [Optimizing prompts and programs]({{ deck_url }}#/optimizing-prompts-and-programs){:target="_blank" rel="noopener"} | 1.5 |
+| 21 | [Evolutionary search, and where it breaks]({{ deck_url }}#/evolutionary-search){:target="_blank" rel="noopener"} | 1.5 |
+| 22 | [Long runs with a human in the loop]({{ deck_url }}#/long-running-autonomy){:target="_blank" rel="noopener"} | 1.5 |
+| 23 | [Case study: document generation in a regulated industry]({{ deck_url }}#/case-document-generation){:target="_blank" rel="noopener"} | 1.5 |
+| 24 | [Case study: this talk]({{ deck_url }}#/case-this-talk){:target="_blank" rel="noopener"} | 1.5 |
+| 25 | [Case study: an open-source eval-loop engine]({{ deck_url }}#/case-evalratchet){:target="_blank" rel="noopener"} | 1.5 |
+| 26 | [Case study: the harness behind all of this]({{ deck_url }}#/case-my-harness){:target="_blank" rel="noopener"} | 1.5 |
+| 27 | [How to start on Monday]({{ deck_url }}#/start-monday){:target="_blank" rel="noopener"} | 1.5 |
+| 28 | [Sources: posts and guides]({{ deck_url }}#/sources){:target="_blank" rel="noopener"} | 0.5 |
+| 29 | [Sources: research papers]({{ deck_url }}#/sources-research){:target="_blank" rel="noopener"} | 0.5 |
+| 30 | [Questions]({{ deck_url }}#/questions){:target="_blank" rel="noopener"} | 3 |
+
+## Backup slides
+
+| # | Slide |
+|---:|---|
+| 31 | [Glossary]({{ deck_url }}#/backup-glossary){:target="_blank" rel="noopener"} |
+| 32 | [A sample eval config]({{ deck_url }}#/backup-eval-config){:target="_blank" rel="noopener"} |
+| 33 | [Workflows versus agents]({{ deck_url }}#/backup-workflows-vs-agents){:target="_blank" rel="noopener"} |
+| 34 | [Benchmarks and saturation]({{ deck_url }}#/backup-benchmarks){:target="_blank" rel="noopener"} |
+| 35 | [Judge biases and fixes]({{ deck_url }}#/backup-judge-biases){:target="_blank" rel="noopener"} |
+
+## Sources
+
+The deck cites these sources. Its diagrams are drawn for this talk; the four-loop diagram redraws the idea from the LangChain post, which states no licence for its own figures.
+
+- Sydney Runkle, LangChain, 2026, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering)
+- Erik Schluntz and Barry Zhang, Anthropic, 2024, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- Anthropic, 2025, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- Anthropic, 2025, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+- Anthropic, 2026, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- Hamel Husain, 2024, [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/)
+- Eugene Yan, 2024, [Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)](https://eugeneyan.com/writing/llm-evaluators/)
+- Victoria Krakovna et al., DeepMind, 2020, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
+- OpenAI, 2024, [Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
+- Yao et al., 2022, [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
+- Shinn et al., 2023, [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)
+- Madaan et al., 2023, [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651)
+- Wang et al., 2023, [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291)
+- Khattab et al., 2023, [DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714)
+- Agrawal et al., 2025, [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457)
+- Novikov et al., Google DeepMind, 2025, [AlphaEvolve: A coding agent for scientific and algorithmic discovery](https://arxiv.org/abs/2506.13131)
+- Zhang et al., 2025, [Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954)
+- Jimenez et al., 2023, [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770)
+- Chen et al., 2021, [Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374)
+- Zheng et al., 2023, [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
+- Manheim and Garrabrant, 2018, [Categorizing Variants of Goodhart's Law](https://arxiv.org/abs/1803.04585)
+
+The deck's own licence and the third-party software it bundles, reveal.js under MIT, are listed in [THIRD-PARTY-NOTICES.txt]({{ "/talk/loop-engineering/slides/THIRD-PARTY-NOTICES.txt" | relative_url }}).
