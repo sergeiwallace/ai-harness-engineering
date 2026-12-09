@@ -556,15 +556,15 @@ About 1.5 minutes. This is the whole talk as a checklist. You do not need a plat
 
 <ul class="tiny">
 <li>Sydney Runkle, LangChain, 2026, "The Art of Loop Engineering": <a href="https://www.langchain.com/blog/the-art-of-loop-engineering">langchain.com/blog/the-art-of-loop-engineering</a></li>
-<li>Erik Schluntz and Barry Zhang, Anthropic, 2024, "Building effective agents": <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></li>
-<li>Anthropic, 2025, "Effective context engineering for AI agents": <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li>
-<li>Anthropic, 2025, "Effective harnesses for long-running agents": <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">anthropic.com/engineering/effective-harnesses-for-long-running-agents</a></li>
-<li>Anthropic, 2026, "Demystifying evals for AI agents": <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">anthropic.com/engineering/demystifying-evals-for-ai-agents</a></li>
-<li>Hamel Husain, 2024, "Your AI Product Needs Evals": <a href="https://hamel.dev/blog/posts/evals/">hamel.dev/blog/posts/evals</a></li>
+<li>Erik Schluntz and Barry Zhang, Anthropic, 2024, "Building effective agents": <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com/research/building-effective-agents</a></li>
+<li>Anthropic, 2025, "Effective context engineering for AI agents": <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com/research/effective-context-engineering-for-ai-agents</a></li>
+<li>Justin Young, Anthropic, 2025, "Effective harnesses for long-running agents": <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">anthropic.com/research/effective-harnesses-for-long-running-agents</a></li>
+<li>Anthropic, 2026, "Demystifying evals for AI agents": <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">anthropic.com/research/demystifying-evals-for-ai-agents</a></li>
+<li>Hamel Husain, 2024, "Your AI Product Needs Evals": <a href="https://hamel.dev/blog/posts/evals/index.html">hamel.dev/blog/posts/evals</a></li>
 <li>Eugene Yan, 2024, "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)": <a href="https://eugeneyan.com/writing/llm-evaluators/">eugeneyan.com/writing/llm-evaluators</a></li>
-<li>Victoria Krakovna et al., DeepMind, 2020, "Specification gaming: the flip side of AI ingenuity": <a href="https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity</a></li>
+<li>Victoria Krakovna et al., Google DeepMind, 2020, "Specification gaming: the flip side of AI ingenuity": <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity</a></li>
 <li>OpenAI, 2024, "Introducing SWE-bench Verified": <a href="https://openai.com/index/introducing-swe-bench-verified/">openai.com/index/introducing-swe-bench-verified</a></li>
-<li>evalratchet, open-source eval-loop engine: <a href="https://github.com/sergeiwallace/evalratchet">github.com/sergeiwallace/evalratchet</a></li>
+<li>Sergei Wallace and contributors, "evalratchet: eval-driven hill climbing for coding-agent harnesses": <a href="https://github.com/sergeiwallace/evalratchet">github.com/sergeiwallace/evalratchet</a></li>
 </ul>
 
 Note:
@@ -577,18 +577,19 @@ About 30 seconds. These are the posts and guides cited in the deck, with the aut
 ## Sources: research papers
 
 <ul class="tiny">
-<li>Yao et al., 2022, "ReAct: Synergizing Reasoning and Acting in Language Models": <a href="https://arxiv.org/abs/2210.03629">arxiv.org/abs/2210.03629</a></li>
-<li>Shinn et al., 2023, "Reflexion: Language Agents with Verbal Reinforcement Learning": <a href="https://arxiv.org/abs/2303.11366">arxiv.org/abs/2303.11366</a></li>
-<li>Madaan et al., 2023, "Self-Refine: Iterative Refinement with Self-Feedback": <a href="https://arxiv.org/abs/2303.17651">arxiv.org/abs/2303.17651</a></li>
-<li>Wang et al., 2023, "Voyager: An Open-Ended Embodied Agent with Large Language Models": <a href="https://arxiv.org/abs/2305.16291">arxiv.org/abs/2305.16291</a></li>
-<li>Khattab et al., 2023, "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines": <a href="https://arxiv.org/abs/2310.03714">arxiv.org/abs/2310.03714</a></li>
-<li>Agrawal et al., 2025, "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning": <a href="https://arxiv.org/abs/2507.19457">arxiv.org/abs/2507.19457</a></li>
-<li>Novikov et al., Google DeepMind, 2025, "AlphaEvolve: A coding agent for scientific and algorithmic discovery": <a href="https://arxiv.org/abs/2506.13131">arxiv.org/abs/2506.13131</a></li>
-<li>Zhang et al., 2025, "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents": <a href="https://arxiv.org/abs/2505.22954">arxiv.org/abs/2505.22954</a></li>
-<li>Jimenez et al., 2023, "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?": <a href="https://arxiv.org/abs/2310.06770">arxiv.org/abs/2310.06770</a></li>
-<li>Chen et al., 2021, "Evaluating Large Language Models Trained on Code": <a href="https://arxiv.org/abs/2107.03374">arxiv.org/abs/2107.03374</a></li>
-<li>Zheng et al., 2023, "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena": <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
-<li>Manheim and Garrabrant, 2018, "Categorizing Variants of Goodhart's Law": <a href="https://arxiv.org/abs/1803.04585">arxiv.org/abs/1803.04585</a></li>
+<li>Shunyu Yao et al., 2022, "ReAct: Synergizing Reasoning and Acting in Language Models": <a href="https://arxiv.org/abs/2210.03629">arxiv.org/abs/2210.03629</a></li>
+<li>Shunyu Yao et al., 2024, "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains": <a href="https://arxiv.org/abs/2406.12045">arxiv.org/abs/2406.12045</a></li>
+<li>Noah Shinn et al., 2023, "Reflexion: Language Agents with Verbal Reinforcement Learning": <a href="https://arxiv.org/abs/2303.11366">arxiv.org/abs/2303.11366</a></li>
+<li>Aman Madaan et al., 2023, "Self-Refine: Iterative Refinement with Self-Feedback": <a href="https://arxiv.org/abs/2303.17651">arxiv.org/abs/2303.17651</a></li>
+<li>Guanzhi Wang et al., 2023, "Voyager: An Open-Ended Embodied Agent with Large Language Models": <a href="https://arxiv.org/abs/2305.16291">arxiv.org/abs/2305.16291</a></li>
+<li>Omar Khattab et al., 2023, "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines": <a href="https://arxiv.org/abs/2310.03714">arxiv.org/abs/2310.03714</a></li>
+<li>Lakshya Agrawal et al., 2025, "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning": <a href="https://arxiv.org/abs/2507.19457">arxiv.org/abs/2507.19457</a></li>
+<li>Alexander Novikov et al., Google DeepMind, 2025, "AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery": <a href="https://arxiv.org/abs/2506.13131">arxiv.org/abs/2506.13131</a></li>
+<li>Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune, 2025, "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents": <a href="https://arxiv.org/abs/2505.22954">arxiv.org/abs/2505.22954</a></li>
+<li>Carlos E. Jimenez et al., 2023, "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?": <a href="https://arxiv.org/abs/2310.06770">arxiv.org/abs/2310.06770</a></li>
+<li>Mark Chen et al., 2021, "Evaluating Large Language Models Trained on Code": <a href="https://arxiv.org/abs/2107.03374">arxiv.org/abs/2107.03374</a></li>
+<li>Lianmin Zheng et al., 2023, "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena": <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
+<li>David Manheim and Scott Garrabrant, 2018, "Categorizing Variants of Goodhart's Law": <a href="https://arxiv.org/abs/1803.04585">arxiv.org/abs/1803.04585</a></li>
 </ul>
 
 Note:
