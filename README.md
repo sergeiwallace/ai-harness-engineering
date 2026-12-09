@@ -12,6 +12,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Introduction in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/00-landing-page/detail.html)
 - [Talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/): the slide list, a link to [present the slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/slides/) and the PDF
 - [Loop engineering talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops
+- [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): an animated, step-by-step walk through one eval-driven loop, for presenting live
 - [Agentic AI fundamentals](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/)
   - [Agentic AI fundamentals in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/detail.html)
 - [AI harnesses](https://sergeiwallace.github.io/ai-harness-engineering/sections/02-what-is-a-harness/)

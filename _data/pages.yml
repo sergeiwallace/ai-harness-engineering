@@ -7,6 +7,9 @@
 - url: "/talk/loop-engineering/"
   title: "Loop engineering talk slides"
   level: 0
+- url: "/loop-visualization/"
+  title: "Loop visualization"
+  level: 0
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
