@@ -8,6 +8,7 @@ import posixpath
 import re
 import statistics
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -194,8 +195,13 @@ def inside_repo(path: Path) -> bool:
 
 def strip_yaml_comment(line: str) -> str:
     quote = ""
+    skip = False
     for index, char in enumerate(line):
-        if quote:
+        if skip:
+            skip = False
+        elif quote == '"' and char == "\\" or quote == "'" and char == "'" and line.startswith("'", index + 1):
+            skip = True
+        elif quote:
             if char == quote:
                 quote = ""
         elif char in "\"'" and (index == 0 or line[index - 1] in " \t:,[{"):
@@ -357,7 +363,7 @@ def link_openers(text: str) -> list[int]:
         if char == "\\":
             index += 2
             continue
-        if char == "\n" and text.startswith("\n", index + 1):
+        if char == "\n" and re.match(r"[ \t]*\n", text[index + 1 :]):
             opens = []
         elif char == "[":
             opens.append(index)
@@ -437,6 +443,10 @@ def check_links() -> list[str]:
         by_line: dict[int, list[str]] = {}
         for offset, target in sorted(found):
             by_line.setdefault(text.count("\n", 0, offset) + 1, []).append(target)
+        liquid: dict[int, list[tuple[str, str]]] = {}
+        for kind, pattern in (("url", RELATIVE_URL), ("tag", LINK_TAG)):
+            for match in pattern.finditer(text):
+                liquid.setdefault(text.count("\n", 0, match.start()) + 1, []).append((kind, match.group(1)))
         for number, line in enumerate(lines, start=1):
             for target in by_line.get(number, []):
                 if external(target):
@@ -450,20 +460,19 @@ def check_links() -> list[str]:
                 if target.rstrip("/").endswith((".", "..")) or target.endswith("/"):
                     site_path = site_path.rstrip("/") + "/"
                 plain = target.split("#", 1)[0]
-                if plain and not inside_repo(path.parent / plain):
+                local = Path(plain.lstrip("/")) if plain.startswith("/") else path.parent / plain
+                if plain and not inside_repo(local):
                     findings.append(f"{rel(path)}:{number}: link target is outside the repository: {target}")
                     continue
-                beside = (path.parent / plain).is_file() if plain else True
+                beside = local.is_file() if plain else True
                 if not beside and not resolves(site_path, urls):
                     findings.append(f"{rel(path)}:{number}: link target does not resolve: {target}")
-            for match in RELATIVE_URL.finditer(line):
+            for kind, target in liquid.get(number, []):
                 checked += 1
-                if not resolves(match.group(1), urls):
-                    findings.append(f"{rel(path)}:{number}: relative_url target does not resolve: {match.group(1)}")
-            for match in LINK_TAG.finditer(line):
-                checked += 1
-                if not (inside_repo(Path(match.group(1))) and Path(match.group(1)).is_file()):
-                    findings.append(f"{rel(path)}:{number}: link tag target does not exist: {match.group(1)}")
+                if kind == "url" and not resolves(target, urls):
+                    findings.append(f"{rel(path)}:{number}: relative_url target does not resolve: {target}")
+                if kind == "tag" and not (inside_repo(Path(target)) and Path(target).is_file()):
+                    findings.append(f"{rel(path)}:{number}: link tag target does not exist: {target}")
     print(f"links: {checked} links, {len(findings)} findings")
     return findings
 
@@ -525,7 +534,8 @@ def notes_state(body: list[str]) -> str:
         return "absent"
     rest = "\n".join([body[index][len("Note:") :], *body[index + 1 :]])
     visible = html.unescape(TAG.sub("", COMMENT.sub("", rest)))
-    return "present" if visible.strip() else "empty"
+    shown = "".join(char for char in visible if unicodedata.category(char) != "Cf")
+    return "present" if shown.strip() else "empty"
 
 
 def slide_content(body: list[str]) -> list[str]:
@@ -644,8 +654,9 @@ def table_rows(text: str) -> list[str]:
         if line.lstrip().startswith("|"):
             group.append(line)
             continue
-        if len(group) >= 2 and TABLE_RULE.match(group[1]) and table_cells(group[0]) == table_cells(group[1]):
-            rows.extend(group[2:])
+        width = table_cells(group[0]) if group else 0
+        if len(group) >= 2 and TABLE_RULE.match(group[1]) and table_cells(group[1]) == width:
+            rows.extend(row for row in group[2:] if table_cells(row) == width)
         group = []
     return rows
 

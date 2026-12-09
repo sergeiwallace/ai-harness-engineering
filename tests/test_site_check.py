@@ -823,3 +823,42 @@ def test_table_with_mismatched_delimiter_when_sources_checked_then_not_verified(
     result = run(root, "sources")
     assert result.returncode == 1
     assert "https://example.org/mismatch" in result.stdout
+
+
+def test_escaped_quotes_before_a_hash_when_pages_checked_then_value_kept_whole(tmp_path):
+    root = build_site(tmp_path)
+    for path in ("sections/01-basics/overview.md", "_data/pages.yml"):
+        replace(root / path, 'title: "Basics"\n', 'title: "Basics \\"core\\" # one"\n')
+    replace(root / "sections/01-basics/loops.md", 'parent: "Basics"\n', "parent: 'Basics \"core\" # one'\n")
+    assert run(root, "pages").stdout.splitlines()[1:] == []
+    replace(root / "sections/01-basics/loops.md", "parent: 'Basics \"core\" # one'\n", "parent: 'It''s # gone'\n")
+    assert 'parent has no page titled "It\'s # gone"' in run(root, "pages").stdout
+
+
+def test_site_absolute_and_multiline_liquid_and_spaced_paragraph_when_links_checked(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", "See [loops](/sections/01-basics/loops.html) and ![a](/assets/loop.svg).\n")
+    append(root / "sections/01-basics/loops.md", "An [open bracket\n  \nthen](gone) stays text.\n")
+    assert run(root, "links").stdout.splitlines()[1:] == []
+    append(root / "sections/01-basics/loops.md", "Go [home]({{ '/missing/'\n  | relative_url }}).\n")
+    result = run(root, "links")
+    assert result.stdout.splitlines()[1:] == ["sections/01-basics/loops.md:13: relative_url target does not resolve: /missing/"]
+
+
+def test_zero_width_only_note_when_deck_checked_then_note_empty(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "talk/loop-engineering/slides/slides.md", "Speaker notes for s3.\n", "&#8203;\n")
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "slide has an empty Note: block" in result.stdout
+
+
+def test_data_row_with_wrong_cell_count_when_sources_checked_then_not_verified(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "docs/research/sources-verified.md", "| https://example.org/short |\n")
+    page = root / "sections/21-x/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("Cited: https://example.org/short\n", encoding="utf-8")
+    result = run(root, "sources")
+    assert result.returncode == 1
+    assert "https://example.org/short" in result.stdout

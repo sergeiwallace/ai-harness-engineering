@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "sources"
-summary = "Every https URL, matched case-insensitively, in the Markdown files under sections/20-*/, sections/21-*/, sections/22-*/, sections/23-*/ and talk/loop-engineering/ is listed in a data row of a Markdown pipe table (a header row and a delimiter row with the same number of cells first, every row starting with |) in docs/research/sources-verified.md outside HTML comments, a URL ending before trailing . , ; or : and before an unbalanced closing parenthesis, as in GitHub's autolink rule, comparing the scheme and host without case and the path exactly, a trailing slash included; at least one URL is cited and the list is not empty"
+summary = "Every https URL, matched case-insensitively, in the Markdown files under sections/20-*/, sections/21-*/, sections/22-*/, sections/23-*/ and talk/loop-engineering/ is listed in a data row of a Markdown pipe table (a header row and a delimiter row with the same number of cells first, every row starting with | and a data row counting only when it has that number of cells) in docs/research/sources-verified.md outside HTML comments, a URL ending before trailing . , ; or : and before an unbalanced closing parenthesis, as in GitHub's autolink rule, comparing the scheme and host without case and the path exactly, a trailing slash included; at least one URL is cited and the list is not empty"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }

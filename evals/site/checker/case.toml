@@ -19,7 +19,7 @@ blocking = true
 
 [[graders]]
 type = "regex"
-spec = { target = "stdout", pattern = "^1031a3dbe2bd5964d5908701d29688cfa4aa1e4db831efd7f022ce536cd4b0e9$" }
+spec = { target = "stdout", pattern = "^e2f6d0659a944b39c3fda8c5fb14b73f89dfd31ff30659750155c7f8ae544ed5$" }
 blocking = true
 
 [validation]
