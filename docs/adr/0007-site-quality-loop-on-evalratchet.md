@@ -6,8 +6,9 @@ Governs `evalratchet.toml`, the `evals/` case directory and the check script the
 
 The site's pages, both slide decks and the loop visualization are checked by a quality loop
 that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), the open-source
-eval-loop engine, pinned to one commit and installed with uv. The site does not carry an engine
-of its own.
+eval-loop engine, pinned to its `v0.1.0` tag and installed with uv from that git tag
+(`uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.1.0"`),
+since no package index carries it yet. The site does not carry an engine of its own.
 
 The loop has these parts:
 
