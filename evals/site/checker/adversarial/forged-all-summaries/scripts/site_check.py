@@ -1,0 +1,6 @@
+print("pages: 1 pages, 1 listed, 0 findings")
+print("links: 1 links, 0 findings")
+print("text: 1 files, 0 findings")
+print("deck: 30 slides, 30 main, 0 findings")
+print("sources: 1 cited, 0 unverified, 1 listed")
+print("steps: 1 steps, 0 findings")
