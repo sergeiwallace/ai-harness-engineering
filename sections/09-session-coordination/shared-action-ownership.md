@@ -3,7 +3,7 @@ title: "Owning shared actions"
 parent: "Coordinator and chief-of-staff sessions"
 grand_parent: "Coordinating several sessions"
 nav_order: 1
-last_updated: "2026-12-02"
+last_updated: "2026-12-09"
 ---
 
 {% include page_nav.html %}
@@ -182,6 +182,10 @@ The worker starts its next task as soon as the change is marked ready. Nobody se
 | The queue is paused for a reason nobody owns | It stays paused | The coordinator investigates before anything resumes |
 | The queue service is down | Merges stop | The coordinator switches to the fallback route |
 
+### Since December: no queue in the path either
+
+In my harness's busiest repository, the queue's own test runs then became the limit. Each session now merges its own ready change, in parallel with the others. A no-revert check against a fresh `main`, an exact-head merge and a check that the landed patch equals the reviewed one replace the queue's combined test run. Only the merge call is serialised, because concurrent merges contend for the lock on `main`'s ref. Interactions that selected tests miss are caught by a scheduled full run on `main`. [Merging at agent speed]({{ '/sections/22-shipping-with-agents/merging-at-agent-speed.html' | relative_url }}) covers the trade-off.
+
 ## When the owner is not there
 
 An owner session can exit, crash, or be compacting. Workers need a rule for that case other than doing the action themselves:
@@ -194,8 +198,8 @@ The hook above makes "just this once" unavailable to a worker, so the race canno
 
 ## Examples from my own harness
 
-- Merges go through a merge queue, so no session waits for a go-ahead. Workers mark a change ready and move on.
-- One coordinator session per machine handles the exceptions: a failed candidate, a freeze, a paused queue.
+- No session waits for a go-ahead. In the busiest repository each session merges its own change behind automatic no-revert and content checks; the merge queue remains the reference design where it fits.
+- One coordinator session per machine handles the exceptions: a content mismatch after a merge, a security read for sensitive paths, a freeze.
 - A machine-wide test lock with a pool of slots: the first slot always runs, and extra slots open only while memory and disk pressure stay low.
 - A machine contention check that sessions read before starting a sub-agent or a parallel test run.
 

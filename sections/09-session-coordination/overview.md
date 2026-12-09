@@ -4,7 +4,7 @@ nav_order: 19
 has_children: true
 has_toc: false
 permalink: /sections/09-session-coordination/
-last_updated: "2026-11-09"
+last_updated: "2026-12-09"
 ---
 
 {% include page_nav.html %}
@@ -273,6 +273,23 @@ A minimal setup on one machine:
   - Each channel is probed for the target before use.
 
 To start: two named sessions and one shared notes file. Each session appends what it is doing and what it needs, and you read one file instead of two tabs.
+
+## Since November
+
+Four things changed in my harness after this page was first written, each covered in more depth in [Shipping with agents]({{ '/sections/22-shipping-with-agents/' | relative_url }}).
+
+- The coordinator no longer merges. Each session merges its own ready change, behind automatic checks that nothing on `main` is reverted and that what landed equals what was reviewed. [Merging at agent speed]({{ '/sections/22-shipping-with-agents/merging-at-agent-speed.html' | relative_url }}) explains the move from one merge owner to a queue and then to parallel self-merge.
+- A coordinator owns only coordination work. Everything else it routes at once, by a fixed order: a live session dedicated to the task's repository first, then a general worker, and only then itself. A small routing command answers from the list of live sessions. [Tasks, claims and handoffs]({{ '/sections/22-shipping-with-agents/tasks-claims-and-handoffs.html' | relative_url }}) has an example.
+- A handoff counts only once the receiver replies "taken". The task store's assignee changes after that reply, never before.
+- Sessions wake on events, not timers. A daemon on each machine used to fetch the message board every 10 seconds and other inboxes every 2 minutes. An event framework replaces that: a push, a doorbell from a sender or an operating-system file event wakes only the sessions the event names.
+
+### Example: one message, one wake
+
+| | Polling | Events |
+|---|---|---|
+| A message arrives for one session | found within 10 seconds to 2 minutes | delivered within a few seconds |
+| Sessions woken | every session on the machine checks | only the addressed session |
+| Work when nothing happens | a fetch every 10 seconds, all day | none |
 
 ## Pitfalls and lessons
 
