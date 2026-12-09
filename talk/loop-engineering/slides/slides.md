@@ -4,12 +4,12 @@
 
 ## Eval-driven agent loops that keep only measured gains
 
-Agentic dev-eval loops, hill-climbing and self-improving systems, with a human in the loop
+Agentic dev-eval loops, hill-climbing (keeping only changes that raise a score) and self-improving systems, with a human in the loop
 
 <p class="small">December 2026 · slides and the full write-up: sergeiwallace.github.io/ai-harness-engineering</p>
 
 Note:
-About 1 minute. This talk is about the loops we build around coding and writing agents, and in particular the loop that measures the agent's output and keeps only the changes that make it better. The slides carry few words. The site has the long version of every point, with sources. I will show examples from my own work, described in general terms, and the deck itself is one of them: it is being improved by the kind of loop the talk describes.
+About 1 minute. This talk is about the loops we build around coding and writing agents. The main one measures the agent's output and keeps only the changes that make it better. The slides carry few words. The site has the long version of every point, with sources. I will show examples from my own work, in general terms. This deck is one of them: the same kind of loop improves it.
 
 ---
 
@@ -24,7 +24,7 @@ About 1 minute. This talk is about the loops we build around coding and writing 
 <p class="lead">You leave with a loop you can build on Monday: a task set (fixed example tasks), graders (checks that score each result), and a rule for keeping a change.</p>
 
 Note:
-About 1 minute. The main audience is intermediate: people who already run an agent on real work. The next four slides are a short on-ramp for people who mostly use Claude Desktop or the Claude Code CLI with the defaults. If that is you, those slides give you the vocabulary for the rest. If you already maintain your own harness, the on-ramp is a quick recap and the new material starts at the shift from prompt engineering to loop engineering.
+About 1 minute. The main audience is intermediate: people who already run an agent on real work. The next four slides are an on-ramp for people who use Claude Desktop or the Claude Code CLI as installed. They give you the vocabulary for the rest. If you maintain your own harness, they are a quick recap. The new material starts at the shift from prompt engineering to loop engineering.
 
 ---
 
@@ -39,7 +39,7 @@ About 1 minute. The main audience is intermediate: people who already run an age
 <text x="105" y="220" text-anchor="middle" font-size="18" fill="#5b6474">a task</text>
 <rect x="330" y="130" width="240" height="130" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
 <text x="450" y="185" text-anchor="middle" font-size="28" fill="#1f2a44">Model</text>
-<text x="450" y="218" text-anchor="middle" font-size="18" fill="#5b6474">reads its context, picks the next step</text>
+<text x="450" y="214" text-anchor="middle" font-size="18" fill="#5b6474"><tspan x="450">reads its context,</tspan><tspan x="450" dy="22">picks the next step</tspan></text>
 <rect x="710" y="150" width="220" height="90" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
 <text x="820" y="190" text-anchor="middle" font-size="26" fill="#1f2a44">Tools</text>
 <text x="820" y="220" text-anchor="middle" font-size="18" fill="#5b6474">read, edit, run, search</text>
@@ -55,7 +55,7 @@ About 1 minute. The main audience is intermediate: people who already run an age
 <p class="cite">Pattern: Yao et al., "ReAct", 2022; Schluntz and Zhang, "Building effective agents", Anthropic, 2024</p>
 
 Note:
-About 2 minutes. An agent is a model calling tools in a loop. You give it a task. The model reads everything in its context and decides on one step, usually a tool call: read a file, run a test, search. The tool's result is added to the context, and the model decides again. It stops when it thinks the task is done. ReAct described this interleaving of reasoning and acting in 2022, and Anthropic's "Building effective agents" post from December 2024 separates fixed workflows from agents that pick their own steps. Everything later in this talk is a loop wrapped around this one.
+About 1.5 minutes. An agent is a model calling tools in a loop. You give it a task. The model reads its context, everything it can see, and picks one step. That is usually a tool call: read a file, run a test, search. The result goes back into the context, and the model decides again. It stops when it thinks the task is done. ReAct described this mix of reasoning and acting in 2022. Anthropic's December 2024 post separates fixed workflows from agents that pick their own steps. Everything later in this talk wraps a loop around this one.
 
 ---
 
@@ -66,7 +66,7 @@ About 2 minutes. An agent is a model calling tools in a loop. You give it a task
 Everything around the model that shapes what it does:
 
 - Context files with standing instructions, such as `CLAUDE.md` or `AGENTS.md`
-- Tools and MCP servers it may call, and permissions on each
+- Tools and MCP servers (connectors to outside tools and data) it may call, and permissions on each
 - Skills and commands for repeated procedures
 - Hooks and scripts that check or block an action in code
 - Tests and checks that decide whether the work is done
@@ -74,7 +74,7 @@ Everything around the model that shapes what it does:
 <p class="lead">You pick the model, and you can configure and improve the harness around it.</p>
 
 Note:
-About 1.5 minutes. Claude Code, Codex and similar clients ship a default harness. When you add a context file, a hook or a custom command, you are editing the harness. The part that matters for this talk is the last line on the slide: the tests and checks. They turn "the agent says it is done" into something you can measure. The companion site has a full section on each of these parts if you want the detail.
+About 1.5 minutes. Claude Code, Codex and similar clients ship a default harness. A hook is a script the client runs before or after an action. When you add a context file, a hook or a custom command, you are editing the harness. The last line matters most for this talk: the tests and checks. They turn "the agent says it is done" into something you can measure. The site has a section on each part.
 
 ---
 
@@ -90,7 +90,7 @@ About 1.5 minutes. Claude Code, Codex and similar clients ship a default harness
 | Eval-driven loop | A task set and graders score every change | Graders every round, you at checkpoints |
 
 Note:
-About 1.5 minutes. Most people stop at the second row. Each row moves some of the checking from your eyes into something that runs every time. The last row is the subject of this talk: once the checks can score the output, you can let the agent try a change, score it, and keep it only if the score improved. You stay in the loop, but at checkpoints instead of on every step.
+About 1.5 minutes. Most people stop at the second row. Each row moves some checking from your eyes into something that runs every time. The last row is this talk's subject. Once checks can score the output, the agent can try a change, score it, and keep it only if the score improved. You stay in the loop, at checkpoints instead of every step.
 
 ---
 
@@ -123,7 +123,7 @@ About 1 minute. This closes the on-ramp. You can do this today in a chat app. Th
 <p class="cite">Anthropic, "Effective context engineering for AI agents", 2025; Runkle, "The Art of Loop Engineering", LangChain, 2026</p>
 
 Note:
-About 1.5 minutes. These are layers, not replacements. Anthropic's 2025 post on context engineering treats the context window as a limited budget and asks what the model should see at each step. Loop engineering, the term LangChain's June 2026 post uses, citing swyx's "loopcraft" idea, moves the question one level out: which loops run around the agent, what checks the output, and how the system improves from its own traces. A good prompt still matters. It just stops being the place where most of the improvement comes from.
+About 1.5 minutes. These are layers, not replacements. Anthropic's 2025 post treats the context window as a limited budget. It asks what the model should see at each step. LangChain's June 2026 post uses the term loop engineering, citing swyx's "loopcraft" idea. It moves the question one level out: which loops run, what checks the output, and how the system learns from its traces. A trace is the full record of one run. A good prompt still matters, but most of the improvement now comes from elsewhere.
 
 ---
 
@@ -151,7 +151,7 @@ About 1.5 minutes. These are layers, not replacements. Anthropic's 2025 post on 
 <p class="cite">Four-loop model: Runkle, "The Art of Loop Engineering", LangChain, 2026 (diagram redrawn for this talk)</p>
 
 Note:
-About 2 minutes. This is the frame from "The Art of Loop Engineering" by Sydney Runkle at LangChain, June 2026. I redrew the picture; the idea is theirs. The agent loop does the work. The verification loop checks it and retries with feedback. The event-driven loop starts the agent from things that happen, so it runs without you. The hill-climbing loop reads the record of past runs and changes the harness. The point the post stresses, and the one I agree with most, is the arrow on the right: the outer loop does not just restart the inner ones, it edits them.
+About 1.5 minutes. This frame is from "The Art of Loop Engineering" by Sydney Runkle at LangChain, June 2026. I redrew the picture; the idea is theirs. The agent loop does the work. The verification loop checks it against a rubric, a scoring checklist, and retries with feedback. The event-driven loop starts runs from events, so it runs without you. The hill-climbing loop reads past traces and changes the harness. Note the arrow on the right. The outer loop does not just restart the inner ones; it edits them.
 
 ---
 
@@ -164,7 +164,7 @@ About 2 minutes. This is the frame from "The Art of Loop Engineering" by Sydney 
 | 1. Agent | The agent reads the report, edits the code and runs the tests |
 | 2. Verification | A failing test sends its error back, and the agent tries again |
 | 3. Event-driven | A new issue labeled "bug" starts the run, with nobody invoking it |
-| 4. Hill-climbing | Each week, an analysis of failed traces proposes an instruction change, and an eval decides whether to keep it |
+| 4. Hill-climbing | Each week, an analysis of failed traces (run records) proposes an instruction change, and an eval decides whether to keep it |
 
 <p class="cite">Runkle, "The Art of Loop Engineering", LangChain, 2026; Madaan et al., "Self-Refine", 2023</p>
 
@@ -189,7 +189,7 @@ About 2 minutes. Here is one agent through all four loops. It is the same bug-fi
 <p class="cite">Runkle, "The Art of Loop Engineering", LangChain, 2026</p>
 
 Note:
-About 1 minute. The post lists one human touch point per loop, and this table is my summary of it. In my own work the useful rule has been: a person sets the goal and the graders, reviews at checkpoints, and owns any action that is hard to undo. Everything that can be checked in code is checked in code, so the person's time goes to the judgments code cannot make.
+About 1 minute. The post lists one human touch point per loop; this table summarizes it. My own rule: a person sets the goal and the graders, reviews at checkpoints, and owns any action that is hard to undo. Everything checkable in code is checked in code. The person's time goes to the judgments code cannot make.
 
 ---
 
@@ -197,27 +197,27 @@ About 1 minute. The post lists one human touch point per loop, and this table is
 
 ## Anatomy of an eval-driven loop
 
-<svg class="diagram" viewBox="0 0 960 440" role="img" aria-label="The eval-driven loop. A goal and a task set feed a generator, the agent with its harness, which produces a candidate change. Graders score it, deterministic checks first, then model judges. A ratchet keeps the candidate only if it beats the best so far, otherwise it reverts. The loop repeats under a budget and a stop rule, with human checkpoints.">
+<svg class="diagram" viewBox="0 0 960 440" role="img" aria-label="The eval-driven loop. A goal and a case set feed a generator, the agent with its harness, which produces a candidate change. Graders score it, deterministic checks first, then model judges, then held-out cases and a negative control. A ratchet keeps the candidate only if it beats the best so far, otherwise it reverts. The loop repeats under a budget and a stop rule, with human checkpoints.">
 <defs><marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
 <rect x="20" y="40" width="200" height="100" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
 <text x="120" y="82" text-anchor="middle" font-size="22" fill="#1f2a44">Goal and</text>
-<text x="120" y="110" text-anchor="middle" font-size="22" fill="#1f2a44">task set</text>
+<text x="120" y="110" text-anchor="middle" font-size="22" fill="#1f2a44">case set</text>
 <rect x="300" y="40" width="240" height="100" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
 <text x="420" y="82" text-anchor="middle" font-size="22" fill="#1f2a44">Generator</text>
 <text x="420" y="110" text-anchor="middle" font-size="18" fill="#5b6474">agent plus harness</text>
-<rect x="620" y="40" width="320" height="100" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
-<text x="780" y="82" text-anchor="middle" font-size="22" fill="#1f2a44">Graders</text>
-<text x="780" y="110" text-anchor="middle" font-size="18" fill="#5b6474">code checks first, model judges second</text>
+<rect x="620" y="40" width="320" height="112" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="780" y="68" text-anchor="middle" font-size="22" fill="#1f2a44">Graders</text>
+<text x="780" y="94" text-anchor="middle" font-size="16" fill="#5b6474"><tspan x="780">code checks, then model judges,</tspan><tspan x="780" dy="19">then held-out cases and a</tspan><tspan x="780" dy="19">negative control</tspan></text>
 <rect x="620" y="230" width="320" height="110" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="3"/>
 <text x="780" y="275" text-anchor="middle" font-size="22" fill="#1f2a44">Ratchet</text>
-<text x="780" y="305" text-anchor="middle" font-size="18" fill="#5b6474">keep if better than the best, else revert</text>
+<text x="780" y="302" text-anchor="middle" font-size="18" fill="#5b6474"><tspan x="780">keep if better than the best,</tspan><tspan x="780" dy="22">else revert</tspan></text>
 <rect x="300" y="230" width="240" height="110" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
 <text x="420" y="275" text-anchor="middle" font-size="22" fill="#1f2a44">Best so far</text>
-<text x="420" y="305" text-anchor="middle" font-size="18" fill="#5b6474">the kept version, with its scores</text>
+<text x="420" y="302" text-anchor="middle" font-size="18" fill="#5b6474"><tspan x="420">the kept version,</tspan><tspan x="420" dy="22">with its scores</tspan></text>
 <line x1="220" y1="90" x2="295" y2="90" stroke="#1f2a44" stroke-width="3" marker-end="url(#arC)"/>
 <line x1="540" y1="90" x2="615" y2="90" stroke="#1f2a44" stroke-width="3" marker-end="url(#arC)"/>
 <text x="578" y="75" text-anchor="middle" font-size="16" fill="#5b6474">candidate</text>
-<line x1="780" y1="140" x2="780" y2="225" stroke="#1f2a44" stroke-width="3" marker-end="url(#arC)"/>
+<line x1="780" y1="152" x2="780" y2="225" stroke="#1f2a44" stroke-width="3" marker-end="url(#arC)"/>
 <text x="795" y="190" font-size="16" fill="#5b6474">scores</text>
 <line x1="620" y1="285" x2="545" y2="285" stroke="#1f2a44" stroke-width="3" marker-end="url(#arC)"/>
 <line x1="420" y1="230" x2="420" y2="145" stroke="#1f2a44" stroke-width="3" marker-end="url(#arC)"/>
@@ -229,7 +229,7 @@ About 1 minute. The post lists one human touch point per loop, and this table is
 </svg>
 
 Note:
-About 2 minutes. This is the loop I build, drawn as one picture. There is a goal and a fixed set of tasks. A generator, which is the agent with its harness, produces a candidate: a new draft, a code change, a prompt edit. Graders score it, the cheap deterministic checks first and model judges after. The ratchet compares the candidate with the best version so far and keeps it only if it is better. The next round starts from whatever was kept. Two things sit around the loop: a budget with a stop rule, so it cannot run up a bill or spin forever, and human checkpoints where a person approves the goal, the graders and anything that ships.
+About 2 minutes. This is the loop I build, in one picture. There is a goal and a case set: fixed inputs with a known way to judge each output. The generator, the agent with its harness, produces a candidate: a draft, a code change, a prompt edit. Graders score it, cheap deterministic checks first and model judges after. Held-out cases and a negative control check the gain and the graders; later slides define both. The ratchet keeps the candidate only if it beats the best version so far. The next round starts from whatever was kept. A budget and stop rule stop it running up a bill. At human checkpoints a person approves the goal, the graders and anything that ships.
 The live demo after the ratchet slide shows this loop running round by round.
 
 ---
@@ -246,7 +246,7 @@ The live demo after the ratchet slide shows this loop running round by round.
 <p class="cite">Anthropic, "Demystifying evals for AI agents", 2026</p>
 
 Note:
-About 1.5 minutes. Anthropic's "Demystifying evals for AI agents" post from January 2026 recommends deterministic graders wherever possible, model graders where needed, and human graders sparingly. Two points from it I use every day. First, grade the outcome in the environment, not what the agent says it did; an agent can report a booking that never happened. Second, a task that no trial ever passes is more often a broken task than a weak agent, and a reference solution catches that before you waste a week climbing on it.
+About 1.5 minutes. Anthropic's January 2026 evals post recommends deterministic graders wherever possible, model graders where needed, and human graders sparingly. I use two of its points every day. First, grade the outcome, not what the agent says it did. An agent can report a booking that never happened. Second, a task no trial ever passes is more often broken than hard. A reference solution catches that before you waste a week climbing on it.
 
 ---
 
@@ -255,14 +255,14 @@ About 1.5 minutes. Anthropic's "Demystifying evals for AI agents" post from Janu
 ## Model judges, and how to trust them
 
 - Use a model judge where the quality is real but not codeable: clarity, tone, fit for an audience
-- Calibrate it against human labels before you rely on it, and again after any change
-- One judge per rubric dimension, with an explicit "cannot tell" answer
+- Calibrate it against human labels: count the failures it catches and the good outputs it passes
+- One judge per rubric line (one item of the scoring checklist), with an explicit "cannot tell" answer
 - Watch for known biases: answer position, longer answers, a model favouring its own family's output
 
 <p class="cite">Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023; Yan, "Evaluating the Effectiveness of LLM-Evaluators", 2024; Anthropic, 2026</p>
 
 Note:
-About 1.5 minutes. Zheng and colleagues, in the 2023 MT-Bench paper, found strong model judges agree with people about as often as people agree with each other, and also documented position bias, verbosity bias and self-enhancement bias. Eugene Yan's 2024 survey of LLM-evaluators is the best practical summary I know: measure a judge the way you measure a classifier, against labelled examples. In my loops a model judge is advisory unless it has been calibrated, and I use a judge from a different model family than the one that wrote the output.
+About 1.5 minutes. The 2023 MT-Bench paper by Zheng and colleagues found strong judges agree with people about as often as people agree with each other. It also documented position, length and self-preference biases. Eugene Yan's 2024 survey says to measure a judge like a classifier, against labeled examples. A worked example: 60 labeled outputs, 15 real failures, and the judge catches 12. Raw agreement can mislead. If 95 percent pass, a judge that passes everything agrees 95 percent and catches nothing. In my loops an uncalibrated judge is advisory. It also comes from a different model family than the writer.
 
 ---
 
@@ -271,16 +271,21 @@ About 1.5 minutes. Zheng and colleagues, in the 2023 MT-Bench paper, found stron
 ## pass@k and pass^k
 
 - Agents are not deterministic, so run each task several times
-- pass@k: the chance that at least one of k tries succeeds. It rises with k
-- pass^k: the chance that all k tries succeed. It falls with k
-- If tries are independent with a fixed success rate, 75% per try gives about 42% for three in a row
+- pass@k: the chance that at least one of k tries succeeds
+- pass^k: the chance that all k tries succeed
+
+| Tries, k | pass@k at 75% per try | pass^k at 75% per try |
+|---:|---:|---:|
+| 1 | 75% | 75% |
+| 3 | 98% | 42% |
+| 5 | 99.9% | 24% |
 
 <p class="lead">Use pass@k when one success is enough. Use pass^k when every run must work.</p>
 
 <p class="cite">Chen et al., "Evaluating Large Language Models Trained on Code", 2021; Yao et al., "τ-bench", 2024; Anthropic, "Demystifying evals for AI agents", 2026</p>
 
 Note:
-About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues, which also gave the unbiased way to estimate it from n samples. pass^k, all k succeeding, was introduced in the 2024 tau-bench paper by Yao and colleagues, and Anthropic's 2026 evals post later recommends it for agent evals. The worked number assumes independent tries with a fixed success probability: 0.75 cubed is about 0.42. Real agent runs can be correlated, through a shared cache or a flaky service, and then the arithmetic is only a guide. For a loop that keeps or reverts a change, the reliability view matters most. A change that makes a task pass once in five tries has not fixed it, and a loop that keeps such changes will drift.
+About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues. pass^k, all k succeeding, comes from the 2024 tau-bench paper by Yao and colleagues. Anthropic's 2026 evals post recommends it for agents. The table assumes independent tries at a fixed 75 percent. Real runs can be correlated, through a shared cache or a flaky service. Then the arithmetic is only a guide. For keep-or-revert, reliability matters most. A task that passes once in five tries is not fixed.
 
 ---
 
@@ -288,17 +293,19 @@ About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues
 
 ## The ratchet keeps only gains
 
-<svg class="diagram" viewBox="0 0 960 400" role="img" aria-label="A chart of score over ten rounds. Each round's candidate is a dot. Dots above the best-so-far line are kept and the line steps up; dots below it are reverted, so the line never goes down.">
+<svg class="diagram" viewBox="0 0 960 400" role="img" aria-label="A chart of score over ten rounds. Each round's candidate is a dot. Kept dots step the best-so-far line up; reverted dots leave it flat, so the line never goes down. One reverted dot in round 5 sits above the line: its average was higher, but it broke a reliable case, so it was reverted.">
 <line x1="80" y1="340" x2="920" y2="340" stroke="#1f2a44" stroke-width="2"/>
 <line x1="80" y1="340" x2="80" y2="30" stroke="#1f2a44" stroke-width="2"/>
 <text x="500" y="385" text-anchor="middle" font-size="20" fill="#5b6474">round</text>
 <text x="40" y="190" text-anchor="middle" font-size="20" fill="#5b6474" transform="rotate(-90 40 190)">score</text>
-<polyline points="80,300 160,300 160,260 320,260 320,215 480,215 480,215 560,215 560,170 800,170 800,140 920,140" fill="none" stroke="#0f766e" stroke-width="5"/>
+<polyline points="80,300 160,300 160,260 320,260 320,215 480,215 560,215 560,170 800,170 800,140 920,140" fill="none" stroke="#0f766e" stroke-width="5"/>
 <circle cx="160" cy="260" r="10" fill="#0f766e"/>
 <circle cx="240" cy="285" r="10" fill="#b8bfc9"/>
 <circle cx="320" cy="215" r="10" fill="#0f766e"/>
 <circle cx="400" cy="250" r="10" fill="#b8bfc9"/>
-<circle cx="480" cy="230" r="10" fill="#b8bfc9"/>
+<circle cx="480" cy="195" r="10" fill="#b8bfc9"/>
+<line x1="480" y1="132" x2="480" y2="183" stroke="#5b6474" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="480" y="124" text-anchor="middle" font-size="16" fill="#1f2a44">higher average, broke a reliable case: reverted</text>
 <circle cx="560" cy="170" r="10" fill="#0f766e"/>
 <circle cx="640" cy="205" r="10" fill="#b8bfc9"/>
 <circle cx="720" cy="190" r="10" fill="#b8bfc9"/>
@@ -313,7 +320,7 @@ About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues
 <p class="small">Keep a change only if no reliable task got worse and the target improved, measured on repeated runs.</p>
 
 Note:
-About 2 minutes. This rule prevents measured regressions on this eval. It does not stop grader gaming, overfitting to the cases, unsafe actions or cost overruns, so isolation, budgets, held-out checks and review are still required. Most candidates are reverted, and that is normal. The line only moves up. Two details matter in practice. Compare against the best kept version, not the previous candidate, or noise will walk you downhill. And confirm a gain with fresh runs before you keep it, because a lucky run looks the same as a real improvement. The chart is illustrative, not data from a run.
+About 2 minutes. Most candidates are reverted, and that is normal. The line only moves up. Look at round 5: its average was higher, yet it broke a reliable case, so it was reverted. That is why the rule compares per case, not by average. Compare against the best kept version, not the last candidate, or noise walks you downhill. Confirm a gain with fresh runs, because a lucky run looks real. The rule blocks measured regressions only. It does not stop grader gaming, overfitting, unsafe actions or cost overruns. The chart is illustrative.
 
 ---
 
@@ -339,7 +346,7 @@ About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly:
 <div class="two-col">
 <div>
 
-- Goodhart: the score stops tracking the quality once you push on it
+- Goodhart's law: once a score becomes the target, it stops tracking the quality
 - Reward hacking: the agent satisfies the grader, not the task
 - Overfitting: gains on the tuning set that vanish on new tasks
 - Saturation: at 100% the eval stops telling you anything
@@ -361,7 +368,7 @@ About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly:
 <p class="cite">Manheim and Garrabrant, "Categorizing Variants of Goodhart's Law", 2018; Krakovna et al., "Specification gaming", DeepMind, 2020; Anthropic, 2026</p>
 
 Note:
-About 1.5 minutes. Manheim and Garrabrant split Goodhart's law into regressional, extremal, causal and adversarial variants, and an optimizing agent can hit all four. DeepMind's 2020 post on specification gaming collects examples of agents satisfying the letter of an objective and missing its point. With coding agents I have seen the same thing in small ways: a test edited instead of the code, a check skipped, a summary that claims work that was not done. Anthropic's evals post adds saturation: once a suite is at 100% it is a regression suite, and you need harder tasks to keep climbing. The curves are illustrative.
+About 1.5 minutes. Manheim and Garrabrant split Goodhart's law into four variants, and an optimizing agent can hit all four. DeepMind's 2020 post on specification gaming collects agents meeting the letter of an objective and missing its point. Reward hacking with coding agents looks small: a test edited instead of the code, a check skipped, a summary claiming undone work. Overfitting is different: an honest change that only fits the cases it saw. Anthropic's evals post adds saturation. A suite at 100 percent is a regression suite, and you need harder cases. The curves are illustrative.
 
 ---
 
@@ -369,15 +376,16 @@ About 1.5 minutes. Manheim and Garrabrant split Goodhart's law into regressional
 
 ## Negative controls and ablations
 
-- Negative control: feed the graders a known bad output. If it passes, the grader is broken
-- Held-out tasks: never tune on them, check them before you trust a gain
-- Ablation: remove one part of the harness and rerun. If nothing changes, that part is not doing work
+- Negative control: feed the graders a known bad output, such as a patch that deletes the failing test. If it passes, the grader is broken
+- Null change: rerun the baseline unchanged. A "gain" here is noise
+- Held-out cases: the agent never tunes on them, and they confirm a gain carries over
+- Ablation: drop one rule and rerun. If the score holds, delete the rule
 - Read transcripts, not only scores, every few rounds
 
 <p class="cite">Anthropic, "Demystifying evals for AI agents", 2026</p>
 
 Note:
-About 1.5 minutes. These are the cheapest protections against the traps on the last slide. A negative control is a planted bad answer; a grader that passes it would also pass a hacked one. Held-out tasks catch overfitting. Ablations keep the harness lean, because every rule and hook you add costs context and attention, and an ablation tells you which ones earn that cost. Anthropic's post is blunt that you should not take a score at face value until someone has read the transcripts behind it, and that has matched my experience.
+About 1.5 minutes. These are the cheapest protections against the last slide's traps. A negative control is a planted bad answer. A grader that passes it would also pass a hacked one. The null change measures your noise floor. Held-out cases catch overfitting. Ablations keep the harness lean, because every rule costs context and attention. Anthropic's post says not to trust a score until someone reads the transcripts behind it. That matches my experience.
 
 ---
 
@@ -428,7 +436,7 @@ About 1.5 minutes. AlphaEvolve, from Google DeepMind in 2025, pairs Gemini model
 <p class="cite">Anthropic, "Effective harnesses for long-running agents", 2025</p>
 
 Note:
-About 1.5 minutes. Anthropic's 2025 post on long-running harnesses describes two failure modes I see constantly: the agent tries to do everything at once and runs out of context, or it looks around, sees progress, and declares the job done. Their fix is a setup session that writes a feature list with every item marked failing, a progress file, and a rule to work one feature at a time and commit. In my harness, a goal plays the same role: the session cannot stop until its check passes or it reports what blocks it, and a person reviews each new version on a fixed cadence.
+About 1 minute. Anthropic's 2025 post on long-running harnesses names two failures I see constantly. The agent tries everything at once and runs out of context. Or it sees progress and declares the job done. Their fix: a setup session writes a feature list, every item marked failing, plus a progress file. Then the agent works one feature at a time and commits. In my harness, a goal plays that role. The session cannot stop until its check passes or it names a blocker.
 
 ---
 
@@ -437,12 +445,12 @@ About 1.5 minutes. Anthropic's 2025 post on long-running harnesses describes two
 ## Case study: document generation in a regulated industry
 
 - Goal: generated documents that match or exceed historical ones written by subject-matter experts
-- Deterministic graders: required sections, cross-references, tables, terminology, formatting rules
+- Deterministic graders: every number traces to a source table, required sections, cross-references, terminology
 - Model judges, calibrated against expert review, for content accuracy and clarity
 - The loop changes prompts, templates and retrieval; experts review at checkpoints
 
 Note:
-About 1.5 minutes. This is the project that got me building these loops seriously. It is a document generation plugin for a regulated industry, where each document must meet the standard of examples that experts wrote by hand. The historical documents become the task set and the reference answers. Structure and consistency checks run in code. Content quality goes to model judges, and those judges are checked against expert review before their scores count. Experts stay in the loop at checkpoints, and nothing ships without them. I am keeping details general on purpose; the pattern is the part that transfers.
+About 1.5 minutes. This project got me building these loops seriously. It generates documents in a regulated industry, matching examples experts wrote by hand. The historical documents become the case set and the reference answers. The strongest check is traceability. A number that traces to no source table fails, whatever a judge thinks of the prose. Content quality goes to model judges, checked against expert review first. Experts review at checkpoints, and nothing ships without them. Details stay general on purpose; the pattern transfers.
 
 ---
 
@@ -451,12 +459,12 @@ About 1.5 minutes. This is the project that got me building these loops seriousl
 ## Case study: this talk
 
 - The slides, the site pages and the loop visualization are built by agents and improved in rounds
-- Deterministic graders first: every slide has an id and speaker notes, every source URL is in a verified list, links resolve, a scan for known private patterns
+- Deterministic graders first: slide ids and notes, verified source URLs, working links, a private-pattern scan
 - Model judges from more than one model family are advisory: clarity, accuracy, fit for the audience
 - I review a new version each day and steer
 
 Note:
-About 1.5 minutes. I wanted the talk to practise what it describes. Every slide in this deck has a stable id so a grader can address it. The first graders are plain checks that run in seconds. A scan finds only the patterns it was written for, so my own review remains the real check for private details and uncited ideas. Model judges from different families review the prose and slides, and their findings feed the next round, but they do not decide on their own: a person does. The loop runs between my daily reviews. If you see something wrong in this deck, that is a missing grader, and I would like to hear about it.
+About 1 minute. I wanted the talk to practice what it describes. Every slide has a stable id, so a grader can address it. The first graders are plain checks that run in seconds. A scan finds only the patterns it was written for. My own review stays the real check for private details and uncited ideas. Judges from different model families review the prose, and their findings feed the next round. A person decides. If you spot something wrong here, that is a missing grader; please tell me.
 
 ---
 
@@ -464,16 +472,16 @@ About 1.5 minutes. I wanted the talk to practise what it describes. Every slide 
 
 ## Case study: an open-source eval-loop engine
 
-- evalratchet: a config-driven Python library, CLI and MCP server for testing harness changes
-- Runs a fixed set of recorded tasks several times, before and after a change
-- Keeps the change only if no reliable task got worse, and states its confidence
-- Refuses to compare runs that differ in more than the change under test
-- Budget reserved before any paid call; records are append-only
+- evalratchet: a config-driven Python library, CLI and MCP server
+- It sits at the loop 4 gate: between a proposed harness change and its deployment
+- It runs a fixed case set several times, before and after a change
+- It keeps the change only if no reliable case got worse, and states a bound on the failure rate
+- It refuses to compare runs that differ in more than the change under test
 
 <p class="small">github.com/sergeiwallace/evalratchet · Apache 2.0 · early development</p>
 
 Note:
-About 1.5 minutes. This is the generalized version of my loop, being built as its own open-source package. It uses the four-loop vocabulary from the LangChain post and sits at the gate of loop 4: between a proposed harness change and its deployment. It does not try to run agents itself; it delegates trials to existing runners such as a plain command, a headless agent CLI, or Inspect AI. What it adds is the keep-or-revert decision, with repeated trials and a stated bound on the failure rate. It is early, and the formats may still change.
+About 1 minute. This is my loop generalized into its own open-source package. Go back to the four-loop picture: it sits on the arrow where loop 4 changes the harness. It does not run agents itself. It hands trials to existing runners, such as a plain command, a headless agent CLI or Inspect AI. It adds the keep-or-revert decision, with repeated trials and a stated failure-rate bound. It reserves budget before any paid call and keeps append-only records. It is early, and the formats may change.
 
 ---
 
@@ -483,12 +491,12 @@ About 1.5 minutes. This is the generalized version of my loop, being built as it
 
 - Goals keep a session working until its check passes or it names a blocker
 - A coordinator session splits work and hands pieces to worker sessions
-- Each session works in its own git worktree, so no session overwrites another's checkout
+- Each session works in its own git worktree (an isolated branch checkout), so no session overwrites another's files
 - Changes land through pull requests and a merge queue, with tests as the gate
 - A model from a different family reviews each change
 
 Note:
-About 1.5 minutes. These are the loops at the scale of a whole working setup. Goals are the verification loop for a session. The coordinator and workers are an event-driven loop: work arrives as issues and gets routed. Worktrees let many agents run at once without overwriting each other's checkouts. Conflicts between their changes still happen, and the merge queue catches them by testing each change on top of the latest main before it lands. Review by a model from a different family is a local practice meant to diversify review; I have not measured how much more it catches. And the harness itself is hill-climbed: when an agent repeats a mistake, the fix goes into a hook, a test or a rule, so the next session starts better.
+About 1.5 minutes. These are the loops at the scale of a whole working setup. Goals are the verification loop for a session. The coordinator and workers are an event-driven loop: issues arrive and get routed. Worktrees let many agents run at once. Their changes can still conflict. The merge queue tests each change on top of the latest main before it lands. Cross-family review is a local practice; I have not measured how much more it catches. The harness is hill-climbed too. A repeated mistake becomes a hook, a test or a rule. Section 21 of the site covers the management side: delegation, span of control and flow.
 
 ---
 
@@ -504,7 +512,7 @@ About 1.5 minutes. These are the loops at the scale of a whole working setup. Go
 6. Set a budget and a review time, then let it run
 
 Note:
-About 1.5 minutes. This is the whole talk as a checklist. You do not need a platform to start; a script that runs the tasks and a spreadsheet of results is enough for the first month. The step people skip is the third one, and it is the one that tells you whether your graders can be trusted. When the loop works by hand, automate the parts you repeat, or adopt a tool such as Inspect AI, LangSmith, or evalratchet for the bookkeeping.
+About 1.5 minutes. This is the whole talk as a checklist. You do not need a platform to start. A script that runs the cases and a spreadsheet of results is enough for the first month. People skip step 3, and it tells you whether your graders can be trusted. When the loop works by hand, automate what you repeat. Or adopt a tool such as Inspect AI, LangSmith or evalratchet for the bookkeeping.
 
 ---
 
@@ -577,7 +585,7 @@ stop_after_rounds_without_gain = 4
 <p class="small">Illustrative only. The real schema of any tool, evalratchet included, is in its own docs.</p>
 
 Note:
-Backup. This shows the shape of a config-driven loop: a suite of cases, several trials each, a deterministic grader that runs a script, an advisory model judge with a rubric file, and a budget with a stop rule. The field names are illustrative and do not match a specific tool's schema.
+Backup. This shows the shape of a config-driven loop. A suite of cases runs several trials each. A script grader runs first, then an advisory model judge with a rubric file. A budget sets a stop rule. The field names are illustrative and match no specific tool.
 
 ---
 
@@ -595,7 +603,7 @@ Backup. This shows the shape of a config-driven loop: a suite of cases, several 
 <p class="cite">Schluntz and Zhang, "Building effective agents", Anthropic, 2024</p>
 
 Note:
-Backup. Anthropic's December 2024 post is the clearest short guide to when you need an agent at all. Its evaluator and optimizer pattern, one call generating and another judging, is the verification loop from earlier in this talk. Its main advice is to add complexity only when a simpler design falls short, which applies to loops as much as to agents.
+Backup. Anthropic's December 2024 post is the clearest short guide to when you need an agent at all. In its evaluator and optimizer pattern, one call generates and another judges. That is the verification loop from earlier. Its main advice is to add complexity only when a simpler design falls short. That applies to loops as much as to agents.
 
 ---
 
@@ -613,7 +621,7 @@ Backup. Anthropic's December 2024 post is the clearest short guide to when you n
 <p class="cite">Jimenez et al., "SWE-bench", 2023; OpenAI, "Introducing SWE-bench Verified", 2024; Anthropic, 2026</p>
 
 Note:
-Backup. SWE-bench, from Jimenez and colleagues in 2023, made coding-agent evaluation concrete: an issue, a repository, and the project's own tests as the grader. OpenAI's Verified subset removed tasks with unclear issues or unfair tests. Anthropic's 2026 evals post notes that frontier models are now near the top of it, which is why I recommend building a task set from your own work rather than relying on public scores.
+Backup. SWE-bench, from Jimenez and colleagues in 2023, made coding-agent evaluation concrete. Each case is an issue, a repository, and the project's own tests as the grader. OpenAI's Verified subset removed tasks with unclear issues or unfair tests. Anthropic's 2026 evals post notes frontier models are near its top. So build a case set from your own work rather than rely on public scores.
 
 ---
 
@@ -633,7 +641,7 @@ Backup. SWE-bench, from Jimenez and colleagues in 2023, made coding-agent evalua
 <p class="cite">Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023; Anthropic, "Demystifying evals for AI agents", 2026</p>
 
 Note:
-Backup. The first three biases are documented in the MT-Bench paper by Zheng and colleagues. The last fix, giving the judge a way to say it does not have enough information, is from Anthropic's 2026 evals post. Swapping answer order and using a judge from a different model family are cheap, and both are in my loops by default.
+Backup. The MT-Bench paper by Zheng and colleagues documents the first three biases. The last fix, a way for the judge to say it cannot tell, is from Anthropic's 2026 evals post. Swapping answer order and judging with another model family are cheap. Both are on by default in my loops.
 
 ---
 
