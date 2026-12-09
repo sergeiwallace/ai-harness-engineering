@@ -160,7 +160,7 @@ An illustrative month of logs for three guards:
 |---|---|---|---|---|---|
 | Pre-push secret scan | 40 | 0 | 1 s | Yes | Keep |
 | "Run the tests" line in context | n/a | n/a | n/a | Agents still skip tests | Replace with a Stop hook |
-| Pre-commit "no TODO" check | 25 | 9 | 2 s | Agents delete the comment and keep the problem | Retire; the review covers it |
+| Pre-commit `no TODO` check | 25 | 9 | 2 s | Agents delete the comment and keep the problem | Retire; the review covers it |
 
 The third row shows a guard with a net cost: it fires on correct work, and when it fires, agents delete the comment and leave the problem in place.
 
