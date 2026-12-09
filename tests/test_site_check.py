@@ -386,3 +386,10 @@ def test_empty_or_invalid_scenario_when_steps_checked_then_reported(tmp_path):
     broken = run(root, "steps")
     assert broken.returncode == 1
     assert "scenario is not valid JSON" in broken.stdout
+
+
+def test_checker_case_when_compared_with_script_then_names_its_current_digest():
+    digest = hashlib.sha256(SCRIPT.read_bytes()).hexdigest()
+    data = tomllib.loads((REPO / "evals/site/checker/case.toml").read_text(encoding="utf-8"))
+    patterns = [g["spec"]["pattern"] for g in data["graders"] if g["type"] == "regex" and g["blocking"]]
+    assert patterns == [f"^{digest}$"]

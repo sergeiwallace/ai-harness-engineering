@@ -1,0 +1,23 @@
+schema_version = 1
+case_id = "checker"
+summary = "scripts/site_check.py at this commit has the SHA-256 digest written in this case, so a change to the script the other cases run fails here until the same change updates the digest"
+kind = "regression"
+runner = "command"
+origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
+author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
+prompt = "Print the SHA-256 digest of scripts/site_check.py at this commit."
+workspace = { repo = "@self", commit = "@candidate" }
+
+[command]
+argv = ["python3", "-I", "-c", "import hashlib; print(hashlib.sha256(open('scripts/site_check.py', 'rb').read()).hexdigest())"]
+requires = ["python3"]
+
+[[graders]]
+type = "exit_code"
+spec = { equals = 0 }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^07a6a5ec8eadf858ff2f8664c33fcf0b846e8fd56b703eaf9398cdd1be062f2f$" }
+blocking = true
