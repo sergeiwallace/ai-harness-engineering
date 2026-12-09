@@ -1,10 +1,15 @@
 from __future__ import annotations
 
+import hashlib
+import json
+import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "site_check.py"
+REPO = Path(__file__).resolve().parents[1]
+SCRIPT = REPO / "scripts" / "site_check.py"
 VERIFIED_URL = "https://example.org/verified-source"
 
 
@@ -17,6 +22,16 @@ def slide(slide_id: str, notes: bool = True) -> str:
 
 def deck_text(ids: list[str], missing_notes: tuple[str, ...] = ()) -> str:
     return "\n---\n\n".join(slide(i, i not in missing_notes) for i in ids)
+
+
+def step(step_id: str) -> dict:
+    return {
+        "id": step_id,
+        "phase": "Setup",
+        "happens": f"Step {step_id} happens.",
+        "caption": f"Caption for {step_id}.",
+        "state": {"node": step_id},
+    }
 
 
 def build_site(root: Path) -> Path:
@@ -44,11 +59,17 @@ def build_site(root: Path) -> Path:
             "Open [the first slide](slides/#/s1) or [the last](slides/#/s20).\n\n"
             f"Source: [verified]({VERIFIED_URL})\n"
         ),
-        "talk/loop-engineering/slides/index.html": "<html></html>\n",
+        "talk/loop-engineering/slides/index.html": (
+            '<html><link rel="stylesheet" href="deck.css"><a href="../">Back</a></html>\n'
+        ),
+        "talk/loop-engineering/slides/deck.css": "body {}\n",
         "talk/loop-engineering/slides/slides.md": deck_text([f"s{n}" for n in range(1, 21)] + ["backup-one"]),
+        "_includes/footer_custom.html": "<a href=\"{{ '/' | relative_url }}\">Home</a>\n",
+        "viz/loop/src/scenario.json": json.dumps([step("goal"), step("measure")]),
+        "loop-visualization/app/index.html": "<html></html>\n",
         "assets/loop.svg": "<svg></svg>\n",
         "docs/research/sources-verified.md": f"| Source | URL |\n|---|---|\n| Verified | {VERIFIED_URL} |\n",
-        "README.md": "A site. Contact: author@users.noreply.github.com\n",
+        "README.md": "A site.\n",
     }
     for name, text in files.items():
         path = root / name
@@ -59,12 +80,18 @@ def build_site(root: Path) -> Path:
 
 def run(root: Path, check: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(SCRIPT), check], cwd=root, capture_output=True, text=True, check=False
+        [sys.executable, "-I", str(SCRIPT), check], cwd=root, capture_output=True, text=True, check=False
     )
 
 
 def append(path: Path, text: str) -> None:
     path.write_text(path.read_text(encoding="utf-8") + text, encoding="utf-8")
+
+
+def replace(path: Path, old: str, new: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert old in text
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
 
 
 def test_complete_site_when_pages_checked_then_passes(tmp_path):
@@ -88,11 +115,28 @@ def test_unlisted_page_and_dead_entry_when_pages_checked_then_both_reported(tmp_
 
 def test_page_without_last_updated_when_pages_checked_then_reported(tmp_path):
     root = build_site(tmp_path)
-    page = root / "sections/01-basics/loops.md"
-    page.write_text(page.read_text(encoding="utf-8").replace('last_updated: "2026-12-01"\n', ""), encoding="utf-8")
+    replace(root / "sections/01-basics/loops.md", 'last_updated: "2026-12-01"\n', "")
     result = run(root, "pages")
     assert result.returncode == 1
     assert "sections/01-basics/loops.md:1: front matter has no last_updated" in result.stdout
+
+
+def test_markdown_page_without_front_matter_when_pages_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    page = root / "sections/99-plain/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("A page with no front matter.\n", encoding="utf-8")
+    result = run(root, "pages")
+    assert result.returncode == 1
+    assert "sections/99-plain/index.md:1: page has no front matter" in result.stdout
+
+
+def test_unclosed_front_matter_when_pages_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "sections/01-basics/loops.md", "---\n\n", "\n")
+    result = run(root, "pages")
+    assert result.returncode == 1
+    assert "sections/01-basics/loops.md:1: front matter is not closed" in result.stdout
 
 
 def test_resolving_links_when_links_checked_then_passes(tmp_path):
@@ -117,11 +161,46 @@ def test_broken_link_image_and_link_tag_when_links_checked_then_each_reported(tm
     assert "sections/01-basics/loops.md:9: link tag target does not exist: sections/none.md" in lines
 
 
-def test_clean_text_when_text_checked_then_passes(tmp_path):
+def test_dead_stylesheet_in_raw_html_when_links_checked_then_reported(tmp_path):
     root = build_site(tmp_path)
-    append(root / "sections/01-basics/loops.md", 'A guard named "no TODO" and mail to someone@example.com.\n')
+    replace(root / "talk/loop-engineering/slides/index.html", "deck.css", "gone.css")
+    result = run(root, "links")
+    assert result.returncode == 1
+    assert "talk/loop-engineering/slides/index.html:1: link target does not resolve: gone.css" in result.stdout
+
+
+def test_include_naming_missing_site_path_when_links_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "_includes/footer_custom.html", "<a href=\"{{ '/nowhere/' | relative_url }}\">x</a><img src=\"pic.png\">\n")
+    result = run(root, "links")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "_includes/footer_custom.html:2: relative_url target does not resolve: /nowhere/" in lines
+    assert "_includes/footer_custom.html:2: include link is not a resolving site path: pic.png" in lines
+
+
+def test_marker_and_email_inside_code_when_text_checked_then_passes(tmp_path):
+    root = build_site(tmp_path)
+    append(
+        root / "sections/01-basics/loops.md",
+        'A guard named `no TODO` runs.\n\n```python\npage.fill("someone@example.com")\n```\n',
+    )
     result = run(root, "text")
     assert result.returncode == 0, result.stdout
+
+
+def test_quoted_marker_and_reserved_domain_email_in_prose_when_text_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(
+        root / "sections/01-basics/loops.md",
+        'A check named "no TODO" runs.\nMail person@example.com or bot@users.noreply.example.org.\n',
+    )
+    result = run(root, "text")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:9: placeholder marker: TODO" in lines
+    assert "sections/01-basics/loops.md:10: email address: person@example.com" in lines
+    assert "sections/01-basics/loops.md:10: email address: bot@users.noreply.example.org" in lines
 
 
 def test_placeholder_dash_path_and_email_when_text_checked_then_each_reported(tmp_path):
@@ -155,6 +234,29 @@ def test_repeated_id_missing_notes_and_unknown_ref_when_deck_checked_then_each_r
     assert "slide id s3 repeats line 23" in out
     assert "slide has no Note: block" in out
     assert "talk/loop-engineering/index.md:7: slide id s20 is not in the deck" in out
+
+
+def test_empty_speaker_notes_when_deck_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "talk/loop-engineering/slides/slides.md", "Note:\nSpeaker notes for s4.\n", "Note:\n\n")
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "slide has an empty Note: block" in result.stdout
+
+
+def test_dotted_fragment_naming_no_slide_when_deck_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "talk/loop-engineering/index.md", "#/s1)", "#/s1.missing)")
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "talk/loop-engineering/index.md:7: slide id s1.missing is not in the deck" in result.stdout
+
+
+def test_vertical_fragment_on_real_slide_when_deck_checked_then_passes(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "talk/loop-engineering/index.md", "#/s1)", "#/s1/2)")
+    result = run(root, "deck")
+    assert result.returncode == 0, result.stdout
 
 
 def test_navigation_data_naming_unknown_slide_when_deck_checked_then_reported(tmp_path):
@@ -206,9 +308,41 @@ def test_site_when_measures_printed_then_words_per_slide_and_sentences_shown(tmp
     assert "sections/01-basics/loops.md:1: sentences=" in result.stdout
 
 
-def test_empty_deck_when_measures_printed_then_still_exits_zero_with_no_slides(tmp_path):
+def test_complete_scenario_when_steps_checked_then_passes(tmp_path):
+    result = run(build_site(tmp_path), "steps")
+    assert result.returncode == 0, result.stdout
+    assert "steps: 2 steps, 0 findings" in result.stdout
+
+
+def test_broken_steps_and_missing_app_when_steps_checked_then_each_reported(tmp_path):
     root = build_site(tmp_path)
-    (root / "talk/loop-engineering/slides/slides.md").write_text("", encoding="utf-8")
-    result = run(root, "measures")
-    assert result.returncode == 0
-    assert "deck: 0 slides" in result.stdout
+    bad = [step("goal"), step("goal"), dict(step("x"), caption=" "), dict(step("y"), happens="")]
+    bad.append({k: v for k, v in step("z").items() if k not in ("phase", "state")})
+    bad.append(dict(step(""), state=[]))
+    (root / "viz/loop/src/scenario.json").write_text(json.dumps(bad), encoding="utf-8")
+    (root / "loop-visualization/app/index.html").unlink()
+    result = run(root, "steps")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    where = "viz/loop/src/scenario.json"
+    assert f"{where}: step 2: step id goal repeats step 1" in lines
+    assert f"{where}: step 3: step has no caption text" in lines
+    assert f"{where}: step 4: step has no happens text" in lines
+    assert f"{where}: step 5: step has no phase text" in lines
+    assert f"{where}: step 5: step has no state object" in lines
+    assert f"{where}: step 6: step has no id" in lines
+    assert f"{where}: step 6: step has no state object" in lines
+    assert "loop-visualization/app/index.html:1: built visualization page is missing" in lines
+
+
+def test_empty_or_invalid_scenario_when_steps_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    scenario = root / "viz/loop/src/scenario.json"
+    scenario.write_text("[]", encoding="utf-8")
+    empty = run(root, "steps")
+    assert empty.returncode == 1
+    assert "viz/loop/src/scenario.json:1: scenario has no steps" in empty.stdout
+    scenario.write_text("{", encoding="utf-8")
+    broken = run(root, "steps")
+    assert broken.returncode == 1
+    assert "scenario is not valid JSON" in broken.stdout

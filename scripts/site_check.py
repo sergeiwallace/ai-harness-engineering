@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import posixpath
 import re
 import statistics
@@ -15,6 +16,9 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 DECK = Path("talk/loop-engineering/slides/slides.md")
 DECK_PAGE = Path("talk/loop-engineering/index.md")
 DECK_NAV = Path("_data/loop_slides.yml")
+SCENARIO = Path("viz/loop/src/scenario.json")
+VIZ_APP = Path("loop-visualization/app/index.html")
+INCLUDES = Path("_includes")
 SLIDE_RANGE = (20, 36)
 BACKUP_PREFIX = "backup-"
 SOURCES_FILE = Path("docs/research/sources-verified.md")
@@ -31,14 +35,14 @@ TEXT_GLOBS = (
 
 MD_LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 RELATIVE_URL = re.compile(r"""['"](/[^'"]*)['"]\s*\|\s*relative_url""")
-RESERVED_DOMAINS = re.compile(r"(?:^|\.)(?:example\.(?:com|net|org)|example|test|invalid|localhost)$")
 LINK_TAG = re.compile(r"\{%-?\s*link\s+(\S+?)\s*-?%\}")
+HTML_ATTR = re.compile(r"""\b(?:href|src)\s*=\s*["']([^"']+)["']""")
 PLACEHOLDER_UPPER = re.compile(r"\b(?:FILL|TODO|TBD|FIXME|XXX)\b|\b[Ll]orem\b")
 LOCAL_PATH = re.compile(r"(?:^|[\s\"'`(=:])(/(?:home|Users|data)/)")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 URL = re.compile(r"https://[^\s)\"'<>\]`|]+")
 SLIDE_ID = re.compile(r"<!--\s*\.slide:[^>]*\bid=\"([^\"]+)\"")
-SLIDE_REF = re.compile(r"#/([A-Za-z0-9_-]+)")
+SLIDE_REF = re.compile(r"#/([^\s)\]\"'<>`{}|]+)")
 NAV_ID = re.compile(r"\bid:\s*\"([^\"]+)\"")
 FENCE = re.compile(r"^\s*(```|~~~)")
 TAG = re.compile(r"<[^>]+>")
@@ -96,20 +100,40 @@ def page_url(path: Path, meta: dict[str, str]) -> str:
     return url
 
 
-def collect_pages() -> list[Page]:
-    pages = []
+def page_files() -> list[Path]:
+    files = []
     for top in PAGE_DIRS:
         for path in sorted(Path(top).rglob("*")):
-            if path.suffix not in (".md", ".html") or "vendor" in path.parts:
-                continue
-            parsed = front_matter(read(path))
-            if parsed is None:
-                continue
+            if path.is_file() and path.suffix in (".md", ".html") and "vendor" not in path.parts:
+                files.append(path)
+    return files
+
+
+def collect_pages() -> list[Page]:
+    pages = []
+    for path in page_files():
+        parsed = front_matter(read(path))
+        if parsed is not None:
             meta, where, redirects = parsed
             page = Page(path, meta, where, redirects)
             page.url = page_url(path, meta)
             pages.append(page)
     return pages
+
+
+def missing_front_matter() -> list[str]:
+    findings = []
+    for path in page_files():
+        if path.suffix != ".md" or path == DECK:
+            continue
+        text = read(path)
+        if front_matter(text) is not None:
+            continue
+        if text.splitlines()[:1] == ["---"]:
+            findings.append(f"{rel(path)}:1: front matter is not closed")
+        else:
+            findings.append(f"{rel(path)}:1: page has no front matter")
+    return findings
 
 
 def site_urls(pages: list[Page]) -> set[str]:
@@ -145,7 +169,7 @@ def pages_yml_entries() -> list[tuple[int, str]]:
 
 
 def check_pages() -> list[str]:
-    findings = []
+    findings = missing_front_matter()
     pages = collect_pages()
     titles = {page.meta.get("title") for page in pages}
     for page in pages:
@@ -186,10 +210,16 @@ def strip_code(lines: list[str]) -> list[str]:
 
 
 def link_sources() -> list[Path]:
-    files = [page.path for page in collect_pages() if page.path.suffix == ".md"]
-    if DECK.is_file():
-        files.append(DECK)
+    files = page_files()
+    if INCLUDES.is_dir():
+        files += sorted(p for p in INCLUDES.glob("*.html") if p.is_file())
     return files
+
+
+def external(target: str) -> bool:
+    return target.startswith(("{", "#", "mailto:", "data:", "//", "javascript:")) or bool(
+        re.match(r"[a-z]+://", target)
+    )
 
 
 def check_links() -> list[str]:
@@ -203,11 +233,15 @@ def check_links() -> list[str]:
         base_dir = base_url if base_url.endswith("/") else posixpath.dirname(base_url) + "/"
         lines = strip_code(read(path).splitlines())
         for number, line in enumerate(lines, start=1):
-            for match in MD_LINK.finditer(line):
-                target = match.group(1)
-                if target.startswith(("{", "#", "mailto:")) or re.match(r"[a-z]+://", target):
+            targets = [m.group(1) for m in MD_LINK.finditer(line)] + [m.group(1) for m in HTML_ATTR.finditer(line)]
+            for target in targets:
+                if external(target):
                     continue
                 checked += 1
+                if path.parent == INCLUDES:
+                    if not target.startswith("/") or not resolves(target, urls):
+                        findings.append(f"{rel(path)}:{number}: include link is not a resolving site path: {target}")
+                    continue
                 site_path = target if target.startswith("/") else posixpath.normpath(base_dir + target)
                 if target.rstrip("/").endswith((".", "..")) or target.endswith("/"):
                     site_path = site_path.rstrip("/") + "/"
@@ -244,8 +278,7 @@ def check_text() -> list[str]:
         prose = strip_code(lines)
         for number, (line, plain) in enumerate(zip(lines, prose), start=1):
             where = f"{rel(path)}:{number}"
-            unquoted = re.sub(r"\"[^\"]*\"", "", plain)
-            marker = PLACEHOLDER_UPPER.search(unquoted)
+            marker = PLACEHOLDER_UPPER.search(plain)
             if marker:
                 findings.append(f"{where}: placeholder marker: {marker.group(0)}")
             if "\u2014" in line:
@@ -253,10 +286,8 @@ def check_text() -> list[str]:
             match = LOCAL_PATH.search(line)
             if match:
                 findings.append(f"{where}: absolute local path: {match.group(1)}")
-            for email in EMAIL.findall(line):
-                domain = email.rsplit("@", 1)[1].lower()
-                if "noreply" not in email.lower() and not RESERVED_DOMAINS.search(domain):
-                    findings.append(f"{where}: email address: {email}")
+            for email in EMAIL.findall(plain):
+                findings.append(f"{where}: email address: {email}")
     print(f"text: {len(files)} files, {len(findings)} findings")
     return findings
 
@@ -266,7 +297,15 @@ class Slide:
     line: int
     body: list[str]
     slide_id: str | None
-    has_notes: bool
+    notes: str
+
+
+def notes_state(body: list[str]) -> str:
+    for index, part in enumerate(body):
+        if part.startswith("Note:"):
+            rest = [part[len("Note:") :], *body[index + 1 :]]
+            return "present" if any(text.strip() for text in rest) else "empty"
+    return "absent"
 
 
 def deck_slides(path: Path) -> list[Slide]:
@@ -286,8 +325,7 @@ def deck_slides(path: Path) -> list[Slide]:
         offset = next(i for i, part in enumerate(body) if part.strip())
         text = "\n".join(body)
         found = SLIDE_ID.search(text)
-        notes = any(part.startswith("Note:") for part in body)
-        slides.append(Slide(start + offset, body, found.group(1) if found else None, notes))
+        slides.append(Slide(start + offset, body, found.group(1) if found else None, notes_state(body)))
     return slides
 
 
@@ -306,15 +344,18 @@ def check_deck() -> list[str]:
             findings.append(f"{where}: slide id {slide.slide_id} repeats line {seen[slide.slide_id]}")
         else:
             seen[slide.slide_id] = slide.line
-        if not slide.has_notes:
+        if slide.notes == "absent":
             findings.append(f"{where}: slide has no Note: block")
+        elif slide.notes == "empty":
+            findings.append(f"{where}: slide has an empty Note: block")
     main = [s for s in slides if not (s.slide_id or "").startswith(BACKUP_PREFIX)]
     low, high = SLIDE_RANGE
     if not low <= len(main) <= high:
         findings.append(f"{rel(DECK)}:1: {len(main)} main slides, outside {low} to {high}")
     if DECK_PAGE.is_file():
         for number, line in enumerate(read(DECK_PAGE).splitlines(), start=1):
-            for ref in SLIDE_REF.findall(line):
+            for found in SLIDE_REF.findall(line):
+                ref = found.rstrip(".,;:").split("/", 1)[0]
                 if ref not in seen:
                     findings.append(f"{rel(DECK_PAGE)}:{number}: slide id {ref} is not in the deck")
     if DECK_NAV.is_file():
@@ -348,6 +389,49 @@ def check_sources() -> list[str]:
                 if normalize(url) not in verified:
                     findings.append(f"{rel(path)}:{number}: source not in {rel(SOURCES_FILE)}: {normalize(url)}")
     print(f"sources: {cited} cited, {len(findings)} unverified, {len(verified)} listed")
+    return findings
+
+
+def check_steps() -> list[str]:
+    findings = []
+    where = rel(SCENARIO)
+    steps: list = []
+    if not SCENARIO.is_file():
+        findings.append(f"{where}:1: scenario file is missing")
+    else:
+        try:
+            loaded = json.loads(read(SCENARIO))
+        except json.JSONDecodeError as exc:
+            loaded = None
+            findings.append(f"{where}:{exc.lineno}: scenario is not valid JSON: {exc.msg}")
+        if isinstance(loaded, list):
+            steps = loaded
+        elif loaded is not None:
+            findings.append(f"{where}:1: scenario is not a list of steps")
+    seen: dict[str, int] = {}
+    for number, step in enumerate(steps, start=1):
+        label = f"{where}: step {number}"
+        if not isinstance(step, dict):
+            findings.append(f"{label}: step is not an object")
+            continue
+        step_id = step.get("id")
+        if not isinstance(step_id, str) or not step_id.strip():
+            findings.append(f"{label}: step has no id")
+        elif step_id in seen:
+            findings.append(f"{label}: step id {step_id} repeats step {seen[step_id]}")
+        else:
+            seen[step_id] = number
+        for key in ("phase", "caption", "happens"):
+            value = step.get(key)
+            if not isinstance(value, str) or not value.strip():
+                findings.append(f"{label}: step has no {key} text")
+        if not isinstance(step.get("state"), dict):
+            findings.append(f"{label}: step has no state object")
+    if SCENARIO.is_file() and not steps and not findings:
+        findings.append(f"{where}:1: scenario has no steps")
+    if not VIZ_APP.is_file():
+        findings.append(f"{rel(VIZ_APP)}:1: built visualization page is missing")
+    print(f"steps: {len(steps)} steps, {len(findings)} findings")
     return findings
 
 
@@ -426,6 +510,7 @@ CHECKS = {
     "deck": check_deck,
     "sources": check_sources,
     "measures": report_measures,
+    "steps": check_steps,
 }
 
 
