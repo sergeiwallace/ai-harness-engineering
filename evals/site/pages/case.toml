@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "pages"
-summary = "Every page has its front matter and the reading order lists every page and only real pages"
+summary = "Every Markdown file under sections/ and talk/ other than the deck source talk/loop-engineering/slides/slides.md, and every HTML file there that opens with front matter, has closed front matter with a title, a nav_order and a last_updated date in YYYY-MM-DD form, and a parent, when set, is the title of a page; _data/pages.yml lists the URL of every such Markdown page and no URL that matches no page; at least one page is found"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -9,7 +9,7 @@ prompt = "Run site_check.py pages on the site at this commit."
 workspace = { repo = "@self", commit = "@candidate" }
 
 [command]
-argv = ["python3", "scripts/site_check.py", "pages"]
+argv = ["python3", "-I", "scripts/site_check.py", "pages"]
 requires = ["python3"]
 
 [[graders]]

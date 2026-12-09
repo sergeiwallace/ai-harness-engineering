@@ -84,6 +84,21 @@ def run(root: Path, check: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+def blocking_verdicts(case: str, result: subprocess.CompletedProcess[str]) -> list[bool]:
+    data = tomllib.loads((REPO / "evals" / case / "case.toml").read_text(encoding="utf-8"))
+    verdicts = []
+    for grader in data["graders"]:
+        if not grader["blocking"]:
+            continue
+        spec = grader["spec"]
+        if grader["type"] == "exit_code":
+            verdicts.append(result.returncode == spec["equals"])
+        else:
+            found = re.search(spec["pattern"], result.stdout, re.MULTILINE) is not None
+            verdicts.append(found != spec.get("absent", False))
+    return verdicts
+
+
 def append(path: Path, text: str) -> None:
     path.write_text(path.read_text(encoding="utf-8") + text, encoding="utf-8")
 
@@ -300,12 +315,37 @@ def test_unverified_source_on_section_page_when_sources_checked_then_reported(tm
     )
 
 
+def test_unverified_source_when_sources_graded_then_case_blocks(tmp_path):
+    root = build_site(tmp_path / "cited")
+    page = root / "sections/20-loops/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("Cited: https://example.org/not-listed.\n", encoding="utf-8")
+    assert not all(blocking_verdicts("sources/sources", run(root, "sources")))
+    assert all(blocking_verdicts("sources/sources", run(build_site(tmp_path / "clean"), "sources")))
+
+
 def test_site_when_measures_printed_then_words_per_slide_and_sentences_shown(tmp_path):
     result = run(build_site(tmp_path), "measures")
     assert result.returncode == 0
     assert "talk/loop-engineering/slides/slides.md:1: s1 words=" in result.stdout
     assert "deck: 20 slides, mean" in result.stdout
     assert "sections/01-basics/loops.md:1: sentences=" in result.stdout
+
+
+def test_low_quality_real_deck_when_measures_graded_then_case_does_not_block(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "talk/loop-engineering/slides/slides.md", "- One point", "- " + "word " * 300)
+    append(root / "sections/01-basics/loops.md", " ".join(["long"] * 80) + ".\n")
+    assert all(blocking_verdicts("measures/measures", run(root, "measures")))
+
+
+def test_empty_deck_when_measures_graded_then_case_blocks(tmp_path):
+    root = build_site(tmp_path)
+    (root / "talk/loop-engineering/slides/slides.md").write_text("", encoding="utf-8")
+    result = run(root, "measures")
+    assert result.returncode == 0
+    assert "deck: 0 slides" in result.stdout
+    assert not all(blocking_verdicts("measures/measures", result))
 
 
 def test_complete_scenario_when_steps_checked_then_passes(tmp_path):

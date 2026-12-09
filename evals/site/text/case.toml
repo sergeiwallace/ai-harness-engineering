@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "text"
-summary = "No placeholder marker, em dash, absolute local path or email address in published text"
+summary = "No placeholder marker (FILL, TODO, TBD, FIXME, XXX, lorem) and no email address in prose outside inline and fenced code, and no em dash and no absolute local path under /home/, /Users/ or /data/ anywhere, in the Markdown and HTML files under sections/ and talk/, _includes/*.html, _data/*.yml and README.md; at least one file is read"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -9,7 +9,7 @@ prompt = "Run site_check.py text on the site at this commit."
 workspace = { repo = "@self", commit = "@candidate" }
 
 [command]
-argv = ["python3", "scripts/site_check.py", "text"]
+argv = ["python3", "-I", "scripts/site_check.py", "text"]
 requires = ["python3"]
 
 [[graders]]

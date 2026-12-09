@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "links"
-summary = "Every relative link, image, relative_url target and link tag resolves"
+summary = "Every relative or site-absolute Markdown link and image, HTML href and src, relative_url target and link tag in the Markdown and HTML files under sections/ and talk/ and in _includes/*.html resolves to a page or a file, and links in _includes/*.html are site-absolute; at least one link is found"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -9,7 +9,7 @@ prompt = "Run site_check.py links on the site at this commit."
 workspace = { repo = "@self", commit = "@candidate" }
 
 [command]
-argv = ["python3", "scripts/site_check.py", "links"]
+argv = ["python3", "-I", "scripts/site_check.py", "links"]
 requires = ["python3"]
 
 [[graders]]

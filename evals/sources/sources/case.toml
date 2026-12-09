@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "sources"
-summary = "Every https source cited on the loop pages and in the deck is in the verified sources list"
+summary = "Every https URL in the Markdown files under sections/20-*/, sections/21-*/ and talk/loop-engineering/ is listed in docs/research/sources-verified.md; at least one URL is cited and the list is not empty"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -9,23 +9,18 @@ prompt = "Run site_check.py sources on the site at this commit."
 workspace = { repo = "@self", commit = "@candidate" }
 
 [command]
-argv = ["python3", "scripts/site_check.py", "sources"]
+argv = ["python3", "-I", "scripts/site_check.py", "sources"]
 requires = ["python3"]
 
 [[graders]]
 type = "exit_code"
 spec = { equals = 0 }
-blocking = false
-
-[[graders]]
-type = "regex"
-spec = { target = "stdout", pattern = "^sources: \\d+ cited, \\d+ unverified, [1-9]\\d* listed$" }
 blocking = true
 
 [[graders]]
 type = "regex"
-spec = { target = "stdout", pattern = "^sources: \\d+ cited, 0 unverified" }
-blocking = false
+spec = { target = "stdout", pattern = "^sources: [1-9]\\d* cited, 0 unverified, [1-9]\\d* listed$" }
+blocking = true
 
 [validation]
 reference_passes = true
