@@ -270,52 +270,52 @@
   level: 0
 - url: "/sections/14-human-gates/decision-authority.html"
   title: "Decision authority and escalation"
-  level: 0
+  level: 1
 - url: "/sections/14-human-gates/held-decisions.html"
   title: "Held decisions and the review queue"
-  level: 0
+  level: 2
 - url: "/sections/14-human-gates/alignment-and-drift.html"
   title: "Alignment with the original request"
-  level: 0
+  level: 1
 - url: "/sections/14-human-gates/permission-rules.html"
   title: "Permission rules and auto mode"
-  level: 0
+  level: 1
 - url: "/sections/14-human-gates/gate-hooks.html"
   title: "Writing a gate hook"
-  level: 0
+  level: 2
 - url: "/sections/15-browser-automation/"
   title: "Browser automation and computer use"
   level: 0
 - url: "/sections/15-browser-automation/vendor-routes.html"
   title: "Claude in Chrome and computer use"
-  level: 0
+  level: 1
 - url: "/sections/15-browser-automation/cdp-and-playwright.html"
   title: "Driving a browser over CDP"
-  level: 0
+  level: 1
 - url: "/sections/15-browser-automation/background-profiles.html"
   title: "Background browser profiles"
-  level: 0
+  level: 2
 - url: "/sections/15-browser-automation/screenshots-as-evidence.html"
   title: "Screenshots as evidence"
-  level: 0
+  level: 1
 - url: "/sections/15-browser-automation/prompt-injection.html"
   title: "Untrusted page content"
-  level: 0
+  level: 1
 - url: "/sections/16-logging-and-evaluation/"
   title: "Logging, observability and evaluation"
   level: 0
 - url: "/sections/16-logging-and-evaluation/logging-and-observability.html"
   title: "Logging and observability"
-  level: 0
+  level: 1
 - url: "/sections/16-logging-and-evaluation/spend-and-budgets.html"
   title: "Spend tracking and budget checks"
-  level: 0
+  level: 2
 - url: "/sections/16-logging-and-evaluation/evaluating-changes.html"
   title: "Evaluating a harness change"
-  level: 0
+  level: 1
 - url: "/sections/16-logging-and-evaluation/pass-at-k.html"
   title: "pass@k and pass^k"
-  level: 0
+  level: 2
 - url: "/sections/17-building-a-harness/"
   title: "Building your own harness"
   level: 0
