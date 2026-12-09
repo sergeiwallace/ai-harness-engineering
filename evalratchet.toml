@@ -35,6 +35,11 @@ split = "development"
 
 [runners.command]
 timeout_s = 120
+ro_paths = []
+rw_paths = []
+
+[integrity]
+protected_paths = ["evals", "evalratchet.toml", "scripts/site_check.py"]
 
 [seal]
 tier = "score"

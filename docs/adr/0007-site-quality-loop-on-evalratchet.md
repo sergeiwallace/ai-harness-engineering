@@ -6,18 +6,17 @@ Governs `evalratchet.toml`, the `evals/` case directory and the check script the
 
 The site's pages, the loop talk's slide deck and the loop visualization are checked by a quality loop
 that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), the open-source
-eval-loop engine, pinned to commit `deca915cd7253a12a25dda0d87194cf4d82245c2` on its main branch
-and installed with uv from git
-(`uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@deca915cd7253a12a25dda0d87194cf4d82245c2"`),
-since no package index carries it yet. That commit is the first with `evalratchet compare`,
-which the keep rule below needs; the `v0.1.0` tag predates it. The pin moves to the `v0.2.0` tag
-once it exists. The site does not carry an engine of its own.
+eval-loop engine, pinned to its `v0.2.0` tag (commit `8b41fb6945dcb09b5b87ff4071fad175142f2acf`) and installed with uv
+from git (`uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.0"`),
+since no package index carries it yet. The site does not carry an engine of its own.
 
 The loop has these parts:
 
 - `evalratchet.toml` at the repository root, contract version 1. `cases_dir` is `evals` and
   `records_dir` resolves outside the repository. `seal.exclude_paths` removes `evals` from every
-  trial clone.
+  trial clone. `[integrity] protected_paths` lists `evals`, `evalratchet.toml` and
+  `scripts/site_check.py`, the files a change under review may not alter, and the checks only
+  read the clone, so `[runners.command]` declares no extra read-write paths.
 - Suites under `evals/<suite>/<case_id>/case.toml`, each case with `workspace = { repo = "@self",
   commit = "@candidate" }`, so a round grades one commit of this repository and `--commit` is the
   candidate dimension when two commits are compared.
@@ -41,24 +40,26 @@ round of the same suite, by `evalratchet compare`.
 Each case's summary states every rule its check enforces, and each case blocks on its exit code
 and summary line. The measures case is advisory: its quality graders never block, and its
 blocking graders only assert that the report ran on a deck and pages with content. The sources
-case blocks, because no citation on the loop pages is unverified. It covers sections 20 and 21
-and the loop engineering talk. Sections 22 and 23 have verified citations in the ledger but are not
-yet in the check, which narrows the rule that every outside source is cited; a later change
-extends it.
+case blocks, because no citation on the loop pages is unverified. It covers sections 20 to 23
+and the loop engineering talk, and a URL counts as verified only in a table row of the verified
+source list, outside HTML comments.
 
 A case is admitted only by `evalratchet admit` with a task-validity review from a model family
-other than the one that wrote it, and `run` refuses a case that is not admitted. The site/checker
-and measures cases are admitted. The other six are not yet: their third review asked for fixes,
-and they stay unadmitted until a review rates them valid, so the site, deck and sources suites do
-not run until then.
+other than the one that wrote it, and `run` refuses a case that is not admitted. All eight cases
+are admitted. A workspace overlay in a null or adversarial tree changes only the defect it
+names, rebuilt from the current file when the site content it overlays changes.
 
-Until the pin moves, the trial clone carries `scripts/site_check.py`, so a change under review
-could rewrite it to print passing summaries. The interim measure is the `site/checker` case: it
-prints the script's SHA-256 digest and blocks unless it matches the digest written in its case
-file, which the seal keeps out of the clone. A deliberate change to the script updates that
-digest in the same change, where review sees it, and a test fails when the two differ. Every case
-runs the script with `python3 -I`, so a module placed beside it cannot replace a standard library
-import. The `protected_paths` setting below replaces this measure after the upgrade.
+The trial clone carries `scripts/site_check.py`. `protected_paths` stops a fix diff from
+changing it, and the engine's pre-trial reach check aborts a round whose sandbox could write it.
+The engine grades from the clone's own copy, though, and its contract names the gap: a command
+trial runs only the case's own argv, so its grade stands, but an agent trial could rewrite its
+copy before grading. Every suite here uses the command runner. If a suite ever grades agent
+trials with this script, a keep from it counts as unverified, advisory only, until the engine
+grades from a trusted copy. The `site/checker` case stays as a second guard: it prints the
+script's SHA-256 digest and blocks unless it matches the digest written in its case file, which
+the seal keeps out of the clone. A deliberate change to the script updates that digest in the
+same change, where review sees it, and a test fails when the two differ. Every case runs the
+script with `python3 -I`, so a module placed beside it cannot replace a standard library import.
 
 The check script is not in the case set, so it was landed on the baseline commit before the first
 round as a bootstrap step: the first round's baseline is
@@ -82,32 +83,24 @@ A temporary engine written in this repository, shaped to the same contract. It w
 the loop start before the engine's first release, but the engine's command runner and CLI are
 already on its main branch, so the temporary engine would only add code to delete.
 
-## Upgrade path
+## The v0.2.0 upgrade
 
-The pin stays at `deca915cd7253a12a25dda0d87194cf4d82245c2` until the engine tags `v0.2.0`.
-Later commits on the engine's main branch add record integrity, which changes what an upgrade
-has to do:
+The pin moved from commit `deca915cd7253a12a25dda0d87194cf4d82245c2` to the `v0.2.0` tag, which
+adds record integrity:
 
-- The engine signs every record with an Ed25519 key. Records written by the pinned commit are
-  unsigned, so they no longer verify, and every suite's baseline is rebuilt after the pin moves.
+- The engine signs every record with an Ed25519 key. Records written by the earlier pin are
+  unsigned and no longer verify, so every suite's baseline was rebuilt after the move.
 - `evalratchet verify <run id>` refuses an unsigned record. `evalratchet verify --rerun
   <comparison id>` re-runs both arms of a comparison from their pinned commits, which is how a
   kept change is re-checked later.
-- The command and inspect runners run each trial under bubblewrap. A host that cannot create a
-  user namespace refuses the round, so a machine that runs the loop needs unprivileged user
-  namespaces.
-- The config gains `[runners.command]` `ro_paths` and `rw_paths`, and `[integrity]`
-  `protected_paths`. The `@self` and `@candidate` workspaces need their writable paths declared.
-  The checks only read the clone, so `rw_paths` stays minimal, and `protected_paths` covers
-  `evals`, `evalratchet.toml` and `scripts/site_check.py`, the files a change under review must
-  not alter.
-- New `fix` verbs (`fix brief`, `fix check`, `fix verdict`, `fix reach` and `fix gate`) drive a
-  repair round. `fix gate` ships a diff only after a verifier from another model family has
-  passed that exact diff, which matches the cross-family review the site already uses.
+- The command runner runs each trial under bubblewrap, so a machine that runs the loop needs
+  unprivileged user namespaces. The sandbox mounts the system directories and the directory of
+  each executable the case names, so the `python3` found first on `PATH` must keep its standard
+  library under the system directories. An interpreter installed elsewhere, such as one managed
+  by uv, starts without its library and fails every case.
+- `fix brief`, `fix check`, `fix verdict`, `fix reach` and `fix gate` drive a repair round. `fix
+  gate` ships a diff only after a verifier from another model family has passed that exact diff,
+  which matches the cross-family review the site already uses.
 - `compare` exit code 3 also means a fix-gate hold, and exit code 2 also covers reach, diff and
   signature failures. `scripts/site-ratchet.sh` already treats 2 as the most severe outcome and 3
-  as a hold, so its exit handling needs no change.
-
-The upgrade is one change: move the pin here and in the README install line, add the new config
-tables, re-run `evalratchet validate` and `evalratchet admit` on every case, then rebuild the
-baselines with `scripts/site-ratchet.sh`.
+  as a hold, so its exit handling needed no change.
