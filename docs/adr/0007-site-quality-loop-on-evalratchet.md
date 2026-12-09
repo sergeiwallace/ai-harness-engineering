@@ -51,6 +51,14 @@ digest in the same change, where review sees it, and a test fails when the two d
 runs the script with `python3 -I`, so a module placed beside it cannot replace a standard library
 import. The `protected_paths` setting below replaces this measure after the upgrade.
 
+The check script is not in the case set, so it was landed on the baseline commit before the first
+round as a bootstrap step: the first round's baseline is
+`b6af233b32f256126e99f705d124596a641fa2e0`, the commit that added `scripts/site_check.py`. Every
+later change to the script follows the digest rule of the `site/checker` case.
+
+The measures case blocks on its summary line only as a stopgap, because the engine at this pin
+requires a blocking grader in every case. Advisory-only suites come in a later engine release.
+
 ## Why
 
 The engine already implements the contract this loop needs: cases with graders, sealed

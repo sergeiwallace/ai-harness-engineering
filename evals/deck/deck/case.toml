@@ -21,10 +21,3 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^deck: [1-9]\\d* slides, \\d+ main, 0 findings$" }
 blocking = true
-
-[validation]
-reference_passes = true
-null_fails = true
-adversarial_solutions = []
-task_validity_review = { reviewer = "pending-maintainer-review", reviewer_kind = "human", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T11:47:08Z" }
-validated_at = "2026-12-09T11:47:14Z"

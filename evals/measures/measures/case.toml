@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "measures"
-summary = "Words per main slide and sentence lengths on the Markdown pages, printed for reading; the quality graders (deck mean under 40 words per slide, prose mean under 20 words per sentence) never block, and the case blocks only when the report did not run on real input, a deck with at least one main slide and pages with at least one sentence"
+summary = "Words per main slide and sentence lengths on the Markdown pages, printed for reading; the quality graders (deck mean under 40 words per slide, prose mean under 20 words per sentence) never block, and the case blocks only when the report did not run on real input, a deck with at least one main slide and pages with at least one sentence; that blocking summary-line grader is a stopgap until the engine supports advisory-only suites"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -36,10 +36,3 @@ blocking = false
 type = "regex"
 spec = { target = "stdout", pattern = "^prose: [1-9]\\d* sentences, mean 1?\\d\\.\\d words" }
 blocking = false
-
-[validation]
-reference_passes = true
-null_fails = true
-adversarial_solutions = []
-task_validity_review = { reviewer = "pending-maintainer-review", reviewer_kind = "human", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T11:47:31Z" }
-validated_at = "2026-12-09T11:47:36Z"
