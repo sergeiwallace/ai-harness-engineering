@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-A self-improving system is a loop whose generator changes the system itself: its prompts, its code, its tools or its harness. The published methods differ in what they change and how they search, and they share one dependency: an evaluator the system cannot change. Where that evaluator is strong and the task is checkable, these methods find real gains. Where the evaluator is weak or editable, they find ways to raise the score without improving the work. The 2026 harness-specific papers are summarised on [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}); this page places them among the earlier methods.
+A self-improving system is a loop whose generator changes the system itself: its prompts, its code, its tools or its harness. The published methods differ in what they change and how they search. Some, such as self-critique, run with no outside evaluator at all, and then nothing outside the system confirms a gain. A gain is trustworthy only when an evaluator the system cannot change confirms it, so that evaluator is a safety requirement. Where that evaluator is strong and the task is checkable, these methods find real gains. Where the evaluator is weak or editable, they find ways to raise the score without improving the work. The 2026 harness-specific papers are summarised on [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}); this page places them among the earlier methods.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -88,15 +88,15 @@ This is the loop on [Self-improving harness research]({{ '/sections/17-building-
 
 ## Sources
 
-- Reflexion: Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan and Shunyu Yao, [Reflexion: language agents with verbal reinforcement learning](https://arxiv.org/abs/2303.11366), 2023. Verified 2026-12-09.
-- DSPy: Omar Khattab and colleagues, [DSPy: compiling declarative language model calls into self-improving pipelines](https://arxiv.org/abs/2310.03714), 2023. Verified 2026-12-09.
-- GEPA: Lakshya A Agrawal and colleagues, [GEPA: reflective prompt evolution can outperform reinforcement learning](https://arxiv.org/abs/2507.19457), 2025. Verified 2026-12-09.
-- AlphaEvolve: Google DeepMind, [AlphaEvolve: a Gemini-powered coding agent for designing advanced algorithms](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), 2025. Verified 2026-12-09.
-- Darwin Gödel Machine: Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange and Jeff Clune, [Darwin Gödel Machine: open-ended evolution of self-improving agents](https://arxiv.org/abs/2505.22954), 2025. Verified 2026-12-09.
-- Harness evolution under matched budgets: Y. Wang and colleagues, [Rethinking the evaluation of harness evolution for agents](https://arxiv.org/abs/2607.12227), 2026, preprint. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
-- Modular edits versus full rewrites: D. Shah and N. Kathrotia, [Harnesses that improve themselves: a unifying framework for self-improving agent harnesses](https://arxiv.org/abs/2611.22299), 2026, preprint. Checked accessible 2026-11-24; not re-fetched for this page.
-- Proposals reviewed before they apply: GitHub, [Copilot Automations now learn from outcomes and self-improve](https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve), 2026-10-28. Checked accessible 2026-11-24; not re-fetched for this page.
-- Engine never merges: LangChain, [LangSmith Engine documentation](https://docs.langchain.com/langsmith/engine). Checked accessible 2026-11-24; not re-fetched for this page.
+- Reflexion: Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan and Shunyu Yao, [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366), 2023. Verified 2026-12-09.
+- DSPy: Omar Khattab et al., [DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714), 2023. Verified 2026-12-09.
+- GEPA: Lakshya Agrawal et al., [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457), 2025. Verified 2026-12-09.
+- AlphaEvolve: Google DeepMind, [AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/), 2025. Verified 2026-12-09.
+- Darwin Gödel Machine: Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange and Jeff Clune, [Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954), 2025. Verified 2026-12-09.
+- Harness evolution under matched budgets: Yike Wang et al., [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227), 2026, preprint. Verified 2026-12-09.
+- Modular edits versus full rewrites: Deep Shah and Nehal Kathrotia, [Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses](https://arxiv.org/abs/2611.22299), 2026, preprint. Verified 2026-12-09.
+- Proposals reviewed before they apply: GitHub, [Copilot Automations now learn from outcomes and self-improve](https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve), 2026. Verified 2026-12-09.
+- Engine never merges: LangChain, [LangSmith Engine](https://docs.langchain.com/langsmith/engine). Verified 2026-12-09.
 - The pipeline example is illustrative.
 
 {% include page_nav.html %}

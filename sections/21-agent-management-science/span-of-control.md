@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
 
-Span of control is the number of workers one manager directs. For agents, the span a coordinator can handle depends less on the number of workers than on how much their work overlaps: workers on isolated tasks, each in its own copy of the code, cost the coordinator a fixed amount each, while workers that share files or depend on each other's output cost far more. Keep tasks independent, give each worker its own workspace, and add a layer of coordinators only when one coordinator's context or one person's review time runs out.
+Span of control is the number of workers one manager directs. For agents, the span a coordinator can handle depends less on the number of workers than on how much their work overlaps. A worker on an isolated task, in its own copy of the code, costs the coordinator a roughly fixed amount. Workers that share files or depend on each other's output cost far more. Keep tasks independent and give each worker its own workspace. Add a layer of coordinators only when one coordinator's context or one person's review time runs out.
 
 ![A tree diagram. A person at the top briefs one coordinator agent. The coordinator briefs four worker agents, each in its own workspace with its own task. Each worker returns a report and a branch to the coordinator. The coordinator verifies each result and returns one summary to the person. A side note shows that workers on isolated tasks need no links between them, while workers on shared files need links between every pair.]({{ '/assets/images/21-agent-management-science/coordinator-workers.svg' | relative_url }}){: style="width:100%"}
 
@@ -85,10 +85,10 @@ Anthropic's account of its multi-agent research system describes the orchestrato
 
 ## Sources
 
-- The relationship count: V. A. Graicunas, "Relationship in organization", 1933, reprinted in Luther Gulick and Lyndall Urwick (eds.), Papers on the Science of Administration, Institute of Public Administration, 1937. Not fetched for this page.
-- Pairwise communication channels and adding people to a late project: Frederick P. Brooks Jr., The Mythical Man-Month, Addison-Wesley, 1975. Not fetched for this page.
-- The orchestrator-and-workers pattern: Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), 2025, not fetched for this page. Also Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents), 2024. Verified 2026-12-09.
-- Multi-agent failure taxonomy: Mert Cemri and colleagues, [Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657), 2025. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
+- The relationship count: V. A. Graicunas, "Relationship in Organization", 1933, reprinted in Luther Gulick and Lyndall Urwick (eds.), Papers on the Science of Administration, Institute of Public Administration, 1937. Verified 2026-12-09.
+- Pairwise communication channels and adding people to a late project: Frederick P. Brooks Jr., The Mythical Man-Month: Essays on Software Engineering, Addison-Wesley, 1975. Verified 2026-12-09.
+- The orchestrator-and-workers pattern: Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system), 2025. Also Erik Schluntz and Barry Zhang, Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents), 2024. Both verified 2026-12-09.
+- Multi-agent failure taxonomy: Mert Cemri et al., [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657), 2025. Verified 2026-12-09.
 - The four-page example is illustrative.
 
 {% include page_nav.html %}

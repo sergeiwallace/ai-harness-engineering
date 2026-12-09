@@ -11,11 +11,11 @@ last_updated: "2026-12-09"
 
 Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
 
-Agents make writing changes cheap, so the slowest step in delivery moves elsewhere: to review, to the test run, or to merging. Starting more agents than that step can absorb does not deliver more; it lengthens the queue in front of it and the time every change waits. Find the slowest step, limit work in progress to what it can handle, and spend effort on making that step faster. Operations research gives three tools for this: Little's law, work-in-progress limits and the theory of constraints.
+Agents make writing changes cheap, so the slowest step in delivery moves elsewhere. It becomes review, the test run or merging. Starting more agents than that step can absorb does not deliver more. It lengthens the queue in front of that step, and with it the time every change waits. Find the slowest step and limit work in progress to what it can handle. Then spend effort on making that step faster. Operations research gives three tools for this: Little's law, work-in-progress limits and the theory of constraints.
 
-![A flow diagram of four steps: agents write changes at 6 an hour, focused tests pass 6 an hour, a person reviews 3 an hour, and the merge queue lands 8 an hour. A queue of waiting changes grows in front of review. A note shows Little's law: with 12 changes waiting and 3 leaving per hour, each waits about 4 hours. A second row shows the same system with a limit of 4 changes in progress: agents start new work only when review takes one, and the wait falls to about 1 hour 20 minutes.]({{ '/assets/images/21-agent-management-science/flow-bottleneck.svg' | relative_url }}){: style="width:100%"}
+![A flow diagram of four steps: agents write changes at 6 an hour, focused tests pass 6 an hour, a person reviews 3 an hour, and the merge queue lands 8 an hour. A queue of waiting changes grows in front of review. A note shows Little's law: with an average of 12 changes waiting and 3 leaving per hour, the average wait is about 4 hours. A second row shows the same system with a limit of 4 changes in progress: agents start new work only when review takes one, and if review stays at 3 an hour the average wait is about 1 hour 20 minutes.]({{ '/assets/images/21-agent-management-science/flow-bottleneck.svg' | relative_url }}){: style="width:100%"}
 
-*Review is the bottleneck. A work-in-progress limit shortens the wait without lowering throughput. Diagram drawn for this page; the rates are illustrative.*
+*Review is the bottleneck. A work-in-progress limit targets a shorter average wait while review stays fully used. Diagram drawn for this page; the rates are illustrative.*
 
 ## Contents
 {: .no_toc .text-delta }
@@ -39,15 +39,15 @@ John Little proved it in 1961. It holds whatever the order of service and whatev
 
 ### Example: pull requests waiting for review
 
-A person reviews 3 agent pull requests an hour. At a given moment 12 are open and waiting.
+A team logs when each agent pull request opens and when it is reviewed. Over a month of steady work, an average of 12 were open at once, and review averaged 3 an hour.
 
 | Quantity | Value |
 |---|---|
-| L, pull requests in the system | 12 |
-| λ, reviewed per hour | 3 |
+| L, average pull requests in the system over the month | 12 |
+| λ, average reviewed per hour over the month | 3 |
 | W = L / λ | 4 hours |
 
-Each pull request waits about 4 hours from opening to review. Starting more agents raises L and leaves λ unchanged, so W grows. Only a faster review rate or fewer open pull requests shortens the wait.
+The average pull request spent about 4 hours from opening to review. That is an average over the period; any one pull request may wait much longer or shorter. A count taken at a single moment is not L, because L is a long-run average. If review stays at 3 an hour, starting more agents raises the average L, so the average W grows. Only a faster review rate or fewer open pull requests shortens the wait.
 
 ## Work-in-progress limits
 
@@ -55,7 +55,7 @@ A work-in-progress limit, or WIP limit, caps how many items may be in a step at 
 
 For agents, a WIP limit is a rule such as "at most 4 agent pull requests open at once". When 4 are open, the next agent waits, or works on something that does not need review, such as writing tests for an existing module.
 
-With the example above and a limit of 4, L is at most 4, λ is still 3, and W falls to at most 1 hour 20 minutes. Throughput is unchanged; each change spends less time waiting, which also means less time for it to conflict with other merged changes.
+With the example above and a limit of 4, the average L cannot exceed 4. If review still runs at 3 an hour, Little's law puts the average W at about 1 hour 20 minutes. That holds only while the reviewer never runs out of work, so a WIP cap targets lower latency rather than guaranteeing it. Measure W again after setting the cap. A shorter wait also leaves less time for a change to conflict with other merged changes.
 
 ## Utilisation and queues
 
@@ -112,10 +112,10 @@ Every tool on this page needs numbers: arrival rate, service rate, wait time per
 
 ## Sources
 
-- Little's law: John D. C. Little, "A proof for the queuing formula: L = λW", Operations Research 9(3), 1961, [doi:10.1287/opre.9.3.383](https://doi.org/10.1287/opre.9.3.383). Verified 2026-12-09.
-- The theory of constraints and the five focusing steps: Eliyahu M. Goldratt and Jeff Cox, The Goal, North River Press, 1984. Verified 2026-12-09.
-- Queues, utilisation and small batches: Donald G. Reinertsen, The Principles of Product Development Flow, Celeritas Publishing, 2009. Not fetched for this page.
-- WIP limits in software kanban: David J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business, Blue Hole Press, 2010. Not fetched for this page.
+- Little's law: John D. C. Little, [A Proof for the Queuing Formula: L = λW](https://doi.org/10.1287/opre.9.3.383), Operations Research 9(3), 1961. Verified 2026-12-09.
+- The theory of constraints and the five focusing steps: Eliyahu M. Goldratt and Jeff Cox, [The Goal: A Process of Ongoing Improvement](https://northriverpress.com/the-goal-a-process-of-ongoing-improvement/), North River Press, 1984. Verified 2026-12-09.
+- Queues, utilisation and small batches: Donald G. Reinertsen, [The Principles of Product Development Flow: Second Generation Lean Product Development](https://books.google.com/books?id=1HlPPgAACAAJ), Celeritas Publishing, 2009. Verified 2026-12-09.
+- WIP limits in software kanban: David J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business, Blue Hole Press, 2010. Verified 2026-12-09.
 - The utilisation table uses the single-server queue with random arrivals and service times, where the average wait in the queue is ρ / (1 - ρ) service times for utilisation ρ; computed for this page.
 - The review and delivery examples are illustrative.
 

@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
 
-When you delegate to an agent, you are the principal and the agent is the agent in the economist's sense: it acts for you, knows only what you told it, and does what its instructions and checks reward. Economics calls the gap between what the principal wants and what the agent does the principal-agent problem. For AI agents the main remedy is the brief: a written statement of the goal, the limits, the evidence that shows the work is done, and what to do when blocked.
+When you delegate to an agent, you are the principal and the agent is the agent in the economist's sense. It acts for you and knows only what you told it. It does what its instructions and checks reward. Economics calls the gap between what the principal wants and what the agent does the principal-agent problem. Economists treat monitoring, commitments and incentives as its remedies. For AI agents, one practical remedy is a detailed brief. A brief is a written statement of the goal, the limits, the evidence that shows the work is done, and what to do when blocked. Anthropic's account of its multi-agent research system recommends giving each sub-agent a detailed task description with an objective, an output format and clear boundaries.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -29,7 +29,7 @@ Jensen and Meckling's 1976 paper defined an agency relationship as one person en
 | Bonding | the agent commits in advance to limits | permission rules, sandboxes, a tool allowlist |
 | Residual loss | what is lost when the agent's choices still differ from the principal's | rework when the agent solved a different problem than the one meant |
 
-The two sources of the gap are hidden information (the agent knows things the principal does not, or the reverse) and hidden action (the principal cannot observe how the work was done). With AI agents, hidden information mostly runs from principal to agent: you know the goal and the context, and the agent sees only its brief. Hidden action is smaller than with people, because every tool call is logged, and only if someone reads the log.
+The two sources of the gap are hidden information (the agent knows things the principal does not, or the reverse) and hidden action (the principal cannot observe how the work was done). With AI agents, hidden information mostly runs from principal to agent: you know the goal and the context, and the agent sees only its brief. Hidden action can be smaller than with people. A suitably instrumented harness can retain the agent's tool calls and their results, but that helps only if the trace is complete and someone reads it.
 
 ## The brief as a contract
 
@@ -97,10 +97,10 @@ A coordinator agent that briefs worker agents is a principal to them and an agen
 
 ## Sources
 
-- Agency relationships and agency costs: Michael C. Jensen and William H. Meckling, "Theory of the firm: managerial behavior, agency costs and ownership structure", Journal of Financial Economics 3(4), 1976, [doi:10.1016/0304-405X(76)90026-X](https://doi.org/10.1016/0304-405X%2876%2990026-X). Not fetched for this page.
-- Hidden action and what a principal can observe: Bengt Holmström, "Moral hazard and observability", Bell Journal of Economics 10(1), 1979, [doi:10.2307/3003320](https://doi.org/10.2307/3003320). Not fetched for this page.
-- Bounded rationality: Herbert A. Simon, Administrative Behavior, Macmillan, 1947. Not fetched for this page.
-- Detailed task descriptions for sub-agents, with objectives, output formats and boundaries: Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), 2025. Not fetched for this page.
+- Agency relationships and agency costs: Michael C. Jensen and William H. Meckling, [Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure](https://doi.org/10.1016/0304-405X%2876%2990026-X), Journal of Financial Economics 3(4), 1976. Verified 2026-12-09.
+- Hidden action and what a principal can observe: Bengt Holmström, [Moral Hazard and Observability](https://doi.org/10.2307/3003320), Bell Journal of Economics 10(1), 1979. Verified 2026-12-09.
+- Bounded rationality: Herbert A. Simon, Administrative Behavior: A Study of Decision-Making Processes in Administrative Organization, Macmillan, 1947. Verified 2026-12-09.
+- Detailed task descriptions for sub-agents, with objectives, output formats and boundaries: Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system), 2025. Verified 2026-12-09.
 - The bug-fix brief is illustrative.
 
 {% include page_nav.html %}

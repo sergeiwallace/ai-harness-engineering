@@ -37,7 +37,7 @@ A model on its own answers one prompt. An agent is a model that calls tools in a
 1. This overview: the four loops and why they matter.
 2. [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}): for readers who use Claude Desktop or the Claude Code CLI as installed.
 3. [From prompts to context to loops]({{ '/sections/20-loop-engineering/from-prompts-to-loops.html' | relative_url }}): the inner tool loop, the outer loops, and how the focus of the work moved.
-4. [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}): the six parts every eval-driven loop needs.
+4. [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}): the seven parts every eval-driven loop needs.
 5. [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}): what checks the output, and how far to trust it.
 6. [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}): Goodhart's law, reward hacking, overfitting, negative controls and ablations.
 7. [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}): prompt optimisation, evolutionary search, self-modifying agents, and where they break.
@@ -98,7 +98,7 @@ Without them, the person approving a change sees a diff and an argument, and no 
 ## Sources
 
 - The four loops and their human checkpoints: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
-- An agent as a model using tools in a loop: Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents), 2024-12-19. Verified 2026-12-09.
+- An agent as a model using tools in a loop: Erik Schluntz and Barry Zhang, Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents), 2024-12-19. Verified 2026-12-09.
 - The documentation-agent example is illustrative, adapted from the article's own docs-agent example.
 
 {% include page_nav.html %}

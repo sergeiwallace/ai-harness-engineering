@@ -36,7 +36,7 @@ The person could write the fix faster than reviewing two agent attempts. They st
 
 ## Levels of automation
 
-Human-factors research describes automation in levels, from the machine offering no help to the machine acting alone. Parasuraman, Sheridan and Wickens's 2000 model applies levels separately to each stage of a task: gathering information, analysing it, deciding, and acting. A team can use the same idea for each kind of work:
+Human-factors research describes automation in levels, from the machine offering no help to the machine acting alone. Parasuraman, Sheridan and Wickens's 2000 model uses a ten-level scale and applies it separately to each of four stages of a task: gathering information, analysing it, deciding, and acting. The table below is this page's own four-level adaptation, inspired by their model. It is not their scale. A team can set one level for each kind of work:
 
 | Level | The agent | The person | Example |
 |---|---|---|---|
@@ -81,8 +81,8 @@ For reversible work at level 3, the agent can make its own decisions, record why
 
 ## Sources
 
-- Comparative advantage: David Ricardo, On the Principles of Political Economy and Taxation, John Murray, 1817. Not fetched for this page.
-- Levels and stages of automation: Raja Parasuraman, Thomas B. Sheridan and Christopher D. Wickens, "A model for types and levels of human interaction with automation", IEEE Transactions on Systems, Man, and Cybernetics, Part A 30(3), 2000, [doi:10.1109/3468.844354](https://doi.org/10.1109/3468.844354). Not fetched for this page.
+- Comparative advantage: David Ricardo, [On the Principles of Political Economy and Taxation](https://www.loc.gov/item/05020722/), John Murray, 1817. Verified 2026-12-09.
+- Levels and stages of automation: Raja Parasuraman, Thomas B. Sheridan and Christopher D. Wickens, [A Model for Types and Levels of Human Interaction with Automation](https://doi.org/10.1109/3468.844354), IEEE Transactions on Systems, Man, and Cybernetics, Part A 30(3), 2000. Verified 2026-12-09.
 - The tables are illustrative.
 
 {% include page_nav.html %}

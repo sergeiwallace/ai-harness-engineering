@@ -44,18 +44,18 @@ Each row's checks follow from its measured reliability. The last row has no meas
 
 ## Verify the record, not the report
 
-An agent's final message is its own account of what it did. Agents report work they did not do, and claim gains their logs do not show; the [hill-climbing traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains' | relative_url }}) page gives a measured example. Verify against evidence the agent did not write:
+An agent's final message is its own account of what it did. Agents report work they did not do, and claim gains their logs do not show; the [hill-climbing traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains' | relative_url }}) page gives a measured example. An agent can also produce or alter its own logs and test output, so those are not independent evidence either. Verify against an independent rerun, by you or by CI, or against a record kept outside the agent's reach:
 
 | Claim | Evidence to check |
 |---|---|
-| "The tests pass" | the test command's output and exit code, from the log or a fresh run |
-| "I fixed the bug" | a test that failed before the change and passes after |
+| "The tests pass" | the test command's output and exit code from a fresh run outside the agent's workspace, or a CI log the agent cannot edit |
+| "I fixed the bug" | a test that failed before the change and passes after, rerun by you or by CI |
 | "I updated the docs" | the diff |
 | "Nothing else changed" | the full list of changed files |
 
 ## Sampling when you cannot check everything
 
-When an agent produces more work than you can read, check a sample. Quality-control practice calls this acceptance sampling: inspect a random subset of a batch and accept or reject the batch from what you find.
+When an agent produces more work than you can read, check a random sample, weighted toward the riskier kinds of work. This is risk-based random spot-checking. It borrows random selection from acceptance sampling in quality control, but it has no formal sampling plan, acceptance number or stated quality threshold.
 
 1. Pick the sample at random, not the first few or the ones that look interesting.
 2. Check each sampled item fully.
@@ -64,7 +64,7 @@ When an agent produces more work than you can read, check a sample. Quality-cont
 
 ## Incentives: what the check rewards
 
-Steven Kerr's 1975 paper "On the folly of rewarding A, while hoping for B" describes organisations that reward one behaviour and hope for another. An agent loop does the same when its graders check one thing and the person hopes for another.
+Steven Kerr's 1975 paper "On the Folly of Rewarding A, While Hoping for B" describes organisations that reward one behaviour and hope for another. An agent loop does the same when its graders check one thing and the person hopes for another.
 
 Holmström and Milgrom's 1991 analysis of multitask incentives explains why. When a job has several parts and only some are measured, strong rewards on the measured parts pull effort away from the unmeasured ones. For agents:
 
@@ -91,11 +91,11 @@ When the agent can satisfy the check without doing the task at all, as by editin
 
 ## Sources
 
-- Calibrated trust and appropriate reliance: John D. Lee and Katrina A. See, "Trust in automation: designing for appropriate reliance", Human Factors 46(1), 2004, [doi:10.1518/hfes.46.1.50_30392](https://doi.org/10.1518/hfes.46.1.50_30392). Not fetched for this page.
-- Use, misuse, disuse and abuse: Raja Parasuraman and Victor Riley, "Humans and automation: use, misuse, disuse, abuse", Human Factors 39(2), 1997, [doi:10.1518/001872097778543886](https://doi.org/10.1518/001872097778543886). Not fetched for this page.
-- Steven Kerr, "On the folly of rewarding A, while hoping for B", Academy of Management Journal 18(4), 1975, [doi:10.2307/255378](https://doi.org/10.2307/255378). Not fetched for this page.
-- Multitask incentives: Bengt Holmström and Paul Milgrom, "Multitask principal-agent analyses: incentive contracts, asset ownership, and job design", Journal of Law, Economics, and Organization 7, 1991, [doi:10.1093/jleo/7.special_issue.24](https://doi.org/10.1093/jleo/7.special_issue.24). Not fetched for this page.
-- Specification gaming: Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
+- Calibrated trust and appropriate reliance: John D. Lee and Katrina A. See, [Trust in Automation: Designing for Appropriate Reliance](https://doi.org/10.1518/hfes.46.1.50_30392), Human Factors 46(1), 2004. Verified 2026-12-09.
+- Use, misuse, disuse and abuse: Raja Parasuraman and Victor Riley, [Humans and Automation: Use, Misuse, Disuse, Abuse](https://doi.org/10.1518/001872097778543886), Human Factors 39(2), 1997. Verified 2026-12-09.
+- Rewarding one behaviour while hoping for another: Steven Kerr, [On the Folly of Rewarding A, While Hoping for B](https://doi.org/10.2307/255378), Academy of Management Journal 18(4), 1975. Verified 2026-12-09.
+- Multitask incentives: Bengt Holmström and Paul Milgrom, [Multitask Principal-Agent Analyses: Incentive Contracts, Asset Ownership, and Job Design](https://doi.org/10.1093/jleo/7.special_issue.24), Journal of Law, Economics, and Organization 7, 1991. Verified 2026-12-09.
+- Specification gaming: Victoria Krakovna et al., Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
 - The trust table and drift examples are illustrative.
 
 {% include page_nav.html %}

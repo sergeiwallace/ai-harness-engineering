@@ -14,6 +14,7 @@ REQUIRED_KEYS = ("title", "nav_order", "last_updated")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 DECK = Path("talk/loop-engineering/slides/slides.md")
 DECK_PAGE = Path("talk/loop-engineering/index.md")
+DECK_NAV = Path("_data/loop_slides.yml")
 SLIDE_RANGE = (20, 36)
 BACKUP_PREFIX = "backup-"
 SOURCES_FILE = Path("docs/research/sources-verified.md")
@@ -38,6 +39,7 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-
 URL = re.compile(r"https://[^\s)\"'<>\]`|]+")
 SLIDE_ID = re.compile(r"<!--\s*\.slide:[^>]*\bid=\"([^\"]+)\"")
 SLIDE_REF = re.compile(r"#/([A-Za-z0-9_-]+)")
+NAV_ID = re.compile(r"\bid:\s*\"([^\"]+)\"")
 FENCE = re.compile(r"^\s*(```|~~~)")
 TAG = re.compile(r"<[^>]+>")
 SVG = re.compile(r"<svg\b.*?</svg>", re.DOTALL)
@@ -315,6 +317,11 @@ def check_deck() -> list[str]:
             for ref in SLIDE_REF.findall(line):
                 if ref not in seen:
                     findings.append(f"{rel(DECK_PAGE)}:{number}: slide id {ref} is not in the deck")
+    if DECK_NAV.is_file():
+        for number, line in enumerate(read(DECK_NAV).splitlines(), start=1):
+            for ref in NAV_ID.findall(line):
+                if ref not in seen:
+                    findings.append(f"{rel(DECK_NAV)}:{number}: slide id {ref} is not in the deck")
     print(f"deck: {len(slides)} slides, {len(main)} main, {len(findings)} findings")
     return findings
 

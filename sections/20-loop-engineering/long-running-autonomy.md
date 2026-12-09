@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-A loop that runs for days needs four things fixed before it starts: a goal condition that a check can confirm, a budget, the state it keeps outside the model's context, and a review cadence for the person. With those in place the agent can keep working between reviews, and the person's time goes to the decisions only a person can make: whether the measure still tracks the goal, and whether a kept version is good enough to use.
+A loop that runs for days needs four things fixed before it starts: a goal condition that a check can confirm, a budget, the state it keeps outside the model's context, and a review cadence for the person. With those in place the agent can keep working between reviews. The person's time then goes to the decisions only a person can make. Does the measure still track the goal, and is a kept version good enough to use?
 
 ## Contents
 {: .no_toc .text-delta }
@@ -84,7 +84,7 @@ Present the new version where the person already looks: a link in a message, the
 
 ## The ironies of automation
 
-Lisanne Bainbridge's 1983 paper "Ironies of automation" observed that automating a process leaves the operator with the hardest parts: monitoring a system that rarely fails, and taking over when it does, with skills that fade from lack of use. Long-running agent loops inherit both.
+Lisanne Bainbridge's 1983 paper "Ironies of Automation" observed that automating a process leaves the operator with the hardest parts: monitoring a system that rarely fails, and taking over when it does, with skills that fade from lack of use. Long-running agent loops inherit both.
 
 | Irony | In an agent loop | Response |
 |---|---|---|
@@ -106,9 +106,9 @@ Lisanne Bainbridge's 1983 paper "Ironies of automation" observed that automating
 
 ## Sources
 
-- Initializer and progress files for multi-session agents: Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), 2025-11-26. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
+- Initializer and progress files for multi-session agents: Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents), 2025. Verified 2026-12-09.
 - `/goal`, Stop hooks and `/loop`: the Claude Code docs, cited on [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html#sources' | relative_url }}).
-- Lisanne Bainbridge, "Ironies of automation", Automatica 19(6), 1983, pages 775 to 779, [doi:10.1016/0005-1098(83)90046-8](https://doi.org/10.1016/0005-1098%2883%2990046-8). Not fetched for this page.
+- Lisanne Bainbridge, [Ironies of Automation](https://doi.org/10.1016/0005-1098%2883%2990046-8), Automatica 19(6), 1983, pages 775 to 779. Verified 2026-12-09.
 - The goal text and tables are illustrative.
 
 {% include page_nav.html %}

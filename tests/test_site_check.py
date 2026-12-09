@@ -157,6 +157,20 @@ def test_repeated_id_missing_notes_and_unknown_ref_when_deck_checked_then_each_r
     assert "talk/loop-engineering/index.md:7: slide id s20 is not in the deck" in out
 
 
+def test_navigation_data_naming_unknown_slide_when_deck_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    (root / "_data/loop_slides.yml").write_text(
+        'url: "/talk/loop-engineering/slides/"\n\npages:\n'
+        '  "/talk/loop-engineering/": { id: "s1", title: "Slide s1" }\n'
+        '  "/sections/01-basics/": { id: "gone", title: "Removed slide" }\n',
+        encoding="utf-8",
+    )
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "_data/loop_slides.yml:5: slide id gone is not in the deck" in result.stdout
+    assert "slide id s1 is not" not in result.stdout
+
+
 def test_too_few_main_slides_when_deck_checked_then_count_reported(tmp_path):
     root = build_site(tmp_path)
     (root / "talk/loop-engineering/slides/slides.md").write_text(deck_text(["s1", "s20"]), encoding="utf-8")
