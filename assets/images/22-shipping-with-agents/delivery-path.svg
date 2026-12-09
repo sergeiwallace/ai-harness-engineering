@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1200" height="430" viewBox="0 0 1200 430" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>One change from task to review</title>
+<desc>A left-to-right flow of one change. A task in a shared task store is claimed by a session. The session works in its own worktree and runs focused local checks. It pushes a branch and opens a pull request. Selected tests run, then a merge step checks that nothing on main is reverted and lands the change. Every machine follows the new main and installs it. Afterwards a person reads one review queue of what went live. Three feedback arrows run back: a red test to the session, a failed install to a merge pause, and a review comment to a new task.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1200" height="430" fill="#f5f6f8"/>
+<rect x="20" y="120" width="150" height="80" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="95.0" y="154.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Task store</text>
+<text x="95.0" y="176.0" font-size="15" fill="#15181d" text-anchor="middle">claim one task</text>
+<rect x="188" y="120" width="150" height="80" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="263.0" y="154.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Own worktree</text>
+<text x="263.0" y="176.0" font-size="15" fill="#15181d" text-anchor="middle">write and test</text>
+<path d="M170,160.0 L188,160.0" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="356" y="120" width="150" height="80" rx="10" fill="#eaf3e6" stroke="#3c6b2a" stroke-width="2"/>
+<text x="431.0" y="154.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Local gate</text>
+<text x="431.0" y="176.0" font-size="15" fill="#15181d" text-anchor="middle">focused tests</text>
+<path d="M338,160.0 L356,160.0" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="524" y="120" width="150" height="80" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="599.0" y="154.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Pull request</text>
+<text x="599.0" y="176.0" font-size="15" fill="#15181d" text-anchor="middle">selected tests</text>
+<path d="M506,160.0 L524,160.0" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="692" y="120" width="150" height="80" rx="10" fill="#eaf3e6" stroke="#3c6b2a" stroke-width="2"/>
+<text x="767.0" y="154.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Self-merge</text>
+<text x="767.0" y="176.0" font-size="15" fill="#15181d" text-anchor="middle">no-revert check</text>
+<path d="M674,160.0 L692,160.0" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="860" y="120" width="150" height="80" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="935.0" y="154.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Every machine</text>
+<text x="935.0" y="176.0" font-size="15" fill="#15181d" text-anchor="middle">follows main</text>
+<path d="M842,160.0 L860,160.0" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1028" y="120" width="150" height="80" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="1103.0" y="154.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Review queue</text>
+<text x="1103.0" y="176.0" font-size="15" fill="#15181d" text-anchor="middle">read after live</text>
+<path d="M1010,160.0 L1028,160.0" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<text x="600" y="60" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Each box is one page of this section</text>
+<path d="M599.0,200 L599.0,270 L263.0,270 L263.0,204" fill="none" stroke="#4f5763" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="431.0" y="292" font-size="14" fill="#15181d" text-anchor="middle">red test: back to the session</text>
+<path d="M935.0,200 L935.0,330 L767.0,330 L767.0,204" fill="none" stroke="#4f5763" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="851.0" y="352" font-size="14" fill="#15181d" text-anchor="middle">failed install: pause merging</text>
+<path d="M1103.0,200 L1103.0,400 L95.0,400 L95.0,204" fill="none" stroke="#4f5763" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="599.0" y="422" font-size="14" fill="#15181d" text-anchor="middle">review comment: a new task</text>
+</svg>
