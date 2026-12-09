@@ -1,0 +1,171 @@
+---
+title: "Anatomy of an eval-driven loop"
+parent: "Loop engineering and eval-driven loops"
+nav_order: 3
+last_updated: "2026-12-09"
+---
+
+{% include page_nav.html %}
+
+# Anatomy of an eval-driven loop
+
+Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+
+An eval-driven loop has six parts: a generator that proposes a candidate, graders that score it on a fixed case set, a ratchet that keeps the candidate only if it beats the best so far, a budget, a stop rule, and the points where a person checks the result. Leave out any one of them and the loop either cannot tell progress from noise, or runs without limit.
+
+![A flow diagram. A generator proposes a candidate. The candidate runs on a frozen case set several times. Graders score each run, deterministic checks first and a model judge second. A ratchet compares the scores with the best version so far, case by case. If no reliable case got worse and the score rose, the candidate becomes the new best; otherwise it is reverted. Every round is written to an append-only record. A budget check and a stop rule sit before the next round. A person reviews the kept versions at set points.]({{ '/assets/images/20-loop-engineering/eval-loop-anatomy.svg' | relative_url }}){: style="width:100%"}
+
+*The six parts of one round. Diagram drawn for this page.*
+
+## Contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
+## The parts
+
+| Part | What it is | Example for a prompt that writes test names |
+|---|---|---|
+| Generator | whatever proposes the next candidate: an agent editing a prompt, a script trying settings, a person | an agent rewrites one sentence of the prompt each round |
+| Case set | fixed inputs with a known way to judge each output, frozen for the whole climb | 40 functions, each with the behaviour its test must name |
+| Graders | the checks that turn an output into pass or fail | a regex that the name follows `test_<given>_<when>_<then>`, then a model judge asked whether the name states the behaviour |
+| Ratchet | the keep-or-revert rule, applied per case against the best version so far | keep only if the pass count rises and no case that passed reliably now fails |
+| Budget | a limit on money, time or rounds, checked before each round | at most 10 rounds and a set dollar amount of model calls |
+| Stop rule | when the loop ends, decided before it starts | stop at 38 of 40, at the budget, or after 3 rounds with no gain |
+| Human checkpoints | where a person reads results and decides | before a kept prompt is used by the team; when the loop stops |
+
+## The generator
+
+The generator is the only part that is creative. Everything else in the loop exists to check it.
+
+A generator can be a person, a script or an agent. An agent is the usual choice once the case set and graders exist, because it can read the failures and propose a targeted change. Give it the failures, not the case set's answers. An agent that can read the expected outputs will write a candidate that matches them, which is a form of the overfitting described in [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}).
+
+## The case set
+
+A case is one input plus a way to judge its output. A case set is frozen: nobody edits it during a climb, because a change to the cases changes the score for reasons unrelated to the candidate.
+
+Split it in two:
+
+| Split | Used for | Who may see it |
+|---|---|---|
+| Development | scoring each round | the loop and the generator's failure reports |
+| Held out | confirming a kept candidate at the end | only the final check; never the generator |
+
+A candidate that climbs on the development cases and stays flat on the held-out cases has learned the development cases, not the task.
+
+### Run each case more than once
+
+Agents give different results on the same input. One run per case measures luck. Run each case several times (three is a common default), and read the results with [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}).
+
+A pass count also bounds how reliable a case is. If a case passed all k runs, the most you can say at 95 percent confidence is that its failure rate is below 1 - 0.05^(1/k):
+
+| Passed in a row | Failure rate is below, at 95 percent confidence |
+|---|---|
+| 3 of 3 | 63 percent |
+| 10 of 10 | 26 percent |
+| 29 of 29 | 10 percent |
+| 59 of 59 | 5 percent |
+
+Three clean runs is a weak claim. State the bound with the result.
+
+## The ratchet
+
+A ratchet is a rule that lets the measure move only one way. In a loop, it keeps a candidate only when it is better than the best version so far, and otherwise reverts to that best version. The next round starts from the best, never from the last attempt.
+
+Compare per case, not by the average. An average can rise while one important case breaks:
+
+| Case | Best so far | Candidate |
+|---|---|---|
+| 1 to 30 | 24 pass | 28 pass |
+| 31, a case that always passed | pass, 3 of 3 | fail, 0 of 3 |
+| Total | 25 | 28 |
+
+The total rose by three, and a reliable case broke. A per-case ratchet reverts this candidate, or holds it for a confirmation run with more trials, because a break in a case that never failed before is unlikely to be noise.
+
+### Compare like with like
+
+Two runs are comparable only if they differ in the candidate alone. Record what else could change the score and refuse to compare runs that differ:
+
+- the model and its version
+- the reasoning effort or temperature
+- the case set's version
+- the grader and its prompt
+- the tools and limits the agent had.
+
+A model upgrade between the baseline and the candidate measures the upgrade.
+
+## The budget
+
+Every round costs model calls, compute and time. Set the budget before the first round and check it before each one:
+
+1. Estimate the round's cost from a measured sample: cases times runs times the cost per run.
+2. Compare it with what is left.
+3. Refuse the round if it would exceed the budget.
+
+[Spend tracking and budget checks]({{ '/sections/16-logging-and-evaluation/spend-and-budgets.html' | relative_url }}) works through the arithmetic.
+
+## The stop rule
+
+A stop rule names when the loop ends. Write it before the first round, so the loop does not keep going because it has not yet found a gain.
+
+| Stop when | Example |
+|---|---|
+| a target is reached | 38 of 40 cases pass |
+| the budget is spent | 10 rounds, or the dollar cap |
+| progress stalls | 3 rounds in a row with no kept candidate |
+
+When it stops, the loop reports the best version, its scores on both splits, and the cases that still fail, so a person can see what is left.
+
+## Human checkpoints
+
+A person checks the loop at the points where a wrong result is expensive. Typical points:
+
+- approving the case set and graders before the first round, because every later number depends on them
+- reading the failures when the loop stops
+- promoting a kept candidate into use
+- reviewing a sample of passing outputs, since a grader can pass work a person would reject.
+
+The last point catches problems no grader was written for. LangChain's article puts it in terms of links: a script can check that links resolve, and it takes a person to see that the framing is wrong for the audience.
+
+## The record
+
+Write every round to an append-only record: the candidate's identity, the comparability fields, the per-case results and the verdict. An append-only file means a line is never edited or deleted after it is written. The record lets you reproduce a decision, and it is the evidence a person reads at a checkpoint. An agent's summary of what it improved is not evidence until the record confirms it.
+
+## Worked example: five rounds
+
+The prompt that writes test names, 40 development cases and 10 held-out cases, 3 runs per case. A case passes if at least 2 of its 3 runs pass. Each round is compared with the best kept version, not with the round before it.
+
+| Round | Change | Development | Best kept before the round | Reliable cases broken | Verdict |
+|---|---|---|---|---|---|
+| 0 | baseline | 27 of 40 | | | baseline |
+| 1 | add two example names | 31 | 27 | 0 | keep |
+| 2 | ask for the behaviour before the name | 34 | 31 | 1 | hold; a 10-run confirmation fails the case 6 times, so revert |
+| 3 | forbid the word "works" in names | 33 | 31 | 0 | keep |
+| 4 | name the three parts of the pattern | 35 | 33 | 0 | keep |
+| 5 | shorten the instructions | 35 | 35 | 0 | no gain, revert |
+
+Round 2 scored highest so far and was still reverted, because it broke a case that had always passed. Round 3 scored lower than round 2 and was kept, because the bar was round 1's 31.
+
+After round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, against 6 of 10 for the baseline. A person reads the five development cases that still fail, finds two whose expected behaviour is ambiguous, and fixes those cases before the next climb.
+
+## Pitfalls
+
+| Pitfall | What happens | Instead |
+|---|---|---|
+| Starting each round from the last attempt | a reverted change's damage carries forward | start from the best kept version |
+| Gating on the average | a broken reliable case hides under gains elsewhere | compare per case |
+| Editing cases mid-climb | the score moves for reasons unrelated to the candidate | freeze the set; fix cases between climbs |
+| No held-out split | you cannot tell learning the task from learning the cases | keep a split the generator never sees |
+| A stop rule written after the climb starts | the loop runs until something looks like a gain | write it first |
+
+## Sources
+
+- The human checkpoint that a script cannot replace, and the absence of a measured gate in loop 4: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
+- Capability and regression suites, repeated trials, held-out sets: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), 2026-01-09. Checked accessible 2026-11-24; not re-fetched for this page.
+- Averages hiding per-example regressions, and overfitting to the tuning set: Dhruv Santhanam, LangChain, [What is eval-driven development?](https://www.langchain.com/blog/what-is-eval-driven-development), 2026-11-09. Checked accessible 2026-11-24; not re-fetched for this page.
+- Per-case comparison as the place the climb happens: Google Developers Blog, [Hill-climbing agent quality with Agents CLI evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026-10-28. Checked accessible 2026-11-24; not re-fetched for this page.
+- Paired comparisons and the statistics of eval results: Anthropic, [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals), 2024-11-19. Checked accessible 2026-11-24; not re-fetched for this page.
+- The 95 percent bound with zero failures is the exact binomial bound, computed for this page. The worked example is illustrative.
+
+{% include page_nav.html %}
