@@ -862,3 +862,20 @@ def test_data_row_with_wrong_cell_count_when_sources_checked_then_not_verified(t
     result = run(root, "sources")
     assert result.returncode == 1
     assert "https://example.org/short" in result.stdout
+
+
+def test_prefixed_attributes_when_links_checked_then_not_read_as_href(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", '<img data-src="lazy.png" src="../../assets/loop.svg"> <a data-href="gone" xlink:href="gone2">x</a>\n')
+    assert run(root, "links").stdout.splitlines()[1:] == []
+
+
+def test_escaped_quotes_in_a_title_when_deck_checked_then_no_phantom_id(tmp_path):
+    root = build_site(tmp_path)
+    (root / "_data/loop_slides.yml").write_text(
+        'url: "/talk/loop-engineering/slides/"\npages:\n'
+        '  "/talk/loop-engineering/": { title: "A \\" id: ghost", id: "s1" }\n'
+        "  \"/sections/01-basics/\": { title: 'It''s id: ghost2', id: s2 }\n",
+        encoding="utf-8",
+    )
+    assert run(root, "deck").stdout.splitlines()[1:] == []

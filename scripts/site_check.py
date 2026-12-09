@@ -48,7 +48,7 @@ TEXT_GLOBS = (
 REF_DEF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)>?")
 RELATIVE_URL = re.compile(r"""['"](/[^'"]*)['"]\s*\|\s*relative_url""")
 LINK_TAG = re.compile(r"\{%-?\s*link\s+(\S+?)\s*-?%\}")
-HTML_ATTR = re.compile(r"""\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.IGNORECASE)
+HTML_ATTR = re.compile(r"""(?<![\w:.-])(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.IGNORECASE)
 PLACEHOLDER_UPPER = re.compile(r"\b(?:FILL|TODO|TBD|FIXME|XXX)\b|\b[Ll]orem\b")
 LOCAL_PATH = re.compile(r"(?<![\w/.~-])/(?:home|Users|data)/|\b(?i:file):(?://(?i:localhost))?/+(?:home|Users|data)/")
 EMAIL = re.compile(r"[\w.%+-]+@(?:[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}|\[[^\]\s]+\])")
@@ -566,8 +566,17 @@ def deck_slides(path: Path) -> list[Slide]:
 def mask_quoted(line: str) -> str:
     out = []
     quote = ""
+    skip = False
     for index, char in enumerate(line):
-        if quote:
+        if skip:
+            skip = False
+            out.append(" ")
+        elif quote and (
+            (quote == '"' and char == "\\") or (quote == "'" and char == "'" and line.startswith("'", index + 1))
+        ):
+            skip = True
+            out.append(" ")
+        elif quote:
             if char == quote:
                 quote = ""
                 out.append(char)
