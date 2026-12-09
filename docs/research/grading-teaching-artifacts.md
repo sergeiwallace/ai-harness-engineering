@@ -1,6 +1,6 @@
 # Grading slides, visualizations and teaching prose
 
-Status: draft, 2026-12-09. Sources marked "pending" have not yet been checked against the live page.
+Status: draft, 2026-12-09. Every source below was checked against its live page; see `sources-verified.md`.
 
 This note answers one question for the site's quality loop (decision record 0007): what can a
 loop check, automatically and repeatably, about a slide deck, an animated visualization and a set
@@ -41,15 +41,15 @@ They stay out of the blocking set for the same reason.
 A model judge grades pairs, not single artifacts: given the baseline and the candidate version of
 a page, which teaches the stated point better, with the order of the two shuffled across trials.
 Pairwise grading with order swapping is the standard mitigation for the position bias that
-LLM-as-a-judge studies report (Zheng et al., 2023, pending). The judge's verdicts are kept as
+LLM-as-a-judge studies report (Zheng et al., 2023). The judge's verdicts are kept as
 advisory records until a calibration set of human-graded pairs exists.
 
 ## Tools to adopt rather than build
 
 | Need | Candidate | Note |
 |---|---|---|
-| Link checking | lychee (pending) | Fast, checks external links too; external checks stay advisory because outside sites change |
-| Prose style rules | Vale (pending) | Rule files express the site's writing rules (no em dashes, banned phrases) |
+| Link checking | lychee (MIT or Apache-2.0) | Fast, checks external links too; external checks stay advisory because outside sites change |
+| Prose style rules | Vale (MIT) | Rule files express the site's writing rules (no em dashes, banned phrases) |
 | Markdown structure | markdownlint | Heading order, list style |
 | Page load and console errors | Playwright | Only where a browser is installed; otherwise the check reports a host refusal |
 | Accessibility | axe-core | Contrast and labels on the visualization controls |
@@ -60,7 +60,7 @@ one is installed on the hosts that run the loop.
 
 ## Sources
 
-- Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023, https://arxiv.org/abs/2306.05685 (pending).
-- "PPTAgent: Generating and Analyzing Presentations Beyond Text-to-Slides", 2025, https://arxiv.org/abs/2501.03936, for its slide grading dimensions of content, design and coherence (pending).
-- Vale, https://vale.sh (pending). lychee, https://github.com/lycheeverse/lychee (pending).
-- Hamel Husain, "Your AI Product Needs Evals", 2024, https://hamel.dev/blog/posts/evals/ (pending).
+- Lianmin Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023, https://arxiv.org/abs/2306.05685.
+- Hao Zheng et al., "PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides", 2025, https://arxiv.org/abs/2501.03936, for its PPTEval grading of content, design and coherence.
+- Vale, https://vale.sh/. lychee, https://lychee.cli.rs/.
+- Hamel Husain, "Your AI Product Needs Evals", 2024, https://hamel.dev/blog/posts/evals/index.html.
