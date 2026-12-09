@@ -142,9 +142,9 @@ About 1.5 minutes. These are layers, not replacements. Anthropic's 2025 post on 
 <text x="190" y="225" font-size="22" fill="#1f2a44">1. Agent loop: model calls tools until done</text>
 <text x="390" y="290" text-anchor="middle" font-size="20" fill="#5b6474">prompt · tools · context</text>
 <text x="390" y="320" text-anchor="middle" font-size="20" fill="#5b6474">grader rubric · skills · memory</text>
-<path d="M820,120 C860,260 760,330 620,305" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#arB)"/>
-<text x="740" y="160" font-size="20" fill="#c2410c">changes reach</text>
-<text x="740" y="185" font-size="20" fill="#c2410c">the inner loops</text>
+<path d="M905,105 C905,280 790,320 620,305" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#arB)"/>
+<text x="722" y="150" font-size="20" fill="#c2410c">changes reach</text>
+<text x="722" y="175" font-size="20" fill="#c2410c">the inner loops</text>
 </svg>
 
 <p class="cite">Four-loop model: Runkle, "The Art of Loop Engineering", LangChain, 2026 (diagram redrawn for this talk)</p>
