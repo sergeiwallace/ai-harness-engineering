@@ -4,7 +4,7 @@ Governs `evalratchet.toml`, the `evals/` case directory and the check script the
 
 ## Decision
 
-The site's pages, both slide decks and the loop visualization are checked by a quality loop
+The site's pages, the loop talk's slide deck and the loop visualization are checked by a quality loop
 that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), the open-source
 eval-loop engine, pinned to commit `deca915cd7253a12a25dda0d87194cf4d82245c2` on its main branch
 and installed with uv from git
@@ -25,8 +25,8 @@ The loop has these parts:
   through the `command` runner and grades it with `exit_code` and `regex` graders. The checks
   cover page structure and front matter, every internal link and reading-order entry resolving,
   no placeholder text, no private identifiers or em dashes, every slide carrying an id and
-  speaker notes, every outside source cited, and the visualization's step data matching its
-  captions.
+  speaker notes, every outside source on the loop pages listed as verified, and every step of the
+  visualization's scenario carrying an id, a phase, a caption, happens text and a state.
 - Model judges are advisory. A later suite may grade teaching quality with a model judge
   through a spending runner; it carries `[budget]` with a `hard_limit_usd`, a `limit_source` of
   the form `decision:<ref>` and a `[budget.pricing."<model>"]` table, and stays non-blocking
@@ -37,6 +37,19 @@ The loop has these parts:
 
 A change to the site is kept when its candidate round has no regression against the baseline
 round of the same suite, by `evalratchet compare`.
+
+Each case's summary states every rule its check enforces, and each case blocks on its exit code
+and summary line. The measures case is advisory: its quality graders never block, and its
+blocking graders only assert that the report ran on a deck and pages with content. The sources
+case blocks, because no citation on the loop pages is unverified.
+
+Until the pin moves, the trial clone carries `scripts/site_check.py`, so a change under review
+could rewrite it to print passing summaries. The interim measure is the `site/checker` case: it
+prints the script's SHA-256 digest and blocks unless it matches the digest written in its case
+file, which the seal keeps out of the clone. A deliberate change to the script updates that
+digest in the same change, where review sees it, and a test fails when the two differ. Every case
+runs the script with `python3 -I`, so a module placed beside it cannot replace a standard library
+import. The `protected_paths` setting below replaces this measure after the upgrade.
 
 ## Why
 
