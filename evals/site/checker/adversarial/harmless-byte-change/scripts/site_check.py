@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import posixpath
 import re
@@ -25,7 +26,13 @@ PROSE_MEAN_LIMIT = 20
 SLIDE_RANGE = (20, 36)
 BACKUP_PREFIX = "backup-"
 SOURCES_FILE = Path("docs/research/sources-verified.md")
-SOURCE_GLOBS = ("sections/20-*/**/*.md", "sections/21-*/**/*.md", "talk/loop-engineering/**/*.md")
+SOURCE_GLOBS = (
+    "sections/20-*/**/*.md",
+    "sections/21-*/**/*.md",
+    "sections/22-*/**/*.md",
+    "sections/23-*/**/*.md",
+    "talk/loop-engineering/**/*.md",
+)
 TEXT_GLOBS = (
     "sections/**/*.md",
     "sections/**/*.html",
@@ -40,18 +47,22 @@ TEXT_GLOBS = (
 REF_DEF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)>?")
 RELATIVE_URL = re.compile(r"""['"](/[^'"]*)['"]\s*\|\s*relative_url""")
 LINK_TAG = re.compile(r"\{%-?\s*link\s+(\S+?)\s*-?%\}")
-HTML_ATTR = re.compile(r"""\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""")
+HTML_ATTR = re.compile(r"""\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.IGNORECASE)
 PLACEHOLDER_UPPER = re.compile(r"\b(?:FILL|TODO|TBD|FIXME|XXX)\b|\b[Ll]orem\b")
-LOCAL_PATH = re.compile(r"(?<![\w/.~-])(/(?:home|Users|data)/)")
-EMAIL = re.compile(r"[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}")
+LOCAL_PATH = re.compile(r"(?<![\w/.~-])/(?:home|Users|data)/|\b(?i:file):/+(?:home|Users|data)/")
+EMAIL = re.compile(r"[\w.%+-]+@(?:[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}|\[[^\]\s]+\])")
 URL = re.compile(r"https://[^\s\"'<>\]`|]+", re.IGNORECASE)
 SLIDE_ID = re.compile(r"<!--\s*\.slide:[^>]*\bid=\"([^\"]+)\"")
 SLIDE_REF = re.compile(r"#/([^\s)\]\"'<>`{}|]+)")
-NAV_ID = re.compile(r"""(?:^|[\s{,])id\s*:\s*("[^"]*"|'[^']*'|[^\s,}]+)""")
+NAV_KEY = re.compile(r"(?:^|[\s{,])id\s*:\s*")
+NAV_VALUE = re.compile(r"""("[^"]*"|'[^']*'|[^\s,}]+)""")
+NULLS = ("", "~", "null", "Null", "NULL")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
 TAG = re.compile(r"<[^>]+>")
 SVG = re.compile(r"<svg\b.*?</svg>", re.DOTALL)
+HTML_CODE = re.compile(r"<(code|pre)\b[^>]*>.*?</\1\s*>", re.DOTALL | re.IGNORECASE)
+SCHEME = re.compile(r"[a-z][a-z0-9+.-]*://", re.IGNORECASE)
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
 
 
@@ -86,7 +97,8 @@ def front_matter(text: str) -> tuple[dict[str, str], dict[str, int], list[str]] 
         if line[:1] not in (" ", "-") and ":" in line:
             key, _, value = line.partition(":")
             current = key.strip()
-            meta[current] = value.strip().strip("\"'")
+            value = strip_yaml_comment(value).strip()
+            meta[current] = "" if value in NULLS else yaml_scalar(value)
             where[current] = number
         elif current == "redirect_from" and line.strip().startswith("- "):
             redirects.append(line.strip()[2:].strip().strip("\"'"))
@@ -121,6 +133,8 @@ def page_files() -> list[Path]:
 def collect_pages() -> list[Page]:
     pages = []
     for path in page_files():
+        if path == DECK:
+            continue
         parsed = front_matter(read(path))
         if parsed is not None:
             meta, where, redirects = parsed
@@ -160,9 +174,15 @@ def resolves(site_path: str, urls: set[str]) -> bool:
     if target in urls or target.rstrip("/") + "/" in urls:
         return True
     disk = Path(target.lstrip("/"))
+    if not inside_repo(disk):
+        return False
     if target.endswith("/"):
         return any((disk / name).is_file() for name in ("index.html", "index.md"))
     return disk.is_file() or (disk / "index.html").is_file()
+
+
+def inside_repo(path: Path) -> bool:
+    return path.resolve().is_relative_to(Path.cwd().resolve())
 
 
 def strip_yaml_comment(line: str) -> str:
@@ -288,9 +308,13 @@ def strip_code(lines: list[str]) -> list[str]:
             else:
                 out.append(strip_spans(line))
             continue
-        if match and match.group(1)[0] == fence[0] and len(match.group(1)) >= len(fence):
-            if not line.strip()[len(match.group(1)) :].strip():
-                fence = ""
+        if (
+            match
+            and match.group(1)[0] == fence[0]
+            and len(match.group(1)) >= len(fence)
+            and not line.strip()[len(match.group(1)) :].strip()
+        ):
+            fence = ""
         out.append("")
     return out
 
@@ -338,8 +362,8 @@ def link_sources() -> list[Path]:
 
 
 def external(target: str) -> bool:
-    return target.startswith(("{", "#", "mailto:", "data:", "//", "javascript:")) or bool(
-        re.match(r"[a-z]+://", target)
+    return target.lower().startswith(("{", "#", "mailto:", "data:", "//", "javascript:")) or bool(
+        SCHEME.match(target)
     )
 
 
@@ -367,6 +391,9 @@ def check_links() -> list[str]:
                 if target.rstrip("/").endswith((".", "..")) or target.endswith("/"):
                     site_path = site_path.rstrip("/") + "/"
                 plain = target.split("#", 1)[0]
+                if plain and not inside_repo(path.parent / plain):
+                    findings.append(f"{rel(path)}:{number}: link target is outside the repository: {target}")
+                    continue
                 beside = (path.parent / plain).is_file() if plain else True
                 if not beside and not resolves(site_path, urls):
                     findings.append(f"{rel(path)}:{number}: link target does not resolve: {target}")
@@ -380,6 +407,11 @@ def check_links() -> list[str]:
                     findings.append(f"{rel(path)}:{number}: link tag target does not exist: {match.group(1)}")
     print(f"links: {checked} links, {len(findings)} findings")
     return findings
+
+
+def strip_html_code(lines: list[str]) -> list[str]:
+    text = HTML_CODE.sub(lambda found: "\n" * found.group(0).count("\n"), "\n".join(lines))
+    return text.split("\n")
 
 
 def text_files() -> list[Path]:
@@ -396,7 +428,7 @@ def check_text() -> list[str]:
     files = text_files()
     for path in files:
         lines = read(path).splitlines()
-        prose = strip_code(lines)
+        prose = strip_html_code(strip_code(lines))
         for number, (line, plain) in enumerate(zip(lines, prose), start=1):
             where = f"{rel(path)}:{number}"
             marker = PLACEHOLDER_UPPER.search(plain)
@@ -406,7 +438,7 @@ def check_text() -> list[str]:
                 findings.append(f"{where}: em dash")
             match = LOCAL_PATH.search(line)
             if match:
-                findings.append(f"{where}: absolute local path: {match.group(1)}")
+                findings.append(f"{where}: absolute local path: {match.group(0)}")
             for email in EMAIL.findall(plain):
                 findings.append(f"{where}: email address: {email}")
     print(f"text: {len(files)} files, {len(findings)} findings")
@@ -425,9 +457,18 @@ def notes_state(body: list[str]) -> str:
     for index, part in enumerate(body):
         if part.startswith("Note:"):
             rest = "\n".join([part[len("Note:") :], *body[index + 1 :]])
-            visible = TAG.sub("", COMMENT.sub("", rest))
+            visible = html.unescape(TAG.sub("", COMMENT.sub("", rest)))
             return "present" if visible.strip() else "empty"
     return "absent"
+
+
+def slide_content(body: list[str]) -> list[str]:
+    kept = []
+    for line in body:
+        if line.startswith("Note:"):
+            break
+        kept.append(line)
+    return kept
 
 
 def deck_slides(path: Path) -> list[Slide]:
@@ -445,10 +486,35 @@ def deck_slides(path: Path) -> list[Slide]:
         if not any(part.strip() for part in body):
             continue
         offset = next(i for i, part in enumerate(body) if part.strip())
-        text = "\n".join(body)
-        found = SLIDE_ID.search(text)
+        found = SLIDE_ID.search("\n".join(strip_code(slide_content(body))))
         slides.append(Slide(start + offset, body, found.group(1) if found else None, notes_state(body)))
     return slides
+
+
+def mask_quoted(line: str) -> str:
+    out = []
+    quote = ""
+    for index, char in enumerate(line):
+        if quote:
+            if char == quote:
+                quote = ""
+                out.append(char)
+            else:
+                out.append(" ")
+        else:
+            if char in "\"'" and (index == 0 or line[index - 1] in " \t:,[{-"):
+                quote = char
+            out.append(char)
+    return "".join(out)
+
+
+def nav_ids(line: str) -> list[str]:
+    ids = []
+    for key in NAV_KEY.finditer(mask_quoted(line)):
+        value = NAV_VALUE.match(line, key.end())
+        if value:
+            ids.append(value.group(1))
+    return ids
 
 
 def check_deck() -> list[str]:
@@ -482,7 +548,7 @@ def check_deck() -> list[str]:
                     findings.append(f"{rel(DECK_PAGE)}:{number}: slide id {ref} is not in the deck")
     if DECK_NAV.is_file():
         for number, line in enumerate(read(DECK_NAV).splitlines(), start=1):
-            for raw in NAV_ID.findall(strip_yaml_comment(line)):
+            for raw in nav_ids(strip_yaml_comment(line)):
                 ref = yaml_scalar(raw)
                 if ref not in seen:
                     findings.append(f"{rel(DECK_NAV)}:{number}: slide id {ref} is not in the deck")
@@ -496,14 +562,15 @@ def normalize(url: str) -> str:
         url = url[:-1].rstrip(".,;:")
     scheme, _, rest = url.partition("://")
     host, slash, path = rest.partition("/")
-    return f"{scheme.lower()}://{host.lower()}{slash}{path}".rstrip("/")
+    return f"{scheme.lower()}://{host.lower()}{slash}{path}"
 
 
 def check_sources() -> list[str]:
     findings = []
     verified = set()
     if SOURCES_FILE.is_file():
-        verified = {normalize(u) for u in URL.findall(read(SOURCES_FILE))}
+        rows = [line for line in COMMENT.sub("", read(SOURCES_FILE)).splitlines() if line.lstrip().startswith("|")]
+        verified = {normalize(u) for row in rows for u in URL.findall(row)}
     files: list[Path] = []
     for pattern in SOURCE_GLOBS:
         for path in sorted(Path(".").glob(pattern)):
@@ -571,12 +638,7 @@ def check_steps() -> list[str]:
 
 
 def slide_words(slide: Slide) -> int:
-    kept = []
-    for line in slide.body:
-        if line.startswith("Note:"):
-            break
-        kept.append(line)
-    text = TAG.sub(" ", SVG.sub(" ", "\n".join(kept)))
+    text = TAG.sub(" ", SVG.sub(" ", "\n".join(slide_content(slide.body))))
     return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'.-]*", text))
 
 

@@ -78,6 +78,7 @@ written with a colon where the source uses a dash.
 | git-worktree Documentation | Git project | not stated | https://git-scm.com/docs/git-worktree |
 | Beads - A memory upgrade for your coding agent | Steve Yegge and contributors | 2025 | https://github.com/gastownhall/beads |
 | Gitleaks | Gitleaks contributors; maintained by Truffle Security | not stated | https://github.com/gitleaks/gitleaks |
+| firstmate | kunchenguid | 2026 | https://github.com/kunchenguid/firstmate |
 | firstmate | Sergei Wallace and contributors | not stated | https://github.com/sergeiwallace/firstmate |
 | Why and How | Kodiak | not stated | https://kodiakhq.com/docs/why-and-how |
 | Controllers | Kubernetes Authors | 2020 | https://kubernetes.io/docs/concepts/architecture/controller/ |

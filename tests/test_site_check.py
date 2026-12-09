@@ -584,3 +584,142 @@ def test_non_standard_constant_in_state_when_steps_checked_then_reported(tmp_pat
     result = run(root, "steps")
     assert result.returncode == 1
     assert "viz/loop/src/scenario.json:1: scenario is not valid JSON: NaN is not a JSON value" in result.stdout
+
+
+def test_deck_source_with_front_matter_when_pages_checked_then_not_read_as_a_page(tmp_path):
+    root = build_site(tmp_path)
+    deck = root / "talk/loop-engineering/slides/slides.md"
+    deck.write_text("---\nlayout: none\n---\n\n" + deck.read_text(encoding="utf-8"), encoding="utf-8")
+    result = run(root, "pages")
+    assert result.returncode == 0, result.stdout
+    assert "4 pages, 4 listed, 0 findings" in result.stdout
+
+
+def test_null_and_comment_only_metadata_when_pages_checked_then_reported_missing(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "sections/01-basics/loops.md", 'title: "Loops"\n', "title: null\n")
+    replace(root / "sections/01-basics/loops.md", "nav_order: 1\n", "nav_order: ~\n")
+    replace(root / "sections/01-basics/overview.md", 'last_updated: "2026-12-01"\n', "last_updated: # later\n")
+    result = run(root, "pages")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:1: front matter has no title" in lines
+    assert "sections/01-basics/loops.md:1: front matter has no nav_order" in lines
+    assert "sections/01-basics/overview.md:1: front matter has no last_updated" in lines
+
+
+def test_quoted_null_parent_when_pages_checked_then_kept_as_text(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "sections/01-basics/loops.md", 'parent: "Basics"\n', 'parent: "null"\n')
+    result = run(root, "pages")
+    assert result.returncode == 1
+    assert "sections/01-basics/loops.md:3: parent has no page titled 'null'" in result.stdout
+
+
+def test_uppercase_attributes_and_schemes_when_links_checked_then_dead_reported_and_external_skipped(tmp_path):
+    root = build_site(tmp_path)
+    append(
+        root / "talk/loop-engineering/slides/index.html",
+        '<a HREF="missing.html">x</a><img SRC="gone.png"><a href="HTTPS://Example.org/page">y</a>\n',
+    )
+    result = run(root, "links")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "talk/loop-engineering/slides/index.html:2: link target does not resolve: missing.html" in lines
+    assert "talk/loop-engineering/slides/index.html:2: link target does not resolve: gone.png" in lines
+    assert "Example.org" not in result.stdout
+
+
+def test_link_escaping_the_repository_when_links_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    escape = "../" * (len(tmp_path.parts) + 2) + "etc/passwd"
+    append(root / "sections/01-basics/loops.md", f"See [host]({escape}) and [root](/../../etc/passwd).\n")
+    result = run(root, "links")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert f"sections/01-basics/loops.md:9: link target is outside the repository: {escape}" in lines
+    assert "sections/01-basics/loops.md:9: link target is outside the repository: /../../etc/passwd" in lines
+
+
+def test_file_uri_and_domain_literal_email_when_text_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", "Open file:///home/user/site and FILE:/data/x.\nMail user@[192.0.2.1].\n")
+    result = run(root, "text")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:9: absolute local path: file:///home/" in lines
+    assert "sections/01-basics/loops.md:10: email address: user@[192.0.2.1]" in lines
+
+
+def test_web_url_with_home_path_when_text_checked_then_passes(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", "Read https://example.org/home/page and https://example.org/data/x.\n")
+    result = run(root, "text")
+    assert result.returncode == 0, result.stdout
+
+
+def test_marker_and_email_in_html_code_and_pre_when_text_checked_then_passes(tmp_path):
+    root = build_site(tmp_path)
+    append(
+        root / "sections/01-basics/loops.md",
+        "Run <code>notify someone@example.com</code> now.\n\n<pre>\nTODO: fill\nme@example.org\n</pre>\n",
+    )
+    result = run(root, "text")
+    assert result.returncode == 0, result.stdout
+
+
+def test_entity_only_speaker_notes_when_deck_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "talk/loop-engineering/slides/slides.md", "Note:\nSpeaker notes for s4.\n", "Note:\n&nbsp;\n")
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "slide has an empty Note: block" in result.stdout
+
+
+def test_slide_id_only_in_code_or_notes_when_deck_checked_then_slide_has_no_id(tmp_path):
+    root = build_site(tmp_path)
+    deck = root / "talk/loop-engineering/slides/slides.md"
+    replace(deck, '<!-- .slide: id="s4" -->\n', '```\n<!-- .slide: id="s4" -->\n```\n')
+    replace(deck, '<!-- .slide: id="s5" -->\n', "")
+    replace(deck, "Note:\nSpeaker notes for s5.\n", 'Note:\nSpeaker notes. <!-- .slide: id="s5" -->\n')
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert result.stdout.count("slide has no id") == 2
+
+
+def test_navigation_title_holding_id_text_when_deck_checked_then_not_read_as_an_id(tmp_path):
+    root = build_site(tmp_path)
+    (root / "_data/loop_slides.yml").write_text(
+        'pages:\n  "/talk/loop-engineering/": { id: s1, title: "Slide id: not-a-slide" }\n'
+        "  \"/sections/01-basics/\": { title: 'see, id: gone', id: s2 }\n",
+        encoding="utf-8",
+    )
+    result = run(root, "deck")
+    assert result.returncode == 0, result.stdout
+
+
+def test_trailing_slash_alias_when_sources_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    page = root / "sections/22-shipping/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text(f"See {VERIFIED_URL}/ for it.\n", encoding="utf-8")
+    result = run(root, "sources")
+    assert result.returncode == 1
+    assert f"sections/22-shipping/index.md:1: source not in docs/research/sources-verified.md: {VERIFIED_URL}/" in result.stdout
+
+
+def test_url_listed_only_in_comment_or_prose_when_sources_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(
+        root / "docs/research/sources-verified.md",
+        "<!--\n| Hidden | https://example.org/hidden |\n-->\nAlso see https://example.org/prose.\n",
+    )
+    page = root / "sections/23-packages/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("Hidden: https://example.org/hidden\nProse: https://example.org/prose\n", encoding="utf-8")
+    result = run(root, "sources")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/23-packages/index.md:1: source not in docs/research/sources-verified.md: https://example.org/hidden" in lines
+    assert "sections/23-packages/index.md:2: source not in docs/research/sources-verified.md: https://example.org/prose" in lines
+    assert "1 listed" in result.stdout

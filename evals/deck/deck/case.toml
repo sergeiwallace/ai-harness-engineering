@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "deck"
-summary = "Every slide in talk/loop-engineering/slides/slides.md has a unique id and a Note: block with visible text (HTML comments and tags do not count), the deck has 20 to 36 main slides (slides whose id does not start with backup-), and every #/<id> reference in talk/loop-engineering/index.md, code included, and every slide id in _data/loop_slides.yml, in any YAML quoting and outside comments, names a slide in the deck; at least one slide is found"
+summary = "Every slide in talk/loop-engineering/slides/slides.md has a unique id, set by a double-quoted id in a <!-- .slide: --> directive outside fenced and inline code and before the Note: block, and a Note: block with visible text (HTML comments, tags and character references for whitespace such as &nbsp; do not count), the deck has 20 to 36 main slides (slides whose id does not start with backup-), and every #/<id> reference in talk/loop-engineering/index.md, code included, and every slide id in _data/loop_slides.yml, in any YAML quoting and outside comments, names a slide in the deck; at least one slide is found"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }

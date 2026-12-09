@@ -2,19 +2,887 @@
   {
     "id": "goal",
     "phase": "Setup",
-    "happens": "Step goal runs.",
-    "caption": "What step goal shows.",
+    "happens": "A person sets the goal and the case set.",
+    "caption": "The goal is to make a coding agent fix more bugs. A development case set of 40 bug reports, each with a test that proves the fix, measures progress.",
     "state": {
-      "node": "goal"
+      "node": "goal",
+      "round": 0,
+      "best": null,
+      "candidate": null,
+      "heldOut": null,
+      "control": null,
+      "judge": null,
+      "budget": {
+        "used": 0,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": []
     }
   },
   {
-    "id": "measure",
+    "id": "held-out-split",
     "phase": "Setup",
-    "happens": "Step measure runs.",
-    "caption": "",
+    "happens": "Ten more cases are held out from the agent.",
     "state": {
-      "node": "measure"
+      "node": "heldout",
+      "round": 0,
+      "best": null,
+      "candidate": null,
+      "heldOut": null,
+      "control": null,
+      "judge": null,
+      "budget": {
+        "used": 0,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": []
+    }
+  },
+  {
+    "id": "baseline",
+    "phase": "Setup",
+    "happens": "The baseline round scores the current agent.",
+    "caption": "Graders are checks that score each output. Before any change they pass 22 of 40 cases, a baseline of 0.55 to beat. A planted bad patch, the negative control, fails them as it should.",
+    "state": {
+      "node": "checks",
+      "round": 0,
+      "best": 0.55,
+      "candidate": null,
+      "heldOut": {
+        "pass": 6,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 0,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        }
+      ]
+    }
+  },
+  {
+    "id": "budget-and-stop",
+    "phase": "Setup",
+    "happens": "A budget and a stop rule are set.",
+    "caption": "The loop gets a budget of $15 for model calls. It stops when the score reaches 0.80, or when the money left will not cover another round.",
+    "state": {
+      "node": "budget",
+      "round": 0,
+      "best": 0.55,
+      "candidate": null,
+      "heldOut": {
+        "pass": 6,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 0,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-1-propose",
+    "phase": "Round 1",
+    "happens": "The agent proposes a change.",
+    "caption": "The agent reads the logs of the failing development cases. It proposes one change to its own instructions: run the project's tests before calling a fix done.",
+    "state": {
+      "node": "propose",
+      "round": 1,
+      "best": 0.55,
+      "candidate": null,
+      "heldOut": {
+        "pass": 6,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 1.6,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-1-checks",
+    "phase": "Round 1",
+    "happens": "The candidate runs on the 40 cases, and deterministic checks score it.",
+    "caption": "Running the candidate agent on all 40 cases costs $1.60 in model calls. Each case's test then passes or fails, at almost no cost. It fixes 27 of 40, up from 22.",
+    "state": {
+      "node": "checks",
+      "round": 1,
+      "best": 0.55,
+      "candidate": 0.675,
+      "heldOut": {
+        "pass": 6,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 3.2,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-1-judge",
+    "phase": "Round 1",
+    "happens": "A model judge rates the explanations.",
+    "caption": "A model reads each fix and rates how clear its explanation is, at 3.9 out of 5. This rating is advisory, so it is recorded for people but never decides keep or revert.",
+    "state": {
+      "node": "judge",
+      "round": 1,
+      "best": 0.55,
+      "candidate": 0.675,
+      "heldOut": {
+        "pass": 6,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 3.9,
+      "budget": {
+        "used": 3.7,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-1-held-out",
+    "phase": "Round 1",
+    "happens": "The held-out cases and a negative control run.",
+    "caption": "The held-out cases rise from 6 to 7 of 10. The negative control, the planted bad patch, is still caught, so the checks still catch bad work.",
+    "state": {
+      "node": "heldout",
+      "round": 1,
+      "best": 0.55,
+      "candidate": 0.675,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 3.9,
+      "budget": {
+        "used": 4.1,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-1-ratchet",
+    "phase": "Round 1",
+    "happens": "The ratchet keeps the change.",
+    "caption": "The ratchet keeps a candidate only when it beats the best kept version and no other check got worse. Round 1 passes, so the best score becomes 0.675.",
+    "state": {
+      "node": "ratchet",
+      "round": 1,
+      "best": 0.675,
+      "candidate": 0.675,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 3.9,
+      "budget": {
+        "used": 4.1,
+        "limit": 15
+      },
+      "verdict": "keep",
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-1-budget",
+    "phase": "Round 1",
+    "happens": "The stop rule is checked.",
+    "caption": "Round 1 spent $4.10 of the $15 budget. The score is below 0.80 and enough money is left, so the loop goes on.",
+    "state": {
+      "node": "budget",
+      "round": 1,
+      "best": 0.675,
+      "candidate": null,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 4.1,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        }
+      ]
+    }
+  },
+  {
+    "id": "checkpoint",
+    "phase": "Checkpoint",
+    "happens": "A person reviews the kept change.",
+    "caption": "At a set checkpoint a person reads the kept change, its scores and the judge's notes. They approve it, so the loop runs on without them until the next checkpoint.",
+    "state": {
+      "node": "human",
+      "round": 1,
+      "best": 0.675,
+      "candidate": null,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 4.1,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-2-propose",
+    "phase": "Round 2",
+    "happens": "The agent proposes a second instruction change.",
+    "caption": "The agent adds seven narrow rules to its instructions. Each rule is keyed to the exact error message of one failing development case.",
+    "state": {
+      "node": "propose",
+      "round": 2,
+      "best": 0.675,
+      "candidate": null,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 5.8,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-2-checks",
+    "phase": "Round 2",
+    "happens": "The candidate runs on the 40 cases, and the checks score it.",
+    "caption": "Running the candidate on the 40 cases costs another $1.70. It fixes 34 of 40, a score of 0.85: the best yet on these cases, and past the 0.80 target.",
+    "state": {
+      "node": "checks",
+      "round": 2,
+      "best": 0.675,
+      "candidate": 0.85,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 7.5,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-2-judge",
+    "phase": "Round 2",
+    "happens": "The model judge rates the explanations.",
+    "caption": "The model judge rates this round 4.4 out of 5, its highest rating yet. The judge reads the explanations, not the behavior, which is why its rating is advisory.",
+    "state": {
+      "node": "judge",
+      "round": 2,
+      "best": 0.675,
+      "candidate": 0.85,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 4.4,
+      "budget": {
+        "used": 8.0,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-2-held-out",
+    "phase": "Round 2",
+    "happens": "The held-out cases catch the overfit.",
+    "caption": "The held-out cases fall from 7 to 4 of 10. The narrow rules fit the seven cases they were written for and misfire on new bugs. That is overfitting.",
+    "state": {
+      "node": "heldout",
+      "round": 2,
+      "best": 0.675,
+      "candidate": 0.85,
+      "heldOut": {
+        "pass": 4,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 4.4,
+      "budget": {
+        "used": 8.4,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-2-ratchet",
+    "phase": "Round 2",
+    "happens": "The ratchet reverts the change.",
+    "caption": "The held-out score fell, so the ratchet reverts the change and the best stays at 0.675. The agent gets only a revert notice, never the held-out results. Code that returns the answers tests expect would be reward hacking, a separate trap.",
+    "state": {
+      "node": "ratchet",
+      "round": 2,
+      "best": 0.675,
+      "candidate": 0.85,
+      "heldOut": {
+        "pass": 4,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 4.4,
+      "budget": {
+        "used": 8.4,
+        "limit": 15
+      },
+      "verdict": "revert",
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-2-budget",
+    "phase": "Round 2",
+    "happens": "The stop rule is checked again.",
+    "caption": "Round 2 brought the spend to $8.40, because a reverted round still costs money. The $6.60 left covers one more round, so the loop goes on.",
+    "state": {
+      "node": "budget",
+      "round": 2,
+      "best": 0.675,
+      "candidate": null,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 8.4,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-3-propose",
+    "phase": "Round 3",
+    "happens": "The agent proposes a general change.",
+    "caption": "The agent knows only that round 2 was reverted. It rereads the development failures and proposes a general instruction: write a test that reproduces the bug before editing any code.",
+    "state": {
+      "node": "propose",
+      "round": 3,
+      "best": 0.675,
+      "candidate": null,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 10.1,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-3-checks",
+    "phase": "Round 3",
+    "happens": "The candidate runs on the 40 cases, and the checks score it.",
+    "caption": "Running the candidate costs $1.70. It fixes 31 of 40, a score of 0.775. That is below round 2's 0.85, but every case that passed before still passes.",
+    "state": {
+      "node": "checks",
+      "round": 3,
+      "best": 0.675,
+      "candidate": 0.775,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 11.8,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        },
+        {
+          "round": 3,
+          "score": 0.775,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-3-judge",
+    "phase": "Round 3",
+    "happens": "The model judge rates the explanations.",
+    "caption": "The judge rates this round 4.2 out of 5. The run's record keeps the rating beside the check results for the person who reviews it later.",
+    "state": {
+      "node": "judge",
+      "round": 3,
+      "best": 0.675,
+      "candidate": 0.775,
+      "heldOut": {
+        "pass": 7,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 4.2,
+      "budget": {
+        "used": 12.3,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        },
+        {
+          "round": 3,
+          "score": 0.775,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-3-held-out",
+    "phase": "Round 3",
+    "happens": "The held-out cases and the control run.",
+    "caption": "The held-out cases rise from 7 to 8 of 10, and the negative control is still rejected. The gain carries over to bugs the agent never saw.",
+    "state": {
+      "node": "heldout",
+      "round": 3,
+      "best": 0.675,
+      "candidate": 0.775,
+      "heldOut": {
+        "pass": 8,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 4.2,
+      "budget": {
+        "used": 12.8,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        },
+        {
+          "round": 3,
+          "score": 0.775,
+          "outcome": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "round-3-ratchet",
+    "phase": "Round 3",
+    "happens": "The ratchet keeps the change.",
+    "caption": "No case regressed and the held-out score rose, so the change is kept. The best score ratchets up to 0.775, and a ratchet never moves it down.",
+    "state": {
+      "node": "ratchet",
+      "round": 3,
+      "best": 0.775,
+      "candidate": 0.775,
+      "heldOut": {
+        "pass": 8,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": 4.2,
+      "budget": {
+        "used": 12.8,
+        "limit": 15
+      },
+      "verdict": "keep",
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        },
+        {
+          "round": 3,
+          "score": 0.775,
+          "outcome": "kept"
+        }
+      ]
+    }
+  },
+  {
+    "id": "stop",
+    "phase": "Stop",
+    "happens": "The stop rule ends the loop.",
+    "caption": "Round 3 brought the spend to $12.80, which leaves $2.20, less than one round costs. The stop rule ends the loop below the 0.80 target.",
+    "state": {
+      "node": "budget",
+      "round": 3,
+      "best": 0.775,
+      "candidate": null,
+      "heldOut": {
+        "pass": 8,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 12.8,
+        "limit": 15
+      },
+      "verdict": "stop",
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        },
+        {
+          "round": 3,
+          "score": 0.775,
+          "outcome": "kept"
+        }
+      ]
+    }
+  },
+  {
+    "id": "final-review",
+    "phase": "Stop",
+    "happens": "A person reviews the run.",
+    "caption": "A person reviews the two kept changes with their scores, judge notes and diffs, and decides what to merge. The next run starts from 0.775 with fresh held-out cases, since reusing them slowly tunes the loop to them.",
+    "state": {
+      "node": "human",
+      "round": 3,
+      "best": 0.775,
+      "candidate": null,
+      "heldOut": {
+        "pass": 8,
+        "total": 10
+      },
+      "control": "bad patch caught",
+      "judge": null,
+      "budget": {
+        "used": 12.8,
+        "limit": 15
+      },
+      "verdict": null,
+      "rounds": [
+        {
+          "round": 0,
+          "score": 0.55,
+          "outcome": "baseline"
+        },
+        {
+          "round": 1,
+          "score": 0.675,
+          "outcome": "kept"
+        },
+        {
+          "round": 2,
+          "score": 0.85,
+          "outcome": "reverted"
+        },
+        {
+          "round": 3,
+          "score": 0.775,
+          "outcome": "kept"
+        }
+      ]
     }
   }
 ]
