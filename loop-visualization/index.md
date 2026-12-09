@@ -30,5 +30,4 @@ Each step has its own address, such as `loop-visualization/app/#round-2-held-out
 
 - The loop structure and the human checkpoint: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
 - Held-out sets, regression checks and graders: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
-- Overfitting to the tuning set: Dhruv Santhanam, LangChain, [What is eval-driven development?](https://www.langchain.com/blog/what-is-eval-driven-development), 2026-11-09. Checked accessible 2026-11-24; not re-fetched for this page.
 - The animation uses [Motion](https://motion.dev), MIT licence. The bundled libraries and their licences are listed in [THIRD-PARTY-NOTICES.txt]({{ "/loop-visualization/app/THIRD-PARTY-NOTICES.txt" | relative_url }}).
