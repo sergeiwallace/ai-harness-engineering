@@ -3,7 +3,7 @@ title: "Writing skill descriptions"
 parent: "Skill anatomy and loading"
 grand_parent: "Skills, commands and plugins"
 nav_order: 1
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -127,7 +127,7 @@ Steps 1 to 4 check that the model picks the right skill; step 5 checks the text 
 
 ## Sources
 
-- Skill descriptions and how the model chooses a skill: [Claude Code skills documentation](https://code.claude.com/docs/en/skills.md), verified 2026-11-09.
+- Skill descriptions and how the model chooses a skill: [Claude Code skills documentation](https://code.claude.com/docs/en/skills.md), verified 2026-12-02.
 - The example descriptions and the wrong-pick case are illustrations written for this page.
 
 {% include page_nav.html %}

@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /sections/16-logging-and-evaluation/detail.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -22,7 +22,7 @@ Observability is being able to answer questions about a system from what it reco
 - Which configuration wrote this line?
 - Where did the money go?
 
-This page covers what to record, how to store it, how to get Claude Code's own telemetry, and how to measure the harness itself.
+This page covers what to record, how to store it, how to get Claude Code's own telemetry, how to measure the harness itself, and a shared event log with alerts.
 
 ## Contents
 
@@ -33,6 +33,7 @@ This page covers what to record, how to store it, how to get Claude Code's own t
 - [Commit provenance](#commit-provenance)
 - [Claude Code telemetry](#claude-code-telemetry)
 - [Measuring the harness itself](#measuring-the-harness-itself)
+- [A shared event log and alerts](#a-shared-event-log-and-alerts)
 - [Session reports](#session-reports)
 - [Examples from my own harness](#examples-from-my-own-harness)
 - [Pitfalls](#pitfalls)
@@ -334,6 +335,59 @@ Every gate costs time on every run. For each one, track:
 | False refusals | refusals of correct work | narrow the rule or fix the check |
 | Catches | real problems it stopped | a slow gate that rarely catches anything is a candidate for removal |
 
+## A shared event log and alerts
+
+One ledger per subsystem keeps each one simple, and leaves nothing that reads them together. My harness adds one shared event format on each machine, one command that reads it, and alert rules that turn a breach into a review item.
+
+![Queues, injected prompts, wake passes and refused requests write events to one log per machine with fixed fields only. Every few minutes a roll folds them into a snapshot. A status command shows queue depth, the oldest waiting item and whether injected prompts landed. Alert rules read the same snapshot, and a breach becomes one review item.]({{ '/assets/images/16-logging-and-evaluation/event-log-alerts.svg' | relative_url }}){: style="width:100%"}
+
+*Many producers, one event log, two readers.*
+
+### The event
+
+Each event is one JSON line with fixed fields: the time, the machine, the surface it came from (queue, injection, automatic action, refusal, pipeline), an event code, an outcome code, and maps of counts, durations and labels.
+
+- Every code and label comes from a closed list in a configuration file. A new code is a config change.
+- The writer refuses free text, paths, titles and message bodies, so the log holds no content from what it describes.
+
+### Where events come from
+
+| Source | How it is read |
+|---|---|
+| Existing ledgers, such as the injection attempts and the wake dispatcher's passes | An adapter reads each from where it last stopped and writes normalised events; it never changes the source |
+| Decisions that recorded nothing before | One call each where the decision is made: a refused request, an action the automation took on its own |
+| Queue depth | A sampler records each queue's depth and the age of its oldest item |
+
+### The snapshot and the status command
+
+Every few minutes a roll runs the adapters and folds the last day of events into one snapshot: counters and median and slow-end durations per surface and outcome, plus the latest queue depth and oldest age. The status command and the alert rules both read that snapshot, so they agree.
+
+### Alert rules
+
+A rule names a measure, a window and a threshold. A breach raises one review item, keyed by rule and machine, so a standing breach is one item and not one per roll. The item closes when a later roll is back under the threshold.
+
+| Rule | Breach |
+|---|---|
+| Oldest item in a queue | waiting more than a day |
+| Refused requests | any in a day |
+| Injected prompts refused or unclear | more than a fifth of attempts in an hour, with at least five attempts |
+| A source that should be there | missing for more than an hour on a machine where it is installed |
+
+### Example: an injection alert
+
+```text
+$ telemetry status
+queue  review     depth 7   oldest 3 h
+queue  work       depth 2   oldest 20 min
+inject compact    last hour: 9 attempts, 6 landed, 3 refused
+alert  injection-failure-rate  33% over 1 h (threshold 20%)  -> review item opened
+```
+
+1. Three of nine compaction prompts were refused in the last hour, a third of attempts.
+2. The rule's threshold is a fifth, with at least five attempts, so the roll opens one review item.
+3. The item names the rule, the machine and the figures. The next rolls see the same breach and open nothing new.
+4. Once a fix lands and a later hour reads under the threshold, the roll closes the item.
+
 ## Session reports
 
 `/insights` in Claude Code writes a report on your recent sessions, friction points included. Use it in a loop:
@@ -348,6 +402,7 @@ Every gate costs time on every run. For each one, track:
 - Each commit carries trailers for model, effort and agent, and a commit gate refuses a commit whose provenance is missing.
 - Each subsystem keeps an append-only JSONL ledger: the test gate, the launcher, the reaper of old worktrees, the merge step.
 - The test gate logs each stage's duration, which is how waiting for the final test run showed up as the largest share of time to merge.
+- One shared event log per machine, read by one status command, with alert rules that raise a review item for a breach and close it when the breach clears.
 
 To start: add `Model:` and `Agent:` trailers to agent commits, and one JSONL ledger for your slowest step.
 
@@ -361,6 +416,6 @@ To start: add `Model:` and `Agent:` trailers to agent commits, and one JSONL led
 
 - Claude Code monitoring and OpenTelemetry: [Claude Code docs: Monitoring](https://code.claude.com/docs/en/monitoring-usage.md), verified 2026-11-09.
 - The per-run "operating record" fields: a reader comment by Armorer Labs on ShipWithAI, ["The Complete Claude Code Harness Engineering Guide (5 Layers, 8 Deep-Dives)"](https://dev.to/shipwithaiio/the-complete-claude-code-harness-engineering-guide-5-layers-8-deep-dives-3d4j), read 2026-11-09. A design suggestion, not a vendor feature.
-- Commit trailers, ledgers and gate timing: from the author's own harness, described conceptually.
+- Commit trailers, ledgers, gate timing, the shared event log and its alert rules: from the author's own harness, described conceptually. The status output is an illustration written for this page.
 
 {% include page_nav.html %}

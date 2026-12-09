@@ -2,10 +2,10 @@
 title: "Mods and function hooks"
 parent: "Skills, commands and plugins"
 nav_order: 4
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "4"
 stop_minutes: "1.5"
-checked_against: "Claude Code mods documentation, read 2026-11-09 (the mods reference covers the CLI and Desktop app as of v2.1.290)"
+checked_against: "Claude Code mods overview, events and reference pages, read 2026-12-02; the create page was not re-read"
 ---
 
 {% include page_nav.html %}
@@ -48,7 +48,9 @@ Claude Code's documentation uses "hook" for a mod's handler and "settings hook" 
 | Code tab of the Desktop app | v2.1.286 | Yes | Yes, except terminal-only elements |
 | VS Code extension chat panel | Extension 2.1.299 for drawing | Yes | Yes |
 | `claude -p` and the Agent SDK | | Yes | No |
-| A cloud session | | Yes, for a plugin that reaches it | No |
+| A cloud session | | Yes, for a plugin that reaches it | Not in every session |
+| An SSH session in the Desktop app | | Not for a mod installed only on your local machine | Not for that mod |
+| Remote Control | | Yes, in the local session | Yes, in the local terminal |
 | A WSL session in the Desktop app | | No | No |
 
 Some of Claude Code's own features are built-in mods, which shows the range: `cc-plugin-agents-md` loads `AGENTS.md` as project instructions and draws nothing, while `cc-plugin-diff` draws the `/diff` pane.
@@ -85,7 +87,7 @@ The matcher, the optional second argument, is an object compared with the event'
 | Interface | `ui.render`, `ui.press`, `ui.input`, `ui.select`, `ui.close` and others | An element tree for a pane or band, or a changed Claude Code element |
 | Settings hook events | `classic.<Event>`, such as `classic.Stop` | `e` is the JSON a settings hook would read on standard input |
 
-The full list, with every field, is in the [mods reference](#references); the types file Claude Code writes beside a mod in development is the version-exact source.
+This table was read on 2026-11-09 and not re-verified on 2026-12-02. The event list now lives in the type declarations for each build, and some names above (`session.compact`, `session.measure`, `session.send`, `session.receive`, `prompt.attachment`, `prompt.mention`, `ui.close`) were not found in the pages read on 2026-12-02. The types file Claude Code writes beside a mod in development is the version-exact source; see also the [mods reference](#references).
 
 ## Function hooks and shell hooks
 
@@ -181,7 +183,7 @@ The example does three things:
 2. It rewrites `git log` to `git --no-pager log` before the command runs.
 3. When a prompt mentions a pull request, it adds the current branch as context only Claude reads.
 
-Without the `.catch` handler, a guard that throws lets the force push through, because a failed hook is skipped. `claude plugin validate` prints `gating hook without .catch: tool.call` for a hook in that state.
+Without the `.catch` handler, a guard that throws lets the force push through, because a failed hook is skipped. `claude plugin validate` printed `gating hook without .catch: tool.call` for a hook in that state when this page was first written; that message was not re-verified on 2026-12-02.
 
 ## Mods that change the interface
 
@@ -226,9 +228,9 @@ export function register(on) {
 
 1. `session.start` registers `/context-now`, which runs instantly, even while Claude is working.
 2. `turn.complete` returns a line that appears under each main-conversation answer.
-3. Both read `$.session.usage().context`, which holds `tokens`, `window` and `percent`.
+3. Both read `$.session.usage().context`, which held `tokens`, `window` and `percent` in the reference read on 2026-11-09.
 
-The reference does not say whether `percent` is a fraction or a number from 0 to 100; the example assumes 0 to 100. Check the types file for your build.
+That shape was not re-verified on 2026-12-02, and the reference does not say whether `percent` is a fraction or a number from 0 to 100; the example assumes 0 to 100. Check the types file for your build.
 
 <!-- IMAGE NEEDED: a Claude Code terminal session with a mod-drawn pane or a line under the answer showing context-window usage; search: claude code mods pane, claude code mod context usage, claude code token-weather mod -->
 
@@ -308,7 +310,7 @@ A mod is code that runs with your permissions inside Claude Code.
 
 - It can read and write your files, start processes, make network requests, read environment variables and settings, see every prompt and tool call, rewrite them, and call a model on your plan.
 - Mods are not sandboxed. Sandboxing isolates the Bash commands Claude runs; a process a mod starts runs outside it.
-- With managed settings or a Team or Enterprise login, a mod's approval does not get a call past your `ask` rules or `PreToolUse` hooks by default. Without them, a mod can approve a call an `ask` rule would prompt for.
+- Where Claude Code loads its built-in guard mod (`cc-plugin-sec-default`), such as on Team and Enterprise logins, a mod you install cannot approve a call past your `deny` or `ask` rules or `PreToolUse` hooks. Without the guard, a mod can approve a call an `ask` rule would prompt for. `/plugin` shows the guard on the Installed tab ([Claude Code mods overview](https://code.claude.com/docs/en/plugins/mods/overview.md); [react to events with a mod](https://code.claude.com/docs/en/plugins/mods/events.md)).
 - Before installing one, run `claude plugin validate` on its directory and read the `hooks:` and `calls:` lines.
 - Administrators control mods with managed settings such as `allowManagedModsOnly`, `prependPlugins` and `appendPlugins`.
 
@@ -319,7 +321,7 @@ A mod is code that runs with your permissions inside Claude Code.
 - Module variables reset on every reload. Keep anything that must survive in `$.store`, which is shared by every session on the machine and limited to 4 MiB of JSON.
 - `$.fs.write` is not atomic; another process can read a partly written file.
 - Text a `prompt.section`, `prompt.context` or `skill.prompt` hook changes between requests invalidates the prompt cache.
-- A drawing mod shows nothing in `claude -p`, the Agent SDK or a cloud session; fall back to a transcript line or a command's text there.
+- A drawing mod shows nothing in `claude -p` or the Agent SDK, and not in every cloud session; fall back to a transcript line or a command's text there.
 - Editing an installed copy does nothing until its version is raised and it is installed again; develop against the directory with `--plugin-dir`.
 
 ## Related
@@ -330,10 +332,10 @@ A mod is code that runs with your permissions inside Claude Code.
 
 ## References
 
-- [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview.md), Claude Code documentation: definition, where mods run, versions, trust, built-in mods, comparison with settings hooks, skills and MCP servers. Read 2026-11-09.
-- [Create a mod](https://code.claude.com/docs/en/plugins/mods/create.md): folder layout, manifest, `hooks.json`, the development loop, types, validation rules and tests. Read 2026-11-09.
-- [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference.md): the hook function, every event and return shape, mods API methods, render sites, elements and limits. Read 2026-11-09.
-- [React to events with a mod](https://code.claude.com/docs/en/plugins/mods/events.md): observe, rewrite and answer; matchers; ordering with settings hooks; failure and `.catch`. Read 2026-11-09.
+- [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview.md), Claude Code documentation: definition, where mods run, versions, trust, built-in mods, comparison with settings hooks, skills and MCP servers, the built-in guard. Read 2026-12-02.
+- [Create a mod](https://code.claude.com/docs/en/plugins/mods/create.md): folder layout, manifest, `hooks.json`, the development loop, types, validation rules and tests. Read 2026-11-09; not re-read on 2026-12-02.
+- [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference.md): the hook function, every event and return shape, mods API methods, render sites, elements and limits. Read 2026-12-02; the full event list is in the [type declarations](https://github.com/anthropics/claude-code/blob/main/mods/types/claude-code.d.ts), of which only the first part was read.
+- [React to events with a mod](https://code.claude.com/docs/en/plugins/mods/events.md): observe, rewrite and answer; matchers; ordering with settings hooks; failure and `.catch`. Read 2026-12-02.
 - [Draw in the interface with a mod](https://code.claude.com/docs/en/plugins/mods/interface.md): panes, the band, elements and state. Not re-read for this page.
 - [Claude Code hooks reference](https://code.claude.com/docs/en/hooks.md): settings hook handler types, exit codes and timeouts.
 - [Customize your status line](https://code.claude.com/docs/en/statusline.md): the settings-based status line.

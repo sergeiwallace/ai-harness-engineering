@@ -4,7 +4,7 @@ parent: "Claude Code and Codex basics"
 nav_order: 2
 has_children: true
 has_toc: false
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "4"
 stop_minutes: "6"
 ---
@@ -56,7 +56,7 @@ Typing `/` lists everything you can run. The list mixes three sources:
 - A skill is yours: you write it, version it and test it like any other file. See [Skills, commands and plugins]({{ '/sections/05-skills-and-plugins/' | relative_url }}).
 - Shell flags such as `claude -c` (continue) and `claude -p` (one task, no session) are typed in the terminal, before a session starts.
 
-> Several commands changed meaning in recent releases: `/review` was a separate pull-request review before v2.1.223, `/simplify` was the bug-finding command before v2.1.147, and `/agents` lost its interactive manager after v2.1.197. Check the reference for your installed version before you script against a command.
+> Several commands changed meaning in recent releases: `/simplify` was the bug-finding command before v2.1.147, and `/agents` lost its interactive manager after v2.1.197. Check the reference for your installed version before you script against a command.
 
 ## Running long work
 
@@ -65,7 +65,7 @@ Typing `/` lists everything you can run. The list mixes three sources:
 | Command | What it does | Detail |
 |---|---|---|
 | `/goal <condition>` | Keeps the session working until a small evaluator model judges the condition met | [Goal and loop commands]({{ '/sections/03-claude-code-and-codex/goal-and-loop.html' | relative_url }}) |
-| `/loop` | Repeats a prompt on an interval or at a pace the agent sets; recurring tasks expire after 7 days | [Goal and loop commands]({{ '/sections/03-claude-code-and-codex/goal-and-loop.html' | relative_url }}#loop) |
+| `/loop` | Repeats a prompt on an interval or at a pace the agent sets; recurring tasks expire after 30 days (7 days before v2.1.330) | [Goal and loop commands]({{ '/sections/03-claude-code-and-codex/goal-and-loop.html' | relative_url }}#loop) |
 | `/schedule` | Creates cloud scheduled tasks that run without the machine or an open session | |
 | `/workflows` | Watches, pauses and saves dynamic workflows, the scripts Claude writes to run many sub-agents | [Orchestration]({{ '/sections/10-orchestration/' | relative_url }}) |
 
@@ -156,10 +156,10 @@ Delegation and coordination have their own sections: [Delegation]({{ '/sections/
 | `/hooks` | Shows every configured hook and where it comes from, read-only | Enforcement |
 | `/permissions` | Sets allow, ask and deny rules | Enforcement |
 | `/plan`, `/sandbox` | Plan mode; sandbox mode for shell commands | Enforcement |
-| `/fewer-permission-prompts` | Scans transcripts for common read-only calls and proposes an allowlist | Enforcement |
+| `/fewer-permission-prompts` | Scans transcripts for common read-only Bash and MCP tool calls and adds an allowlist to the project's `.claude/settings.json` ([Claude Code: commands reference](https://code.claude.com/docs/en/commands.md)) | Enforcement |
 | `/update-config` | Edits `settings.json` from a plain request | Settings |
 | `/model`, `/effort` | Choose the model and the reasoning effort | Settings |
-| `/advisor` | Lets a cheaper main model consult a stronger one at decision points | Settings |
+| `/advisor` | Consults a second model at key moments in a task ([Claude Code: commands reference](https://code.claude.com/docs/en/commands.md)) | Settings |
 | `/plugin`, `/reload-plugins`, `/reload-skills`, `/skills` | Manage plugins and skills without a restart | Workflow |
 | `/skill-doctor` | Shows what each skill costs in context and how often it is used | Workflow |
 | `/mcp`, `/statusline` | Manage MCP connections; configure the status line | Settings |
@@ -172,10 +172,10 @@ Delegation and coordination have their own sections: [Delegation]({{ '/sections/
 > /fewer-permission-prompts
   ⎿  Proposed allow rules from your recent sessions:
        Bash(git status)        Bash(git diff *)        Bash(pytest *)
-     Add to .claude/settings.local.json? (y/n)
+     Add to .claude/settings.json? (y/n)
 ```
 
-The rules land in the local file, so they apply to you in this project only. [Configuration and permissions]({{ '/sections/03-claude-code-and-codex/configuration-and-permissions.html' | relative_url }}) explains the rule syntax and the precedence.
+The command adds the allowlist to the project's `.claude/settings.json`, so the rules apply to everyone who uses the committed file ([Claude Code: commands reference](https://code.claude.com/docs/en/commands.md)). The excerpt is an illustration. [Configuration and permissions]({{ '/sections/03-claude-code-and-codex/configuration-and-permissions.html' | relative_url }}) explains the rule syntax and the precedence.
 
 ## Review and verification
 
@@ -192,7 +192,7 @@ The rules land in the local file, so they apply to you in this project only. [Co
 | Command | What it does | Use it to |
 |---|---|---|
 | `/insights` | Writes a report on your recent sessions, friction points included | Find the mistakes that repeat, and fix them in the system |
-| `/usage` | Shows session cost and usage attribution | See what a task cost |
+| `/usage` | Shows session cost, plan usage limits and activity ([Claude Code: commands reference](https://code.claude.com/docs/en/commands.md)) | See what a task cost |
 | `/doctor` | Checks the setup and can audit instructions | Find broken settings and stale context-file lines |
 | `/debug` | Turns on debug logging for the session | Trace why a hook or setting did not apply |
 
@@ -266,16 +266,16 @@ Codex has its own set. Type `/` in the Codex composer for the full list; these a
 | Session configuration and usage | `/status`, `/usage` | `/status`, `/usage`, `/debug-config` |
 | Work in a git worktree | `/batch` units, background sessions | `/worktree` |
 | Repeat a prompt | `/loop` | none |
-| Import another setup | none | `/import` (Claude Code or Cursor) |
+| Import another setup | `/import` (Codex, Gemini CLI or Cursor; not on cloud providers) | `/import` (Claude Code or Cursor) |
 
 See [Claude Code and Codex compared]({{ '/sections/03-claude-code-and-codex/claude-code-and-codex-compared.html' | relative_url }}).
 
 ## Sources
 
-- [Claude Code: commands reference](https://code.claude.com/docs/en/commands.md), [Claude Code: dynamic workflows](https://code.claude.com/docs/en/workflows.md), [Claude Code: keep Claude working toward a goal](https://code.claude.com/docs/en/goal.md), [Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md), [Claude Code: the advisor](https://code.claude.com/docs/en/advisor.md), [Claude Code: managing costs](https://code.claude.com/docs/en/costs.md), [Claude Code: local code review](https://code.claude.com/docs/en/code-review-local.md), [Claude Code: cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging.md), [Claude Code: Remote Control](https://code.claude.com/docs/en/remote-control.md), verified 2026-11-09.
-- `/rewind`: [Claude Code: checkpointing](https://code.claude.com/docs/en/checkpointing.md), verified 2026-11-09.
-- Codex: [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-11-09.
-- Typing `/` to list commands and skills: [Claude Code: quickstart](https://code.claude.com/docs/en/quickstart.md), read 2026-11-09.
+- [Claude Code: commands reference](https://code.claude.com/docs/en/commands.md), [Claude Code: dynamic workflows](https://code.claude.com/docs/en/workflows.md), [Claude Code: keep Claude working toward a goal](https://code.claude.com/docs/en/goal.md), [Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md), [Claude Code: local code review](https://code.claude.com/docs/en/code-review-local.md), [Claude Code: cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging.md), [Claude Code: Remote Control](https://code.claude.com/docs/en/remote-control.md), [Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md), verified 2026-12-02. [Claude Code: the advisor](https://code.claude.com/docs/en/advisor.md) and [Claude Code: managing costs](https://code.claude.com/docs/en/costs.md), verified 2026-11-09 and not re-read on 2026-12-02.
+- `/rewind`: [Claude Code: checkpointing](https://code.claude.com/docs/en/checkpointing.md), verified 2026-12-02.
+- Codex: [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-12-02.
+- Typing `/` to list commands and skills: [Claude Code: quickstart](https://code.claude.com/docs/en/quickstart.md), read 2026-12-02.
 - Session excerpts are illustrations written for this page.
 
 {% include page_nav.html %}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1180" height="430" viewBox="0 0 1180 430" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Self-healing prompt injection</title>
+<desc>Before typing, the library checks the session&#x27;s input box: it must be empty, with no text left over from an earlier reply and no confirmation dialog still settling. If it is not ready, the library types nothing and keeps any text that is not its own. Otherwise it types behind a fence that stops if the screen changes underneath, presses Enter as its own key, then reads the session&#x27;s transcript. A command that landed as intended is done. A mismatch or a missing command is reported, so it can be sent again; nothing is resent automatically after Enter.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1180" height="430" fill="#f5f6f8"/>
+<path d="M290,97 L330,97" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M580,97 L620,97" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M850,97 L890,97" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M160,155 L160,270" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="210" y="220" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">not ready</text>
+<path d="M960,155 L790,270" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="860" y="215" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">yes</text>
+<path d="M1060,155 L1060,270" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1080" y="220" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">no</text>
+<rect x="30" y="40" width="260" height="115" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="160" y="82.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Check the input box</text>
+<text x="160" y="103.5" font-size="16" fill="#15181d" text-anchor="middle">empty, no leftover text,</text>
+<text x="160" y="124.5" font-size="16" fill="#15181d" text-anchor="middle">no dialog still settling</text>
+<rect x="330" y="40" width="250" height="115" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="455" y="82.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Type behind a fence</text>
+<text x="455" y="103.5" font-size="16" fill="#15181d" text-anchor="middle">stops if the screen</text>
+<text x="455" y="124.5" font-size="16" fill="#15181d" text-anchor="middle">changes underneath</text>
+<rect x="620" y="40" width="230" height="115" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="735" y="93" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Press Enter</text>
+<text x="735" y="114" font-size="16" fill="#15181d" text-anchor="middle">as its own key</text>
+<rect x="890" y="40" width="260" height="115" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="1020" y="82.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Read the transcript</text>
+<text x="1020" y="103.5" font-size="16" fill="#15181d" text-anchor="middle">did the command land</text>
+<text x="1020" y="124.5" font-size="16" fill="#15181d" text-anchor="middle">as intended?</text>
+<rect x="30" y="270" width="300" height="115" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="180" y="312.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Not ready</text>
+<text x="180" y="333.5" font-size="16" fill="#15181d" text-anchor="middle">types nothing; keeps</text>
+<text x="180" y="354.5" font-size="16" fill="#15181d" text-anchor="middle">text that is not its own</text>
+<rect x="620" y="270" width="250" height="115" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="745" y="323" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Landed</text>
+<text x="745" y="344" font-size="16" fill="#15181d" text-anchor="middle">done</text>
+<rect x="900" y="270" width="250" height="115" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="1025" y="312.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Mismatch or missing</text>
+<text x="1025" y="333.5" font-size="16" fill="#15181d" text-anchor="middle">reported, so it can</text>
+<text x="1025" y="354.5" font-size="16" fill="#15181d" text-anchor="middle">be sent again</text>
+</svg>

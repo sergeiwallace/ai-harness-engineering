@@ -4,7 +4,7 @@ permalink: /sections/14-human-gates/
 nav_order: 24
 has_children: true
 has_toc: false
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -128,6 +128,26 @@ agent> Integration tests fail: 401 Unauthorized from the storage API.
 agent> Checking for an automated login route in the harness docs... found one.
 agent> Ran the login. Verifying by calling the service: list-buckets returned 200.
 agent> Re-ran the tests: 48 passed. No question for the person.
+```
+
+### Sign-ins that renew themselves
+
+The example above is common enough to automate before it happens. A watcher on each machine keeps the model provider's sign-in fresh, so no session has to stop and ask the person to sign in:
+
+![A flow from a watcher, one per machine, that checks the sign-in before it expires, to running the login itself, to verifying by calling the service, after which sessions keep working. A login that still fails goes to a coordinator session, not to the person.]({{ '/assets/images/14-human-gates/sign-in-renewal.svg' | relative_url }}){: style="width:100%"}
+
+*A sign-in renewed without a person.*
+
+1. The watcher checks the sign-in on a schedule, before it expires. One check per machine covers every session there, because they share one token.
+2. When the token is due, the watcher runs the login itself.
+3. It verifies by calling the service. A file's expiry time is not proof that the sign-in works.
+4. A login that still fails goes to a coordinator session. A prompt asking the person to sign in counts as a defect to fix, not as the normal route.
+
+```text
+watcher  sign-in expires in 18 minutes          -> renew now
+watcher  ran the login                          -> exit 0
+watcher  called the service: identity returned  -> renewed
+session  (no interruption)
 ```
 
 ## Asking well: held decisions
@@ -269,6 +289,8 @@ Commit this as `.claude/settings.json` so every session in the repository gets t
 ## Examples from my own harness
 
 - A decision procedure with an authority test that decides who decides. Every decision and blocker passes through it before it may reach me; most end as a recorded agent decision.
+- Build first, review after it is live: unless I asked for a gate, agents build on their own decisions and I review them in one item once the work is live ([Decision authority and escalation]({{ '/sections/14-human-gates/decision-authority.html#build-first-review-after-it-is-live' | relative_url }})).
+- Sign-ins that renew themselves: a watcher on each machine runs the login before it expires and verifies it by calling the service.
 - My original request is stored verbatim with a hash, carried into every brief, and checked by a gate that fails any agent decision that drops, narrows or contradicts something I asked for.
 - Held decision documents collect every question for me in one review queue, each written as options with pros and cons and a recommendation, so I answer them in one sitting.
 - Outward actions such as external comments stay gated per action, while pushes and merges in my own repositories are ungated once the local test gate is green.
