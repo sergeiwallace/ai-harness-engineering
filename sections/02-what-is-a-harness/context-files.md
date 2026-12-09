@@ -220,7 +220,7 @@ Adding another detailed rule to the context file each time an agent does somethi
 4. Add a test or validation step that catches the case before a change lands.
 5. Only then, if it helps the model behave in line with the checks, add or adjust one short context-file line as a second layer.
 
-In my harness, a request to record a rule goes through one procedure that first asks whether code can enforce it, then decides where any remaining text belongs (global file, one project's file, a path rule or a procedure document) and ships it.
+In my harness, a request to record a rule goes through one procedure. It first asks whether code can enforce the rule. Then it decides where any remaining text belongs (global file, one project's file, a path rule or a procedure document) and ships it.
 
 ## Commands and settings
 

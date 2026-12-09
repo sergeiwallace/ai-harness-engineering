@@ -198,7 +198,7 @@ The refusal names the two allowed routes: deliver the requirement, or ask the pe
 - Every brief carries the verbatim request in a fixed block, followed by framing explicitly marked non-authoritative, and an alignment obligation.
 - A gate fails any agent decision that drops, narrows or contradicts an explicit requirement. The only ways through are to keep the requirement or to escalate it.
 
-To start: store the original request in a file with its hash, have the brief template include it verbatim, and add a completion check that lists each requirement with its evidence and refuses to mark the task done while one is missing. A context-file line asking the agent to preserve the request is the second layer.
+To start: store the original request in a file with its hash, and have the brief template include it verbatim. Then add a completion check that lists each requirement with its evidence and refuses to mark the task done while one is missing. A context-file line asking the agent to preserve the request is the second layer.
 
 ## Pitfalls
 

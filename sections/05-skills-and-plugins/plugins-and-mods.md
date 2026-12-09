@@ -21,7 +21,7 @@ This page covers the plugin layout and manifest, marketplaces, what a plugin cos
 
 ## What a plugin is
 
-The docs define a plugin as "a directory of skills, agents, hooks, MCP servers, or other components that Claude Code installs and loads as one unit", and say to use one "when you want several skills, subagents, hooks, or MCP servers packaged as one unit". A plugin can hold:
+The docs define a plugin as "a directory of skills, agents, hooks, MCP servers, or other components that Claude Code installs and loads as one unit". They say to use one "when you want several skills, subagents, hooks, or MCP servers packaged as one unit". A plugin can hold:
 
 - Skills, in `skills/`.
 - Sub-agent profiles, in `agents/`.

@@ -187,7 +187,7 @@ description: Diagnose and fix a reproducible defect. Reproduce, find the root ca
 
 ## Skills in my harness
 
-My harness has skills for the procedures I run most: landing a change end to end, fixing a bug, delegating work to another agent with a full brief, reviewing a change with a model from another family, saving session state before compaction, and drafting messages in my voice.
+My harness has skills for the procedures I run most. They land a change end to end, fix a bug, and delegate work to another agent with a full brief. Others review a change with a model from another family, save session state before compaction, and draft messages in my voice.
 
 - Each began as a prompt I typed more than twice.
 - A path rule with skill-authoring standards loads whenever a `SKILL.md` is edited, so new skills follow the same shape.

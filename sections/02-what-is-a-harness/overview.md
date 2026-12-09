@@ -30,7 +30,7 @@ Harness engineering is the work of extending them:
 - Agent profiles that set who does what
 - Memory that carries lessons from one session to the next
 
-The components sort into five functions around the agent loop: context injection (what the model reads), action (what it can do), control (what decides which actions run and who runs them), observe and verify (what checks the result) and persist (what carries into the next session).
+The components sort into five functions around the agent loop. Context injection is what the model reads, and action is what it can do. Control decides which actions run and who runs them. Observe and verify checks the result, and persist carries work into the next session.
 
 - This overview walks through each function and each component in it, with what it is, why it matters, a worked example and a snippet.
 - Every component links to a topic page that goes deeper, and some topic pages link further down to sub-topic pages.

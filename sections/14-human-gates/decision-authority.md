@@ -279,7 +279,7 @@ Decisions
 - A model-tier floor: only the strongest models may resolve a design decision; smaller models ask the strongest session on the same machine.
 - Every escalated decision becomes a held decision in a review queue ([Held decisions and the review queue]({{ '/sections/14-human-gates/held-decisions.html' | relative_url }})).
 
-To start: build the four questions into the workflow the agent runs before it asks you anything, for example a skill or a pull request template with a section per question, and have a check refuse a pull request whose decision log is empty. A context-file line pointing at the questions is the second layer.
+To start: build the four questions into the workflow the agent runs before it asks you anything, for example a skill or a pull request template with a section per question. Then have a check refuse a pull request whose decision log is empty. A context-file line pointing at the questions is the second layer.
 
 ## Pitfalls
 
