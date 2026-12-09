@@ -23,7 +23,7 @@ Three eval-driven loops from my own work, described in general terms. The first 
 
 ### The task
 
-A team in a regulated industry submits large document packages to a regulator, for example clinical study reports. Subject-matter experts have written these by hand for years. The project generates drafts with an agent pipeline, packaged as a plugin for a coding-agent client, and the drafts must match or exceed the quality of the historical documents.
+A team in a regulated industry produces large document packages for regulatory submission. Subject-matter experts have written these by hand for years. The project generates drafts with an agent pipeline, and the drafts must match or exceed the quality of the historical documents.
 
 The historical documents make an eval possible. Each one comes with the source material its authors worked from, so a case is: these inputs, and the document experts produced from them.
 
@@ -34,15 +34,15 @@ The table describes the loop's design. It reports no results.
 | Part | In this project |
 |---|---|
 | Generator | the drafting pipeline: an agent that reads the source material, follows a document template and writes each section |
-| Case set | historical documents paired with their inputs, split into development and held-out sets by study, so no study appears in both |
+| Case set | historical documents paired with their inputs, split into development and held-out sets by source project, so no project appears in both |
 | Deterministic graders | every required section is present and in template order; every number in the text traces to a value in a source table; cross-references resolve; required terms use the controlled vocabulary |
-| Model judge, advisory | a pairwise comparison of a generated section against the expert-written one, asked one question at a time ("which states the study's primary result more completely?"), run in both orders, from a model family other than the generator's |
+| Model judge, advisory | a pairwise comparison of a generated section against the expert-written one, asked one question at a time ("which states the main finding more completely?"), run in both orders, from a model family other than the generator's |
 | Keep rule | a change to the pipeline is kept if no section type gets worse on the deterministic graders and the judge's win-or-tie rate against the expert documents does not fall |
 | Human checkpoints | experts label a sample of judge verdicts to calibrate the judge; experts review drafts before any use; the team approves changes to the template or case set |
 
 ### What this case teaches
 
-- A historical corpus written by experts is a case set that already exists. The work is pairing each document with its inputs and splitting by the unit that could leak, here the study.
+- A historical corpus written by experts is a case set that already exists. The work is pairing each document with its inputs and splitting by the unit that could leak, here the source project.
 - "Match or exceed" needs a comparison, not an absolute score. A pairwise judge against the expert document answers it, once its verdicts agree with expert labels.
 - Traceability is the strongest grader. A number that cannot be traced to a source table fails, whatever a judge thinks of the prose.
 - Expert time is the scarcest input. Spending it on calibration labels and reviews of drafts the graders passed gets more from each hour than reading drafts that have already failed a check.
