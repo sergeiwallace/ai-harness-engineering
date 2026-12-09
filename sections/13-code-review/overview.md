@@ -4,7 +4,7 @@ nav_order: 23
 has_children: true
 has_toc: false
 permalink: /sections/13-code-review/
-last_updated: "2026-12-02"
+last_updated: "2026-12-09"
 talk_stop: "9"
 stop_minutes: "2"
 ---
@@ -180,7 +180,7 @@ Cross-family review uses a reviewer from a different model family than the autho
 | Codex model | Claude model | Cross-family |
 | Claude model | Another Claude model, fresh context | Same-family, weaker |
 
-In my harness, Codex reviews what Claude writes and the reverse, and every merged change records which family reviewed it. Same-family review is accepted when no other family is available.
+In my harness, Codex reviews what Claude writes and the reverse, and every merged change records which family reviewed it. Same-family review is accepted when no other family is available. Cross-family review is a preference, never a precondition for merging. When the other family is unreachable, a change merges on a green gate, and the record says the review was same-family or absent. [Review after it is live]({{ '/sections/22-shipping-with-agents/review-after-live.html' | relative_url }}) explains why.
 
 ### Worked example: the review brief
 
@@ -305,6 +305,10 @@ When many agents finish at once, merges queue up, and the merged result is a com
 
 [Merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) covers readiness on one commit, a worked example with a red candidate, the priority lane, pauses and the fallback route.
 
+### Since December
+
+In my harness's busiest repository the queue's own test runs became the slowest step, and each session now merges its own ready change in parallel. Three automatic checks stand in for the queue. A no-revert check runs against a freshly fetched `main`, the merge names the exact tested commit, and the landed patch must equal the reviewed one. A scheduled full run on `main` catches interactions that selected tests miss. Changes to sensitive paths still wait for a security read. [Merging at agent speed]({{ '/sections/22-shipping-with-agents/merging-at-agent-speed.html' | relative_url }}) compares the three merge models and covers batching and the backlog numbers.
+
 ## Where review sits in the harness
 
 This site treats harness engineering as a systems approach: the way you want the output to be, and each fix for a gap, goes into the system, enforced by code wherever possible. Review checks work in both directions:
@@ -353,7 +357,8 @@ The descriptions below are conceptual, with the harness layer each one sits in:
 | An audit skill that reviews in rounds | 2 | Sorts findings into must-fix, worth considering, and take it or leave it; only must-fix starts another round |
 | Review briefs | 1 | Pair "look for improvements" with "no change warranted is a valid result" |
 | A branch sweep | 4 | Reviews every unmerged branch across the repositories and lands the ready ones |
-| A merge queue | 4 | Tests each ready change on top of the latest main and the changes ahead of it, and merges it with no manual go-ahead |
+| Parallel self-merge | 4 | Each session merges its own ready change after a no-revert check, at the exact tested commit, and checks the landed patch; a merge queue remains the reference design where it fits |
+| A review queue | 2 | One ranked list of the decisions and built reviews waiting on the owner, read after changes are live |
 
 To start, have a model from another family review one change and count which of its findings were real.
 
