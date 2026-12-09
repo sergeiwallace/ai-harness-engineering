@@ -1,0 +1,200 @@
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "site_check.py"
+VERIFIED_URL = "https://example.org/verified-source"
+
+
+def slide(slide_id: str, notes: bool = True) -> str:
+    body = f'<!-- .slide: id="{slide_id}" -->\n\n## Slide {slide_id}\n\n- One point about {slide_id}\n'
+    if notes:
+        body += f"\nNote:\nSpeaker notes for {slide_id}.\n"
+    return body
+
+
+def deck_text(ids: list[str], missing_notes: tuple[str, ...] = ()) -> str:
+    return "\n---\n\n".join(slide(i, i not in missing_notes) for i in ids)
+
+
+def build_site(root: Path) -> Path:
+    files = {
+        "_data/pages.yml": (
+            '- url: "/"\n  title: "Introduction"\n'
+            '- url: "/sections/01-basics/"\n  title: "Basics"\n'
+            '- url: "/sections/01-basics/loops.html"\n  title: "Loops"\n'
+            '- url: "/talk/loop-engineering/"\n  title: "Loop talk"\n'
+        ),
+        "sections/00-landing-page/index.md": (
+            '---\ntitle: "Introduction"\nnav_order: 1\npermalink: /\nlast_updated: "2026-12-01"\n---\n\n'
+            "Start with [the basics](sections/01-basics/) and the [loops page]({{ '/sections/01-basics/loops.html' | relative_url }}).\n"
+        ),
+        "sections/01-basics/overview.md": (
+            '---\ntitle: "Basics"\nnav_order: 2\npermalink: /sections/01-basics/\nlast_updated: "2026-12-01"\n---\n\n'
+            "Read [loops](loops.html) and see ![a diagram](../../assets/loop.svg).\n"
+        ),
+        "sections/01-basics/loops.md": (
+            '---\ntitle: "Loops"\nparent: "Basics"\nnav_order: 1\nlast_updated: "2026-12-01"\n---\n\n'
+            "A loop runs a step, checks it and repeats. Go back to [basics]({% link sections/01-basics/overview.md %}).\n"
+        ),
+        "talk/loop-engineering/index.md": (
+            '---\ntitle: "Loop talk"\nnav_order: 3\nlast_updated: "2026-12-01"\n---\n\n'
+            "Open [the first slide](slides/#/s1) or [the last](slides/#/s20).\n\n"
+            f"Source: [verified]({VERIFIED_URL})\n"
+        ),
+        "talk/loop-engineering/slides/index.html": "<html></html>\n",
+        "talk/loop-engineering/slides/slides.md": deck_text([f"s{n}" for n in range(1, 21)] + ["backup-one"]),
+        "assets/loop.svg": "<svg></svg>\n",
+        "docs/research/sources-verified.md": f"| Source | URL |\n|---|---|\n| Verified | {VERIFIED_URL} |\n",
+        "README.md": "A site. Contact: author@users.noreply.github.com\n",
+    }
+    for name, text in files.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    return root
+
+
+def run(root: Path, check: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), check], cwd=root, capture_output=True, text=True, check=False
+    )
+
+
+def append(path: Path, text: str) -> None:
+    path.write_text(path.read_text(encoding="utf-8") + text, encoding="utf-8")
+
+
+def test_complete_site_when_pages_checked_then_passes(tmp_path):
+    result = run(build_site(tmp_path), "pages")
+    assert result.returncode == 0, result.stdout
+    assert "4 pages, 4 listed, 0 findings" in result.stdout
+
+
+def test_unlisted_page_and_dead_entry_when_pages_checked_then_both_reported(tmp_path):
+    root = build_site(tmp_path)
+    (root / "sections/01-basics/extra.md").write_text(
+        '---\ntitle: "Extra"\nparent: "Basics"\nnav_order: 2\nlast_updated: "2026-12-01"\n---\n\nText.\n',
+        encoding="utf-8",
+    )
+    append(root / "_data/pages.yml", '- url: "/sections/01-basics/gone.html"\n  title: "Gone"\n')
+    result = run(root, "pages")
+    assert result.returncode == 1
+    assert "sections/01-basics/extra.md:1: page url /sections/01-basics/extra.html is not in _data/pages.yml" in result.stdout
+    assert "_data/pages.yml:9: url /sections/01-basics/gone.html matches no page" in result.stdout
+
+
+def test_page_without_last_updated_when_pages_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    page = root / "sections/01-basics/loops.md"
+    page.write_text(page.read_text(encoding="utf-8").replace('last_updated: "2026-12-01"\n', ""), encoding="utf-8")
+    result = run(root, "pages")
+    assert result.returncode == 1
+    assert "sections/01-basics/loops.md:1: front matter has no last_updated" in result.stdout
+
+
+def test_resolving_links_when_links_checked_then_passes(tmp_path):
+    result = run(build_site(tmp_path), "links")
+    assert result.returncode == 0, result.stdout
+    assert "0 findings" in result.stdout
+
+
+def test_broken_link_image_and_link_tag_when_links_checked_then_each_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(
+        root / "sections/01-basics/loops.md",
+        "See [missing](nowhere.html), ![gone](../../assets/gone.png),"
+        " [bad]({{ '/sections/99-none/' | relative_url }}) and [tag]({% link sections/none.md %}).\n",
+    )
+    result = run(root, "links")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:9: link target does not resolve: nowhere.html" in lines
+    assert "sections/01-basics/loops.md:9: link target does not resolve: ../../assets/gone.png" in lines
+    assert "sections/01-basics/loops.md:9: relative_url target does not resolve: /sections/99-none/" in lines
+    assert "sections/01-basics/loops.md:9: link tag target does not exist: sections/none.md" in lines
+
+
+def test_clean_text_when_text_checked_then_passes(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", 'A guard named "no TODO" and mail to someone@example.com.\n')
+    result = run(root, "text")
+    assert result.returncode == 0, result.stdout
+
+
+def test_placeholder_dash_path_and_email_when_text_checked_then_each_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(
+        root / "sections/01-basics/loops.md",
+        "TBD.\nOne \u2014 two.\nRun it from /home/someone/site.\nWrite to person@company.io.\n",
+    )
+    result = run(root, "text")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:9: placeholder marker: TBD" in lines
+    assert "sections/01-basics/loops.md:10: em dash" in lines
+    assert "sections/01-basics/loops.md:11: absolute local path: /home/" in lines
+    assert "sections/01-basics/loops.md:12: email address: person@company.io" in lines
+
+
+def test_well_formed_deck_when_deck_checked_then_passes(tmp_path):
+    result = run(build_site(tmp_path), "deck")
+    assert result.returncode == 0, result.stdout
+    assert "deck: 21 slides, 20 main, 0 findings" in result.stdout
+
+
+def test_repeated_id_missing_notes_and_unknown_ref_when_deck_checked_then_each_reported(tmp_path):
+    root = build_site(tmp_path)
+    ids = [f"s{n}" for n in range(1, 20)] + ["s3"]
+    (root / "talk/loop-engineering/slides/slides.md").write_text(deck_text(ids, ("s5",)), encoding="utf-8")
+    result = run(root, "deck")
+    assert result.returncode == 1
+    out = result.stdout
+    assert "slide id s3 repeats line 23" in out
+    assert "slide has no Note: block" in out
+    assert "talk/loop-engineering/index.md:7: slide id s20 is not in the deck" in out
+
+
+def test_too_few_main_slides_when_deck_checked_then_count_reported(tmp_path):
+    root = build_site(tmp_path)
+    (root / "talk/loop-engineering/slides/slides.md").write_text(deck_text(["s1", "s20"]), encoding="utf-8")
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "talk/loop-engineering/slides/slides.md:1: 2 main slides, outside 20 to 36" in result.stdout
+
+
+def test_cited_sources_all_verified_when_sources_checked_then_passes(tmp_path):
+    result = run(build_site(tmp_path), "sources")
+    assert result.returncode == 0, result.stdout
+    assert "sources: 1 cited, 0 unverified, 1 listed" in result.stdout
+
+
+def test_unverified_source_on_section_page_when_sources_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    page = root / "sections/20-loops/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("Cited: https://example.org/not-listed.\n", encoding="utf-8")
+    result = run(root, "sources")
+    assert result.returncode == 1
+    assert (
+        "sections/20-loops/index.md:1: source not in docs/research/sources-verified.md: https://example.org/not-listed"
+        in result.stdout
+    )
+
+
+def test_site_when_measures_printed_then_words_per_slide_and_sentences_shown(tmp_path):
+    result = run(build_site(tmp_path), "measures")
+    assert result.returncode == 0
+    assert "talk/loop-engineering/slides/slides.md:1: s1 words=" in result.stdout
+    assert "deck: 20 slides, mean" in result.stdout
+    assert "sections/01-basics/loops.md:1: sentences=" in result.stdout
+
+
+def test_empty_deck_when_measures_printed_then_still_exits_zero_with_no_slides(tmp_path):
+    root = build_site(tmp_path)
+    (root / "talk/loop-engineering/slides/slides.md").write_text("", encoding="utf-8")
+    result = run(root, "measures")
+    assert result.returncode == 0
+    assert "deck: 0 slides" in result.stdout
