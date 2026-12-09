@@ -4,7 +4,7 @@ nav_order: 27
 has_children: true
 has_toc: false
 permalink: /sections/17-building-a-harness/
-last_updated: "2026-11-09"
+last_updated: "2026-12-09"
 talk_stop: "12"
 stop_minutes: "5"
 ---
@@ -23,6 +23,7 @@ This overview covers:
 1. How to start.
 2. Where each fix belongs.
 3. How to keep the harness from growing into something nobody can follow.
+4. What changes once the harness is large.
 
 Each part links to a topic page that goes deeper.
 
@@ -284,6 +285,30 @@ Every fix adds a mechanism.
 4. Write one approval rule for what needs your say-so, such as `git push` (layer 3).
 
 Each of the four is under a page long. The [first-week page]({{ '/sections/17-building-a-harness/first-week.html' | relative_url }}) has a complete, copyable version of each file, and what to watch for in the week after.
+
+## 7. Since November: building at a larger size
+
+The advice above is for a harness you are starting. Mine has since grown large, and four practices now shape how it is built. Each one answers a cost that appeared only at that size.
+
+| Practice | What it means | The cost it answers |
+|---|---|---|
+| Adopt before you build | survey open-source, free and paid tools first; then use, configure, extend or fork; build from scratch last | custom code an agent writes in minutes and a person maintains for years |
+| Fix the owning code | name the module that owns the behaviour, extend its existing mechanism, and find every other caller with the same defect | the same bug patched separately in five callers |
+| Split general subsystems into packages | each in its own public repository with a template config; private config stays in the harness | every change queued behind unrelated harness work, and nothing shareable |
+| Fix what you find, and look for bottlenecks | a failing test or a slow, serial or manual step met during any task is fixed in its own commit, or filed when the fix is out of proportion | red checks and slow paths that every session steps around |
+
+One more lesson came from a script, not a design. A guard only protects anything when the dangerous step cannot run after it fails. Two lines in a script, a check and then a `git add`, are not a guard: the add runs whatever the check said. Write `check && mutate`, or let the check perform the change itself.
+
+[Harness subsystems as packages]({{ '/sections/23-harness-subsystems-as-packages/' | relative_url }}) covers the first and third practices. [Shipping with agents]({{ '/sections/22-shipping-with-agents/' | relative_url }}) covers the delivery machinery that grew alongside them.
+
+### Example: a fix that found its owner
+
+A session finds that a merge script crashes when the host's command-line tool times out.
+
+| Approach | What the session does | Result |
+|---|---|---|
+| Patch the caller | wraps the one call in a retry | the same crash remains in three other scripts that call the tool |
+| Fix the owning code | moves the timeout handling into the shared client that wraps the tool, and searches for every caller | all four scripts report a timeout instead of crashing, and one test covers the shared client |
 
 ## Examples from my own harness
 

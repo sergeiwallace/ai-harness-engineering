@@ -12,6 +12,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Introduction in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/00-landing-page/detail.html)
 - [Talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/): the slide list, a link to [present the slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/slides/) and the PDF
 - [Loop engineering talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops
+- [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): an animated, step-by-step walk through one eval-driven loop, for presenting live
 - [Agentic AI fundamentals](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/)
   - [Agentic AI fundamentals in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/detail.html)
 - [AI harnesses](https://sergeiwallace.github.io/ai-harness-engineering/sections/02-what-is-a-harness/)
@@ -71,6 +72,18 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Verification, trust and incentives](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html)
   - [Flow and throughput](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/flow-and-throughput.html)
   - [Splitting work between people and agents](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/human-agent-teams.html)
+- [Shipping with agents](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/)
+  - [Tasks, claims and handoffs](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/tasks-claims-and-handoffs.html)
+  - [CI for agent-written code](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/ci-for-agent-code.html)
+  - [Merging at agent speed](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/merging-at-agent-speed.html)
+  - [Testing at agent speed](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/testing-at-agent-speed.html)
+  - [Isolation and cleanup](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/isolation-and-cleanup.html)
+  - [Review after it is live](https://sergeiwallace.github.io/ai-harness-engineering/sections/22-shipping-with-agents/review-after-live.html)
+- [Harness subsystems as packages](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/)
+  - [Adopt before you build](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/adopt-before-build.html)
+  - [Public packages, private config](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/public-packages-private-config.html)
+  - [Keeping private details out](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/private-detail-gate.html)
+  - [The packages](https://sergeiwallace.github.io/ai-harness-engineering/sections/23-harness-subsystems-as-packages/the-packages.html)
 
 ## Layout
 

@@ -86,6 +86,22 @@ def test_unlisted_page_and_dead_entry_when_pages_checked_then_both_reported(tmp_
     assert "_data/pages.yml:9: url /sections/01-basics/gone.html matches no page" in result.stdout
 
 
+def test_visualization_page_when_pages_checked_then_listed_entry_resolves_and_unlisted_reported(tmp_path):
+    root = build_site(tmp_path)
+    (root / "loop-visualization").mkdir()
+    (root / "loop-visualization/index.md").write_text(
+        '---\ntitle: "Loop visualization"\nnav_order: 3\nlast_updated: "2026-12-01"\n---\n\nText.\n',
+        encoding="utf-8",
+    )
+    unlisted = run(root, "pages")
+    assert unlisted.returncode == 1
+    assert "loop-visualization/index.md:1: page url /loop-visualization/ is not in _data/pages.yml" in unlisted.stdout
+    append(root / "_data/pages.yml", '- url: "/loop-visualization/"\n  title: "Loop visualization"\n')
+    listed = run(root, "pages")
+    assert listed.returncode == 0, listed.stdout
+    assert "5 pages, 5 listed, 0 findings" in listed.stdout
+
+
 def test_page_without_last_updated_when_pages_checked_then_reported(tmp_path):
     root = build_site(tmp_path)
     page = root / "sections/01-basics/loops.md"
