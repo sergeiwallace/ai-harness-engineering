@@ -4,7 +4,7 @@ permalink: /sections/16-logging-and-evaluation/
 nav_order: 26
 has_children: true
 has_toc: false
-last_updated: "2026-11-09"
+last_updated: "2026-12-09"
 ---
 
 {% include page_nav.html %}
@@ -34,6 +34,7 @@ A harness is a system you keep changing, so you need two instruments:
 | Harness measurement | Find where the time goes before optimising | [Measuring the harness]({{ '/sections/16-logging-and-evaluation/logging-and-observability.html#measuring-the-harness-itself' | relative_url }}) |
 | Evaluation | A fixed task set, before and after one change | [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}) |
 | pass@k, pass^k | Success in any of k tries, or in all of them | [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}) |
+| Eval-driven loops | An evaluation inside a loop that keeps only improvements | [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}) |
 
 ### Pages in this section
 
@@ -159,6 +160,8 @@ Anthropic's guide to agent evaluation puts it this way: "When we evaluate 'an ag
 5. Compare pass rate, cost and time. Keep the change or revert it.
 
 OpenAI recommends the same discipline as eval-driven development, with evals run on every change. [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}) covers task sets, graders and how many runs you need.
+
+Run inside a loop, the same evaluation decides which change to keep each round. [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}) covers that loop, and [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}) covers calibrating a model judge before it gates anything.
 
 ### Example: does the new hook help?
 

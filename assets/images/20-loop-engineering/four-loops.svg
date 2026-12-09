@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1200" height="600" viewBox="0 0 1200 600" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Four stacked loops around a model</title>
+<desc>Four nested rounded rectangles. The innermost is the agent loop: the model calls a tool, reads the result and decides the next call. Around it is the verification loop, where a grader checks the output and sends a failure back with feedback. Around that is the event-driven loop, where a schedule, a webhook or a message starts runs. The outermost is the hill-climbing loop, where traces and scores from many runs lead to a proposed change to the harness, which an eval gate keeps or reverts. A person on the right has an arrow into each loop, labelled approve, judge, release and promote.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1200" height="600" fill="#f5f6f8"/>
+<rect x="30" y="30" width="880" height="540" rx="14" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="54" y="62" font-size="18" fill="#15181d" font-weight="700">4. Hill-climbing loop</text>
+<text x="54" y="86" font-size="15" fill="#15181d">traces and scores from many runs, a proposed harness change, an eval gate: keep or revert</text>
+<rect x="70" y="110" width="800" height="420" rx="12" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="94" y="142" font-size="18" fill="#15181d" font-weight="700">3. Event-driven loop</text>
+<text x="94" y="166" font-size="15" fill="#15181d">a schedule, a webhook or a message starts each run</text>
+<rect x="110" y="190" width="720" height="300" rx="12" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="134" y="222" font-size="18" fill="#15181d" font-weight="700">2. Verification loop</text>
+<text x="134" y="246" font-size="15" fill="#15181d">a grader checks the output; a failure goes back with feedback</text>
+<rect x="150" y="270" width="640" height="180" rx="12" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="174" y="302" font-size="18" fill="#15181d" font-weight="700">1. Agent loop</text>
+<rect x="190" y="330" width="150" height="70" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="265" y="371" font-size="16" fill="#15181d" text-anchor="middle">model</text>
+<rect x="600" y="330" width="150" height="70" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="675" y="371" font-size="16" fill="#15181d" text-anchor="middle">tool</text>
+<path d="M340,350 L600,350" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<text x="470" y="342" font-size="14" fill="#15181d" text-anchor="middle">call</text>
+<path d="M600,385 L340,385" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<text x="470" y="408" font-size="14" fill="#15181d" text-anchor="middle">result</text>
+<rect x="980" y="440" width="190" height="100" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="1075" y="482" font-size="17" fill="#15181d" text-anchor="middle" font-weight="700">A person</text>
+<text x="1075" y="506" font-size="15" fill="#15181d" text-anchor="middle">checks each loop</text>
+<path d="M1000,440 L1000,60" fill="none" stroke="#8a2d2d" stroke-width="2"/>
+<path d="M1000,60 L912,60" fill="none" stroke="#8a2d2d" stroke-width="2" marker-end="url(#a)"/>
+<text x="1012" y="65" font-size="15" fill="#15181d">promote a change</text>
+<path d="M1000,150 L872,150" fill="none" stroke="#8a2d2d" stroke-width="2" marker-end="url(#a)"/>
+<text x="1012" y="155" font-size="15" fill="#15181d">release output</text>
+<path d="M1000,230 L832,230" fill="none" stroke="#8a2d2d" stroke-width="2" marker-end="url(#a)"/>
+<text x="1012" y="235" font-size="15" fill="#15181d">judge high stakes</text>
+<path d="M1000,320 L792,320" fill="none" stroke="#8a2d2d" stroke-width="2" marker-end="url(#a)"/>
+<text x="1012" y="325" font-size="15" fill="#15181d">approve a tool call</text>
+</svg>
