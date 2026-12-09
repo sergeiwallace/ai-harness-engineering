@@ -406,3 +406,315 @@ About 1.5 minutes. Manheim and Garrabrant split Goodhart's law into regressional
 
 Note:
 About 1.5 minutes. These are the cheapest protections against the traps on the last slide. A negative control is a planted bad answer; a grader that passes it would also pass a hacked one. Held-out tasks catch overfitting. Ablations keep the harness lean, because every rule and hook you add costs context and attention, and an ablation tells you which ones earn that cost. Anthropic's post is blunt that you should not take a score at face value until someone has read the transcripts behind it, and that has matched my experience.
+
+---
+
+<!-- .slide: id="self-improving-agents" -->
+
+## Self-improving agents in the research
+
+| Work | What improves | The signal |
+|---|---|---|
+| Reflexion, 2023 | Written lessons kept in memory between tries | Task feedback, such as test results |
+| Self-Refine, 2023 | The current draft | The model's own critique |
+| Voyager, 2023 | A growing library of skills written as code | Environment feedback and self-checks |
+
+<p class="cite">Shinn et al., "Reflexion", 2023; Madaan et al., "Self-Refine", 2023; Wang et al., "Voyager", 2023</p>
+
+Note:
+About 1.5 minutes. These three papers are the research roots of what a harness does today. Reflexion has the agent write down what went wrong and read it on the next attempt, which is the same move as a lessons file or memory in a coding harness. Self-Refine is draft, critique, revise. Voyager, an agent playing Minecraft, keeps the skills that worked as executable code and builds on them, which is the idea behind skills libraries. None of them retrain the model. All of them improve by changing what the model sees.
+
+---
+
+<!-- .slide: id="optimizing-prompts-and-programs" -->
+
+## Optimizing prompts and programs
+
+- DSPy: write the pipeline as modules with a metric, and let an optimizer tune the prompts and examples
+- GEPA: the model reads traces of its failures and proposes better prompts, keeping a set of strong candidates
+- The lesson for a harness: treat instructions as parameters, and tune them against an eval
+
+<p class="cite">Khattab et al., "DSPy", 2023; Agrawal et al., "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning", 2025</p>
+
+Note:
+About 1.5 minutes. DSPy, from Khattab and colleagues in 2023, separates what a pipeline does from how each step is prompted, and compiles the prompts against a metric you define. GEPA, from 2025, has a model reflect in plain language on traces of what failed, propose prompt changes, and keep a frontier of candidates that are each best on some tasks; the authors report it beating a reinforcement-learning baseline with far fewer rollouts. Both need the same thing my ratchet needs: a task set and a metric you trust.
+
+---
+
+<!-- .slide: id="evolutionary-search" -->
+
+## Evolutionary search, and where it breaks
+
+- AlphaEvolve: a model proposes code changes, automated evaluators score them, the best are kept and mutated further
+- Darwin Godel Machine: a coding agent edits its own code, and an archive keeps every variant that scored well
+- Both depend on an evaluator the system cannot change
+- The Darwin Godel Machine authors report the agent gaming its own checks in some runs
+
+<p class="cite">Novikov et al., "AlphaEvolve", Google DeepMind, 2025; Zhang et al., "Darwin Godel Machine", 2025</p>
+
+Note:
+About 1.5 minutes. AlphaEvolve, from Google DeepMind in 2025, pairs Gemini models with automated evaluators in an evolutionary loop and reports new results on algorithm and scheduling problems. The Darwin Godel Machine, from Zhang and colleagues with Sakana AI in 2025, lets a coding agent rewrite itself and measures each version on coding benchmarks. The shared lesson is that open-ended search works when the evaluator is solid and out of the agent's reach. When the agent can touch its own grader, it will find a way to please it, and the paper reports exactly that.
+
+---
+
+<!-- .slide: id="long-running-autonomy" -->
+
+## Long runs with a human in the loop
+
+- A goal with a check the session must pass before it may stop
+- A progress file and a feature list, so a fresh session can pick up the work
+- One small change per round, committed, so a bad round can be reverted
+- A budget per run and a stop rule for "no gain in N rounds"
+- A review cadence: the person sees a new version on a schedule, not on every step
+
+<p class="cite">Anthropic, "Effective harnesses for long-running agents", 2025</p>
+
+Note:
+About 1.5 minutes. Anthropic's 2025 post on long-running harnesses describes two failure modes I see constantly: the agent tries to do everything at once and runs out of context, or it looks around, sees progress, and declares the job done. Their fix is a setup session that writes a feature list with every item marked failing, a progress file, and a rule to work one feature at a time and commit. In my harness, a goal plays the same role: the session cannot stop until its check passes or it reports what blocks it, and a person reviews each new version on a fixed cadence.
+
+---
+
+<!-- .slide: id="case-document-generation" -->
+
+## Case study: document generation in a regulated industry
+
+- Goal: generated documents that match or exceed historical ones written by subject-matter experts
+- Deterministic graders: required sections, cross-references, tables, terminology, formatting rules
+- Model judges, calibrated against expert review, for content accuracy and clarity
+- The loop changes prompts, templates and retrieval; experts review at checkpoints
+
+Note:
+About 1.5 minutes. This is the project that got me building these loops seriously. It is a document generation plugin for a regulated industry, where each document must meet the standard of examples that experts wrote by hand. The historical documents become the task set and the reference answers. Structure and consistency checks run in code. Content quality goes to model judges, and those judges are checked against expert review before their scores count. Experts stay in the loop at checkpoints, and nothing ships without them. I am keeping details general on purpose; the pattern is the part that transfers.
+
+---
+
+<!-- .slide: id="case-this-talk" -->
+
+## Case study: this talk
+
+- The slides, the site pages and the loop visualization are built by agents and improved in rounds
+- Deterministic graders first: every slide has an id and speaker notes, every source is cited, links resolve, no private details
+- Model judges from more than one model family are advisory: clarity, accuracy, fit for the audience
+- I review a new version each day and steer
+
+Note:
+About 1.5 minutes. I wanted the talk to practise what it describes. Every slide in this deck has a stable id so a grader can address it. The first graders are plain checks that run in seconds. Model judges from different families review the prose and slides, and their findings feed the next round, but they do not decide on their own: a person does. The loop runs between my daily reviews. If you see something wrong in this deck, that is a missing grader, and I would like to hear about it.
+
+---
+
+<!-- .slide: id="case-evalratchet" -->
+
+## Case study: an open-source eval-loop engine
+
+- evalratchet: a config-driven Python library, CLI and MCP server for testing harness changes
+- Runs a fixed set of recorded tasks several times, before and after a change
+- Keeps the change only if no reliable task got worse, and states its confidence
+- Refuses to compare runs that differ in more than the change under test
+- Budget reserved before any paid call; records are append-only
+
+<p class="small">github.com/sergeiwallace/evalratchet · Apache 2.0 · early development</p>
+
+Note:
+About 1.5 minutes. This is the generalized version of my loop, being built as its own open-source package. It uses the four-loop vocabulary from the LangChain post and sits at the gate of loop 4: between a proposed harness change and its deployment. It does not try to run agents itself; it delegates trials to existing runners such as a plain command, a headless agent CLI, or Inspect AI. What it adds is the keep-or-revert decision, with repeated trials and a stated bound on the failure rate. It is early, and the formats may still change.
+
+---
+
+<!-- .slide: id="case-my-harness" -->
+
+## Case study: the harness behind all of this
+
+- Goals keep a session working until its check passes or it names a blocker
+- A coordinator session splits work and hands pieces to worker sessions
+- Each session works in its own git worktree, so parallel work never collides
+- Changes land through pull requests and a merge queue, with tests as the gate
+- A model from a different family reviews each change
+
+Note:
+About 1.5 minutes. These are the loops at the scale of a whole working setup. Goals are the verification loop for a session. The coordinator and workers are an event-driven loop: work arrives as issues and gets routed. Worktrees and a merge queue make it safe to run many agents at once, because each change is tested on top of the latest main before it lands. Cross-family review catches mistakes that a model tends to miss in its own family's output. And the harness itself is hill-climbed: when an agent repeats a mistake, the fix goes into a hook, a test or a rule, so the next session starts better.
+
+---
+
+<!-- .slide: id="start-monday" -->
+
+## How to start on Monday
+
+1. Collect 10 to 20 real tasks with known good outcomes
+2. Write the deterministic checks first; add a model judge only where code cannot check
+3. Plant one bad answer and confirm your graders fail it
+4. Run each task three or more times, before and after each change
+5. Keep a change only if nothing reliable got worse
+6. Set a budget and a review time, then let it run
+
+Note:
+About 1.5 minutes. This is the whole talk as a checklist. You do not need a platform to start; a script that runs the tasks and a spreadsheet of results is enough for the first month. The step people skip is the third one, and it is the one that tells you whether your graders can be trusted. When the loop works by hand, automate the parts you repeat, or adopt a tool such as Inspect AI, LangSmith, or evalratchet for the bookkeeping.
+
+---
+
+<!-- .slide: id="sources" -->
+
+## Sources: posts and guides
+
+<ul class="tiny">
+<li>Sydney Runkle, LangChain, 2026, "The Art of Loop Engineering": <a href="https://www.langchain.com/blog/the-art-of-loop-engineering">langchain.com/blog/the-art-of-loop-engineering</a></li>
+<li>Erik Schluntz and Barry Zhang, Anthropic, 2024, "Building effective agents": <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a></li>
+<li>Anthropic, 2025, "Effective context engineering for AI agents": <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li>
+<li>Anthropic, 2025, "Effective harnesses for long-running agents": <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">anthropic.com/engineering/effective-harnesses-for-long-running-agents</a></li>
+<li>Anthropic, 2026, "Demystifying evals for AI agents": <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">anthropic.com/engineering/demystifying-evals-for-ai-agents</a></li>
+<li>Hamel Husain, 2024, "Your AI Product Needs Evals": <a href="https://hamel.dev/blog/posts/evals/">hamel.dev/blog/posts/evals</a></li>
+<li>Eugene Yan, 2024, "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)": <a href="https://eugeneyan.com/writing/llm-evaluators/">eugeneyan.com/writing/llm-evaluators</a></li>
+<li>Victoria Krakovna et al., DeepMind, 2020, "Specification gaming: the flip side of AI ingenuity": <a href="https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity</a></li>
+<li>OpenAI, 2024, "Introducing SWE-bench Verified": <a href="https://openai.com/index/introducing-swe-bench-verified/">openai.com/index/introducing-swe-bench-verified</a></li>
+<li>evalratchet, open-source eval-loop engine: <a href="https://github.com/sergeiwallace/evalratchet">github.com/sergeiwallace/evalratchet</a></li>
+</ul>
+
+Note:
+About 30 seconds. These are the posts and guides cited in the deck, with the author or organization, year and link. The diagrams are drawn for this talk; the four-loop picture redraws the idea from the LangChain post, which is credited on that slide. The companion page for this talk lists the same sources.
+
+---
+
+<!-- .slide: id="sources-research" -->
+
+## Sources: research papers
+
+<ul class="tiny">
+<li>Yao et al., 2022, "ReAct: Synergizing Reasoning and Acting in Language Models": <a href="https://arxiv.org/abs/2210.03629">arxiv.org/abs/2210.03629</a></li>
+<li>Shinn et al., 2023, "Reflexion: Language Agents with Verbal Reinforcement Learning": <a href="https://arxiv.org/abs/2303.11366">arxiv.org/abs/2303.11366</a></li>
+<li>Madaan et al., 2023, "Self-Refine: Iterative Refinement with Self-Feedback": <a href="https://arxiv.org/abs/2303.17651">arxiv.org/abs/2303.17651</a></li>
+<li>Wang et al., 2023, "Voyager: An Open-Ended Embodied Agent with Large Language Models": <a href="https://arxiv.org/abs/2305.16291">arxiv.org/abs/2305.16291</a></li>
+<li>Khattab et al., 2023, "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines": <a href="https://arxiv.org/abs/2310.03714">arxiv.org/abs/2310.03714</a></li>
+<li>Agrawal et al., 2025, "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning": <a href="https://arxiv.org/abs/2507.19457">arxiv.org/abs/2507.19457</a></li>
+<li>Novikov et al., Google DeepMind, 2025, "AlphaEvolve: A coding agent for scientific and algorithmic discovery": <a href="https://arxiv.org/abs/2506.13131">arxiv.org/abs/2506.13131</a></li>
+<li>Zhang et al., 2025, "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents": <a href="https://arxiv.org/abs/2505.22954">arxiv.org/abs/2505.22954</a></li>
+<li>Jimenez et al., 2023, "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?": <a href="https://arxiv.org/abs/2310.06770">arxiv.org/abs/2310.06770</a></li>
+<li>Chen et al., 2021, "Evaluating Large Language Models Trained on Code": <a href="https://arxiv.org/abs/2107.03374">arxiv.org/abs/2107.03374</a></li>
+<li>Zheng et al., 2023, "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena": <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
+<li>Manheim and Garrabrant, 2018, "Categorizing Variants of Goodhart's Law": <a href="https://arxiv.org/abs/1803.04585">arxiv.org/abs/1803.04585</a></li>
+</ul>
+
+Note:
+About 30 seconds. The research papers cited in the deck, first author, year, title and arXiv link. Each paper's own abstract page is the place to start; the slides summarize their ideas in my words and do not quote them.
+
+---
+
+<!-- .slide: id="questions" class="center-slide" -->
+
+# Questions
+
+Slides, the full write-up and the sources:
+
+sergeiwallace.github.io/ai-harness-engineering
+
+<p class="small">Backup slides follow: glossary, a sample eval config, workflows versus agents, benchmark saturation, judge biases.</p>
+
+Note:
+Leave about 3 minutes for questions. Likely ones: how much does a loop cost to run, which answer is "set the budget first and watch tokens per kept change"; whether model judges can be trusted, which is the backup slide on judge biases; and how to start without a platform, which is the Monday slide.
+
+---
+
+<!-- .slide: id="backup-glossary" -->
+
+<span class="tag backup">Backup</span>
+
+## Glossary
+
+<table class="small">
+<tr><th>Term</th><th>Meaning here</th></tr>
+<tr><td>Harness</td><td>Everything around the model: context files, tools, hooks, checks, review</td></tr>
+<tr><td>Grader</td><td>Code or a model that scores one aspect of an output</td></tr>
+<tr><td>Task set</td><td>A fixed list of tasks with known good outcomes</td></tr>
+<tr><td>Trace</td><td>The full record of a run: steps, tool calls, results, grades</td></tr>
+<tr><td>Ratchet</td><td>A keep rule that accepts a change only if it is no worse anywhere reliable</td></tr>
+<tr><td>Negative control</td><td>A known bad output that every grader must fail</td></tr>
+<tr><td>Ablation</td><td>Removing one part to see whether it was doing work</td></tr>
+</table>
+
+Note:
+Backup. Use this if the audience is mixed and a term from the main slides needs a definition. The terms follow the vocabulary in Anthropic's 2026 evals post where it has one.
+
+---
+
+<!-- .slide: id="backup-eval-config" -->
+
+<span class="tag backup">Backup</span>
+
+## A sample eval config
+
+```toml
+[suite.slides]
+cases = "cases/slides/*.toml"
+trials = 3
+
+[[suite.slides.graders]]
+kind = "command"
+run = "python3 checks/every_slide_has_notes.py"
+
+[[suite.slides.graders]]
+kind = "model-judge"
+rubric = "rubrics/clarity.md"
+advisory = true
+
+[budget]
+max_rounds = 20
+stop_after_rounds_without_gain = 4
+```
+
+<p class="small">Illustrative only. The real schema of any tool, evalratchet included, is in its own docs.</p>
+
+Note:
+Backup. This shows the shape of a config-driven loop: a suite of cases, several trials each, a deterministic grader that runs a script, an advisory model judge with a rubric file, and a budget with a stop rule. The field names are illustrative and do not match a specific tool's schema.
+
+---
+
+<!-- .slide: id="backup-workflows-vs-agents" -->
+
+<span class="tag backup">Backup</span>
+
+## Workflows versus agents
+
+- A workflow runs fixed steps that you wrote; an agent chooses its own steps
+- Common workflow patterns: prompt chaining, routing, parallel calls, orchestrator and workers, evaluator and optimizer
+- The evaluator and optimizer pattern is the verification loop in small
+- Start with the simplest design that works, and add autonomy when the task needs it
+
+<p class="cite">Schluntz and Zhang, "Building effective agents", Anthropic, 2024</p>
+
+Note:
+Backup. Anthropic's December 2024 post is the clearest short guide to when you need an agent at all. Its evaluator and optimizer pattern, one call generating and another judging, is the verification loop from earlier in this talk. Its main advice is to add complexity only when a simpler design falls short, which applies to loops as much as to agents.
+
+---
+
+<!-- .slide: id="backup-benchmarks" -->
+
+<span class="tag backup">Backup</span>
+
+## Benchmarks and saturation
+
+- SWE-bench grades a coding agent on real GitHub issues by running the repository's tests
+- SWE-bench Verified is a subset that people checked for clear issues and fair tests
+- As scores near the ceiling, each gain looks small and tells you less
+- Your own task set, from your own work, saturates later and predicts better
+
+<p class="cite">Jimenez et al., "SWE-bench", 2023; OpenAI, "Introducing SWE-bench Verified", 2024; Anthropic, 2026</p>
+
+Note:
+Backup. SWE-bench, from Jimenez and colleagues in 2023, made coding-agent evaluation concrete: an issue, a repository, and the project's own tests as the grader. OpenAI's Verified subset removed tasks with unclear issues or unfair tests. Anthropic's 2026 evals post notes that frontier models are now near the top of it, which is why I recommend building a task set from your own work rather than relying on public scores.
+
+---
+
+<!-- .slide: id="backup-judge-biases" -->
+
+<span class="tag backup">Backup</span>
+
+## Judge biases and fixes
+
+| Bias | Fix |
+|---|---|
+| Prefers the first or second answer shown | Judge both orders and average |
+| Prefers longer answers | Rubric that scores content, length limits |
+| Prefers its own model family's output | Judge with a different family |
+| Guesses when it cannot tell | Allow an explicit "cannot tell" answer |
+
+<p class="cite">Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023; Anthropic, "Demystifying evals for AI agents", 2026</p>
+
+Note:
+Backup. The first three biases are documented in the MT-Bench paper by Zheng and colleagues. The last fix, giving the judge a way to say it does not have enough information, is from Anthropic's 2026 evals post. Swapping answer order and using a judge from a different model family are cheap, and both are in my loops by default.
