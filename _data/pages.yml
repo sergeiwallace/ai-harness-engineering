@@ -4,6 +4,9 @@
 - url: "/talk/"
   title: "Talk slides"
   level: 0
+- url: "/talk/loop-engineering/"
+  title: "Loop engineering talk slides"
+  level: 0
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
@@ -357,4 +360,49 @@
   level: 1
 - url: "/sections/19-chat-and-desktop-clients/tabs-and-surfaces.html"
   title: "Chat, Projects, Cowork, Code and mobile"
+  level: 1
+- url: "/sections/20-loop-engineering/"
+  title: "Loop engineering and eval-driven loops"
+  level: 0
+- url: "/sections/20-loop-engineering/beginner-on-ramp.html"
+  title: "Start here: loops without a custom harness"
+  level: 1
+- url: "/sections/20-loop-engineering/from-prompts-to-loops.html"
+  title: "From prompts to context to loops"
+  level: 1
+- url: "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html"
+  title: "Anatomy of an eval-driven loop"
+  level: 1
+- url: "/sections/20-loop-engineering/graders-and-judges.html"
+  title: "Graders and judges"
+  level: 1
+- url: "/sections/20-loop-engineering/hill-climbing-traps.html"
+  title: "Hill-climbing and its traps"
+  level: 1
+- url: "/sections/20-loop-engineering/self-improving-systems.html"
+  title: "Self-improving systems"
+  level: 1
+- url: "/sections/20-loop-engineering/long-running-autonomy.html"
+  title: "Long-running autonomy with a person in the loop"
+  level: 1
+- url: "/sections/20-loop-engineering/case-studies.html"
+  title: "Case studies"
+  level: 1
+- url: "/sections/21-agent-management-science/"
+  title: "Agent management science"
+  level: 0
+- url: "/sections/21-agent-management-science/delegation-and-briefs.html"
+  title: "Delegation and briefs"
+  level: 1
+- url: "/sections/21-agent-management-science/span-of-control.html"
+  title: "Span of control and coordinator structures"
+  level: 1
+- url: "/sections/21-agent-management-science/verification-and-trust.html"
+  title: "Verification, trust and incentives"
+  level: 1
+- url: "/sections/21-agent-management-science/flow-and-throughput.html"
+  title: "Flow and throughput"
+  level: 1
+- url: "/sections/21-agent-management-science/human-agent-teams.html"
+  title: "Splitting work between people and agents"
   level: 1

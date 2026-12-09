@@ -11,6 +11,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
 - [Introduction](https://sergeiwallace.github.io/ai-harness-engineering/)
   - [Introduction in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/00-landing-page/detail.html)
 - [Talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/): the slide list, a link to [present the slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/slides/) and the PDF
+- [Loop engineering talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops
 - [Agentic AI fundamentals](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/)
   - [Agentic AI fundamentals in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/detail.html)
 - [AI harnesses](https://sergeiwallace.github.io/ai-harness-engineering/sections/02-what-is-a-harness/)
@@ -55,6 +56,21 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Trends in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/18-trends/detail.html)
 - [Desktop, Web & Mobile Apps](https://sergeiwallace.github.io/ai-harness-engineering/sections/19-chat-and-desktop-clients/)
   - [Desktop, Web & Mobile Apps in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/19-chat-and-desktop-clients/detail.html)
+- [Loop engineering and eval-driven loops](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/)
+  - [Start here: loops without a custom harness](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html)
+  - [From prompts to context to loops](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html)
+  - [Anatomy of an eval-driven loop](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html)
+  - [Graders and judges](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/graders-and-judges.html)
+  - [Hill-climbing and its traps](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html)
+  - [Self-improving systems](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html)
+  - [Long-running autonomy with a person in the loop](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html)
+  - [Case studies](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/case-studies.html)
+- [Agent management science](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/)
+  - [Delegation and briefs](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/delegation-and-briefs.html)
+  - [Span of control and coordinator structures](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/span-of-control.html)
+  - [Verification, trust and incentives](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html)
+  - [Flow and throughput](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/flow-and-throughput.html)
+  - [Splitting work between people and agents](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/human-agent-teams.html)
 
 ## Layout
 
