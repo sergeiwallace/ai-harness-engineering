@@ -36,3 +36,10 @@ blocking = false
 type = "regex"
 spec = { target = "stdout", pattern = "^prose: [1-9]\\d* sentences, .*, mean under 20: yes$" }
 blocking = false
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = []
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T14:26:21Z" }
+validated_at = "2026-12-09T14:26:27Z"
