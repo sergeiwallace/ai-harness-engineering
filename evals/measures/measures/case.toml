@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "measures"
-summary = "Words per main slide and sentence lengths on the Markdown pages, printed for reading; the quality graders (deck mean under 40 words per slide, prose mean under 20 words per sentence) never block, and the case blocks only when the report did not run on real input, a deck with at least one main slide and pages with at least one sentence; that blocking summary-line grader is a stopgap until the engine supports advisory-only suites"
+summary = "Words per main slide and sentence lengths on the Markdown pages, printed for reading; the quality graders (deck mean under 40 words per slide, prose mean under 20 words per sentence, each compared exactly by the script) never block, and the case blocks only when the report did not run on real input, a deck with at least one main slide and pages with at least one sentence; that blocking summary-line grader is a stopgap until the engine supports advisory-only suites"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -29,10 +29,10 @@ blocking = true
 
 [[graders]]
 type = "regex"
-spec = { target = "stdout", pattern = "^deck: [1-9]\\d* slides, mean [1-3]?\\d\\.\\d words" }
+spec = { target = "stdout", pattern = "^deck: [1-9]\\d* slides, .*, mean under 40: yes$" }
 blocking = false
 
 [[graders]]
 type = "regex"
-spec = { target = "stdout", pattern = "^prose: [1-9]\\d* sentences, mean 1?\\d\\.\\d words" }
+spec = { target = "stdout", pattern = "^prose: [1-9]\\d* sentences, .*, mean under 20: yes$" }
 blocking = false

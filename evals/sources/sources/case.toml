@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "sources"
-summary = "Every https URL in the Markdown files under sections/20-*/, sections/21-*/ and talk/loop-engineering/ is listed in docs/research/sources-verified.md; at least one URL is cited and the list is not empty"
+summary = "Every https URL, matched case-insensitively, in the Markdown files under sections/20-*/, sections/21-*/ and talk/loop-engineering/ is listed in docs/research/sources-verified.md, comparing the scheme and host without case; at least one URL is cited and the list is not empty"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }

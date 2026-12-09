@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "steps"
-summary = "viz/loop/src/scenario.json is a non-empty JSON list of steps, each an object with a unique non-empty id, non-empty phase, caption and happens text and a state object, and loop-visualization/app/index.html exists"
+summary = "viz/loop/src/scenario.json is a non-empty list of steps in standard JSON (NaN and Infinity are rejected), each an object with a unique non-empty id, non-empty phase, caption and happens text and a state object, and loop-visualization/app/index.html exists"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }

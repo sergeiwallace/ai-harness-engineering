@@ -84,11 +84,13 @@ def run(root: Path, check: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-def blocking_verdicts(case: str, result: subprocess.CompletedProcess[str]) -> list[bool]:
+def blocking_verdicts(
+    case: str, result: subprocess.CompletedProcess[str], blocking: bool = True
+) -> list[bool]:
     data = tomllib.loads((REPO / "evals" / case / "case.toml").read_text(encoding="utf-8"))
     verdicts = []
     for grader in data["graders"]:
-        if not grader["blocking"]:
+        if grader["blocking"] != blocking:
             continue
         spec = grader["spec"]
         if grader["type"] == "exit_code":
@@ -350,9 +352,28 @@ def test_site_when_measures_printed_then_words_per_slide_and_sentences_shown(tmp
 
 def test_low_quality_real_deck_when_measures_graded_then_case_does_not_block(tmp_path):
     root = build_site(tmp_path)
-    replace(root / "talk/loop-engineering/slides/slides.md", "- One point", "- " + "word " * 300)
-    append(root / "sections/01-basics/loops.md", " ".join(["long"] * 80) + ".\n")
-    assert all(blocking_verdicts("measures/measures", run(root, "measures")))
+    deck = root / "talk/loop-engineering/slides/slides.md"
+    deck.write_text(deck.read_text(encoding="utf-8").replace("- One point", "- " + "word " * 300), encoding="utf-8")
+    append(root / "sections/01-basics/loops.md", (" ".join(["long"] * 80) + ". ") * 20 + "\n")
+    result = run(root, "measures")
+    assert all(blocking_verdicts("measures/measures", result))
+    assert blocking_verdicts("measures/measures", result, blocking=False) == [True, False, False]
+
+
+def test_short_slides_and_sentences_when_measures_graded_then_advisory_graders_pass(tmp_path):
+    result = run(build_site(tmp_path), "measures")
+    assert blocking_verdicts("measures/measures", result, blocking=False) == [True, True, True]
+
+
+def test_mean_exactly_at_limit_when_measures_printed_then_not_under(tmp_path):
+    root = build_site(tmp_path)
+    deck = "\n---\n\n".join(
+        f'<!-- .slide: id="s{n}" -->\n\n' + " ".join(["w"] * 40) + "\n\nNote:\nNotes.\n" for n in range(1, 21)
+    )
+    (root / "talk/loop-engineering/slides/slides.md").write_text(deck, encoding="utf-8")
+    result = run(root, "measures")
+    assert "words=40" in result.stdout
+    assert "deck: 20 slides, mean 40.0 words, max 40, mean under 40: no" in result.stdout
 
 
 def test_empty_deck_when_measures_graded_then_case_blocks(tmp_path):
@@ -409,3 +430,157 @@ def test_checker_case_when_compared_with_script_then_names_its_current_digest():
     data = tomllib.loads((REPO / "evals/site/checker/case.toml").read_text(encoding="utf-8"))
     patterns = [g["spec"]["pattern"] for g in data["graders"] if g["type"] == "regex" and g["blocking"]]
     assert patterns == [f"^{digest}$"]
+
+
+def test_unclosed_front_matter_in_html_page_when_pages_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    page = root / "sections/99-static/index.html"
+    page.parent.mkdir(parents=True)
+    page.write_text("---\ntitle: Static\n<p>Body</p>\n", encoding="utf-8")
+    result = run(root, "pages")
+    assert result.returncode == 1
+    assert "sections/99-static/index.html:1: front matter is not closed" in result.stdout
+
+
+def test_reordered_and_flow_entries_when_pages_checked_then_passes(tmp_path):
+    root = build_site(tmp_path)
+    (root / "_data/pages.yml").write_text(
+        '# reading order\n- title: "Introduction"\n  url: "/"\n'
+        "- {title: Basics, url: '/sections/01-basics/'}\n"
+        "- url: /sections/01-basics/loops.html # the loops page\n"
+        '- title: "Loop talk"\n  level: 0\n  url: "/talk/loop-engineering/"\n',
+        encoding="utf-8",
+    )
+    result = run(root, "pages")
+    assert result.returncode == 0, result.stdout
+    assert "4 pages, 4 listed, 0 findings" in result.stdout
+
+
+def test_entry_without_url_when_pages_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "_data/pages.yml", '- title: "Orphan"\n')
+    result = run(root, "pages")
+    assert result.returncode == 1
+    assert "_data/pages.yml:9: entry has no url" in result.stdout
+
+
+def test_page_in_folder_named_vendor_when_pages_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    page = root / "sections/vendor/bad.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("No front matter.\n", encoding="utf-8")
+    vendored = root / "talk/loop-engineering/slides/vendor/plugin/README.md"
+    vendored.parent.mkdir(parents=True)
+    vendored.write_text("Vendored file.\n", encoding="utf-8")
+    result = run(root, "pages")
+    assert result.returncode == 1
+    assert "sections/vendor/bad.md:1: page has no front matter" in result.stdout
+    assert "slides/vendor" not in result.stdout
+
+
+def test_reference_unquoted_and_parenthesized_links_when_links_checked_then_dead_ones_reported(tmp_path):
+    root = build_site(tmp_path)
+    (root / "sections/01-basics/notes_(old).html").write_text("<p>Old</p>\n", encoding="utf-8")
+    append(
+        root / "sections/01-basics/loops.md",
+        "See [missing][gone] and [old](notes_(old).html) and [lost](lost_(old).html).\n\n"
+        "[gone]: no-such-page.html\n\n<img src=missing.png>\n",
+    )
+    result = run(root, "links")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:9: link target does not resolve: lost_(old).html" in lines
+    assert "sections/01-basics/loops.md:11: link target does not resolve: no-such-page.html" in lines
+    assert "sections/01-basics/loops.md:13: link target does not resolve: missing.png" in lines
+    assert "notes_(old).html" not in result.stdout
+
+
+def test_marker_in_double_backtick_span_and_mixed_fence_when_text_checked_then_passes(tmp_path):
+    root = build_site(tmp_path)
+    append(
+        root / "sections/01-basics/loops.md",
+        "Write ``a `TODO` b`` here.\n\n```\n~~~\nTBD inside\n```\n",
+    )
+    result = run(root, "text")
+    assert result.returncode == 0, result.stdout
+
+
+def test_marker_after_closed_fence_when_text_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", "~~~~\ncode\n~~~~\nTBD after.\n")
+    result = run(root, "text")
+    assert result.returncode == 1
+    assert "sections/01-basics/loops.md:12: placeholder marker: TBD" in result.stdout
+
+
+def test_email_in_front_matter_and_international_email_and_bracketed_path_when_text_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "sections/01-basics/loops.md", 'title: "Loops"\n', 'title: "Loops"\nauthor: me@site.io\n')
+    append(root / "sections/01-basics/loops.md", "Write to person@\u4f8b\u3048.\u30c6\u30b9\u30c8.\nSee [/data/private/site].\n")
+    result = run(root, "text")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:3: email address: me@site.io" in lines
+    assert "sections/01-basics/loops.md:10: email address: person@\u4f8b\u3048.\u30c6\u30b9\u30c8" in lines
+    assert "sections/01-basics/loops.md:11: absolute local path: /data/" in lines
+
+
+def test_home_relative_and_url_paths_when_text_checked_then_passes(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", "Keep state in ~/data/loop or read example.org/data/x.\n")
+    result = run(root, "text")
+    assert result.returncode == 0, result.stdout
+
+
+def test_comment_only_speaker_notes_when_deck_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "talk/loop-engineering/slides/slides.md", "Note:\nSpeaker notes for s4.\n", "Note:\n<!-- later -->\n")
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "slide has an empty Note: block" in result.stdout
+
+
+def test_navigation_ids_in_yaml_forms_when_deck_checked_then_unknown_reported_and_comments_ignored(tmp_path):
+    root = build_site(tmp_path)
+    (root / "_data/loop_slides.yml").write_text(
+        'url: "/talk/loop-engineering/slides/"\npages:\n'
+        "  \"/talk/loop-engineering/\": { id: 's1', title: 'Slide s1' }\n"
+        '  "/sections/01-basics/": { id: s2, title: "Slide s2" }  # id: "old"\n'
+        "  \"/sections/01-basics/loops.html\": { id: 'gone', title: 'Removed' }\n",
+        encoding="utf-8",
+    )
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "_data/loop_slides.yml:5: slide id gone is not in the deck" in result.stdout
+    assert "slide id old" not in result.stdout
+    assert "slide id s1 is not" not in result.stdout
+    assert "slide id s2 is not" not in result.stdout
+
+
+def test_uppercase_and_parenthesized_citations_when_sources_checked_then_unlisted_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "docs/research/sources-verified.md", "| Prefix | https://example.org/a_(b |\n")
+    page = root / "sections/20-loops/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text(
+        "Known: HTTPS://Example.org/verified-source.\n"
+        "New: HTTPS://example.org/source\n"
+        "Paper: [it](https://example.org/a_(b))\n",
+        encoding="utf-8",
+    )
+    result = run(root, "sources")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/20-loops/index.md:2: source not in docs/research/sources-verified.md: https://example.org/source" in lines
+    assert "sections/20-loops/index.md:3: source not in docs/research/sources-verified.md: https://example.org/a_(b)" in lines
+    assert not any(":1: source not in" in line for line in lines)
+
+
+def test_non_standard_constant_in_state_when_steps_checked_then_reported(tmp_path):
+    root = build_site(tmp_path)
+    (root / "viz/loop/src/scenario.json").write_text(
+        json.dumps([step("goal"), dict(step("measure"), state={"best": float("nan")})]), encoding="utf-8"
+    )
+    result = run(root, "steps")
+    assert result.returncode == 1
+    assert "viz/loop/src/scenario.json:1: scenario is not valid JSON: NaN is not a JSON value" in result.stdout
