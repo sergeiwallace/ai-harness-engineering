@@ -40,6 +40,8 @@ exclude:
   - comment-skip.local.txt
   - evalratchet.toml
   - evals
+  - viz
+  - node_modules
 
 callouts:
   highlight:

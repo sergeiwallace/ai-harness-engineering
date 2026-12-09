@@ -51,3 +51,33 @@ because the case format and the command runner protocol are versioned.
 A temporary engine written in this repository, shaped to the same contract. It would have let
 the loop start before the engine's first release, but the engine's command runner and CLI are
 already on its main branch, so the temporary engine would only add code to delete.
+
+## Upgrade path
+
+The pin stays at `deca915cd7253a12a25dda0d87194cf4d82245c2` until the engine tags `v0.2.0`.
+Later commits on the engine's main branch add record integrity, which changes what an upgrade
+has to do:
+
+- The engine signs every record with an Ed25519 key. Records written by the pinned commit are
+  unsigned, so they no longer verify, and every suite's baseline is rebuilt after the pin moves.
+- `evalratchet verify <run id>` refuses an unsigned record. `evalratchet verify --rerun
+  <comparison id>` re-runs both arms of a comparison from their pinned commits, which is how a
+  kept change is re-checked later.
+- The command and inspect runners run each trial under bubblewrap. A host that cannot create a
+  user namespace refuses the round, so a machine that runs the loop needs unprivileged user
+  namespaces.
+- The config gains `[runners.command]` `ro_paths` and `rw_paths`, and `[integrity]`
+  `protected_paths`. The `@self` and `@candidate` workspaces need their writable paths declared.
+  The checks only read the clone, so `rw_paths` stays minimal, and `protected_paths` covers
+  `evals`, `evalratchet.toml` and `scripts/site_check.py`, the files a change under review must
+  not alter.
+- New `fix` verbs (`fix brief`, `fix check`, `fix verdict`, `fix reach` and `fix gate`) drive a
+  repair round. `fix gate` ships a diff only after a verifier from another model family has
+  passed that exact diff, which matches the cross-family review the site already uses.
+- `compare` exit code 3 also means a fix-gate hold, and exit code 2 also covers reach, diff and
+  signature failures. `scripts/site-ratchet.sh` already treats 2 as the most severe outcome and 3
+  as a hold, so its exit handling needs no change.
+
+The upgrade is one change: move the pin here and in the README install line, add the new config
+tables, re-run `evalratchet validate` and `evalratchet admit` on every case, then rebuild the
+baselines with `scripts/site-ratchet.sh`.
