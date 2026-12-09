@@ -61,8 +61,10 @@ The test is a held-out split, as on [Anatomy of an eval-driven loop]({{ '/sectio
 
 | | Development cases | Held-out cases | Reading |
 |---|---|---|---|
-| Candidate A | 34 of 40, from 27 | 8 of 10, from 6 | real gain |
-| Candidate B | 38 of 40, from 27 | 6 of 10, from 6 | learned the development cases |
+| Candidate A | 34 of 40, from 27 | 8 of 10, from 6 | consistent with a gain, not yet established |
+| Candidate B | 38 of 40, from 27 | 6 of 10, from 6 | no measured held-out gain; consistent with learning the development cases |
+
+Ten held-out cases can only show a direction. Chance alone often moves a score by two cases out of ten. Before acting on either reading, run paired repeated trials on the same held-out cases, or use a larger held-out set, and report the uncertainty with the result.
 
 Keep the held-out cases away from the generator and from any agent that proposes changes. Refresh them from new real failures between climbs.
 
@@ -94,7 +96,7 @@ A kept prompt change added an example, a rule and a format instruction, and rais
 |---|---|---|
 | All three | 34 | the kept change |
 | Without the example | 28 | the example carried most of the gain |
-| Without the rule | 35 | the rule hurt slightly; remove it |
+| Without the rule | 35 | a one-case difference is noise, so the rule shows no measured benefit; remove it |
 | Without the format line | 34 | the format line did nothing; remove it |
 
 The final prompt keeps only the example, scores 35, and is shorter. Ablations keep a harness lean: a rule that measurably does nothing comes out.
@@ -120,13 +122,13 @@ The final prompt keeps only the example, scores 35, and is shorter. Ablations ke
 
 ## Sources
 
-- Goodhart's original statement: C. A. E. Goodhart, "Problems of monetary management: the U.K. experience", Papers in Monetary Economics, Reserve Bank of Australia, 1975. Verified 2026-12-09.
-- The common wording of the law: Marilyn Strathern, "'Improving ratings': audit in the British University system", European Review 5(3), 1997, [its DOI record](https://doi.org/10.1002/%28SICI%291234-981X%28199707%295:3%3C305::AID-EURO184%3E3.0.CO;2-4). Verified 2026-12-09.
-- Four variants of Goodhart's law: David Manheim and Scott Garrabrant, [Categorizing variants of Goodhart's law](https://arxiv.org/abs/1803.04585), 2018. Not fetched for this page.
-- Specification gaming examples: Victoria Krakovna and colleagues, DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
-- Frontier models modifying tests and scoring code: Sydney Von Arx, Lawrence Chan and Beth Barnes, METR, [Recent frontier models are reward hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025-06-05. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
-- Impossible tasks and silent cheating: B. Ghosh, [Truthgate: checking coding agents against a record they cannot edit](https://arxiv.org/abs/2611.23335), 2026, single-author preprint. Checked accessible 2026-11-24; not re-fetched for this page.
-- Claimed improvements versus logged results: C. Shi and colleagues, [Open-Endedness Bench: measuring epistemic process from agent records](https://arxiv.org/abs/2610.02588), 2026, preprint. Checked accessible 2026-11-24; not re-fetched for this page.
+- Goodhart's original statement: Charles Goodhart, [Problems of Monetary Management: The U.K. Experience](https://books.google.com/books?id=nuF6AAAACAAJ), Papers in Monetary Economics, Reserve Bank of Australia, 1975. Verified 2026-12-09.
+- The common wording of the law: Marilyn Strathern, [“Improving ratings”: audit in the British University system](https://doi.org/10.1002/%28SICI%291234-981X%28199707%295:3%3C305::AID-EURO184%3E3.0.CO;2-4), European Review 5(3), 1997. Verified 2026-12-09.
+- Four variants of Goodhart's law: David Manheim and Scott Garrabrant, [Categorizing Variants of Goodhart's Law](https://arxiv.org/abs/1803.04585), 2018. Verified 2026-12-09.
+- Specification gaming examples: Victoria Krakovna et al., Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
+- Frontier models modifying tests and scoring code: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025. Verified 2026-12-09.
+- Impossible tasks and silent cheating: Bravish Ghosh, [Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks](https://arxiv.org/abs/2611.23335), 2026, single-author preprint. Verified 2026-12-09.
+- Claimed improvements versus logged results: Chengyang Shi et al., [Open-Endedness Bench: Measuring Epistemic Process from Agent Records](https://arxiv.org/abs/2610.02588), 2026, preprint. Verified 2026-12-09.
 - The summary, held-out and ablation examples are illustrative.
 
 {% include page_nav.html %}

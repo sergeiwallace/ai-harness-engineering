@@ -61,14 +61,16 @@ Some of these graders run today, such as the link and private-content checks; th
 |---|---|
 | Generator | agent sessions that write and revise pages, slides and the visualization |
 | Case set | the pages and slides themselves, plus a list of things a reader must be able to do after reading, such as "explain why a per-case ratchet refuses a change that raised the average" |
-| Deterministic graders | every internal link and navigation entry resolves to a file; front matter parses; each SVG parses; no private names, paths or tracking ids; no banned style patterns such as em dashes; every page that uses an outside source cites it; the code-comment ratchet passes; the deck builds and no slide overflows |
+| Deterministic graders | every internal link and navigation entry resolves to a file; front matter parses; each SVG parses; a scan for known patterns of private names, paths and tracking ids; no banned style patterns such as em dashes; every outside URL on the new pages appears in the verified-source list; the code-comment ratchet passes; the deck builds and no slide overflows |
 | Model judges, advisory | one question per check, such as "does each section define its terms before using them?", from a model family other than the writer's |
 | Keep rule | a revision is kept if no deterministic grader regresses and the judge checks do not get worse |
 | Human checkpoints | the author reviews the rendered site, deck and visualization daily, and steers what to change next |
 
+A scan finds only the patterns it was written for. It cannot prove that no private detail or borrowed idea slipped through, so the author's review remains the real check for both.
+
 ### What this case teaches
 
-- Deterministic graders for prose exist and are cheap: broken links, missing citations, banned phrases and leaked private details are all checkable by a script.
+- Deterministic graders for prose exist and are cheap: a script can find broken links, unlisted source URLs, banned phrases and known patterns of private details.
 - The judge questions come from the writing standard, one rule per question, so a failure names the rule.
 - The author's review catches what no grader was written for, such as a page that is accurate and aimed at the wrong reader. Each such finding becomes a new check where it can.
 
@@ -113,9 +115,9 @@ The design reserves a negative-control suite and per-clause ablation results in 
 
 ## Sources
 
-- The engine's design, contract and status: [evalratchet repository](https://github.com/sergeiwallace/evalratchet), its README and `docs/contracts.md`, read 2026-12-09; the repository's public visibility checked 2026-12-09.
-- Inspect AI: UK AI Security Institute, [Inspect](https://inspect.aisi.org.uk/). Not fetched for this page.
-- Claude Code's plugin eval runner with a no-plugin baseline: Anthropic, [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals.md). Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
+- The engine's design, contract and status: Sergei Wallace and contributors, [evalratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet), its README and `docs/contracts.md`. Verified 2026-12-09.
+- Inspect AI: UK AI Security Institute and Meridian Labs, [Inspect](https://inspect.aisi.org.uk/). Verified 2026-12-09.
+- Claude Code's plugin eval runner with a no-plugin baseline: Anthropic, [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals). Verified 2026-12-09.
 - Cases 1 and 2 describe the author's own projects in general terms.
 
 {% include page_nav.html %}

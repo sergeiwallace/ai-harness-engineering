@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1230" height="520" viewBox="0 0 1230 520" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
-<title>The six parts of one round of an eval-driven loop</title>
+<title>The seven parts of one round of an eval-driven loop</title>
 <desc>A generator proposes a candidate. The candidate runs on a frozen case set several times. Graders score each run, deterministic checks first and a model judge second. A ratchet compares the scores with the best version so far, case by case. If no reliable case got worse and the score rose, the candidate becomes the new best; otherwise it is reverted. Every round is written to an append-only record. A budget check and a stop rule sit before the next round. A person reviews the kept versions at set points.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
 <rect x="0" y="0" width="1230" height="520" fill="#f5f6f8"/>

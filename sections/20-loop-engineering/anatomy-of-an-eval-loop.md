@@ -11,11 +11,11 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-An eval-driven loop has six parts: a generator that proposes a candidate, graders that score it on a fixed case set, a ratchet that keeps the candidate only if it beats the best so far, a budget, a stop rule, and the points where a person checks the result. Leave out any one of them and the loop either cannot tell progress from noise, or runs without limit.
+An eval-driven loop has seven parts: a generator, a case set, graders, a ratchet, a budget, a stop rule and human checkpoints. The generator proposes a candidate, and the graders score it on a fixed case set. The ratchet keeps the candidate only if it beats the best version so far. Each part guards against its own failure, named in the last column of the table below.
 
 ![A flow diagram. A generator proposes a candidate. The candidate runs on a frozen case set several times. Graders score each run, deterministic checks first and a model judge second. A ratchet compares the scores with the best version so far, case by case. If no reliable case got worse and the score rose, the candidate becomes the new best; otherwise it is reverted. Every round is written to an append-only record. A budget check and a stop rule sit before the next round. A person reviews the kept versions at set points.]({{ '/assets/images/20-loop-engineering/eval-loop-anatomy.svg' | relative_url }}){: style="width:100%"}
 
-*The six parts of one round. Diagram drawn for this page.*
+*The seven parts of one round. Diagram drawn for this page.*
 
 ## Contents
 {: .no_toc .text-delta }
@@ -25,15 +25,15 @@ An eval-driven loop has six parts: a generator that proposes a candidate, grader
 
 ## The parts
 
-| Part | What it is | Example for a prompt that writes test names |
-|---|---|---|
-| Generator | whatever proposes the next candidate: an agent editing a prompt, a script trying settings, a person | an agent rewrites one sentence of the prompt each round |
-| Case set | fixed inputs with a known way to judge each output, frozen for the whole climb | 40 functions, each with the behaviour its test must name |
-| Graders | the checks that turn an output into pass or fail | a regex that the name follows `test_<given>_<when>_<then>`, then a model judge asked whether the name states the behaviour |
-| Ratchet | the keep-or-revert rule, applied per case against the best version so far | keep only if the pass count rises and no case that passed reliably now fails |
-| Budget | a limit on money, time or rounds, checked before each round | at most 10 rounds and a set dollar amount of model calls |
-| Stop rule | when the loop ends, decided before it starts | stop at 38 of 40, at the budget, or after 3 rounds with no gain |
-| Human checkpoints | where a person reads results and decides | before a kept prompt is used by the team; when the loop stops |
+| Part | What it is | Example for a prompt that writes test names | Without it |
+|---|---|---|---|
+| Generator | whatever proposes the next candidate: an agent editing a prompt, a script trying settings, a person | an agent rewrites one sentence of the prompt each round | nothing new is proposed |
+| Case set | fixed inputs with a known way to judge each output, frozen for the whole climb | 40 functions, each with the behaviour its test must name | scores from different rounds measure different things |
+| Graders | the checks that turn an output into pass or fail | a regex that the name follows `test_<given>_<when>_<then>`, then a model judge asked whether the name states the behaviour | there is no way to tell a pass from a fail |
+| Ratchet | the keep-or-revert rule, applied per case against the best version so far | keep only if the pass count rises and no case that passed reliably now fails | a worse candidate can replace a better one |
+| Budget | a limit on money, time or rounds, checked before each round | at most 10 rounds and a set dollar amount of model calls | cost has no ceiling |
+| Stop rule | when the loop ends, decided before it starts | stop at 38 of 40, at the budget, or after 3 rounds with no gain | the loop runs until something looks like a gain |
+| Human checkpoints | where a person reads results and decides | before a kept prompt is used by the team; when the loop stops | output a grader wrongly passes reaches users unseen |
 
 ## The generator
 
@@ -56,11 +56,11 @@ A candidate that climbs on the development cases and stays flat on the held-out 
 
 ### Run each case more than once
 
-Agents give different results on the same input. One run per case measures luck. Run each case several times (three is a common default), and read the results with [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}).
+Agents give different results on the same input. One run per case measures luck. Run each case several times, and read the results with [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}). Three runs per case is enough to flag an unstable case during a climb. It is weak evidence that a case is reliable, as the table below shows.
 
-A pass count also bounds how reliable a case is. If a case passed all k runs, the most you can say at 95 percent confidence is that its failure rate is below 1 - 0.05^(1/k):
+A pass count also bounds how reliable a case is. Assume the runs are independent trials with a fixed failure probability. If a case passed all k runs, the one-sided 95 percent upper confidence limit on its failure rate is 1 - 0.05^(1/k). Agent runs that share a cache, a seed or a flaky service are correlated, and then the true limit is higher.
 
-| Passed in a row | Failure rate is below, at 95 percent confidence |
+| Passed in a row | One-sided 95 percent upper confidence limit on the failure rate |
 |---|---|
 | 3 of 3 | 63 percent |
 | 10 of 10 | 26 percent |
@@ -147,7 +147,7 @@ The prompt that writes test names, 40 development cases and 10 held-out cases, 3
 
 Round 2 scored highest so far and was still reverted, because it broke a case that had always passed. Round 3 scored lower than round 2 and was kept, because the bar was round 1's 31.
 
-After round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, against 6 of 10 for the baseline. A person reads the five development cases that still fail, finds two whose expected behaviour is ambiguous, and fixes those cases before the next climb.
+After round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, against 6 of 10 for the baseline. Two cases out of ten is consistent with a gain, but it does not establish one. A paired comparison over repeated trials, or a larger held-out set, would be needed before the team relies on it. A person also reads the five development cases that still fail, finds two whose expected behaviour is ambiguous, and fixes those cases before the next climb.
 
 ## Pitfalls
 
@@ -163,9 +163,9 @@ After round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, a
 
 - The human checkpoint that a script cannot replace, and the absence of a measured gate in loop 4: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
 - Capability and regression suites, repeated trials, held-out sets: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
-- Averages hiding per-example regressions, and overfitting to the tuning set: Dhruv Santhanam, LangChain, [What is eval-driven development?](https://www.langchain.com/blog/what-is-eval-driven-development), 2026-11-09. Checked accessible 2026-11-24; not re-fetched for this page.
-- Per-case comparison as the place the climb happens: Google Developers Blog, [Hill-climbing agent quality with Agents CLI evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026-10-28. Checked accessible 2026-11-24; not re-fetched for this page.
-- Paired comparisons and the statistics of eval results: Anthropic, [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals), 2024-11-19. Checked accessible 2026-11-24; not re-fetched for this page.
-- The 95 percent bound with zero failures is the exact binomial bound, computed for this page. The worked example is illustrative.
+- Averages hiding per-example regressions, and overfitting to the tuning set: Dhruv Santhanam, LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026. Verified 2026-12-09.
+- Per-case comparison as the place the climb happens: Google Developers Blog, [Hill-Climbing Agent Quality with Agents CLI Evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026. Verified 2026-12-09.
+- Paired comparisons and the statistics of eval results: Anthropic, [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals), 2024. Verified 2026-12-09.
+- The one-sided 95 percent upper confidence limit with zero failures is the exact binomial bound under independent trials with a fixed failure probability, computed for this page. The worked example is illustrative.
 
 {% include page_nav.html %}

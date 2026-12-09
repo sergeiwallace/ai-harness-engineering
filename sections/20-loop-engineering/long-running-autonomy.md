@@ -106,9 +106,9 @@ Lisanne Bainbridge's 1983 paper "Ironies of automation" observed that automating
 
 ## Sources
 
-- Initializer and progress files for multi-session agents: Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), 2025-11-26. Checked accessible 2026-11-24 in an earlier research pass; not re-fetched for this page.
+- Initializer and progress files for multi-session agents: Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents), 2025. Verified 2026-12-09.
 - `/goal`, Stop hooks and `/loop`: the Claude Code docs, cited on [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html#sources' | relative_url }}).
-- Lisanne Bainbridge, "Ironies of automation", Automatica 19(6), 1983, pages 775 to 779, [doi:10.1016/0005-1098(83)90046-8](https://doi.org/10.1016/0005-1098%2883%2990046-8). Not fetched for this page.
+- Lisanne Bainbridge, [Ironies of Automation](https://doi.org/10.1016/0005-1098%2883%2990046-8), Automatica 19(6), 1983, pages 775 to 779. Verified 2026-12-09.
 - The goal text and tables are illustrative.
 
 {% include page_nav.html %}

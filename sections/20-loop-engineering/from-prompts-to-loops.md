@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-An agent already runs one loop: the model calls a tool, reads the result and decides what to do next, until it decides it is finished. Loop engineering is about the loops you put around that one, which decide whether the finished work is good, when the agent runs again, and how the system changes between runs. The focus of practitioners moved in three steps, from the wording of one prompt, to everything in the model's context, to the loops around the agent.
+An agent already runs one loop: the model calls a tool, reads the result and decides what to do next, until it decides it is finished. Loop engineering is about the loops you put around that one. Those outer loops decide whether the finished work is good and when the agent runs again. They also decide how the system changes between runs. The focus of practitioners moved in three steps, from the wording of one prompt, to everything in the model's context, to the loops around the agent.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -88,9 +88,9 @@ Two developments made the outer loops practical for small teams and individuals.
 ## Sources
 
 - The four loops: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
-- Context engineering as the step after prompt engineering: Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), 2025. Not fetched for this page.
-- Progress files and a fixed feature list across sessions: Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), 2025-11-26. Checked accessible 2026-11-24; not re-fetched for this page.
-- Logs, metrics and traces exposed to the agent: Ryan Lopopolo, OpenAI, [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/), 2026-02-11. Checked accessible 2026-11-24; not re-fetched for this page.
+- Context engineering as the step after prompt engineering: Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), 2025. Verified 2026-12-09.
+- Progress files and a fixed feature list across sessions: Justin Young, Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents), 2025. Verified 2026-12-09.
+- Logs, metrics and traces exposed to the agent: Ryan Lopopolo, OpenAI, [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/), 2026. Verified 2026-12-09.
 - The test-fix and release-notes examples are illustrative.
 
 {% include page_nav.html %}
