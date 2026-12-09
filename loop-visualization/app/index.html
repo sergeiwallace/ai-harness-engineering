@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>An eval-driven agent loop, step by step</title>
+    <meta name="description" content="An animated walk through one eval-driven agent loop: a case set, graders, a ratchet that keeps or reverts each change, a budget, a stop rule and human checkpoints." />
+    <script type="module" crossorigin src="./assets/index-DJ5T-stW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CqMO-llb.css">
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="top">
+        <h1>An eval-driven agent loop, step by step</h1>
+        <div class="where">
+          <span class="phase" id="phase"></span>
+          <span class="count" id="count"></span>
+        </div>
+      </header>
+      <main class="stage">
+        <section class="panel loop-panel" aria-label="The loop">
+          <svg id="loop" viewBox="0 0 660 500" role="img" aria-labelledby="loop-title">
+            <title id="loop-title">The loop, with the current step highlighted</title>
+          </svg>
+        </section>
+        <section class="panel time-panel" aria-label="Rounds over time">
+          <h2 class="panel-title">Score by round, the share of the 40 cases that pass</h2>
+          <svg id="chart" viewBox="0 0 600 300" role="img" aria-labelledby="chart-title">
+            <title id="chart-title">Score of each round, with the best kept score as a line that only rises</title>
+          </svg>
+          <dl class="stats" id="stats"></dl>
+        </section>
+      </main>
+      <section class="caption" id="caption" aria-live="polite" aria-atomic="true">
+        <h2 id="happens"></h2>
+        <p id="caption-text"></p>
+      </section>
+      <nav class="controls" aria-label="Playback">
+        <button type="button" id="prev" aria-label="Previous step">&#9664; Prev</button>
+        <button type="button" id="play" aria-label="Play">&#9654; Play</button>
+        <button type="button" id="next" aria-label="Next step">Next &#9654;</button>
+        <label class="speed">Speed
+          <select id="speed">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </label>
+        <input type="range" id="scrub" min="1" value="1" step="1" aria-label="Step" />
+        <span class="keys">Space plays or pauses. Arrow keys step.</span>
+      </nav>
+    </div>
+  </body>
+</html>
