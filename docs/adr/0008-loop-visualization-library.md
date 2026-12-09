@@ -62,6 +62,6 @@ same tweens here.
 - Scrollama, because it drives steps from page scrolling, while a live talk needs play, pause and
   keyboard stepping. Its last publish was in 2022.
 - React Flow, because it is a node-graph editor that brings React, while the loop diagram has
-  seven fixed nodes.
+  eight fixed nodes.
 - Mermaid, because it draws static diagrams from text and has no step animation, and its
   package is far larger than the page.
