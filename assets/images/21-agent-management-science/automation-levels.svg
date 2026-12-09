@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="900" height="560" viewBox="0 0 900 560" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Choosing an automation level from reversibility and measured reliability</title>
+<desc>A two by two grid. The horizontal axis is the measured pass rate for a kind of work, low on the left and high on the right. The vertical axis is how easy the work is to undo, hard at the bottom and easy at the top. Hard to undo with a low pass rate is level 1, the agent suggests. Hard to undo with a high pass rate is level 2, the agent acts after approval, or level 1 if the work cannot be undone at all. Easy to undo with a low pass rate is also level 2. Easy to undo with a high pass rate is level 3, the agent acts and reports, or level 4 when a script can check every result.</desc>
+<rect x="0" y="0" width="900" height="560" fill="#ffffff"/>
+<rect x="200" y="40" width="330" height="200" rx="12" fill="#f3f4f8" stroke="#5b6474" stroke-width="2"/>
+<rect x="550" y="40" width="330" height="200" rx="12" fill="#e6f2f1" stroke="#0f766e" stroke-width="2"/>
+<rect x="200" y="260" width="330" height="200" rx="12" fill="#fff7f2" stroke="#c2410c" stroke-width="2"/>
+<rect x="550" y="260" width="330" height="200" rx="12" fill="#f3f4f8" stroke="#5b6474" stroke-width="2"/>
+<text x="365" y="125" text-anchor="middle" font-size="26" fill="#1f2a44">Level 2</text>
+<text x="365" y="160" text-anchor="middle" font-size="18" fill="#5b6474">acts after approval</text>
+<text x="715" y="115" text-anchor="middle" font-size="26" fill="#1f2a44">Level 3 or 4</text>
+<text x="715" y="150" text-anchor="middle" font-size="18" fill="#5b6474">acts, then reports;</text>
+<text x="715" y="175" text-anchor="middle" font-size="18" fill="#5b6474">level 4 when a script checks it</text>
+<text x="365" y="345" text-anchor="middle" font-size="26" fill="#1f2a44">Level 1</text>
+<text x="365" y="380" text-anchor="middle" font-size="18" fill="#5b6474">suggests; the person acts</text>
+<text x="715" y="335" text-anchor="middle" font-size="26" fill="#1f2a44">Level 2</text>
+<text x="715" y="370" text-anchor="middle" font-size="18" fill="#5b6474">acts after approval;</text>
+<text x="715" y="395" text-anchor="middle" font-size="18" fill="#5b6474">level 1 if it cannot be undone</text>
+<text x="190" y="145" text-anchor="end" font-size="18" fill="#1f2a44">easy to undo</text>
+<text x="190" y="365" text-anchor="end" font-size="18" fill="#1f2a44">hard to undo</text>
+<text x="365" y="495" text-anchor="middle" font-size="18" fill="#1f2a44">low measured pass rate</text>
+<text x="715" y="495" text-anchor="middle" font-size="18" fill="#1f2a44">high measured pass rate</text>
+<text x="540" y="535" text-anchor="middle" font-size="16" fill="#5b6474">A rough guide drawn for this page; the team's own table decides.</text>
+</svg>

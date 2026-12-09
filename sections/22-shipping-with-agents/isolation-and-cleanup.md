@@ -115,8 +115,8 @@ A worktree with unique content gets a merge-readiness verdict:
 
 ## Sources
 
-- `git worktree`: [git-worktree manual page](https://git-scm.com/docs/git-worktree), cited in [Worktree isolation]({{ '/sections/08-delegation/worktree-isolation.html' | relative_url }}).
-- The controller pattern: [Kubernetes documentation: Controllers](https://kubernetes.io/docs/concepts/architecture/controller/). Not re-checked for this version.
+- `git worktree`: Git project, [git-worktree Documentation](https://git-scm.com/docs/git-worktree), also cited in [Worktree isolation]({{ '/sections/08-delegation/worktree-isolation.html' | relative_url }}). Verified 2026-12-09.
+- The controller pattern: Kubernetes Authors, [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/), Kubernetes documentation, 2020. Verified 2026-12-09.
 - The proof edges, the anchor store, the reconcile limits and the branch pile: the author's own harness, described conceptually. The transcripts are illustrative.
 
 {% include page_nav.html %}

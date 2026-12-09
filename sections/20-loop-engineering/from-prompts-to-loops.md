@@ -70,7 +70,7 @@ A team's agent writes release notes that miss breaking changes.
 
 1. Prompt engineering: they add "List breaking changes first." It helps on the next release and is forgotten in a long session.
 2. Context engineering: they give the agent the list of merged changes with their labels, so the breaking ones are in front of it. Misses fall, but the agent still sometimes drops one.
-3. Loop engineering: a script compares the notes against every change labelled breaking and fails the notes if one is missing. The agent gets the missing items and revises. The team also keeps the twenty past releases as a case set, so any later change to the prompt or context is scored against them before it ships.
+3. Loop engineering: a script compares the notes against every change labeled breaking and fails the notes if one is missing. The agent gets the missing items and revises. The team also keeps the twenty past releases as a case set, so any later change to the prompt or context is scored against them before it ships.
 
 ## Why this matters now
 

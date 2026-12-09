@@ -84,7 +84,7 @@ This wiki is written from a private harness, so its pages pass a smaller version
 
 ## Sources
 
-- Secret scanning: [gitleaks on GitHub](https://github.com/gitleaks/gitleaks), cited in [Git hooks, CI and linters]({{ '/sections/06-hooks-scripts-and-linters/git-hooks-ci-and-linters.html' | relative_url }}).
+- Secret scanning: Gitleaks contributors, maintained by Truffle Security, [Gitleaks](https://github.com/gitleaks/gitleaks), also cited in [Git hooks, CI and linters]({{ '/sections/06-hooks-scripts-and-linters/git-hooks-ci-and-linters.html' | relative_url }}). Verified 2026-12-09.
 - The gate's design, its layers and the release engine: the author's own harness, described conceptually. The examples use invented names.
 
 {% include page_nav.html %}

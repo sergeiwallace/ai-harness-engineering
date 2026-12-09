@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-You can run an eval-driven loop today in Claude Desktop or in the Claude Code CLI as installed, with no hooks, plugins or scripts of your own. The loop needs three things you write down before you start: a set of examples with known good answers, a check you can apply to each answer, and a rule for which version to keep. This page builds one by hand, then shows what the CLI adds.
+You can run an eval-driven loop today in Claude Desktop or in the Claude Code CLI as installed, with no hooks, plugins or scripts of your own. Before you start, write down a set of examples with known good answers and a check you can apply to each answer. Also write the rule for which version to keep. This page builds one by hand, then shows what the CLI adds.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -23,7 +23,7 @@ You can run an eval-driven loop today in Claude Desktop or in the Claude Code CL
 
 | Term | Meaning | Example |
 |---|---|---|
-| Prompt | the instruction you give the model | "Summarise this support ticket in two sentences" |
+| Prompt | the instruction you give the model | "Summarize this support ticket in two sentences" |
 | Case | one input with a known good outcome | a ticket and the two facts a good summary must contain |
 | Check, or grader | a test applied to each output that returns pass or fail | "the summary names the product and the error code" |
 | Score | how many cases passed | 8 of 10 |
@@ -32,7 +32,7 @@ You can run an eval-driven loop today in Claude Desktop or in the Claude Code CL
 
 ## A loop by hand, in a chat app
 
-This example improves a prompt that summarises support tickets.
+This example improves a prompt that summarizes support tickets.
 
 1. Collect ten real tickets. For each, write the two facts a good summary must contain. Keep them in a document; this is your case set.
 2. Run the current prompt on all ten in a fresh chat each time, so earlier answers do not leak into later ones.
@@ -61,7 +61,7 @@ In the chat-app loop you are the grader. That works for ten cases and gets tirin
 |---|---|---|
 | Exact | the output is valid JSON | a script, or a spreadsheet formula |
 | Contains | the summary contains the ticket's error code | a script |
-| Model judge | "does this summary state the customer's actual problem?" | a second model, with your judgement checked against it on a sample |
+| Model judge | "does this summary state the customer's actual problem?" | a second model, with your judgment checked against it on a sample |
 
 Prefer the first two. A model judge is useful for questions a script cannot answer, and [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}) explains how to check that it agrees with you before you rely on it.
 
@@ -78,9 +78,10 @@ Run score.py and record the baseline. Then, one change per round, edit
 prompt.txt, rerun score.py, and keep the change only if the score rises and
 no case that passed before now fails. Revert otherwise. Stop after 5 rounds
 or 2 rounds in a row with no gain, and print a table of rounds and scores.
+Edit only prompt.txt. Never edit score.py or the cases folder.
 ```
 
-4. Read the table, not only the final message. The agent's summary of its own work is not evidence; the scores the script printed are.
+4. Read the table, not only the final message. The agent's summary of its own work is not evidence; the scores the script printed are. Run `git diff --stat` to confirm that only `prompt.txt` changed. An agent that edits the scorer can raise the score without improving the prompt.
 
 To keep a session working toward a target over many turns, Claude Code has a `/goal` command; [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html' | relative_url }}) explains it.
 

@@ -99,8 +99,8 @@ A change every setup needs goes into the core. The private harness becomes a dow
 
 ## Sources
 
-- Ports and adapters: Alistair Cockburn, "Hexagonal architecture", 2005, [alistair.cockburn.us/hexagonal-architecture](https://alistair.cockburn.us/hexagonal-architecture/). Not re-checked for this version.
-- uv, the Python package installer: [uv documentation](https://docs.astral.sh/uv/). Not re-checked for this version.
+- Ports and adapters: Alistair Cockburn, [Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/), 2005. Verified 2026-12-09.
+- uv, the Python package installer: Astral, [uv](https://docs.astral.sh/uv/) documentation. Verified 2026-12-09.
 - The module rules, the adapter sequence, the staging steps and the composition order: the author's own harness and its build procedure, described conceptually. The configuration example is illustrative.
 
 {% include page_nav.html %}

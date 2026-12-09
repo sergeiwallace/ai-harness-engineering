@@ -11,11 +11,11 @@ last_updated: "2026-12-09"
 
 # Loop engineering and eval-driven loops
 
-Loop engineering is the design of the loops that run around a model: what starts a run, what checks the result, what happens to a result that fails the check, which changes are kept, and where a person looks. An eval-driven loop is a loop in which a measured score, not an impression, decides whether a change is kept.
+Loop engineering is the design of the loops that run around a model. It decides what starts a run, what checks the result, and what happens to a result that fails. It also decides which changes are kept and where a person looks. An eval-driven loop is a loop in which a measured score, not an impression, decides whether a change is kept.
 
 A model on its own answers one prompt. An agent is a model that calls tools in a loop until a task is done. Loop engineering adds further loops outside that one, so that the system checks its own work, runs without being asked, and improves from what it observes.
 
-![Four nested rounded rectangles. The innermost is the agent loop: the model calls a tool, reads the result and decides the next call. Around it is the verification loop, where a grader checks the output and sends a failure back with feedback. Around that is the event-driven loop, where a schedule, a webhook or a message starts runs. The outermost is the hill-climbing loop, where traces and scores from many runs lead to a proposed change to the harness, which an eval gate keeps or reverts. A person sits on the right edge with an arrow into each loop, labelled approve, judge, release and promote.]({{ '/assets/images/20-loop-engineering/four-loops.svg' | relative_url }}){: style="width:100%"}
+![Four nested rounded rectangles. The innermost is the agent loop: the model calls a tool, reads the result and decides the next call. Around it is the verification loop, where a grader checks the output and sends a failure back with feedback. Around that is the event-driven loop, where a schedule, a webhook or a message starts runs. The outermost is the hill-climbing loop, where traces and scores from many runs lead to a proposed change to the harness, which an eval gate keeps or reverts. A person sits on the right edge with an arrow into each loop, labeled approve, judge, release and promote.]({{ '/assets/images/20-loop-engineering/four-loops.svg' | relative_url }}){: style="width:100%"}
 
 *Four stacked loops, after the frame in LangChain's "The Art of Loop Engineering". Each loop has its own trigger, its own check and its own human checkpoint. Diagram drawn for this page.*
 
@@ -42,7 +42,7 @@ The [loop visualization]({{ '/loop-visualization/' | relative_url }}) animates o
 4. [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}): the seven parts every eval-driven loop needs.
 5. [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}): what checks the output, and how far to trust it.
 6. [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}): Goodhart's law, reward hacking, overfitting, negative controls and ablations.
-7. [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}): prompt optimisation, evolutionary search, self-modifying agents, and where they break.
+7. [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}): prompt optimization, evolutionary search, self-modifying agents, and where they break.
 8. [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}): goals, budgets and review cadence.
 9. [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}): three loops from my own work, described in general terms.
 
@@ -64,7 +64,7 @@ A team runs an agent that answers questions about its product documentation.
 1. Agent loop: the agent searches the docs, reads two pages and writes an answer.
 2. Verification loop: a script checks that every link in the answer resolves and that each quoted command appears in the docs. A broken link sends the answer back with the failing URL.
 3. Event-driven loop: a new question in the support channel starts a run, so nobody invokes the agent by hand.
-4. Hill-climbing loop: every week an analysis job reads the traces of failed answers, finds that twelve failures came from one outdated page, and opens a change to the search tool's index. The change ships only after the question set scores at least as well as last week's.
+4. Hill-climbing loop: every week an analysis job reads the traces of failed answers. It finds that twelve failures came from one outdated page, and opens a change to the search tool's index. The change ships only after the case set scores at least as well as last week's.
 
 ## What the article leaves to you
 
@@ -82,7 +82,7 @@ Without them, the person approving a change sees a diff and an argument, and no 
 |---|---|
 | [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}) | the basic climb, local maxima and a minimal ratchet script |
 | [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html' | relative_url }}) | `/goal`, Stop hooks and `/loop` in Claude Code |
-| [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}) | task sets, fair runs and reading a before-and-after result |
+| [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}) | case sets, fair runs and reading a before-and-after result |
 | [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}) | the arithmetic of repeated attempts |
 | [The improvement loop]({{ '/sections/17-building-a-harness/reflexivity-loop.html' | relative_url }}) | turning friction into a harness change by hand |
 | [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}) | 2026 papers on automated harness changes |

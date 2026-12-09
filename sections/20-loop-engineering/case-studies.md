@@ -51,11 +51,11 @@ The table describes the loop's design. It reports no results.
 
 ### The task
 
-This site, a slide deck for a talk on loop engineering, and an interactive visualization of a loop running step by step, all improved over several days with a daily review by the author.
+This site, a [slide deck for a talk on loop engineering]({{ '/talk/loop-engineering/' | relative_url }}), and an [interactive visualization of a loop]({{ '/loop-visualization/app/' | relative_url }}) running step by step. All three are improved over several days, with a daily review by the author.
 
 ### The loop, as it is being set up
 
-Some of these graders run today, such as the link and private-content checks; the deck and visualization checks are being added with those artefacts.
+Some of these graders run today, such as the link and private-content checks. The deck and visualization checks are being added with those artifacts.
 
 | Part | In this project |
 |---|---|
@@ -104,7 +104,7 @@ The design reserves a negative-control suite and per-clause ablation results in 
 
 ### What this case teaches
 
-- An engine is mostly refusals: refusing to compare unlike runs, to spend past a budget, to keep a change that broke a reliable case, or to accept a record whose chain is broken.
+- An engine is mostly refusals. It refuses to compare unlike runs or to spend past a budget. It refuses to keep a change that broke a reliable case, or a record whose chain is broken.
 - The trial tools already exist. The engine adds the gate around them, and builds on them rather than replacing them.
 
 ## Pitfalls across the three

@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-A loop that runs for days needs four things fixed before it starts: a goal condition that a check can confirm, a budget, the state it keeps outside the model's context, and a review cadence for the person. With those in place the agent can keep working between reviews. The person's time then goes to the decisions only a person can make. Does the measure still track the goal, and is a kept version good enough to use?
+A loop that runs for days needs four things fixed before it starts. They are a goal condition a check can confirm, a budget, state kept outside the model's context, and a review cadence. With those in place the agent can keep working between reviews. The person's time then goes to the decisions only a person can make: whether the measure still tracks the goal, and whether a kept version is good enough to use.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -51,7 +51,7 @@ A context window fills and is compacted or reset. Anything the loop needs across
 | Best version pointer | the commit or file of the current best | on every keep |
 | Case set | the frozen cases | once, before the climb |
 
-Anthropic's post on harnesses for long-running agents describes the same pattern for coding work: an initial session writes a feature list and a progress file, and every later session reads them first and leaves the code in a state the next one can pick up.
+Anthropic's post on harnesses for long-running agents describes the same pattern for coding work. An initial session writes a feature list and a progress file. Every later session reads them first, and leaves the code in a state the next one can pick up.
 
 ## Budgets that hold for days
 
@@ -84,7 +84,7 @@ Present the new version where the person already looks: a link in a message, the
 
 ## The ironies of automation
 
-Lisanne Bainbridge's 1983 paper "Ironies of Automation" observed that automating a process leaves the operator with the hardest parts: monitoring a system that rarely fails, and taking over when it does, with skills that fade from lack of use. Long-running agent loops inherit both.
+Lisanne Bainbridge's 1983 paper "Ironies of Automation" observed that automating a process leaves the operator with the hardest parts. The operator monitors a system that rarely fails, and takes over when it does, with skills that fade from lack of use. Long-running agent loops inherit both.
 
 | Irony | In an agent loop | Response |
 |---|---|---|

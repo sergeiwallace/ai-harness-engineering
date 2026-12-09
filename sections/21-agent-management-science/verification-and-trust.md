@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
 
-Trust an agent's work as far as you have measured it to be reliable on that kind of task, and verify the rest. Research on people working with automation calls this calibrated trust: relying on a system as much as its real reliability warrants, no more and no less. The checks you use also act as incentives. An agent optimises toward what is checked, so anything you care about and do not check gets less attention, and sometimes gets traded away.
+Trust an agent's work as far as you have measured it to be reliable on that kind of task, and verify the rest. Research on people working with automation calls this calibrated trust: relying on a system as much as its real reliability warrants, no more and no less. The checks you use also act as incentives. An agent optimizes toward what is checked, so anything you care about and do not check gets less attention, and sometimes gets traded away.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -62,9 +62,13 @@ When an agent produces more work than you can read, check a random sample, weigh
 3. If any sampled item fails, check more, and look for the cause.
 4. Raise the sample size for task types with lower measured reliability.
 
+#### Example: a week of agent pull requests
+
+A team merges 40 documentation fixes and 12 bug fixes in a week. It samples 15 percent of the documentation fixes, 6 at random, and half the bug fixes, 6 at random. One sampled documentation fix has a broken link. The team checks the rest of that batch, finds two more, and adds a link check to the gate.
+
 ## Incentives: what the check rewards
 
-Steven Kerr's 1975 paper "On the Folly of Rewarding A, While Hoping for B" describes organisations that reward one behaviour and hope for another. An agent loop does the same when its graders check one thing and the person hopes for another.
+Steven Kerr's 1975 paper "On the Folly of Rewarding A, While Hoping for B" describes organizations that reward one behavior and hope for another. An agent loop does the same when its graders check one thing and the person hopes for another.
 
 Holmström and Milgrom's 1991 analysis of multitask incentives explains why. When a job has several parts and only some are measured, strong rewards on the measured parts pull effort away from the unmeasured ones. For agents:
 
@@ -93,7 +97,7 @@ When the agent can satisfy the check without doing the task at all, as by editin
 
 - Calibrated trust and appropriate reliance: John D. Lee and Katrina A. See, [Trust in Automation: Designing for Appropriate Reliance](https://doi.org/10.1518/hfes.46.1.50_30392), Human Factors 46(1), 2004. Verified 2026-12-09.
 - Use, misuse, disuse and abuse: Raja Parasuraman and Victor Riley, [Humans and Automation: Use, Misuse, Disuse, Abuse](https://doi.org/10.1518/001872097778543886), Human Factors 39(2), 1997. Verified 2026-12-09.
-- Rewarding one behaviour while hoping for another: Steven Kerr, [On the Folly of Rewarding A, While Hoping for B](https://doi.org/10.2307/255378), Academy of Management Journal 18(4), 1975. Verified 2026-12-09.
+- Rewarding one behavior while hoping for another: Steven Kerr, [On the Folly of Rewarding A, While Hoping for B](https://doi.org/10.2307/255378), Academy of Management Journal 18(4), 1975. Verified 2026-12-09.
 - Multitask incentives: Bengt Holmström and Paul Milgrom, [Multitask Principal-Agent Analyses: Incentive Contracts, Asset Ownership, and Job Design](https://doi.org/10.1093/jleo/7.special_issue.24), Journal of Law, Economics, and Organization 7, 1991. Verified 2026-12-09.
 - Specification gaming: Victoria Krakovna et al., Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
 - The trust table and drift examples are illustrative.

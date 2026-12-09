@@ -31,7 +31,7 @@ This site's own quality loop runs on it. [Case studies]({{ '/sections/20-loop-en
 
 ### A fork of a coordination tool
 
-The harness's coordinator sessions build on firstmate, an open-source project, through [a public fork](https://github.com/sergeiwallace/firstmate) with changes for one setup. It is an example of step 4 on [Adopt before you build]({{ '/sections/23-harness-subsystems-as-packages/adopt-before-build.html' | relative_url }}): fork and carry the change. [Coordinating several sessions]({{ '/sections/09-session-coordination/' | relative_url }}) covers how it is used.
+The harness's coordinator sessions build on [firstmate](https://github.com/kunchenguid/firstmate), an open-source project by GitHub user kunchenguid. They use [my own public fork](https://github.com/sergeiwallace/firstmate) with changes for one setup. It is an example of step 4 on [Adopt before you build]({{ '/sections/23-harness-subsystems-as-packages/adopt-before-build.html' | relative_url }}): fork and carry the change. [Coordinating several sessions]({{ '/sections/09-session-coordination/' | relative_url }}) covers how it is used.
 
 ## Planned for release
 
@@ -71,8 +71,8 @@ The general parts of the harness itself, built by a release engine from a pinned
 ## Sources
 
 - evalratchet's design and status: [evalratchet repository](https://github.com/sergeiwallace/evalratchet), its README, read for [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}).
-- firstmate and the fork: as cited on [Coordinating several sessions]({{ '/sections/09-session-coordination/' | relative_url }}).
-- LangGraph: [LangGraph documentation](https://langchain-ai.github.io/langgraph/). Not re-checked for this version.
+- firstmate: [kunchenguid/firstmate on GitHub](https://github.com/kunchenguid/firstmate), as cited on [Coordinating several sessions]({{ '/sections/09-session-coordination/' | relative_url }}). My fork: Sergei Wallace and contributors, [firstmate](https://github.com/sergeiwallace/firstmate). Verified 2026-12-09.
+- LangGraph: LangChain, [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview). Verified 2026-12-09.
 - aido's description: from its README in the author's private checkout, read 2026-12-09.
 - The planned packages: the author's own harness and its designs, described by what they do. Names, scope and dates may change before release.
 
