@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "text"
-summary = "No placeholder marker (FILL, TODO, TBD, FIXME, XXX, lorem) and no email address anywhere outside inline and fenced code, front matter and HTML markup included, and no em dash and no absolute local path under /home/, /Users/ or /data/ anywhere, in the Markdown and HTML files under sections/ and talk/, the Markdown files in loop-visualization/, _includes/*.html, _data/*.yml and README.md; files under talk/loop-engineering/slides/vendor/, the vendored reveal.js, are not read; at least one file is read"
+summary = "No placeholder marker (FILL, TODO, TBD, FIXME, XXX, lorem) and no email address (a local part, @, then a dotted domain name ending in a label of two or more letters, or a domain literal such as user@[192.0.2.1]; a dotless domain such as user@localhost is not matched), anywhere outside inline and fenced Markdown code and HTML code and pre elements, front matter and other HTML markup included, and no em dash and no absolute local path under /home/, /Users/ or /data/, written as a path or as a file: URI with or without a localhost authority, anywhere, an em dash written as a character reference included, in the Markdown and HTML files under sections/ and talk/, the Markdown files in loop-visualization/, _includes/*.html, _data/*.yml and README.md; files under talk/loop-engineering/slides/vendor/, the vendored reveal.js, are not read; at least one file is read"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -21,3 +21,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^text: [1-9]\\d* files, 0 findings$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "bracketed-local-path", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "domain-literal-email", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "entity-encoded-em-dash", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "file-uri-local-path", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "internationalized-email", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "localhost-file-uri", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "quoted-placeholder", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "reserved-domain-email", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T16:36:10Z" }
+validated_at = "2026-12-09T16:36:27Z"

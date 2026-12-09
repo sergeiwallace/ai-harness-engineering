@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "pages"
-summary = "Every Markdown file under sections/, talk/ and loop-visualization/ other than the deck source talk/loop-engineering/slides/slides.md has closed front matter, and every HTML file there that opens a front matter block closes it; each front matter has a title, a nav_order and a last_updated date in YYYY-MM-DD form, and a parent, when set, is the title of a page; every entry of the _data/pages.yml list has a url, the list holds the URL of every such Markdown page and no URL that matches no page; files under talk/loop-engineering/slides/vendor/, the vendored reveal.js, are not read; at least one page is found"
+summary = "Every Markdown file under sections/, talk/ and loop-visualization/ other than the deck source talk/loop-engineering/slides/slides.md has closed front matter, and every HTML file there that opens a front matter block closes it; each front matter has a title, a nav_order and a last_updated date in YYYY-MM-DD form, where an unquoted null, ~, comment-only or whitespace-only value counts as missing and a quoted key or value is read as its text, double-quoted YAML escapes decoded, and a parent, when set, is the title of a page; every entry of the _data/pages.yml list has a url, the list holds the URL of every such Markdown page and no URL that matches no page; files under talk/loop-engineering/slides/vendor/, the vendored reveal.js, are not read; at least one page is found"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -21,3 +21,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^pages: [1-9]\\d* pages, \\d+ listed, 0 findings$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "escaped-whitespace-title", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "null-nav-order-scalar", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "null-title-scalar", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "plain-page", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "shadowed-module", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "unclosed-html-front-matter", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "vendor-plain-page", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "whitespace-only-nav-order", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "whitespace-only-title", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T16:35:25Z" }
+validated_at = "2026-12-09T16:35:47Z"

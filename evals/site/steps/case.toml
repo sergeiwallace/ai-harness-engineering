@@ -21,3 +21,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^steps: [1-9]\\d* steps, 0 findings$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "empty-scenario", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "nan-state-value", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "repeated-step-id", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "step-without-state", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T16:36:29Z" }
+validated_at = "2026-12-09T16:36:43Z"

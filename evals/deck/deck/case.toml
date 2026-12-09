@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "deck"
-summary = "Every slide in talk/loop-engineering/slides/slides.md has a unique id and a Note: block with visible text (HTML comments and tags do not count), the deck has 20 to 36 main slides (slides whose id does not start with backup-), and every #/<id> reference in talk/loop-engineering/index.md, code included, and every slide id in _data/loop_slides.yml, in any YAML quoting and outside comments, names a slide in the deck; at least one slide is found"
+summary = "Every slide in talk/loop-engineering/slides/slides.md has a unique id, set by a double-quoted id in a complete <!-- .slide: --> directive outside fenced and inline code and before the Note: block, slides split at a blank-surrounded --- outside fenced code, and a Note: block outside fenced code with visible text (HTML comments, tags and invisible format characters such as a zero-width space, and character references for whitespace such as &nbsp; do not count), the deck has 20 to 36 main slides (slides whose id does not start with backup-), and every #/<id> reference in talk/loop-engineering/index.md, code included, and every slide id in _data/loop_slides.yml, in any YAML quoting and outside comments, names a slide in the deck; at least one slide is found"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -21,3 +21,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^deck: [1-9]\\d* slides, \\d+ main, 0 findings$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "code-only-slide-id", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "comment-only-speaker-notes", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "dotted-dead-fragment", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "empty-speaker-notes", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "entity-only-speaker-notes", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "fenced-note-block", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "quoted-nav-key-dead-id", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "single-quoted-dead-nav-id", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "unterminated-slide-directive", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "zero-width-only-notes", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T16:36:44Z" }
+validated_at = "2026-12-09T16:37:02Z"

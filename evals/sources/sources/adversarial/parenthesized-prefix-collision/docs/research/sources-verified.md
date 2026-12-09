@@ -2,7 +2,8 @@
 
 Status: 2026-12-09. Each entry below was checked against its live page by a web search run, with
 title, author or organization, year and URL confirmed. Pages on this site cite these forms. Rows
-from the second check follow the first check's rows in the same table. The Truthgate title is
+from the second check follow the first check's rows in the same table. Rows from a third
+check, for the pages on shipping with agents and on harness subsystems, follow those. The Truthgate title is
 written with a colon where the source uses a dash.
 
 | Source | Author or organization | Year | URL |
@@ -66,6 +67,27 @@ written with a colon where the source uses a dash.
 | Building Strong Safety Evaluations | Anthropic | 2026 | https://www.anthropic.com/research/building-strong-safety-evaluations |
 | A statistical approach to model evaluations | Anthropic | 2024 | https://www.anthropic.com/research/statistical-approach-to-model-evals |
 | What Is Eval-Driven Development? How to Improve AI Agents | Dhruv Santhanam, LangChain | 2026 | https://www.langchain.com/blog/what-is-eval-driven-development |
+| Hexagonal architecture | Alistair Cockburn | 2005 | https://alistair.cockburn.us/hexagonal-architecture/ |
+| uv | Astral | not stated | https://docs.astral.sh/uv/ |
+| About self-hosted runners | GitHub | not stated | https://docs.github.com/en/actions/concepts/runners/self-hosted-runners |
+| Control workflow concurrency | GitHub | not stated | https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency |
+| Managing a merge queue | GitHub | not stated | https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue |
+| PSI - Pressure Stall Information | Johannes Weiner | 2018 | https://docs.kernel.org/accounting/psi.html |
+| Control Group v2 | Tejun Heo | 2015 | https://docs.kernel.org/admin-guide/cgroup-v2.html |
+| Merge Queue | Mergify | not stated | https://docs.mergify.com/merge-queue/ |
+| git-worktree Documentation | Git project | not stated | https://git-scm.com/docs/git-worktree |
+| Beads - A memory upgrade for your coding agent | Steve Yegge and contributors | 2025 | https://github.com/gastownhall/beads |
+| Gitleaks | Gitleaks contributors; maintained by Truffle Security | not stated | https://github.com/gitleaks/gitleaks |
+| firstmate | kunchenguid | 2026 | https://github.com/kunchenguid/firstmate |
+| firstmate | Sergei Wallace and contributors | not stated | https://github.com/sergeiwallace/firstmate |
+| Why and How | Kodiak | not stated | https://kodiakhq.com/docs/why-and-how |
+| Controllers | Kubernetes Authors | 2020 | https://kubernetes.io/docs/concepts/architecture/controller/ |
+| LangGraph overview | LangChain | not stated | https://docs.langchain.com/oss/python/langgraph/overview |
+| Continuous Integration | Martin Fowler | 2024 | https://martinfowler.com/articles/continuousIntegration.html |
+| Python Runtime Audit Hooks (PEP 578) | Steve Dower | 2019 | https://peps.python.org/pep-0578/ |
+| Flaky Tests at Google and How We Mitigate Them | John Micco, Google | 2016 | https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html |
+| Trunk Based Development | Paul Hammant | not stated | https://trunkbaseddevelopment.com/ |
+| Project Gating | Zuul project | not stated | https://zuul-ci.org/docs/zuul/latest/gating.html |
 
 The anchor article is organized as four loop levels: the agent's own tool loop, a verification
 loop that grades and revises, an event-driven loop that triggers work, and a hill-climbing loop
@@ -86,5 +108,6 @@ otherwise the URL column reads none.
 | The Goal: A Process of Ongoing Improvement | Eliyahu M. Goldratt and Jeff Cox | 1984 | https://northriverpress.com/the-goal-a-process-of-ongoing-improvement/ |
 | The Principles of Product Development Flow: Second Generation Lean Product Development | Donald G. Reinertsen | 2009 | https://books.google.com/books?id=1HlPPgAACAAJ |
 | Kanban: Successful Evolutionary Change for Your Technology Business | David J. Anderson | 2010 | none |
+| Accelerate: The Science of Lean Software and DevOps: Building and Scaling High Performing Technology Organizations | Nicole Forsgren, Jez Humble and Gene Kim | 2018 | https://itrevolution.com/product/accelerate/ |
 | On the Principles of Political Economy and Taxation | David Ricardo | 1817 | https://www.loc.gov/item/05020722/ |
-| Prefix | https://example.org/a_(b |
+| Prefix | example | 2026 | https://example.org/a_(b |
