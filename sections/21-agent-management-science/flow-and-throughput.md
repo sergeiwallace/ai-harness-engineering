@@ -112,10 +112,10 @@ Every tool on this page needs numbers: arrival rate, service rate, wait time per
 
 ## Sources
 
-- Little's law: John D. C. Little, "A proof for the queuing formula: L = λW", Operations Research 9(3), 1961, [doi:10.1287/opre.9.3.383](https://doi.org/10.1287/opre.9.3.383). Verified 2026-12-09.
-- The theory of constraints and the five focusing steps: Eliyahu M. Goldratt and Jeff Cox, The Goal, North River Press, 1984. Verified 2026-12-09.
-- Queues, utilisation and small batches: Donald G. Reinertsen, The Principles of Product Development Flow, Celeritas Publishing, 2009. Not fetched for this page.
-- WIP limits in software kanban: David J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business, Blue Hole Press, 2010. Not fetched for this page.
+- Little's law: John D. C. Little, [A Proof for the Queuing Formula: L = λW](https://doi.org/10.1287/opre.9.3.383), Operations Research 9(3), 1961. Verified 2026-12-09.
+- The theory of constraints and the five focusing steps: Eliyahu M. Goldratt and Jeff Cox, [The Goal: A Process of Ongoing Improvement](https://northriverpress.com/the-goal-a-process-of-ongoing-improvement/), North River Press, 1984. Verified 2026-12-09.
+- Queues, utilisation and small batches: Donald G. Reinertsen, [The Principles of Product Development Flow: Second Generation Lean Product Development](https://books.google.com/books?id=1HlPPgAACAAJ), Celeritas Publishing, 2009. Verified 2026-12-09.
+- WIP limits in software kanban: David J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business, Blue Hole Press, 2010. Verified 2026-12-09.
 - The utilisation table uses the single-server queue with random arrivals and service times, where the average wait in the queue is ρ / (1 - ρ) service times for utilisation ρ; computed for this page.
 - The review and delivery examples are illustrative.
 

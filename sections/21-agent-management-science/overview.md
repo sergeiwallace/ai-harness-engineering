@@ -72,8 +72,8 @@ None of these is a model problem. Each is a management problem with a known reme
 
 Each page lists its own sources. The overview draws on:
 
-- The principal-agent problem and agency costs: Michael C. Jensen and William H. Meckling, "Theory of the firm: managerial behavior, agency costs and ownership structure", Journal of Financial Economics 3(4), 1976, [doi:10.1016/0304-405X(76)90026-X](https://doi.org/10.1016/0304-405X%2876%2990026-X). Not fetched for this page.
-- Little's law: John D. C. Little, "A proof for the queuing formula: L = λW", Operations Research 9(3), 1961, [doi:10.1287/opre.9.3.383](https://doi.org/10.1287/opre.9.3.383). Verified 2026-12-09.
+- The principal-agent problem and agency costs: Michael C. Jensen and William H. Meckling, [Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure](https://doi.org/10.1016/0304-405X%2876%2990026-X), Journal of Financial Economics 3(4), 1976. Verified 2026-12-09.
+- Little's law: John D. C. Little, [A Proof for the Queuing Formula: L = λW](https://doi.org/10.1287/opre.9.3.383), Operations Research 9(3), 1961. Verified 2026-12-09.
 - The evening example is illustrative.
 
 {% include page_nav.html %}

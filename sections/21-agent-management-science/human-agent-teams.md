@@ -81,8 +81,8 @@ For reversible work at level 3, the agent can make its own decisions, record why
 
 ## Sources
 
-- Comparative advantage: David Ricardo, On the Principles of Political Economy and Taxation, John Murray, 1817. Not fetched for this page.
-- Levels and stages of automation: Raja Parasuraman, Thomas B. Sheridan and Christopher D. Wickens, "A model for types and levels of human interaction with automation", IEEE Transactions on Systems, Man, and Cybernetics, Part A 30(3), 2000, [doi:10.1109/3468.844354](https://doi.org/10.1109/3468.844354). Not fetched for this page.
+- Comparative advantage: David Ricardo, [On the Principles of Political Economy and Taxation](https://www.loc.gov/item/05020722/), John Murray, 1817. Verified 2026-12-09.
+- Levels and stages of automation: Raja Parasuraman, Thomas B. Sheridan and Christopher D. Wickens, [A Model for Types and Levels of Human Interaction with Automation](https://doi.org/10.1109/3468.844354), IEEE Transactions on Systems, Man, and Cybernetics, Part A 30(3), 2000. Verified 2026-12-09.
 - The tables are illustrative.
 
 {% include page_nav.html %}

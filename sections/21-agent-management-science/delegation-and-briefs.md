@@ -97,10 +97,10 @@ A coordinator agent that briefs worker agents is a principal to them and an agen
 
 ## Sources
 
-- Agency relationships and agency costs: Michael C. Jensen and William H. Meckling, "Theory of the firm: managerial behavior, agency costs and ownership structure", Journal of Financial Economics 3(4), 1976, [doi:10.1016/0304-405X(76)90026-X](https://doi.org/10.1016/0304-405X%2876%2990026-X). Not fetched for this page.
-- Hidden action and what a principal can observe: Bengt Holmström, "Moral hazard and observability", Bell Journal of Economics 10(1), 1979, [doi:10.2307/3003320](https://doi.org/10.2307/3003320). Not fetched for this page.
-- Bounded rationality: Herbert A. Simon, Administrative Behavior, Macmillan, 1947. Not fetched for this page.
-- Detailed task descriptions for sub-agents, with objectives, output formats and boundaries: Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), 2025. Not fetched for this page.
+- Agency relationships and agency costs: Michael C. Jensen and William H. Meckling, [Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure](https://doi.org/10.1016/0304-405X%2876%2990026-X), Journal of Financial Economics 3(4), 1976. Verified 2026-12-09.
+- Hidden action and what a principal can observe: Bengt Holmström, [Moral Hazard and Observability](https://doi.org/10.2307/3003320), Bell Journal of Economics 10(1), 1979. Verified 2026-12-09.
+- Bounded rationality: Herbert A. Simon, Administrative Behavior: A Study of Decision-Making Processes in Administrative Organization, Macmillan, 1947. Verified 2026-12-09.
+- Detailed task descriptions for sub-agents, with objectives, output formats and boundaries: Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system), 2025. Verified 2026-12-09.
 - The bug-fix brief is illustrative.
 
 {% include page_nav.html %}
