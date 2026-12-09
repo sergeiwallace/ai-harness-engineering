@@ -1,0 +1,438 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import posixpath
+import re
+import statistics
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+PAGE_DIRS = ("sections", "talk")
+REQUIRED_KEYS = ("title", "nav_order", "last_updated")
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+DECK = Path("talk/loop-engineering/slides/slides.md")
+DECK_PAGE = Path("talk/loop-engineering/index.md")
+SLIDE_RANGE = (20, 36)
+BACKUP_PREFIX = "backup-"
+SOURCES_FILE = Path("docs/research/sources-verified.md")
+SOURCE_GLOBS = ("sections/20-*/**/*.md", "sections/21-*/**/*.md", "talk/loop-engineering/**/*.md")
+TEXT_GLOBS = (
+    "sections/**/*.md",
+    "sections/**/*.html",
+    "talk/**/*.md",
+    "talk/**/*.html",
+    "_includes/*.html",
+    "_data/*.yml",
+    "README.md",
+)
+
+MD_LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+RELATIVE_URL = re.compile(r"""['"](/[^'"]*)['"]\s*\|\s*relative_url""")
+RESERVED_DOMAINS = re.compile(r"(?:^|\.)(?:example\.(?:com|net|org)|example|test|invalid|localhost)$")
+LINK_TAG = re.compile(r"\{%-?\s*link\s+(\S+?)\s*-?%\}")
+PLACEHOLDER_UPPER = re.compile(r"\b(?:FILL|TODO|TBD|FIXME|XXX)\b|\b[Ll]orem\b")
+LOCAL_PATH = re.compile(r"(?:^|[\s\"'`(=:])(/(?:home|Users|data)/)")
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+URL = re.compile(r"https://[^\s)\"'<>\]`|]+")
+SLIDE_ID = re.compile(r"<!--\s*\.slide:[^>]*\bid=\"([^\"]+)\"")
+SLIDE_REF = re.compile(r"#/([A-Za-z0-9_-]+)")
+FENCE = re.compile(r"^\s*(```|~~~)")
+TAG = re.compile(r"<[^>]+>")
+SVG = re.compile(r"<svg\b.*?</svg>", re.DOTALL)
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
+
+
+@dataclass
+class Page:
+    path: Path
+    meta: dict[str, str]
+    lines: dict[str, int]
+    redirects: list[str] = field(default_factory=list)
+    url: str = ""
+
+
+def rel(path: Path) -> str:
+    return path.as_posix()
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def front_matter(text: str) -> tuple[dict[str, str], dict[str, int], list[str]] | None:
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    meta: dict[str, str] = {}
+    where: dict[str, int] = {}
+    redirects: list[str] = []
+    current = ""
+    for number, line in enumerate(lines[1:], start=2):
+        if line.strip() == "---":
+            return meta, where, redirects
+        if line[:1] not in (" ", "-") and ":" in line:
+            key, _, value = line.partition(":")
+            current = key.strip()
+            meta[current] = value.strip().strip("\"'")
+            where[current] = number
+        elif current == "redirect_from" and line.strip().startswith("- "):
+            redirects.append(line.strip()[2:].strip().strip("\"'"))
+    return None
+
+
+def page_url(path: Path, meta: dict[str, str]) -> str:
+    if meta.get("permalink"):
+        return meta["permalink"]
+    url = "/" + rel(path)
+    for suffix in ("index.md", "index.html"):
+        if url.endswith("/" + suffix):
+            return url[: -len(suffix)]
+    if url.endswith(".md"):
+        url = url[:-3] + ".html"
+    return url
+
+
+def collect_pages() -> list[Page]:
+    pages = []
+    for top in PAGE_DIRS:
+        for path in sorted(Path(top).rglob("*")):
+            if path.suffix not in (".md", ".html") or "vendor" in path.parts:
+                continue
+            parsed = front_matter(read(path))
+            if parsed is None:
+                continue
+            meta, where, redirects = parsed
+            page = Page(path, meta, where, redirects)
+            page.url = page_url(path, meta)
+            pages.append(page)
+    return pages
+
+
+def site_urls(pages: list[Page]) -> set[str]:
+    urls = set()
+    for page in pages:
+        urls.add(page.url)
+        urls.update(page.redirects)
+    return urls
+
+
+def resolves(site_path: str, urls: set[str]) -> bool:
+    target = site_path.split("#", 1)[0].split("?", 1)[0]
+    if not target:
+        return True
+    if target in urls or target.rstrip("/") + "/" in urls:
+        return True
+    disk = Path(target.lstrip("/"))
+    if target.endswith("/"):
+        return any((disk / name).is_file() for name in ("index.html", "index.md"))
+    return disk.is_file() or (disk / "index.html").is_file()
+
+
+def pages_yml_entries() -> list[tuple[int, str]]:
+    source = Path("_data/pages.yml")
+    if not source.is_file():
+        return []
+    entries = []
+    for number, line in enumerate(read(source).splitlines(), start=1):
+        match = re.match(r"\s*-\s*url:\s*[\"']?([^\"'\s]+)", line)
+        if match:
+            entries.append((number, match.group(1)))
+    return entries
+
+
+def check_pages() -> list[str]:
+    findings = []
+    pages = collect_pages()
+    titles = {page.meta.get("title") for page in pages}
+    for page in pages:
+        for key in REQUIRED_KEYS:
+            if not page.meta.get(key):
+                findings.append(f"{rel(page.path)}:1: front matter has no {key}")
+        updated = page.meta.get("last_updated", "")
+        if updated and not DATE.fullmatch(updated):
+            line = page.lines.get("last_updated", 1)
+            findings.append(f"{rel(page.path)}:{line}: last_updated is not YYYY-MM-DD: {updated}")
+        parent = page.meta.get("parent")
+        if parent and parent not in titles:
+            line = page.lines.get("parent", 1)
+            findings.append(f"{rel(page.path)}:{line}: parent has no page titled {parent!r}")
+    entries = pages_yml_entries()
+    listed = {url for _, url in entries}
+    by_url = {page.url: page for page in pages}
+    for page in pages:
+        if page.path.suffix == ".md" and page.url not in listed:
+            findings.append(f"{rel(page.path)}:1: page url {page.url} is not in _data/pages.yml")
+    for number, url in entries:
+        if url not in by_url:
+            findings.append(f"_data/pages.yml:{number}: url {url} matches no page")
+    print(f"pages: {len(pages)} pages, {len(entries)} listed, {len(findings)} findings")
+    return findings
+
+
+def strip_code(lines: list[str]) -> list[str]:
+    out = []
+    inside = False
+    for line in lines:
+        if FENCE.match(line):
+            inside = not inside
+            out.append("")
+            continue
+        out.append("" if inside else re.sub(r"`[^`]*`", "", line))
+    return out
+
+
+def link_sources() -> list[Path]:
+    files = [page.path for page in collect_pages() if page.path.suffix == ".md"]
+    if DECK.is_file():
+        files.append(DECK)
+    return files
+
+
+def check_links() -> list[str]:
+    findings = []
+    pages = collect_pages()
+    urls = site_urls(pages)
+    url_of = {page.path: page.url for page in pages}
+    checked = 0
+    for path in link_sources():
+        base_url = url_of.get(path, "/" + rel(path.parent) + "/")
+        base_dir = base_url if base_url.endswith("/") else posixpath.dirname(base_url) + "/"
+        lines = strip_code(read(path).splitlines())
+        for number, line in enumerate(lines, start=1):
+            for match in MD_LINK.finditer(line):
+                target = match.group(1)
+                if target.startswith(("{", "#", "mailto:")) or re.match(r"[a-z]+://", target):
+                    continue
+                checked += 1
+                site_path = target if target.startswith("/") else posixpath.normpath(base_dir + target)
+                if target.rstrip("/").endswith((".", "..")) or target.endswith("/"):
+                    site_path = site_path.rstrip("/") + "/"
+                plain = target.split("#", 1)[0]
+                beside = (path.parent / plain).is_file() if plain else True
+                if not beside and not resolves(site_path, urls):
+                    findings.append(f"{rel(path)}:{number}: link target does not resolve: {target}")
+            for match in RELATIVE_URL.finditer(line):
+                checked += 1
+                if not resolves(match.group(1), urls):
+                    findings.append(f"{rel(path)}:{number}: relative_url target does not resolve: {match.group(1)}")
+            for match in LINK_TAG.finditer(line):
+                checked += 1
+                if not Path(match.group(1)).is_file():
+                    findings.append(f"{rel(path)}:{number}: link tag target does not exist: {match.group(1)}")
+    print(f"links: {checked} links, {len(findings)} findings")
+    return findings
+
+
+def text_files() -> list[Path]:
+    seen: list[Path] = []
+    for pattern in TEXT_GLOBS:
+        for path in sorted(Path(".").glob(pattern)):
+            if path.is_file() and "vendor" not in path.parts and path not in seen:
+                seen.append(path)
+    return seen
+
+
+def check_text() -> list[str]:
+    findings = []
+    files = text_files()
+    for path in files:
+        lines = read(path).splitlines()
+        prose = strip_code(lines)
+        for number, (line, plain) in enumerate(zip(lines, prose), start=1):
+            where = f"{rel(path)}:{number}"
+            unquoted = re.sub(r"\"[^\"]*\"", "", plain)
+            marker = PLACEHOLDER_UPPER.search(unquoted)
+            if marker:
+                findings.append(f"{where}: placeholder marker: {marker.group(0)}")
+            if "\u2014" in line:
+                findings.append(f"{where}: em dash")
+            match = LOCAL_PATH.search(line)
+            if match:
+                findings.append(f"{where}: absolute local path: {match.group(1)}")
+            for email in EMAIL.findall(line):
+                domain = email.rsplit("@", 1)[1].lower()
+                if "noreply" not in email.lower() and not RESERVED_DOMAINS.search(domain):
+                    findings.append(f"{where}: email address: {email}")
+    print(f"text: {len(files)} files, {len(findings)} findings")
+    return findings
+
+
+@dataclass
+class Slide:
+    line: int
+    body: list[str]
+    slide_id: str | None
+    has_notes: bool
+
+
+def deck_slides(path: Path) -> list[Slide]:
+    lines = read(path).splitlines()
+    chunks: list[tuple[int, list[str]]] = [(1, [])]
+    for index, line in enumerate(lines):
+        before = lines[index - 1] if index else ""
+        after = lines[index + 1] if index + 1 < len(lines) else ""
+        if line.strip() == "---" and not before.strip() and not after.strip() and index:
+            chunks.append((index + 2, []))
+        else:
+            chunks[-1][1].append(line)
+    slides = []
+    for start, body in chunks:
+        if not any(part.strip() for part in body):
+            continue
+        offset = next(i for i, part in enumerate(body) if part.strip())
+        text = "\n".join(body)
+        found = SLIDE_ID.search(text)
+        notes = any(part.startswith("Note:") for part in body)
+        slides.append(Slide(start + offset, body, found.group(1) if found else None, notes))
+    return slides
+
+
+def check_deck() -> list[str]:
+    findings = []
+    if not DECK.is_file():
+        print(f"deck: no {rel(DECK)}, 1 findings")
+        return [f"{rel(DECK)}:1: deck file is missing"]
+    slides = deck_slides(DECK)
+    seen: dict[str, int] = {}
+    for slide in slides:
+        where = f"{rel(DECK)}:{slide.line}"
+        if slide.slide_id is None:
+            findings.append(f"{where}: slide has no id")
+        elif slide.slide_id in seen:
+            findings.append(f"{where}: slide id {slide.slide_id} repeats line {seen[slide.slide_id]}")
+        else:
+            seen[slide.slide_id] = slide.line
+        if not slide.has_notes:
+            findings.append(f"{where}: slide has no Note: block")
+    main = [s for s in slides if not (s.slide_id or "").startswith(BACKUP_PREFIX)]
+    low, high = SLIDE_RANGE
+    if not low <= len(main) <= high:
+        findings.append(f"{rel(DECK)}:1: {len(main)} main slides, outside {low} to {high}")
+    if DECK_PAGE.is_file():
+        for number, line in enumerate(read(DECK_PAGE).splitlines(), start=1):
+            for ref in SLIDE_REF.findall(line):
+                if ref not in seen:
+                    findings.append(f"{rel(DECK_PAGE)}:{number}: slide id {ref} is not in the deck")
+    print(f"deck: {len(slides)} slides, {len(main)} main, {len(findings)} findings")
+    return findings
+
+
+def normalize(url: str) -> str:
+    return url.rstrip(".,;:").rstrip("/")
+
+
+def check_sources() -> list[str]:
+    findings = []
+    verified = set()
+    if SOURCES_FILE.is_file():
+        verified = {normalize(u) for u in URL.findall(read(SOURCES_FILE))}
+    files: list[Path] = []
+    for pattern in SOURCE_GLOBS:
+        for path in sorted(Path(".").glob(pattern)):
+            if path.is_file() and path not in files:
+                files.append(path)
+    cited = 0
+    for path in files:
+        for number, line in enumerate(read(path).splitlines(), start=1):
+            for url in URL.findall(line):
+                cited += 1
+                if normalize(url) not in verified:
+                    findings.append(f"{rel(path)}:{number}: source not in {rel(SOURCES_FILE)}: {normalize(url)}")
+    print(f"sources: {cited} cited, {len(findings)} unverified, {len(verified)} listed")
+    return findings
+
+
+def slide_words(slide: Slide) -> int:
+    kept = []
+    for line in slide.body:
+        if line.startswith("Note:"):
+            break
+        kept.append(line)
+    text = TAG.sub(" ", SVG.sub(" ", "\n".join(kept)))
+    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'.-]*", text))
+
+
+def prose_sentences(path: Path) -> list[int]:
+    text = read(path)
+    lines = text.splitlines()
+    if front_matter(text) is not None:
+        end = next(i for i, line in enumerate(lines[1:], start=1) if line.strip() == "---")
+        lines = lines[end + 1 :]
+    kept = []
+    for line in strip_code(lines):
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("#", "|", "<", "{", ">", "!")):
+            kept.append("\n")
+            continue
+        if re.match(r"(?:[-*+]|\d+\.)\s", stripped):
+            kept.append("\n")
+            stripped = stripped.split(None, 1)[1] if " " in stripped else ""
+        kept.append(re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", stripped))
+    lengths = []
+    for block in " ".join(kept).split("\n"):
+        for sentence in SENTENCE_END.split(block):
+            words = len(sentence.split())
+            if words:
+                lengths.append(words)
+    return lengths
+
+
+def report_measures() -> list[str]:
+    counts = []
+    if DECK.is_file():
+        for slide in deck_slides(DECK):
+            if (slide.slide_id or "").startswith(BACKUP_PREFIX):
+                continue
+            words = slide_words(slide)
+            counts.append(words)
+            print(f"{rel(DECK)}:{slide.line}: {slide.slide_id} words={words}")
+    if counts:
+        print(f"deck: {len(counts)} slides, mean {statistics.mean(counts):.1f} words, max {max(counts)}")
+    else:
+        print("deck: 0 slides")
+    every = []
+    for page in collect_pages():
+        if page.path.suffix != ".md":
+            continue
+        lengths = prose_sentences(page.path)
+        if not lengths:
+            continue
+        every.extend(lengths)
+        over = sum(1 for n in lengths if n > 30)
+        print(
+            f"{rel(page.path)}:1: sentences={len(lengths)} mean={statistics.mean(lengths):.1f}"
+            f" max={max(lengths)} over30={over}"
+        )
+    if every:
+        print(f"prose: {len(every)} sentences, mean {statistics.mean(every):.1f} words, max {max(every)}")
+    else:
+        print("prose: 0 sentences")
+    return []
+
+
+CHECKS = {
+    "pages": check_pages,
+    "links": check_links,
+    "text": check_text,
+    "deck": check_deck,
+    "sources": check_sources,
+    "measures": report_measures,
+}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="site_check.py")
+    parser.add_argument("check", choices=sorted(CHECKS))
+    args = parser.parse_args(argv)
+    findings = CHECKS[args.check]()
+    for finding in findings:
+        print(finding)
+    if args.check == "measures":
+        return 0
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

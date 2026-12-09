@@ -80,6 +80,39 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
 - `_data/pages.yml` is the reading order. The table of contents and the previous and next links at the top and bottom of every page are built from it (`_includes/page_toc.html`, `_includes/page_nav.html`).
 - `_config.yml` configures Jekyll and the Just the Docs theme. GitHub Pages builds the site from this repository's default branch.
 
+## Quality loop
+
+Every change to the site is checked by a loop that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), an open-source eval-loop engine. [Decision record 0007](docs/adr/0007-site-quality-loop-on-evalratchet.md) explains the design. `evalratchet.toml` configures it, the cases live in `evals/`, and each case runs one subcommand of `scripts/site_check.py` on a fresh clone of one commit. The `site` and `deck` suites block a change; `sources` and `measures` report without blocking.
+
+Install the engine with uv:
+
+```sh
+uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@deca915cd7253a12a25dda0d87194cf4d82245c2"
+```
+
+Check the config and every case, then run a suite against the current commit:
+
+```sh
+evalratchet validate
+evalratchet run --suite site
+```
+
+Compare two commits: run the suite once as the baseline and once as the candidate, then compare the two run ids. The compare command exits 0 to keep the change, 3 to hold it for a confirmation run, 4 to revert it and 2 when the runs cannot be compared.
+
+```sh
+evalratchet run --suite site --arm baseline --commit <base sha>
+evalratchet run --suite site --arm candidate --candidate-dimension harness_commit --commit <head sha>
+evalratchet compare <baseline run id> <candidate run id> --json
+```
+
+Read a run's report:
+
+```sh
+evalratchet report <run id> --summary
+```
+
+`scripts/site-ratchet.sh [base] [head]` does the three comparison steps for every suite, with `origin/main` and `HEAD` as the defaults, prints each verdict and exits with the most severe compare code. Each check also runs on its own, for example `python3 scripts/site_check.py links`, and prints one `path:line: message` line per finding.
+
 ## Licences
 
 | Licence | Applies to | Files |
