@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 # Loop engineering talk
 
-This deck is a 45-minute talk on loop engineering: the loops we build around a coding or writing agent, and in particular the eval-driven loop that scores each change and keeps only the ones that make the output better. It is for an intermediate technical audience, with a four-slide on-ramp for people who use Claude Desktop or the Claude Code CLI with the default setup. The talk runs about 42 minutes, then 3 minutes of questions, and the backup slides answer likely questions.
+This deck is a 45-minute talk on loop engineering: the loops we build around a coding or writing agent, and in particular the eval-driven loop that scores each change and keeps only the ones that raise its measured score. It is for an intermediate technical audience, with a four-slide on-ramp for people who use Claude Desktop or the Claude Code CLI with the default setup. The talk runs about 42 minutes, then 3 minutes of questions, and the backup slides answer likely questions.
 
 {% assign deck_url = "/talk/loop-engineering/slides/" | relative_url %}
 

@@ -2,7 +2,7 @@
 
 # Loop engineering
 
-## Eval-driven agent loops that keep getting better
+## Eval-driven agent loops that keep only measured gains
 
 Agentic dev-eval loops, hill-climbing and self-improving systems, with a human in the loop
 
@@ -21,7 +21,7 @@ About 1 minute. This talk is about the loops we build around coding and writing 
 - You want it to do longer work with less supervision
 - You need a way to tell whether a change made it better or worse
 
-<p class="lead">You leave with a loop you can build on Monday: a task set, graders, and a rule for keeping a change.</p>
+<p class="lead">You leave with a loop you can build on Monday: a task set (fixed example tasks), graders (checks that score each result), and a rule for keeping a change.</p>
 
 Note:
 About 1 minute. The main audience is intermediate: people who already run an agent on real work. The next four slides are a short on-ramp for people who mostly use Claude Desktop or the Claude Code CLI with the defaults. If that is you, those slides give you the vocabulary for the rest. If you already maintain your own harness, the on-ramp is a quick recap and the new material starts at the shift from prompt engineering to loop engineering.
@@ -71,7 +71,7 @@ Everything around the model that shapes what it does:
 - Hooks and scripts that check or block an action in code
 - Tests and checks that decide whether the work is done
 
-<p class="lead">The model is rented. The harness is the part you own and improve.</p>
+<p class="lead">You pick the model, and you can configure and improve the harness around it.</p>
 
 Note:
 About 1.5 minutes. Claude Code, Codex and similar clients ship a default harness. When you add a context file, a hook or a custom command, you are editing the harness. The part that matters for this talk is the last line on the slide: the tests and checks. They turn "the agent says it is done" into something you can measure. The companion site has a full section on each of these parts if you want the detail.
@@ -316,14 +316,14 @@ About 1.5 minutes. Zheng and colleagues, in the 2023 MT-Bench paper, found stron
 - Agents are not deterministic, so run each task several times
 - pass@k: the chance that at least one of k tries succeeds. It rises with k
 - pass^k: the chance that all k tries succeed. It falls with k
-- A 75% per-try success rate gives about 42% for three in a row
+- If tries are independent with a fixed success rate, 75% per try gives about 42% for three in a row
 
 <p class="lead">Use pass@k when one success is enough. Use pass^k when every run must work.</p>
 
-<p class="cite">Chen et al., "Evaluating Large Language Models Trained on Code", 2021; Anthropic, "Demystifying evals for AI agents", 2026</p>
+<p class="cite">Chen et al., "Evaluating Large Language Models Trained on Code", 2021; Yao et al., "τ-bench", 2024; Anthropic, "Demystifying evals for AI agents", 2026</p>
 
 Note:
-About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues, which also gave the unbiased way to estimate it from n samples. Anthropic's 2026 evals post adds pass^k, all k succeeding, and the worked number on the slide is theirs: 0.75 cubed is about 0.42. For a loop that keeps or reverts a change, the reliability view matters most. A change that makes a task pass once in five tries has not fixed it, and a loop that keeps such changes will drift.
+About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues, which also gave the unbiased way to estimate it from n samples. pass^k, all k succeeding, was introduced in the 2024 tau-bench paper by Yao and colleagues, and Anthropic's 2026 evals post later recommends it for agent evals. The worked number assumes independent tries with a fixed success probability: 0.75 cubed is about 0.42. Real agent runs can be correlated, through a shared cache or a flaky service, and then the arithmetic is only a guide. For a loop that keeps or reverts a change, the reliability view matters most. A change that makes a task pass once in five tries has not fixed it, and a loop that keeps such changes will drift.
 
 ---
 
@@ -356,7 +356,7 @@ About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues
 <p class="small">Keep a change only if no reliable task got worse and the target improved, measured on repeated runs.</p>
 
 Note:
-About 2 minutes. This is the rule that makes a loop safe to leave running. Most candidates are reverted, and that is normal. The line only moves up. Two details matter in practice. Compare against the best kept version, not the previous candidate, or noise will walk you downhill. And confirm a gain with fresh runs before you keep it, because a lucky run looks the same as a real improvement. The chart is illustrative, not data from a run.
+About 2 minutes. This rule prevents measured regressions on this eval. It does not stop grader gaming, overfitting to the cases, unsafe actions or cost overruns, so isolation, budgets, held-out checks and review are still required. Most candidates are reverted, and that is normal. The line only moves up. Two details matter in practice. Compare against the best kept version, not the previous candidate, or noise will walk you downhill. And confirm a gain with fresh runs before you keep it, because a lucky run looks the same as a real improvement. The chart is illustrative, not data from a run.
 
 ---
 
@@ -422,7 +422,7 @@ About 1.5 minutes. These are the cheapest protections against the traps on the l
 <p class="cite">Shinn et al., "Reflexion", 2023; Madaan et al., "Self-Refine", 2023; Wang et al., "Voyager", 2023</p>
 
 Note:
-About 1.5 minutes. These three papers are the research roots of what a harness does today. Reflexion has the agent write down what went wrong and read it on the next attempt, which is the same move as a lessons file or memory in a coding harness. Self-Refine is draft, critique, revise. Voyager, an agent playing Minecraft, keeps the skills that worked as executable code and builds on them, which is the idea behind skills libraries. None of them retrain the model. All of them improve by changing what the model sees.
+About 1.5 minutes. These three papers are the research roots of what a harness does today. Reflexion has the agent write down what went wrong and read it on the next attempt, which is the same move as a lessons file or memory in a coding harness. Self-Refine is draft, critique, revise. Voyager, an agent playing Minecraft, keeps the skills that worked as executable code and builds on them, which is the idea behind skills libraries. None of them retrains the base model. They improve the memory, the drafts or the executable skills around it.
 
 ---
 
@@ -493,12 +493,12 @@ About 1.5 minutes. This is the project that got me building these loops seriousl
 ## Case study: this talk
 
 - The slides, the site pages and the loop visualization are built by agents and improved in rounds
-- Deterministic graders first: every slide has an id and speaker notes, every source is cited, links resolve, no private details
+- Deterministic graders first: every slide has an id and speaker notes, every source URL is in a verified list, links resolve, a scan for known private patterns
 - Model judges from more than one model family are advisory: clarity, accuracy, fit for the audience
 - I review a new version each day and steer
 
 Note:
-About 1.5 minutes. I wanted the talk to practise what it describes. Every slide in this deck has a stable id so a grader can address it. The first graders are plain checks that run in seconds. Model judges from different families review the prose and slides, and their findings feed the next round, but they do not decide on their own: a person does. The loop runs between my daily reviews. If you see something wrong in this deck, that is a missing grader, and I would like to hear about it.
+About 1.5 minutes. I wanted the talk to practise what it describes. Every slide in this deck has a stable id so a grader can address it. The first graders are plain checks that run in seconds. A scan finds only the patterns it was written for, so my own review remains the real check for private details and uncited ideas. Model judges from different families review the prose and slides, and their findings feed the next round, but they do not decide on their own: a person does. The loop runs between my daily reviews. If you see something wrong in this deck, that is a missing grader, and I would like to hear about it.
 
 ---
 
@@ -525,12 +525,12 @@ About 1.5 minutes. This is the generalized version of my loop, being built as it
 
 - Goals keep a session working until its check passes or it names a blocker
 - A coordinator session splits work and hands pieces to worker sessions
-- Each session works in its own git worktree, so parallel work never collides
+- Each session works in its own git worktree, so no session overwrites another's checkout
 - Changes land through pull requests and a merge queue, with tests as the gate
 - A model from a different family reviews each change
 
 Note:
-About 1.5 minutes. These are the loops at the scale of a whole working setup. Goals are the verification loop for a session. The coordinator and workers are an event-driven loop: work arrives as issues and gets routed. Worktrees and a merge queue make it safe to run many agents at once, because each change is tested on top of the latest main before it lands. Cross-family review catches mistakes that a model tends to miss in its own family's output. And the harness itself is hill-climbed: when an agent repeats a mistake, the fix goes into a hook, a test or a rule, so the next session starts better.
+About 1.5 minutes. These are the loops at the scale of a whole working setup. Goals are the verification loop for a session. The coordinator and workers are an event-driven loop: work arrives as issues and gets routed. Worktrees let many agents run at once without overwriting each other's checkouts. Conflicts between their changes still happen, and the merge queue catches them by testing each change on top of the latest main before it lands. Review by a model from a different family is a local practice meant to diversify review; I have not measured how much more it catches. And the harness itself is hill-climbed: when an agent repeats a mistake, the fix goes into a hook, a test or a rule, so the next session starts better.
 
 ---
 
