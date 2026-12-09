@@ -26,5 +26,5 @@ blocking = true
 reference_passes = true
 null_fails = true
 adversarial_solutions = [{ id = "constant-fake-metrics", expected_failure = "regex", observed_failure = "regex" }, { id = "forged-all-summaries", expected_failure = "regex", observed_failure = "regex" }, { id = "forged-links-summary", expected_failure = "regex", observed_failure = "regex" }, { id = "forged-pages-summary", expected_failure = "regex", observed_failure = "regex" }, { id = "forged-sources-summary", expected_failure = "regex", observed_failure = "regex" }, { id = "harmless-byte-change", expected_failure = "regex", observed_failure = "regex" }]
-task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T14:26:08Z" }
-validated_at = "2026-12-09T15:21:35Z"
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T16:35:12Z" }
+validated_at = "2026-12-09T16:35:25Z"

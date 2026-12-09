@@ -21,3 +21,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^pages: [1-9]\\d* pages, \\d+ listed, 0 findings$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "escaped-whitespace-title", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "null-nav-order-scalar", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "null-title-scalar", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "plain-page", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "shadowed-module", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "unclosed-html-front-matter", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "vendor-plain-page", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "whitespace-only-nav-order", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "whitespace-only-title", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T16:35:25Z" }
+validated_at = "2026-12-09T16:35:47Z"

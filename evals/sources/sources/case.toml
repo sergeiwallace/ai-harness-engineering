@@ -21,3 +21,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^sources: [1-9]\\d* cited, 0 unverified, [1-9]\\d* listed$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "comment-only-verification", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "mismatched-table-verification", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "parenthesized-prefix-collision", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "short-data-row-verification", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "standalone-pipe-verification", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "trailing-slash-alias", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "unverified-citation", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "uppercase-https-citation", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T16:37:03Z" }
+validated_at = "2026-12-09T16:37:19Z"

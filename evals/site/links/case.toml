@@ -21,3 +21,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^links: [1-9]\\d* links, 0 findings$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "absolute-link-tag-escape", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "broken-reference-link", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "dead-raw-html-asset", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "host-file-escape", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "multiline-relative-url-dead-target", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "split-html-href", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "unquoted-html-source", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "uppercase-dead-href", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T16:35:51Z" }
+validated_at = "2026-12-09T16:36:10Z"
