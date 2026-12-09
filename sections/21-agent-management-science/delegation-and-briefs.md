@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
 
-When you delegate to an agent, you are the principal and the agent is the agent in the economist's sense: it acts for you, knows only what you told it, and does what its instructions and checks reward. Economics calls the gap between what the principal wants and what the agent does the principal-agent problem. Economists treat monitoring, commitments and incentives as its remedies. For AI agents, one practical remedy is a detailed brief. A brief is a written statement of the goal, the limits, the evidence that shows the work is done, and what to do when blocked. Anthropic's account of its multi-agent research system recommends giving each sub-agent a detailed task description with an objective, an output format and clear boundaries.
+When you delegate to an agent, you are the principal and the agent is the agent in the economist's sense. It acts for you and knows only what you told it. It does what its instructions and checks reward. Economics calls the gap between what the principal wants and what the agent does the principal-agent problem. Economists treat monitoring, commitments and incentives as its remedies. For AI agents, one practical remedy is a detailed brief. A brief is a written statement of the goal, the limits, the evidence that shows the work is done, and what to do when blocked. Anthropic's account of its multi-agent research system recommends giving each sub-agent a detailed task description with an objective, an output format and clear boundaries.
 
 ## Contents
 {: .no_toc .text-delta }
