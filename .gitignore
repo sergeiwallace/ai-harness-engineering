@@ -3,3 +3,5 @@ _site/
 .jekyll-metadata
 .sass-cache/
 __pycache__/
+node_modules/
+.scratch/
