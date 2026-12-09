@@ -3,7 +3,7 @@ title: "Building a task set"
 parent: "Re-testing after a model change"
 grand_parent: "Trends and model changes"
 nav_order: 1
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -113,6 +113,6 @@ To start: write three tasks from your friction log in the format above, each wit
 
 ## Sources
 
-- Starting with 20 to 50 simple tasks from real failures: Anthropic, [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), not re-checked for this page.
+- Starting with 20 to 50 simple tasks from real failures: Anthropic, [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), verified 2026-12-02.
 
 {% include page_nav.html %}

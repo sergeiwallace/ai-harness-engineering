@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1180" height="440" viewBox="0 0 1180 440" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Backlog pickup</title>
+<desc>A session whose own work is settled, landed or with each blocker worked and recorded, asks a script for workable tasks. Nudges remind an idle session, first after two minutes and then at growing intervals up to an hour. The session checks the top candidate is still worth doing, claims it and works it, then comes back for the next one. A task found done, duplicated or out of date is closed with the evidence; an unclear one is held for the owner.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1180" height="440" fill="#f5f6f8"/>
+<path d="M280,117 L330,117" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M580,117 L630,117" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M860,117 L930,117" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="895" y="105" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">yes</text>
+<path d="M745,175 L745,290" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="765" y="240" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">no</text>
+<path d="M455,290 L455,175" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1040,60 L1040,32 L155,32 L155,60" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="590" y="24" font-size="15" fill="#4f5763" text-anchor="middle" font-style="italic">next task</text>
+<rect x="30" y="60" width="250" height="115" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="155" y="102.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Own work settled</text>
+<text x="155" y="123.5" font-size="16" fill="#15181d" text-anchor="middle">landed, or each blocker</text>
+<text x="155" y="144.5" font-size="16" fill="#15181d" text-anchor="middle">worked and recorded</text>
+<rect x="330" y="60" width="250" height="115" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="455" y="102.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Workable task?</text>
+<text x="455" y="123.5" font-size="16" fill="#15181d" text-anchor="middle">a script applies the</text>
+<text x="455" y="144.5" font-size="16" fill="#15181d" text-anchor="middle">eligibility rules</text>
+<rect x="630" y="60" width="230" height="115" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="745" y="102.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Still worth doing?</text>
+<text x="745" y="123.5" font-size="16" fill="#15181d" text-anchor="middle">checked before</text>
+<text x="745" y="144.5" font-size="16" fill="#15181d" text-anchor="middle">it is claimed</text>
+<rect x="930" y="60" width="220" height="115" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="1040" y="113" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Claim and work it</text>
+<text x="1040" y="134" font-size="16" fill="#15181d" text-anchor="middle">highest priority first</text>
+<rect x="330" y="290" width="250" height="115" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="455" y="332.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Nudges</text>
+<text x="455" y="353.5" font-size="16" fill="#15181d" text-anchor="middle">after two minutes idle,</text>
+<text x="455" y="374.5" font-size="16" fill="#15181d" text-anchor="middle">then less often</text>
+<rect x="630" y="290" width="520" height="115" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="890" y="332.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Not worth doing</text>
+<text x="890" y="353.5" font-size="16" fill="#15181d" text-anchor="middle">done, duplicate or stale: closed with evidence;</text>
+<text x="890" y="374.5" font-size="16" fill="#15181d" text-anchor="middle">unclear: held for the owner</text>
+</svg>

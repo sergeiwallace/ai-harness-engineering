@@ -3,7 +3,7 @@ title: "Owning shared actions"
 parent: "Coordinator and chief-of-staff sessions"
 grand_parent: "Coordinating several sessions"
 nav_order: 1
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -17,6 +17,7 @@ A sub-topic of [coordinator and chief-of-staff sessions]({{ '/sections/09-sessio
 - How to enforce the ownership, so a worker that tries a shared action itself is refused.
 - Locks for actions that need no owner.
 - How to keep the owner from becoming the bottleneck.
+- How a merge queue takes the owner out of the merge path, leaving it the exceptions.
 
 ## Contents
 {: .no_toc .text-delta }
@@ -108,7 +109,7 @@ Some shared resources are short and frequent to use, and routing each use throug
 
 | Resource | Lock or owner? | Why |
 |---|---|---|
-| Merges to `main` | Owner | Needs tests on the merged result |
+| Merges to `main` | Owner, or a merge queue | Needs tests on the merged result |
 | Heavy test runs | Lock | Short, frequent, no judgment needed |
 | Shared tool installs | Owner | Needs a check that nothing is running the tool |
 
@@ -139,6 +140,48 @@ A queue moves work out of a race and into a line. If the line gets long, the own
    - The same five land in about thirty minutes.
    - The full run at the end still catches anything the affected tests missed.
 
+## Removing the owner from the merge path
+
+An owner turns racing merges into a line, and the owner is then a step every merge waits for. Once a merge queue can do the waiting and the testing, the owner can leave the merge path:
+
+- No session waits for a person or a coordinator session to say go.
+- A push waits its turn for the machine's test lock. The lock lets in extra runs while memory and disk pressure stay low, and holds them back when the machine is under strain.
+- The [merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) decides each merge: it tests the change on top of the latest `main` and the changes ahead of it, and merges it when that passes.
+- A coordinator session handles only the exceptions.
+
+![A flow from an author session that pushes, to a push gate that waits for a test slot and runs the tests, to a merge queue that tests the candidate and merges it, to main. A dashed arrow from the queue reaches a coordinator session only for exceptions: a failed candidate, a freeze or a pause.]({{ '/assets/images/09-session-coordination/no-manual-go.svg' | relative_url }}){: style="width:100%"}
+
+*No step waits for a go-ahead; the coordinator sees only exceptions.*
+
+### Example: the same change, before and after
+
+Before, with an owner in the merge path:
+
+1. The worker's tests pass, and it sends the chief "ready to merge".
+2. The chief is busy with another worker's merge, so the request waits.
+3. The chief merges it, runs the tests on the result and replies.
+4. The worker waits for the reply before it starts its next task.
+
+After, with a queue:
+
+```text
+push gate   waiting for a test slot (2 of 2 in use)
+push gate   slot granted; running the selected tests ... passed
+ready       status set on commit 4e1a9c2; queued
+queue       candidate main + 2 ahead + this change: passed; merged
+```
+
+The worker starts its next task as soon as the change is marked ready. Nobody sent or read a "ready to merge" message.
+
+### What the coordinator still does
+
+| Exception | What happens | Who acts |
+|---|---|---|
+| A candidate fails its tests | The queue drops the change and reports the failure on it | The change's author fixes it; the coordinator only if the author is gone |
+| A release freeze | The queue pauses with a freeze cause | The coordinator sets and clears the freeze |
+| The queue is paused for a reason nobody owns | It stays paused | The coordinator investigates before anything resumes |
+| The queue service is down | Merges stop | The coordinator switches to the fallback route |
+
 ## When the owner is not there
 
 An owner session can exit, crash, or be compacting. Workers need a rule for that case other than doing the action themselves:
@@ -151,8 +194,9 @@ The hook above makes "just this once" unavailable to a worker, so the race canno
 
 ## Examples from my own harness
 
-- One chief-of-staff session per machine runs merges, pushes to `main` and installs; workers send it "ready to merge".
-- A machine-wide test lock, so parallel test runs from several sessions do not overload the machine.
+- Merges go through a merge queue, so no session waits for a go-ahead. Workers mark a change ready and move on.
+- One coordinator session per machine handles the exceptions: a failed candidate, a freeze, a paused queue.
+- A machine-wide test lock with a pool of slots: the first slot always runs, and extra slots open only while memory and disk pressure stay low.
 - A machine contention check that sessions read before starting a sub-agent or a parallel test run.
 
 To start: decide which one session may merge to `main`, enforce it with branch protection or a hook like the one above, and add the context-file line as the second layer.

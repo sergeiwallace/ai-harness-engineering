@@ -4,7 +4,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /sections/03-claude-code-and-codex/
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "4"
 stop_minutes: "6"
 ---
@@ -85,7 +85,8 @@ Ask about the code before you change it:
 > commit my changes with a descriptive message
 ```
 
-- Before an edit or a command it has no permission for, the agent asks; answer yes or no.
+- In a new terminal session Claude Code starts in auto mode, where a classifier reviews each action instead of asking (v2.1.283 and later, where auto mode is available; see [Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md)).
+- In Manual mode the agent asks before an edit or a command it has no permission for; answer yes or no.
 - In Claude Code, `Shift+Tab` cycles the permission mode (default, accept edits, plan, and others); see [Configuration and permissions]({{ '/sections/03-claude-code-and-codex/configuration-and-permissions.html' | relative_url }}#permission-modes).
 - Type `/` to see the commands and skills available.
 
@@ -110,13 +111,13 @@ The two clients have the same building blocks under different names. Most of wha
 |---|---|---|---|
 | Context file | `CLAUDE.md` | `AGENTS.md` | [Context files]({{ '/sections/04-context-files/' | relative_url }}) |
 | Skills | `.claude/skills/<name>/SKILL.md` | `.agents/skills` | [Skills]({{ '/sections/05-skills-and-plugins/' | relative_url }}) |
-| Hooks | 33 events | 14 events | [Hooks]({{ '/sections/06-hooks-scripts-and-linters/' | relative_url }}) |
+| Hooks | 34 events | 14 events | [Hooks]({{ '/sections/06-hooks-scripts-and-linters/' | relative_url }}) |
 | Sub-agents | Markdown in `.claude/agents/` | TOML in `.codex/agents/` | [Delegation]({{ '/sections/08-delegation/' | relative_url }}) |
 | Keep working until a condition holds | `/goal` | `/goal` | [Goal and loop commands]({{ '/sections/03-claude-code-and-codex/goal-and-loop.html' | relative_url }}) |
 | Repeat a prompt on an interval | `/loop` | none | [Goal and loop commands]({{ '/sections/03-claude-code-and-codex/goal-and-loop.html' | relative_url }}#loop) |
 | Summarise to free context | `/compact` | `/compact` | [Context window]({{ '/sections/11-context-window/' | relative_url }}) |
 | Write a starter context file | `/init` writes `CLAUDE.md` | `/init` writes `AGENTS.md` | [Context files]({{ '/sections/04-context-files/' | relative_url }}) |
-| Import another setup | none | `/import` | [Claude Code and Codex compared]({{ '/sections/03-claude-code-and-codex/claude-code-and-codex-compared.html' | relative_url }}) |
+| Import another setup | `/import` reads a Codex, Gemini CLI or Cursor setup (not on cloud providers) | `/import` reads a Claude Code or Cursor setup | [Claude Code and Codex compared]({{ '/sections/03-claude-code-and-codex/claude-code-and-codex-compared.html' | relative_url }}) |
 
 ### Where they differ
 
@@ -125,7 +126,7 @@ The two clients have the same building blocks under different names. Most of wha
 | Settings format | JSON files at user, project, local and managed levels | TOML configuration in `~/.codex` |
 | Context-file limit | Suggestion: under 200 lines per `CLAUDE.md` | Hard cap: 32 KiB in total |
 | Path-scoped rules | `.claude/rules/` with `paths:` | not documented |
-| Hook events | 33 | 14 |
+| Hook events | 34 | 14 |
 | Sub-agent profiles | Markdown | TOML, inheriting the sandbox |
 
 The full grid and how to run one repository with both clients are on [Claude Code and Codex compared]({{ '/sections/03-claude-code-and-codex/claude-code-and-codex-compared.html' | relative_url }}).
@@ -309,7 +310,7 @@ A slash command is something you type in the session, such as `/compact`. Both c
 | Command | What it does | When you reach for it | Codex |
 |---|---|---|---|
 | `/goal <condition>` | Keeps the session working until a separate small model judges the condition met | "Keep going until the tests pass and the branch is pushed" | `/goal` |
-| `/loop` | Repeats a prompt on an interval; recurring tasks expire after 7 days | "Check the deploy every five minutes" | none |
+| `/loop` | Repeats a prompt on an interval; recurring tasks expire after 30 days (7 days before v2.1.330) | "Check the deploy every five minutes" | none |
 | `/compact <focus>` | Summarises the session to free context, steered by the focus text | The window is filling and you want to keep two facts | `/compact` |
 | `/context` | Shows what fills the context window | Before a long task | `/status` shows token usage |
 | `/model`, `/effort` | Choose the model and the reasoning effort | A hard task, or a cheap one | `/model` |
@@ -377,6 +378,7 @@ Codex lists its background terminals with `/ps` and stops them with `/stop`. [Ba
 `claude -p "<prompt>"` runs one task without the interactive session and prints the result, which is how the client runs in CI.
 
 - `--bare` skips hooks, skills, plugins and `CLAUDE.md`, so a job behaves the same on every machine.
+- `--bare` does not use a subscription sign-in: set `ANTHROPIC_API_KEY` or a cloud provider's credentials, and expect no background tasks ([Claude Code: run Claude Code programmatically](https://code.claude.com/docs/en/headless.md)).
 - Leave `--bare` off for jobs that edit or push, so your hooks still apply.
 
 ```yaml
@@ -402,7 +404,7 @@ Both clients run in a terminal, in editors, and as desktop or web apps. Claude C
 1. You add a formatter hook to `.claude/settings.json` while working in the terminal.
 2. You open the same project in the editor extension.
 3. The hook runs there too, because both surfaces read the same file.
-   - A cloud session would also run it once the file is committed.
+   - A cloud session with one repository also runs it once the file is committed; Projects threads and multi-repository sessions do not ([Claude Code: settings in cloud sessions](https://code.claude.com/docs/en/settings.md)).
    - A hook kept only in `~/.claude/settings.json` would not reach a cloud session.
 
 ### Sign-in routes
@@ -414,8 +416,9 @@ Some features need a claude.ai sign-in and do not work with API keys or through 
 | `/goal`, dynamic workflows, auto mode | Yes | Yes |
 | Same-machine session messaging | Yes | Yes, from v2.1.248 |
 | Remote Control (`/rc`) | Yes | No |
-| Claude in Chrome, computer use | Yes | No |
-| `/advisor` | Yes | No; Anthropic API only |
+| Claude in Chrome | Yes | No |
+| Computer use | Pro, Max and Ultra plans, macOS in the CLI ([Claude Code: computer use](https://code.claude.com/docs/en/computer-use.md)) | No |
+| `/advisor` | Yes | Not on Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry; available on the Anthropic-operated routes ([Claude Code: feature availability](https://code.claude.com/docs/en/feature-availability.md)) |
 
 The full table is on [Claude Code and Codex compared]({{ '/sections/03-claude-code-and-codex/claude-code-and-codex-compared.html' | relative_url }}#availability-on-cloud-providers).
 
@@ -438,9 +441,9 @@ The full table is on [Claude Code and Codex compared]({{ '/sections/03-claude-co
 | Pitfall | What happens | What to do |
 |---|---|---|
 | Many features turned on at once | A failure has several possible causes | Add one piece at a time |
-| Scripting against a command name | Names and meanings change between releases (`/review`, `/simplify` both changed) | Check the commands reference for your installed version |
+| Scripting against a command name | Names and meanings change between releases (`/simplify` and `/agents` both changed) | Check the commands reference for your installed version |
 | A feature that needs a claude.ai sign-in | It is missing on a cloud provider, sometimes without an error | Say in each procedure which sign-in route it assumes |
-| A hook only in your user settings | It does not run in a cloud session | Commit hooks the team relies on to `.claude/settings.json` |
+| A hook only in your user settings | It does not run in a cloud session | Commit hooks the team relies on to `.claude/settings.json`; a cloud session with one repository runs them, Projects threads and multi-repository sessions do not |
 | `--bare` on a job that edits | Your safety hooks do not run | Use `--bare` only for read-only jobs |
 | An unfiltered monitor | The window fills with log lines | Filter to failures and exit codes |
 
@@ -484,12 +487,12 @@ See [Code review]({{ '/sections/13-code-review/' | relative_url }}).
 
 ## Sources
 
-- Install, first session, shell flags and permission-mode switching: [Claude Code: quickstart](https://code.claude.com/docs/en/quickstart.md), read 2026-11-09.
-- Commands and features: [Claude Code: commands reference](https://code.claude.com/docs/en/commands.md), [Claude Code: keep Claude working toward a goal](https://code.claude.com/docs/en/goal.md), [Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md), [Claude Code: Remote Control](https://code.claude.com/docs/en/remote-control.md), verified 2026-11-08 and 2026-11-09.
-- Settings files and precedence: [Claude Code: settings files and precedence](https://code.claude.com/docs/en/settings.md), read 2026-11-09.
-- Surfaces: [Claude Code: platforms](https://code.claude.com/docs/en/platforms.md), verified 2026-11-08.
-- Monitor and headless runs: [Claude Code: tools reference](https://code.claude.com/docs/en/tools-reference), [Claude Code: headless mode](https://code.claude.com/docs/en/headless.md), verified 2026-11-02 and 2026-11-09.
-- Codex install and sign-in: [the Codex CLI README on GitHub](https://github.com/openai/codex), read 2026-11-09. Codex commands (including `/init`, `/model`, `/ps`, `/stop`, `/status`): [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-11-09. Hooks, sub-agents, skills: [Codex: hooks](https://learn.chatgpt.com/docs/hooks.md), [Codex: subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents.md), [Codex: build skills](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-11-08.
+- Install, first session, shell flags and permission-mode switching: [Claude Code: quickstart](https://code.claude.com/docs/en/quickstart.md), read 2026-12-02. Start mode: [Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes.md), read 2026-12-02.
+- Commands and features: [Claude Code: commands reference](https://code.claude.com/docs/en/commands.md), [Claude Code: keep Claude working toward a goal](https://code.claude.com/docs/en/goal.md), [Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md), [Claude Code: Remote Control](https://code.claude.com/docs/en/remote-control.md), verified 2026-12-02. Sign-in routes: [Claude Code: feature availability](https://code.claude.com/docs/en/feature-availability.md) and [Claude Code: computer use](https://code.claude.com/docs/en/computer-use.md), read 2026-12-02.
+- Settings files and precedence: [Claude Code: settings files and precedence](https://code.claude.com/docs/en/settings.md), read 2026-12-02.
+- Surfaces: [Claude Code: platforms](https://code.claude.com/docs/en/platforms.md), verified 2026-12-02.
+- Monitor and headless runs: [Claude Code: tools reference](https://code.claude.com/docs/en/tools-reference), [Claude Code: headless mode](https://code.claude.com/docs/en/headless.md), verified 2026-12-02.
+- Codex install and sign-in: [the Codex CLI README on GitHub](https://github.com/openai/codex), read 2026-12-02. Codex commands (including `/init`, `/model`, `/ps`, `/stop`, `/status`): [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-12-02. Hooks, sub-agents, skills: [Codex: hooks](https://learn.chatgpt.com/docs/hooks.md), [Codex: subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents.md), [Codex: build skills](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-12-02.
 - The install pattern is from the author's own harness, described conceptually. Example files and session excerpts are illustrations written for this page.
 
 {% include page_nav.html %}

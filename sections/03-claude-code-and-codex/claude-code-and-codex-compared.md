@@ -4,7 +4,7 @@ parent: "Claude Code and Codex basics"
 nav_order: 1
 redirect_from:
   - /sections/03-claude-code-and-codex/detail.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "4"
 stop_minutes: "6"
 ---
@@ -29,7 +29,7 @@ This page sets the two clients side by side, building block by building block: w
 | Override file | `CLAUDE.local.md`, personal, not committed | `AGENTS.override.md`, read before `AGENTS.md` in each directory |
 | Path-scoped rules | `.claude/rules/` with `paths:` frontmatter | not documented |
 | Skills | `.claude/skills/<name>/SKILL.md`; person-only with `disable-model-invocation` | `.agents/skills`; `allow_implicit_invocation` controls model use |
-| Hooks | 33 events; command, HTTP, MCP tool, prompt and agent handlers | 14 events; command and MCP tool handlers |
+| Hooks | 34 events; command, HTTP, MCP tool, prompt and agent handlers | 14 events; command and MCP tool handlers |
 | Sub-agents | Markdown with frontmatter in `.claude/agents/` | TOML in `~/.codex/agents/` or `.codex/agents/`, inheriting the sandbox |
 | Goal command | `/goal` | `/goal` |
 | Repeating prompt | `/loop` | none |
@@ -39,7 +39,7 @@ This page sets the two clients side by side, building block by building block: w
 | Plan mode | `/plan`, or `Shift+Tab` | `/plan` |
 | Review the working tree | `/code-review` | `/review` |
 | Work in a git worktree | `/batch` units and background sessions run in their own worktrees | `/worktree` |
-| Import another setup | none | `/import` reads Claude Code or Cursor setups |
+| Import another setup | `/import` reads a Codex, Gemini CLI or Cursor setup (not on cloud providers) | `/import` reads Claude Code or Cursor setups |
 
 <!-- IMAGE NEEDED: Claude Code and the Codex CLI side by side in two terminals on the same repository; search: "Claude Code vs Codex CLI", "Codex CLI terminal", "Claude Code terminal" -->
 
@@ -101,7 +101,7 @@ A hook is a command the client runs on an event, such as before a tool call. Hoo
 
 | | Claude Code | Codex |
 |---|---|---|
-| Events documented | 33 | 14 |
+| Events documented | 34 | 14 |
 | Handler types | Command, HTTP, MCP tool, prompt, agent | Command and MCP tool; prompt and agent are parsed but skipped |
 | Configured in | `hooks` in `settings.json` at each level | `hooks.json` or `[hooks]` in `config.toml`, in `~/.codex/` or `<repo>/.codex/` |
 | Blocking a call | Exit code 2, reason on stderr | Exit code 2, reason on stderr, or a JSON `permissionDecision: "deny"` |
@@ -219,6 +219,8 @@ repo/
    - Permission rules in Claude Code's JSON form do not apply to Codex's sandbox settings.
 4. Run a known-bad action in Codex, such as the command a hook should refuse, to confirm the check still holds.
 
+The other direction works too: Claude Code's own `/import` brings a Codex, Gemini CLI or Cursor setup's instruction files, MCP servers, commands, sub-agents and skills into Claude Code. It is not available on cloud providers ([Claude Code: commands reference](https://code.claude.com/docs/en/commands.md)).
+
 ## Using two families on purpose
 
 The two clients run different model families. In my own harness I use that for review, as a choice that suits my setup:
@@ -247,13 +249,13 @@ For Amazon Bedrock and similar cloud providers:
 | Same-machine session messaging, `/list-agents` | Available from v2.1.248 |
 | Cross-machine and cloud session messaging | Not available; needs Remote Control |
 | `/remote-control` (`/rc`) | Not available, and API keys are not supported either |
-| `/advisor` | Not available; Anthropic API only |
+| `/advisor` | Not on Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry; available on the Anthropic-operated routes ([Claude Code: feature availability](https://code.claude.com/docs/en/feature-availability.md)) |
 | `/code-review ultra` | Not available; falls back to a local review |
 | `/insights` | Available |
-| `/deep-research` | Needs the WebSearch tool; whether WebSearch exists on cloud providers is unverified |
+| `/deep-research` | Needs WebSearch, which Amazon Bedrock does not offer; WebFetch with a URL is the fallback there ([Claude Code: feature availability](https://code.claude.com/docs/en/feature-availability.md)) |
 | Claude in Chrome, computer use | Not available; need a direct Anthropic plan |
 
-Whether `/loop` needs a sign-in is unverified.
+`/loop` works on cloud providers; self-paced loops need v2.1.248 or later ([Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md)).
 
 ## Pitfalls and lessons
 
@@ -267,9 +269,9 @@ Whether `/loop` needs a sign-in is unverified.
 
 ## Sources
 
-- Claude Code: [Claude Code: commands reference](https://code.claude.com/docs/en/commands.md), [Claude Code: how Claude remembers your project](https://code.claude.com/docs/en/memory.md), [Claude Code: settings files and precedence](https://code.claude.com/docs/en/settings.md), [Claude Code: cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging.md), [Claude Code: Remote Control](https://code.claude.com/docs/en/remote-control.md), [Claude Code: the advisor](https://code.claude.com/docs/en/advisor.md), [Claude Code: Claude in Chrome](https://code.claude.com/docs/en/chrome.md), verified 2026-11-08 and 2026-11-09.
-- Claude Code permissions and workspace trust: [Claude Code: configure permissions](https://code.claude.com/docs/en/permissions.md), read 2026-11-09.
-- Codex: [Codex: custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), [Codex: hooks](https://learn.chatgpt.com/docs/hooks.md) (locations, events, handler types, blocking), [Codex: subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents.md) (keys, inheritance), all read 2026-11-09; [Codex: build skills](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-11-08.
+- Claude Code: [Claude Code: commands reference](https://code.claude.com/docs/en/commands.md), [Claude Code: how Claude remembers your project](https://code.claude.com/docs/en/memory.md), [Claude Code: settings files and precedence](https://code.claude.com/docs/en/settings.md), [Claude Code: cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging.md), [Claude Code: Remote Control](https://code.claude.com/docs/en/remote-control.md), [Claude Code: hooks reference](https://code.claude.com/docs/en/hooks.md) (34 events), [Claude Code: feature availability](https://code.claude.com/docs/en/feature-availability.md) (cloud providers), [Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md), verified 2026-12-02. [Claude Code: the advisor](https://code.claude.com/docs/en/advisor.md) and [Claude Code: Claude in Chrome](https://code.claude.com/docs/en/chrome.md), read 2026-11-09 and not re-read on 2026-12-02.
+- Claude Code permissions and workspace trust: [Claude Code: configure permissions](https://code.claude.com/docs/en/permissions.md), read 2026-12-02.
+- Codex: [Codex: custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), [Codex: hooks](https://learn.chatgpt.com/docs/hooks.md) (locations, events, handler types, blocking), [Codex: subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents.md) (keys, inheritance), all read 2026-12-02; [Codex: build skills](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-12-02.
 - The profile files, layout and sequence are illustrations written for this page; the two-family review is from the author's own harness, described conceptually.
 
 {% include page_nav.html %}

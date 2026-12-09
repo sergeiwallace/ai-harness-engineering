@@ -2,7 +2,7 @@
 title: "Invocation and chaining"
 parent: "Skills, commands and plugins"
 nav_order: 2
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -192,8 +192,8 @@ When a chain breaks, the saved outputs also show which step it broke at.
 
 ## Sources
 
-- Invocation settings and several skills in one message, up to six: [Claude Code skills documentation](https://code.claude.com/docs/en/skills.md) and [Claude Code commands reference](https://code.claude.com/docs/en/commands.md), verified 2026-11-09.
-- Codex `allow_implicit_invocation`: [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-11-08.
+- Invocation settings and several skills in one message, up to six: [Claude Code skills documentation](https://code.claude.com/docs/en/skills.md) and [Claude Code commands reference](https://code.claude.com/docs/en/commands.md), verified 2026-12-02.
+- Codex `allow_implicit_invocation`: [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-12-02.
 - The chained launch path is from the author's own harness, described conceptually. The example skills are illustrations written for this page.
 
 {% include page_nav.html %}

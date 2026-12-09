@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1180" height="400" viewBox="0 0 1180 400" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Machine budgets and shared test slots</title>
+<desc>A sampler reads the machine&#x27;s memory, CPU and disk stall signals every minute and writes one verdict: admit, look or hold. Two consumers read it. An agent launch goes ahead below the budget&#x27;s operating target, carries the reading between the target and the hard stop, and is refused on a hold. A test run takes a slot from a pool every session on the machine shares; the first slot always runs, and extra slots open only while the machine is calm.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1180" height="400" fill="#f5f6f8"/>
+<path d="M300,197 L360,197" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M620,180 L690,110" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M620,215 L690,290" fill="none" stroke="#4f5763" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="30" y="140" width="270" height="115" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="165" y="182.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Sampler</text>
+<text x="165" y="203.5" font-size="16" fill="#15181d" text-anchor="middle">every minute: memory,</text>
+<text x="165" y="224.5" font-size="16" fill="#15181d" text-anchor="middle">CPU and disk stalls</text>
+<rect x="360" y="150" width="260" height="95" rx="10" fill="#ffffff" stroke="#4f5763" stroke-width="2"/>
+<text x="490" y="193" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Verdict</text>
+<text x="490" y="214" font-size="16" fill="#15181d" text-anchor="middle">admit, look or hold</text>
+<rect x="690" y="30" width="460" height="130" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="920" y="69.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Agent launch</text>
+<text x="920" y="90.5" font-size="16" fill="#15181d" text-anchor="middle">below the target: goes ahead;</text>
+<text x="920" y="111.5" font-size="16" fill="#15181d" text-anchor="middle">up to the hard stop: carries the reading;</text>
+<text x="920" y="132.5" font-size="16" fill="#15181d" text-anchor="middle">on a hold: refused</text>
+<rect x="690" y="235" width="460" height="130" rx="10" fill="#eef3e8" stroke="#3f6b2a" stroke-width="2"/>
+<text x="920" y="274.5" font-size="16" fill="#15181d" text-anchor="middle" font-weight="700">Test slots</text>
+<text x="920" y="295.5" font-size="16" fill="#15181d" text-anchor="middle">one pool every session shares;</text>
+<text x="920" y="316.5" font-size="16" fill="#15181d" text-anchor="middle">the first slot always runs,</text>
+<text x="920" y="337.5" font-size="16" fill="#15181d" text-anchor="middle">extra slots only while calm</text>
+</svg>

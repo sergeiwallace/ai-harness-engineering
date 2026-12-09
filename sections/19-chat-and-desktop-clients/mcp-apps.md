@@ -2,7 +2,7 @@
 title: "MCP Apps: interactive UI in chat clients"
 parent: "Desktop, Web & Mobile Apps"
 nav_order: 2
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -186,6 +186,7 @@ The guide bundles the HTML, script and styles into one file with `vite-plugin-si
 
 1. In the ext-apps test host.
    - Clone the ext-apps repository, then from `examples/basic-host` run the command below and open port 8080 on localhost in a browser.
+   - The `SERVERS` form of the command comes from the build guide as read on 2026-11-09 and was not re-verified on 2026-12-02; the ext-apps README now shows `npm install` and `npm start` without the variable.
 2. In Claude web or desktop.
    - Expose the local server with a tunnel, then add the tunnel's URL in Claude under Settings, Connectors, Add custom connector.
 
@@ -271,11 +272,11 @@ The [mods page]({{ '/sections/05-skills-and-plugins/mods-and-function-hooks.html
 
 ## References
 
-- [MCP Apps overview, Model Context Protocol docs](https://modelcontextprotocol.io/docs/extensions/apps), read 2026-11-09.
-- [Build an MCP App, Model Context Protocol docs](https://modelcontextprotocol.io/extensions/apps/build), read 2026-11-09; source of the code and test steps above.
-- [MCP Apps specification, version 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx), read 2026-11-09; source of the sandbox, policy, visibility and message rules.
-- [The ext-apps repository](https://github.com/modelcontextprotocol/ext-apps), read 2026-11-09; SDK packages and supported hosts.
-- [Anthropic, Your favorite work tools are now interactive connectors inside Claude](https://claude.com/resources/articles/interactive-tools-in-claude), 2026-01-26, read 2026-11-09; surfaces, plans and launch partners.
+- [MCP Apps overview, Model Context Protocol docs](https://modelcontextprotocol.io/docs/extensions/apps), read 2026-12-02.
+- [Build an MCP App, Model Context Protocol docs](https://modelcontextprotocol.io/extensions/apps/build), read 2026-11-09 and not re-read on 2026-12-02; source of the code and test steps above.
+- [MCP Apps specification, version 2026-01-26](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx), read 2026-11-09, and still the stable version on 2026-12-02; source of the sandbox, policy, visibility and message rules.
+- [The ext-apps repository](https://github.com/modelcontextprotocol/ext-apps), read 2026-12-02; SDK packages and supported hosts.
+- [Anthropic, Your favorite work tools are now interactive connectors inside Claude](https://claude.com/resources/articles/interactive-tools-in-claude), 2026-01-26, read 2026-12-02; surfaces, plans and launch partners.
 - [Anthropic help: Getting started with custom connectors using remote MCP](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp), linked from the build guide; not re-checked for this page.
 
 {% include page_nav.html %}

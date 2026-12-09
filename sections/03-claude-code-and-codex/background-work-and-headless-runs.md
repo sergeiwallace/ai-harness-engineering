@@ -2,7 +2,7 @@
 title: "Background work and headless runs"
 parent: "Claude Code and Codex basics"
 nav_order: 4
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "4"
 stop_minutes: "6"
 ---
@@ -44,7 +44,7 @@ Without a background command, a forty-minute test run blocks the session until i
 | | Claude Code | Codex |
 |---|---|---|
 | List background work | `/tasks` (shells and sub-agents, finished ones included) | `/ps` (background terminals and recent output) |
-| Stop it | Ask the agent to stop it | `/stop` stops all background terminals |
+| Stop it | `/tasks`, or ask the agent ([Claude Code: tools reference](https://code.claude.com/docs/en/tools-reference.md)) | `/stop` stops all background terminals |
 | Whole session in the background | `/background`; watch all sessions with `claude agents` | |
 
 <!-- IMAGE NEEDED: the Claude Code /tasks list (or Codex /ps) showing a running background shell and a finished sub-agent; search: "Claude Code background tasks", "Claude Code /tasks", "Codex CLI background terminals" -->
@@ -65,10 +65,10 @@ The Monitor tool watches a source and feeds each new line back to the agent as i
 
 | Property | Detail |
 |---|---|
-| What it watches | A background command's output, or a file path |
+| What it watches | A script's output (such as `tail -f` on a log), or a WebSocket feed ([Claude Code: tools reference, Monitor tool](https://code.claude.com/docs/en/tools-reference.md)) |
 | What the agent receives | Each new line, as a message, when it is printed |
 | Polling | None; the agent keeps working until a line arrives |
-| Lifetime | Stops when the session ends |
+| Lifetime | Up to 30 minutes per watch (5 by default, 10 in a `-p` run); Claude can restart it. It also stops when the session ends |
 | Cost | Every delivered line enters the context |
 
 ### Waiting on a test run
@@ -101,7 +101,7 @@ The Monitor tool watches a source and feeds each new line back to the agent as i
 |---|---|---|
 | Context cost | A monitor on a chatty log fills the window with noise | Filter to the lines that change the next step; keep the full output in a file |
 | Buffering | `grep` buffers output written to a pipe, so lines arrive late or in bursts | Use `grep --line-buffered` |
-| Lifetime | A monitor ends with the session | For watching after you close the terminal, use a scheduled task or an external job |
+| Lifetime | A watch reaches its deadline (5 minutes by default, 30 at most) and gives Claude one notice; it also ends with the session | Let Claude restart it for a longer wait; for watching after you close the terminal, use a scheduled task or an external job |
 
 | You are waiting on | Use |
 |---|---|
@@ -151,6 +151,8 @@ See [Goal and loop commands]({{ '/sections/03-claude-code-and-codex/goal-and-loo
 | Skills, custom commands, sub-agents, plugins | Available | Skipped, except skills in a directory passed with `--add-dir` |
 | MCP servers | Connected | Skipped |
 | Bash, file read and file edit tools | Available | Available |
+| Sign-in | A subscription sign-in works | No subscription sign-in or keychain: `ANTHROPIC_API_KEY`, an `apiKeyHelper` or a cloud provider's credentials |
+| Background commands and background sub-agents | Available | Off |
 | Use for | Scripted work that should follow the project's rules | Evaluations and read-only jobs that must not depend on the machine |
 
 ### A CI job
@@ -165,6 +167,7 @@ See [Goal and loop commands]({{ '/sections/03-claude-code-and-codex/goal-and-loo
 - `--bare`: the same behaviour on every runner.
 - `--tools "Read,Grep,Glob"`: the job can read and cannot edit or run commands.
 - `--max-turns 10`: a bound on cost.
+- `--bare` does not use a subscription sign-in: set `ANTHROPIC_API_KEY` or a cloud provider's credentials on the runner, and expect no background tasks. The docs say `--bare` will become the default for `-p` in a future release ([Claude Code: run Claude Code programmatically](https://code.claude.com/docs/en/headless.md)).
 
 ### A project-aware script
 
@@ -206,12 +209,12 @@ See [Logging, observability and evaluation]({{ '/sections/16-logging-and-evaluat
 
 ## Sources
 
-- Monitor tool and background commands: [Claude Code: tools reference](https://code.claude.com/docs/en/tools-reference), verified 2026-11-02.
-- CLI flags, `--bare` and print mode: [Claude Code: CLI reference](https://code.claude.com/docs/en/cli-reference.md), read 2026-11-09; [Claude Code: headless mode](https://code.claude.com/docs/en/headless.md), verified 2026-11-09.
-- `/goal` in `-p` mode and background work during a goal: [Claude Code: keep Claude working toward a goal](https://code.claude.com/docs/en/goal.md), read 2026-11-09.
-- Background commands not restarted on resume: [Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md), read 2026-11-09.
-- Settings errors in `-p` runs: [Claude Code: settings files and precedence](https://code.claude.com/docs/en/settings.md), read 2026-11-09.
-- Codex `/ps` and `/stop`: [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-11-09.
+- Monitor tool and background commands: [Claude Code: tools reference](https://code.claude.com/docs/en/tools-reference.md), verified 2026-12-02; watch deadlines, WebSocket feeds and `/tasks` from the same page.
+- CLI flags, `--bare` and print mode: [Claude Code: CLI reference](https://code.claude.com/docs/en/cli-reference.md), read 2026-12-02; [Claude Code: headless mode](https://code.claude.com/docs/en/headless.md), verified 2026-12-02, including the sign-in and background-task limits of `--bare`.
+- `/goal` in `-p` mode and background work during a goal: [Claude Code: keep Claude working toward a goal](https://code.claude.com/docs/en/goal.md), read 2026-12-02.
+- Background commands not restarted on resume: [Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md), read 2026-12-02.
+- Settings errors in `-p` runs: [Claude Code: settings files and precedence](https://code.claude.com/docs/en/settings.md), read 2026-12-02.
+- Codex `/ps` and `/stop`: [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-12-02.
 - Commands and scripts are illustrations written for this page.
 
 {% include page_nav.html %}

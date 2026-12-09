@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /sections/06-hooks-scripts-and-linters/detail.html
   - /sections/06-hooks-scripts-and-linters/advanced.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -34,7 +34,7 @@ It is part of [Hooks, scripts and linters]({{ '/sections/06-hooks-scripts-and-li
 ![A session timeline: SessionStart, UserPromptSubmit, a repeating loop of PreToolUse, the tool call and PostToolUse, then PreCompact and Stop. UserPromptSubmit, PreToolUse and Stop are marked as able to block.]({{ '/assets/images/06-hooks-scripts-and-linters/hook-lifecycle.svg' | relative_url }})
 *One session, left to right. The dashed box repeats for every tool call, so a `PreToolUse` hook runs hundreds of times in a long session.*
 
-Claude Code's hooks reference lists 33 events; Codex has 14. A harness uses a handful of them heavily.
+Claude Code's [hooks reference](https://code.claude.com/docs/en/hooks.md) lists 34 events (read 2026-12-02); Codex has 14. A harness uses a handful of them heavily.
 
 ### The events in detail
 
