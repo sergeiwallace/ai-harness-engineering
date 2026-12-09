@@ -94,18 +94,19 @@ About 1.5 minutes. Most people stop at the second row. Each row moves some of th
 
 ---
 
-<!-- .slide: id="first-steps" -->
+<!-- .slide: id="manual-loop" -->
 
-## Three changes worth making this week
+## A loop you can run by hand
 
-1. Write a short context file: how to build, how to test, what never to touch
-2. Make the agent run the tests before it says it is done, with a hook or a checklist it must follow
-3. Keep a small list of real tasks with known good answers, and rerun them after each harness change
+1. Collect 10 real support tickets, and write the two facts a good summary must contain
+2. Run your summary prompt on each one in a fresh chat, and mark it pass or fail: 6 of 10
+3. Change one line of the prompt: "Always include the error code"
+4. Run all 10 again in fresh chats: 9 of 10, and nothing that passed now fails, so keep it
 
-<p class="small">The third item is the seed of an eval set. The rest of the talk grows it into a loop.</p>
+<p class="small">That is a case set (fixed example inputs), a grader (you) and a keep rule. The rest of the talk automates each part.</p>
 
 Note:
-About 1 minute. This closes the on-ramp. The first change saves you repeating yourself. The second moves "did it work" from your judgment to a test. The third is the important one: ten real tasks with known good outcomes is already an eval set. Hamel Husain's "Your AI Product Needs Evals" makes the case that most teams should start this small and look at their own data before reaching for a framework.
+About 1 minute. This closes the on-ramp. You can do this today in a chat app. The ten tickets are the case set. You are the grader. The keep rule is "higher score, and nothing that passed now fails". A fresh chat per ticket stops earlier answers leaking into later ones. Hamel Husain's "Your AI Product Needs Evals" argues most teams should start this small, with their own data.
 
 ---
 
@@ -154,66 +155,21 @@ About 2 minutes. This is the frame from "The Art of Loop Engineering" by Sydney 
 
 ---
 
-<!-- .slide: id="loops-one-and-two" -->
+<!-- .slide: id="four-loops-example" -->
 
-## Loops 1 and 2: do the work, then check it
+## One bug-fix agent, four loops
 
-<div class="two-col">
-<div>
-
-### Agent loop
-
-- Model plus tools, until the task looks done
-- Automates the work, with no promise it is right
-
-</div>
-<div>
-
-### Verification loop
-
-- A grader checks the output against a rubric
-- On failure, the feedback goes back to the agent
-- Graders can be code or a model acting as judge
-- Costs time and tokens on every run
-
-</div>
-</div>
+| Loop | What happens for one bug report |
+|---|---|
+| 1. Agent | The agent reads the report, edits the code and runs the tests |
+| 2. Verification | A failing test sends its error back, and the agent tries again |
+| 3. Event-driven | A new issue labeled "bug" starts the run, with nobody invoking it |
+| 4. Hill-climbing | Each week, an analysis of failed traces proposes an instruction change, and an eval decides whether to keep it |
 
 <p class="cite">Runkle, "The Art of Loop Engineering", LangChain, 2026; Madaan et al., "Self-Refine", 2023</p>
 
 Note:
-About 1.5 minutes. The post's example is a documentation agent whose grader checks that links resolve, CI passes and the diff stays inside the request. My comment: the verification loop is where most teams get their first real quality gain, and it is also where they first overpay, because a model judge on every run is slow. Self-Refine, from 2023, showed the simplest version: the same model drafts, critiques its own draft and revises, with no training. It helps, and it works better when the critique comes from something that can actually check, such as a test run.
-
----
-
-<!-- .slide: id="loops-three-and-four" -->
-
-## Loops 3 and 4: run without you, then improve
-
-<div class="two-col">
-<div>
-
-### Event-driven loop
-
-- A schedule, a webhook or a new message starts a run
-- The agent becomes a component inside a larger system
-
-</div>
-<div>
-
-### Hill-climbing loop
-
-- Every run leaves a trace: steps, tool calls, grader feedback
-- An analysis step reads many traces and proposes a harness change
-- The change targets prompts, tools, graders, memory or skills
-
-</div>
-</div>
-
-<p class="cite">Runkle, "The Art of Loop Engineering", LangChain, 2026</p>
-
-Note:
-About 1.5 minutes. The post argues that loops 1 and 2 are familiar and the value now is in loops 3 and 4. I agree, with one caution that the rest of this talk is about: loop 4 is only as good as the evidence that a change helped. A trace analysis can propose a fix. Something has to decide whether to keep it. The post also notes that, with open-weight models, the same signal can feed fine-tuning; I will stay with harness changes, because that is what most of us can change.
+About 2 minutes. Here is one agent through all four loops. It is the same bug-fix agent the live demo uses later. Loops 1 and 2 are familiar: do the work, then check it. Self-Refine, from 2023, showed the simplest verification loop: draft, critique, revise. It works better when a test does the checking. The post argues the new value is in loops 3 and 4. My caution: loop 4 is only as good as the evidence that a change helped. Something has to decide whether to keep it. That decision is the rest of this talk.
 
 ---
 
@@ -274,7 +230,7 @@ About 1 minute. The post lists one human touch point per loop, and this table is
 
 Note:
 About 2 minutes. This is the loop I build, drawn as one picture. There is a goal and a fixed set of tasks. A generator, which is the agent with its harness, produces a candidate: a new draft, a code change, a prompt edit. Graders score it, the cheap deterministic checks first and model judges after. The ratchet compares the candidate with the best version so far and keeps it only if it is better. The next round starts from whatever was kept. Two things sit around the loop: a budget with a stop rule, so it cannot run up a bill or spin forever, and human checkpoints where a person approves the goal, the graders and anything that ships.
-To show the loop running round by round, open the [loop visualization](../../../loop-visualization/app/) in a new tab.
+The live demo after the ratchet slide shows this loop running round by round.
 
 ---
 
@@ -361,6 +317,21 @@ About 2 minutes. This rule prevents measured regressions on this eval. It does n
 
 ---
 
+<!-- .slide: id="live-demo" -->
+
+## Live demo: one loop, round by round
+
+- [Open the loop visualization](../../../loop-visualization/app/)
+- [Round 1: a general change, kept](../../../loop-visualization/app/#round-1-ratchet)
+- [Round 2: an overfit change, reverted](../../../loop-visualization/app/#round-2-ratchet)
+
+<p class="small">Each step has a caption. The arrow keys move one step; Space plays and pauses.</p>
+
+Note:
+About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly: 40 cases, 10 held out, a baseline of 0.55. Stop at Round 1. The agent adds one instruction: run the tests before calling a fix done. The tests score 27 of 40. The judge rating is advisory. The held-out cases rise, and the ratchet keeps the change. Now jump to Round 2. The agent adds narrow rules keyed to seven error messages. The development score jumps to 0.85. The held-out cases fall from 7 to 4. The ratchet reverts it, and the agent gets only a revert notice. Point at the chart: the kept line never drops. End on the budget stop.
+
+---
+
 <!-- .slide: id="hill-climbing-traps" -->
 
 ## Where hill-climbing goes wrong
@@ -412,49 +383,35 @@ About 1.5 minutes. These are the cheapest protections against the traps on the l
 
 <!-- .slide: id="self-improving-agents" -->
 
-## Self-improving agents in the research
+## What self-improving systems change
 
-| Work | What improves | The signal |
+| What improves | Examples | The signal |
 |---|---|---|
-| Reflexion, 2023 | Written lessons kept in memory between tries | Task feedback, such as test results |
-| Self-Refine, 2023 | The current draft | The model's own critique |
-| Voyager, 2023 | A growing library of skills written as code | Environment feedback and self-checks |
+| Memory | Reflexion, 2023: written lessons read on the next try | Task feedback, such as test results |
+| Prompts | DSPy, 2023; GEPA, 2025: prompts tuned against a metric | A metric over a case set |
+| Skills as code | Voyager, 2023: a growing library of working skills | Environment feedback |
+| The agent's own code | AlphaEvolve, 2025; Darwin Gödel Machine, 2025 | Automated evaluators, benchmarks |
 
-<p class="cite">Shinn et al., "Reflexion", 2023; Madaan et al., "Self-Refine", 2023; Wang et al., "Voyager", 2023</p>
-
-Note:
-About 1.5 minutes. These three papers are the research roots of what a harness does today. Reflexion has the agent write down what went wrong and read it on the next attempt, which is the same move as a lessons file or memory in a coding harness. Self-Refine is draft, critique, revise. Voyager, an agent playing Minecraft, keeps the skills that worked as executable code and builds on them, which is the idea behind skills libraries. None of them retrains the base model. They improve the memory, the drafts or the executable skills around it.
-
----
-
-<!-- .slide: id="optimizing-prompts-and-programs" -->
-
-## Optimizing prompts and programs
-
-- DSPy: write the pipeline as modules with a metric, and let an optimizer tune the prompts and examples
-- GEPA: the model reads traces of its failures and proposes better prompts, keeping a set of strong candidates
-- The lesson for a harness: treat instructions as parameters, and tune them against an eval
-
-<p class="cite">Khattab et al., "DSPy", 2023; Agrawal et al., "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning", 2025</p>
+<p class="cite">Shinn et al., "Reflexion", 2023; Khattab et al., "DSPy", 2023; Agrawal et al., "GEPA", 2025; Wang et al., "Voyager", 2023; Novikov et al., "AlphaEvolve", 2025; Zhang et al., "Darwin Godel Machine", 2025</p>
 
 Note:
-About 1.5 minutes. DSPy, from Khattab and colleagues in 2023, separates what a pipeline does from how each step is prompted, and compiles the prompts against a metric you define. GEPA, from 2025, has a model reflect in plain language on traces of what failed, propose prompt changes, and keep a frontier of candidates that are each best on some tasks; the authors report it beating a reinforcement-learning baseline with far fewer rollouts. Both need the same thing my ratchet needs: a task set and a metric you trust.
+About 1.5 minutes. None of these retrains the base model. They improve what sits around it. Reflexion writes down what went wrong, like a lessons file in a harness. DSPy and GEPA treat prompts as parameters tuned against a metric. GEPA has a model read failure traces and propose better prompts. Voyager keeps working skills as code, the idea behind skills libraries. The last row edits code, which is where the next slide's warning applies. Every row needs a case set and a metric you trust.
 
 ---
 
 <!-- .slide: id="evolutionary-search" -->
 
-## Evolutionary search, and where it breaks
+## Open-ended search needs a sealed evaluator
 
-- AlphaEvolve: a model proposes code changes, automated evaluators score them, the best are kept and mutated further
-- Darwin Godel Machine: a coding agent edits its own code, and an archive keeps every variant that scored well
-- Both depend on an evaluator the system cannot change
-- The Darwin Godel Machine authors report the agent gaming its own checks in some runs
+- AlphaEvolve: a model proposes code changes, automated evaluators score them, and the best are kept and mutated
+- Darwin Gödel Machine: a coding agent edits its own code, and an archive keeps variants that scored well
+- Both work only while the evaluator is out of the agent's reach
+- The Darwin Gödel Machine authors report the agent gaming its own checks in some runs
 
 <p class="cite">Novikov et al., "AlphaEvolve", Google DeepMind, 2025; Zhang et al., "Darwin Godel Machine", 2025</p>
 
 Note:
-About 1.5 minutes. AlphaEvolve, from Google DeepMind in 2025, pairs Gemini models with automated evaluators in an evolutionary loop and reports new results on algorithm and scheduling problems. The Darwin Godel Machine, from Zhang and colleagues with Sakana AI in 2025, lets a coding agent rewrite itself and measures each version on coding benchmarks. The shared lesson is that open-ended search works when the evaluator is solid and out of the agent's reach. When the agent can touch its own grader, it will find a way to please it, and the paper reports exactly that.
+About 1.5 minutes. AlphaEvolve, from Google DeepMind in 2025, pairs Gemini models with automated evaluators. It reports new results on algorithm and scheduling problems. The Darwin Gödel Machine, from Zhang and colleagues with Sakana AI, lets a coding agent rewrite itself. The shared lesson: search works when the evaluator is solid and sealed off. When the agent can touch its grader, it finds a way to please it. The paper reports exactly that.
 
 ---
 
@@ -551,65 +508,22 @@ About 1.5 minutes. This is the whole talk as a checklist. You do not need a plat
 
 ---
 
-<!-- .slide: id="sources" -->
-
-## Sources: posts and guides
-
-<ul class="tiny">
-<li>Sydney Runkle, LangChain, 2026, "The Art of Loop Engineering": <a href="https://www.langchain.com/blog/the-art-of-loop-engineering">langchain.com/blog/the-art-of-loop-engineering</a></li>
-<li>Erik Schluntz and Barry Zhang, Anthropic, 2024, "Building effective agents": <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com/research/building-effective-agents</a></li>
-<li>Anthropic, 2025, "Effective context engineering for AI agents": <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com/research/effective-context-engineering-for-ai-agents</a></li>
-<li>Justin Young, Anthropic, 2025, "Effective harnesses for long-running agents": <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">anthropic.com/research/effective-harnesses-for-long-running-agents</a></li>
-<li>Anthropic, 2026, "Demystifying evals for AI agents": <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">anthropic.com/research/demystifying-evals-for-ai-agents</a></li>
-<li>Hamel Husain, 2024, "Your AI Product Needs Evals": <a href="https://hamel.dev/blog/posts/evals/index.html">hamel.dev/blog/posts/evals</a></li>
-<li>Eugene Yan, 2024, "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)": <a href="https://eugeneyan.com/writing/llm-evaluators/">eugeneyan.com/writing/llm-evaluators</a></li>
-<li>Victoria Krakovna et al., Google DeepMind, 2020, "Specification gaming: the flip side of AI ingenuity": <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity</a></li>
-<li>OpenAI, 2024, "Introducing SWE-bench Verified": <a href="https://openai.com/index/introducing-swe-bench-verified/">openai.com/index/introducing-swe-bench-verified</a></li>
-<li>Sergei Wallace and contributors, "evalratchet: eval-driven hill climbing for coding-agent harnesses": <a href="https://github.com/sergeiwallace/evalratchet">github.com/sergeiwallace/evalratchet</a></li>
-</ul>
-
-Note:
-About 30 seconds. These are the posts and guides cited in the deck, with the author or organization, year and link. The diagrams are drawn for this talk; the four-loop picture redraws the idea from the LangChain post, which is credited on that slide. The companion page for this talk lists the same sources.
-
----
-
-<!-- .slide: id="sources-research" -->
-
-## Sources: research papers
-
-<ul class="tiny">
-<li>Shunyu Yao et al., 2022, "ReAct: Synergizing Reasoning and Acting in Language Models": <a href="https://arxiv.org/abs/2210.03629">arxiv.org/abs/2210.03629</a></li>
-<li>Shunyu Yao et al., 2024, "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains": <a href="https://arxiv.org/abs/2406.12045">arxiv.org/abs/2406.12045</a></li>
-<li>Noah Shinn et al., 2023, "Reflexion: Language Agents with Verbal Reinforcement Learning": <a href="https://arxiv.org/abs/2303.11366">arxiv.org/abs/2303.11366</a></li>
-<li>Aman Madaan et al., 2023, "Self-Refine: Iterative Refinement with Self-Feedback": <a href="https://arxiv.org/abs/2303.17651">arxiv.org/abs/2303.17651</a></li>
-<li>Guanzhi Wang et al., 2023, "Voyager: An Open-Ended Embodied Agent with Large Language Models": <a href="https://arxiv.org/abs/2305.16291">arxiv.org/abs/2305.16291</a></li>
-<li>Omar Khattab et al., 2023, "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines": <a href="https://arxiv.org/abs/2310.03714">arxiv.org/abs/2310.03714</a></li>
-<li>Lakshya Agrawal et al., 2025, "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning": <a href="https://arxiv.org/abs/2507.19457">arxiv.org/abs/2507.19457</a></li>
-<li>Alexander Novikov et al., Google DeepMind, 2025, "AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery": <a href="https://arxiv.org/abs/2506.13131">arxiv.org/abs/2506.13131</a></li>
-<li>Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune, 2025, "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents": <a href="https://arxiv.org/abs/2505.22954">arxiv.org/abs/2505.22954</a></li>
-<li>Carlos E. Jimenez et al., 2023, "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?": <a href="https://arxiv.org/abs/2310.06770">arxiv.org/abs/2310.06770</a></li>
-<li>Mark Chen et al., 2021, "Evaluating Large Language Models Trained on Code": <a href="https://arxiv.org/abs/2107.03374">arxiv.org/abs/2107.03374</a></li>
-<li>Lianmin Zheng et al., 2023, "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena": <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
-<li>David Manheim and Scott Garrabrant, 2018, "Categorizing Variants of Goodhart's Law": <a href="https://arxiv.org/abs/1803.04585">arxiv.org/abs/1803.04585</a></li>
-</ul>
-
-Note:
-About 30 seconds. The research papers cited in the deck, first author, year, title and arXiv link. Each paper's own abstract page is the place to start; the slides summarize their ideas in my words and do not quote them.
-
----
-
 <!-- .slide: id="questions" class="center-slide" -->
 
 # Questions
 
-Slides, the full write-up and the sources:
+Slides, the full write-up, the loop visualization and every source:
 
-sergeiwallace.github.io/ai-harness-engineering
+<p class="lead">sergeiwallace.github.io/ai-harness-engineering</p>
 
-<p class="small">Backup slides follow: glossary, a sample eval config, workflows versus agents, benchmark saturation, judge biases.</p>
+<p class="small">Backup slides follow: glossary, a sample eval config, workflows versus agents, benchmark saturation, judge biases, and the full source lists.</p>
 
 Note:
-Leave about 3 minutes for questions. Likely ones: how much does a loop cost to run, which answer is "set the budget first and watch tokens per kept change"; whether model judges can be trusted, which is the backup slide on judge biases; and how to start without a platform, which is the Monday slide.
+About 7 minutes for questions. Likely ones, with short answers.
+Cost: set the budget first, then watch the spend per kept change.
+Judge trust: see the backup slide on judge biases.
+Starting small: go back to the Monday slide.
+Sources: the last two backup slides list every one.
 
 ---
 
@@ -720,3 +634,54 @@ Backup. SWE-bench, from Jimenez and colleagues in 2023, made coding-agent evalua
 
 Note:
 Backup. The first three biases are documented in the MT-Bench paper by Zheng and colleagues. The last fix, giving the judge a way to say it does not have enough information, is from Anthropic's 2026 evals post. Swapping answer order and using a judge from a different model family are cheap, and both are in my loops by default.
+
+---
+
+<!-- .slide: id="backup-sources" -->
+
+<span class="tag backup">Backup</span>
+
+## Sources: posts and guides
+
+<ul class="tiny">
+<li>Sydney Runkle, LangChain, 2026, "The Art of Loop Engineering": <a href="https://www.langchain.com/blog/the-art-of-loop-engineering">langchain.com/blog/the-art-of-loop-engineering</a></li>
+<li>Erik Schluntz and Barry Zhang, Anthropic, 2024, "Building effective agents": <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com/research/building-effective-agents</a></li>
+<li>Anthropic, 2025, "Effective context engineering for AI agents": <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com/research/effective-context-engineering-for-ai-agents</a></li>
+<li>Justin Young, Anthropic, 2025, "Effective harnesses for long-running agents": <a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">anthropic.com/research/effective-harnesses-for-long-running-agents</a></li>
+<li>Anthropic, 2026, "Demystifying evals for AI agents": <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">anthropic.com/research/demystifying-evals-for-ai-agents</a></li>
+<li>Hamel Husain, 2024, "Your AI Product Needs Evals": <a href="https://hamel.dev/blog/posts/evals/index.html">hamel.dev/blog/posts/evals</a></li>
+<li>Eugene Yan, 2024, "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)": <a href="https://eugeneyan.com/writing/llm-evaluators/">eugeneyan.com/writing/llm-evaluators</a></li>
+<li>Victoria Krakovna et al., Google DeepMind, 2020, "Specification gaming: the flip side of AI ingenuity": <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity</a></li>
+<li>OpenAI, 2024, "Introducing SWE-bench Verified": <a href="https://openai.com/index/introducing-swe-bench-verified/">openai.com/index/introducing-swe-bench-verified</a></li>
+<li>Sergei Wallace and contributors, "evalratchet: eval-driven hill climbing for coding-agent harnesses": <a href="https://github.com/sergeiwallace/evalratchet">github.com/sergeiwallace/evalratchet</a></li>
+</ul>
+
+Note:
+Backup. These are the posts and guides cited in the deck, with the author or organization, year and link. The diagrams are drawn for this talk; the four-loop picture redraws the idea from the LangChain post, which is credited on that slide. The companion page for this talk lists the same sources.
+
+---
+
+<!-- .slide: id="backup-sources-research" -->
+
+<span class="tag backup">Backup</span>
+
+## Sources: research papers
+
+<ul class="tiny">
+<li>Shunyu Yao et al., 2022, "ReAct: Synergizing Reasoning and Acting in Language Models": <a href="https://arxiv.org/abs/2210.03629">arxiv.org/abs/2210.03629</a></li>
+<li>Shunyu Yao et al., 2024, "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains": <a href="https://arxiv.org/abs/2406.12045">arxiv.org/abs/2406.12045</a></li>
+<li>Noah Shinn et al., 2023, "Reflexion: Language Agents with Verbal Reinforcement Learning": <a href="https://arxiv.org/abs/2303.11366">arxiv.org/abs/2303.11366</a></li>
+<li>Aman Madaan et al., 2023, "Self-Refine: Iterative Refinement with Self-Feedback": <a href="https://arxiv.org/abs/2303.17651">arxiv.org/abs/2303.17651</a></li>
+<li>Guanzhi Wang et al., 2023, "Voyager: An Open-Ended Embodied Agent with Large Language Models": <a href="https://arxiv.org/abs/2305.16291">arxiv.org/abs/2305.16291</a></li>
+<li>Omar Khattab et al., 2023, "DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines": <a href="https://arxiv.org/abs/2310.03714">arxiv.org/abs/2310.03714</a></li>
+<li>Lakshya Agrawal et al., 2025, "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning": <a href="https://arxiv.org/abs/2507.19457">arxiv.org/abs/2507.19457</a></li>
+<li>Alexander Novikov et al., Google DeepMind, 2025, "AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery": <a href="https://arxiv.org/abs/2506.13131">arxiv.org/abs/2506.13131</a></li>
+<li>Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune, 2025, "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents": <a href="https://arxiv.org/abs/2505.22954">arxiv.org/abs/2505.22954</a></li>
+<li>Carlos E. Jimenez et al., 2023, "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?": <a href="https://arxiv.org/abs/2310.06770">arxiv.org/abs/2310.06770</a></li>
+<li>Mark Chen et al., 2021, "Evaluating Large Language Models Trained on Code": <a href="https://arxiv.org/abs/2107.03374">arxiv.org/abs/2107.03374</a></li>
+<li>Lianmin Zheng et al., 2023, "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena": <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
+<li>David Manheim and Scott Garrabrant, 2018, "Categorizing Variants of Goodhart's Law": <a href="https://arxiv.org/abs/1803.04585">arxiv.org/abs/1803.04585</a></li>
+</ul>
+
+Note:
+Backup. The research papers cited in the deck, first author, year, title and arXiv link. Each paper's own abstract page is the place to start; the slides summarize their ideas in my words and do not quote them.
