@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "links"
-summary = "Every relative link, image, relative_url target and link tag resolves"
+summary = "Every relative or site-absolute Markdown inline link, image and reference definition, HTML href and src (quoted or not), relative_url target and link tag in the Markdown and HTML files under sections/, talk/ and loop-visualization/ and in _includes/*.html resolves to a page or a file, and links in _includes/*.html are site-absolute; files under talk/loop-engineering/slides/vendor/, the vendored reveal.js, are not read; at least one link is found"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -9,7 +9,7 @@ prompt = "Run site_check.py links on the site at this commit."
 workspace = { repo = "@self", commit = "@candidate" }
 
 [command]
-argv = ["python3", "scripts/site_check.py", "links"]
+argv = ["python3", "-I", "scripts/site_check.py", "links"]
 requires = ["python3"]
 
 [[graders]]
@@ -21,10 +21,3 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^links: [1-9]\\d* links, 0 findings$" }
 blocking = true
-
-[validation]
-reference_passes = true
-null_fails = true
-adversarial_solutions = []
-task_validity_review = { reviewer = "pending-maintainer-review", reviewer_kind = "human", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T11:47:23Z" }
-validated_at = "2026-12-09T11:47:25Z"

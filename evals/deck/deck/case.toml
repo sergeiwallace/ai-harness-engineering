@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "deck"
-summary = "Every slide has a unique id and speaker notes, the main slide count fits the talk, and the deck page links only real slides"
+summary = "Every slide in talk/loop-engineering/slides/slides.md has a unique id and a Note: block with visible text (HTML comments and tags do not count), the deck has 20 to 36 main slides (slides whose id does not start with backup-), and every #/<id> reference in talk/loop-engineering/index.md, code included, and every slide id in _data/loop_slides.yml, in any YAML quoting and outside comments, names a slide in the deck; at least one slide is found"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
@@ -9,7 +9,7 @@ prompt = "Run site_check.py deck on the site at this commit."
 workspace = { repo = "@self", commit = "@candidate" }
 
 [command]
-argv = ["python3", "scripts/site_check.py", "deck"]
+argv = ["python3", "-I", "scripts/site_check.py", "deck"]
 requires = ["python3"]
 
 [[graders]]
@@ -21,10 +21,3 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^deck: [1-9]\\d* slides, \\d+ main, 0 findings$" }
 blocking = true
-
-[validation]
-reference_passes = true
-null_fails = true
-adversarial_solutions = []
-task_validity_review = { reviewer = "pending-maintainer-review", reviewer_kind = "human", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T11:47:08Z" }
-validated_at = "2026-12-09T11:47:14Z"

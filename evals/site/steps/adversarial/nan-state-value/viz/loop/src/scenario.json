@@ -1,0 +1,20 @@
+[
+  {
+    "id": "goal",
+    "phase": "Setup",
+    "happens": "The goal is set.",
+    "caption": "Set the goal.",
+    "state": {
+      "best": 0
+    }
+  },
+  {
+    "id": "measure",
+    "phase": "Measure",
+    "happens": "A round runs.",
+    "caption": "Run a round.",
+    "state": {
+      "best": NaN
+    }
+  }
+]
