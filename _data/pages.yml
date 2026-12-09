@@ -4,6 +4,9 @@
 - url: "/talk/"
   title: "Talk slides"
   level: 0
+- url: "/talk/loop-engineering/"
+  title: "Loop engineering talk"
+  level: 1
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
