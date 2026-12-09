@@ -6,8 +6,8 @@ Governs `evalratchet.toml`, the `evals/` case directory and the check script the
 
 The site's pages, the loop talk's slide deck and the loop visualization are checked by a quality loop
 that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), the open-source
-eval-loop engine, pinned to its `v0.2.1` tag (commit `7bfe55eb733637467461b25d601386307df31f77`) and installed with uv
-from git (`uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.1"`),
+eval-loop engine, pinned to its `v0.2.2` tag (commit `c32890f753814ad9507252a84eab7b27c150b0c1`) and installed with uv
+from git (`uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.2"`),
 since no package index carries it yet. The site does not carry an engine of its own.
 
 The loop has these parts:
@@ -122,3 +122,18 @@ The move needed no change to a case or a baseline:
 - Records written under `v0.2.0` still verify.
 - The release does not carry over model-judged rounds or judge calibrations, and the site has
   neither.
+
+## The v0.2.2 upgrade
+
+The pin moved from the `v0.2.1` tag to the `v0.2.2` tag. A `python3` first on `PATH` that is a
+wrapper script now stops the round with exit 2 before any trial runs, and the message names the
+script and three fixes, instead of a case failing later with a bare error. Config load now refuses
+a glob, the repository root or an escaping symlink in `protected_paths`. The site lists three
+plain paths there, so nothing changed for it.
+
+The move needed no change to a case or a baseline:
+
+- Every case was admitted again under the new tag with a uv-managed `python3` first on `PATH`.
+  Only the `validated_at` stamps changed.
+- All four suites pass, and each run's record chain verifies.
+- Records written under `v0.2.1` still verify.

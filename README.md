@@ -100,7 +100,7 @@ Every change to the site is checked by a loop that runs on [evalratchet](https:/
 Install the engine with uv:
 
 ```sh
-uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.1"
+uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.2"
 ```
 
 The engine runs each check in a bubblewrap sandbox, so the host needs `bwrap` with unprivileged user namespaces. The `python3` found first on `PATH` must be a real Python install, such as the system interpreter, a uv-managed one or a virtual environment, rather than a wrapper script that starts one from elsewhere.
