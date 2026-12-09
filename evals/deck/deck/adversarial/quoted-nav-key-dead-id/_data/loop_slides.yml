@@ -1,0 +1,14 @@
+url: "/talk/loop-engineering/slides/"
+
+pages:
+  "/talk/loop-engineering/": { "id": "not-a-slide", title: "Loop engineering" }
+  "/sections/20-loop-engineering/": { id: "four-loops", title: "Four loops, stacked" }
+  "/sections/20-loop-engineering/beginner-on-ramp.html": { id: "manual-loop", title: "A loop you can run by hand" }
+  "/sections/20-loop-engineering/from-prompts-to-loops.html": { id: "prompt-context-loop", title: "Prompt, context, loop" }
+  "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html": { id: "eval-loop-anatomy", title: "Anatomy of an eval-driven loop" }
+  "/sections/20-loop-engineering/graders-and-judges.html": { id: "graders-deterministic-first", title: "Graders: deterministic first" }
+  "/sections/20-loop-engineering/hill-climbing-traps.html": { id: "hill-climbing-traps", title: "Where hill-climbing goes wrong" }
+  "/sections/20-loop-engineering/self-improving-systems.html": { id: "self-improving-agents", title: "What self-improving systems change" }
+  "/sections/20-loop-engineering/long-running-autonomy.html": { id: "long-running-autonomy", title: "Long runs with a human in the loop" }
+  "/sections/20-loop-engineering/case-studies.html": { id: "case-document-generation", title: "Case study: document generation in a regulated industry" }
+  "/loop-visualization/": { id: "live-demo", title: "Live demo: one loop, round by round" }

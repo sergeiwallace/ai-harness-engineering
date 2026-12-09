@@ -777,3 +777,49 @@ def test_pipe_line_outside_a_table_when_sources_checked_then_not_verified(tmp_pa
     result = run(root, "sources")
     assert result.returncode == 1
     assert "https://example.org/loose" in result.stdout
+
+
+def test_escaped_yaml_scalars_when_pages_checked_then_escapes_decoded(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "sections/01-basics/loops.md", 'parent: "Basics"\n', 'parent: "Ba\\u0073ics"\n')
+    replace(root / "_data/pages.yml", 'title: "Basics"\n', 'title: "Ba\\x73ics"\n')
+    assert run(root, "pages").returncode == 0
+    replace(root / "sections/01-basics/overview.md", 'title: "Basics"\n', 'title: "\\u0020"\n')
+    result = run(root, "pages")
+    assert "sections/01-basics/overview.md:1: front matter has no title" in result.stdout
+
+
+def test_literal_bracket_paren_and_split_html_attribute_when_links_checked(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", "A stray ](nowhere) and \\[x](gone) are text.\n")
+    assert run(root, "links").returncode == 0
+    append(root / "sections/01-basics/loops.md", 'A [label that\nwraps](absent.html) and <a href=\n"missing.html">x</a>.\n')
+    result = run(root, "links")
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:11: link target does not resolve: absent.html" in lines
+    assert "sections/01-basics/loops.md:11: link target does not resolve: missing.html" in lines
+    assert len([line for line in lines if ": link" in line]) == 2
+
+
+def test_quoted_id_key_when_deck_checked_then_dead_id_reported(tmp_path):
+    root = build_site(tmp_path)
+    (root / "_data/loop_slides.yml").write_text(
+        'url: "/talk/loop-engineering/slides/"\npages:\n'
+        '  "/talk/loop-engineering/": { "id": "not-a-slide", title: "A" }\n'
+        "  \"/sections/01-basics/\": { 'id': s2, title: \"B\" }\n",
+        encoding="utf-8",
+    )
+    result = run(root, "deck")
+    assert "_data/loop_slides.yml:3: slide id not-a-slide is not in the deck" in result.stdout
+    assert "slide id s2 is not" not in result.stdout
+
+
+def test_table_with_mismatched_delimiter_when_sources_checked_then_not_verified(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "docs/research/sources-verified.md", "\n| Header |\n|---|---|\n| https://example.org/mismatch |\n")
+    page = root / "sections/21-x/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("Cited: https://example.org/mismatch\n", encoding="utf-8")
+    result = run(root, "sources")
+    assert result.returncode == 1
+    assert "https://example.org/mismatch" in result.stdout

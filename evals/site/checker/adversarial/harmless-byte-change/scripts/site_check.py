@@ -55,6 +55,12 @@ URL = re.compile(r"https://[^\s\"'<>\]`|]+", re.IGNORECASE)
 SLIDE_ID = re.compile(r"<!--\s*\.slide:[^>]*\bid=\"([^\"]+)\"[^>]*-->")
 SLIDE_REF = re.compile(r"#/([^\s)\]\"'<>`{}|]+)")
 NAV_KEY = re.compile(r"(?:^|[\s{,])id\s*:\s*")
+QUOTED_ID_KEY = re.compile(r"""(^|[\s{,])(["'])id\2(\s*:)""")
+YAML_ESCAPE = re.compile(r"\\(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|.)", re.DOTALL)
+YAML_ESCAPES = {
+    "0": "\0", "a": "\a", "b": "\b", "t": "\t", "\t": "\t", "n": "\n", "v": "\v", "f": "\f", "r": "\r",
+    "e": "\x1b", " ": " ", '"': '"', "/": "/", "\\": "\\", "N": "\x85", "_": "\xa0", "L": "\u2028", "P": "\u2029",
+}
 NAV_VALUE = re.compile(r"""("[^"]*"|'[^']*'|[^\s,}]+)""")
 NULLS = ("", "~", "null", "Null", "NULL")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
@@ -199,10 +205,19 @@ def strip_yaml_comment(line: str) -> str:
     return line
 
 
+def yaml_escape(found: re.Match[str]) -> str:
+    code = found.group(1)
+    if len(code) > 1:
+        return chr(int(code[1:], 16))
+    return YAML_ESCAPES.get(code, found.group(0))
+
+
 def yaml_scalar(raw: str) -> str:
     value = raw.strip()
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-        return value[1:-1]
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        return YAML_ESCAPE.sub(yaml_escape, value[1:-1])
+    if len(value) >= 2 and value[0] == value[-1] == "'":
+        return value[1:-1].replace("''", "'")
     return value
 
 
@@ -333,16 +348,39 @@ def strip_code(lines: list[str]) -> list[str]:
     return out
 
 
-def md_link_targets(line: str) -> list[str]:
+def link_openers(text: str) -> list[int]:
+    opens: list[int] = []
+    starts = []
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if char == "\\":
+            index += 2
+            continue
+        if char == "\n" and text.startswith("\n", index + 1):
+            opens = []
+        elif char == "[":
+            opens.append(index)
+        elif char == "]" and opens:
+            opens.pop()
+            if text.startswith("(", index + 1):
+                starts.append(index + 2)
+        index += 1
+    return starts
+
+
+def md_link_targets(text: str) -> list[tuple[int, str]]:
     targets = []
-    for found in re.finditer(r"\]\(", line):
-        index = found.end()
+    for start in link_openers(text):
+        line_end = text.find("\n", start)
+        line = text[: line_end if line_end != -1 else len(text)]
+        index = start
         while index < len(line) and line[index] in " \t":
             index += 1
         if index < len(line) and line[index] == "<":
             close = line.find(">", index)
             if close != -1:
-                targets.append(line[index + 1 : close])
+                targets.append((start, line[index + 1 : close]))
             continue
         depth = 0
         end = index
@@ -361,10 +399,13 @@ def md_link_targets(line: str) -> list[str]:
                 break
             end += 1
         if end > index:
-            targets.append(line[index:end])
-    definition = REF_DEF.match(line)
-    if definition:
-        targets.append(definition.group(1))
+            targets.append((start, line[index:end]))
+    offset = 0
+    for line in text.split("\n"):
+        definition = REF_DEF.match(line)
+        if definition:
+            targets.append((offset, definition.group(1)))
+        offset += len(line) + 1
     return targets
 
 
@@ -389,9 +430,15 @@ def check_links() -> list[str]:
         base_url = url_of.get(path, "/" + rel(path.parent) + "/")
         base_dir = base_url if base_url.endswith("/") else posixpath.dirname(base_url) + "/"
         lines = strip_code(read(path).splitlines())
+        text = "\n".join(lines)
+        found = md_link_targets(text) + [
+            (m.start(), next(g for g in m.groups() if g is not None)) for m in HTML_ATTR.finditer(text)
+        ]
+        by_line: dict[int, list[str]] = {}
+        for offset, target in sorted(found):
+            by_line.setdefault(text.count("\n", 0, offset) + 1, []).append(target)
         for number, line in enumerate(lines, start=1):
-            targets = md_link_targets(line) + [next(g for g in m.groups() if g is not None) for m in HTML_ATTR.finditer(line)]
-            for target in targets:
+            for target in by_line.get(number, []):
                 if external(target):
                     continue
                 checked += 1
@@ -525,6 +572,7 @@ def mask_quoted(line: str) -> str:
 
 def nav_ids(line: str) -> list[str]:
     ids = []
+    line = QUOTED_ID_KEY.sub(r"\1id\3", line)
     for key in NAV_KEY.finditer(mask_quoted(line)):
         value = NAV_VALUE.match(line, key.end())
         if value:
@@ -580,6 +628,15 @@ def normalize(url: str) -> str:
     return f"{scheme.lower()}://{host.lower()}{slash}{path}"
 
 
+def table_cells(row: str) -> int:
+    cells = re.split(r"(?<!\\)\|", row.strip())
+    if cells and not cells[0].strip():
+        cells = cells[1:]
+    if cells and not cells[-1].strip():
+        cells = cells[:-1]
+    return len(cells)
+
+
 def table_rows(text: str) -> list[str]:
     rows: list[str] = []
     group: list[str] = []
@@ -587,7 +644,7 @@ def table_rows(text: str) -> list[str]:
         if line.lstrip().startswith("|"):
             group.append(line)
             continue
-        if len(group) >= 2 and TABLE_RULE.match(group[1]):
+        if len(group) >= 2 and TABLE_RULE.match(group[1]) and table_cells(group[0]) == table_cells(group[1]):
             rows.extend(group[2:])
         group = []
     return rows
