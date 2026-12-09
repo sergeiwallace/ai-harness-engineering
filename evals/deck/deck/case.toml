@@ -1,0 +1,30 @@
+schema_version = 1
+case_id = "deck"
+summary = "Every slide has a unique id and speaker notes, the main slide count fits the talk, and the deck page links only real slides"
+kind = "regression"
+runner = "command"
+origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
+author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
+prompt = "Run site_check.py deck on the site at this commit."
+workspace = { repo = "@self", commit = "@candidate" }
+
+[command]
+argv = ["python3", "scripts/site_check.py", "deck"]
+requires = ["python3"]
+
+[[graders]]
+type = "exit_code"
+spec = { equals = 0 }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^deck: [1-9]\\d* slides, \\d+ main, 0 findings$" }
+blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = []
+task_validity_review = { reviewer = "pending-maintainer-review", reviewer_kind = "human", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-09T11:47:08Z" }
+validated_at = "2026-12-09T11:47:14Z"
