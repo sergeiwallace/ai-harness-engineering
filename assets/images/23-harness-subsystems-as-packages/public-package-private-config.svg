@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" width="1200" height="440" viewBox="0 0 1200 440" font-family="Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>A public package with private configuration</title>
+<desc>Two columns. On the left, a public repository holds a general package, a template configuration and a README, and publishes releases to a public package registry. On the right, a private harness repository holds the private configuration, an adapter and a capability registry entry that says which machines enable the package. The private harness installs the package from the registry. Between the two columns, a private-detail gate checks every file before it can move from private to public, and a person signs the exact candidate before it is published.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4f5763"/></marker></defs>
+<rect x="0" y="0" width="1200" height="440" fill="#f5f6f8"/>
+<text x="260" y="40" font-size="18" fill="#15181d" text-anchor="middle" font-weight="700">Public</text>
+<text x="940" y="40" font-size="18" fill="#15181d" text-anchor="middle" font-weight="700">Private</text>
+<rect x="60" y="70" width="400" height="80" rx="10" fill="#e8f1f4" stroke="#0e5a75" stroke-width="2"/>
+<text x="260.0" y="104.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Public repository</text>
+<text x="260.0" y="126.0" font-size="15" fill="#15181d" text-anchor="middle">general code, template config, README</text>
+<rect x="60" y="200" width="400" height="70" rx="10" fill="#eaf3e6" stroke="#3c6b2a" stroke-width="2"/>
+<text x="260.0" y="229.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Public package registry</text>
+<text x="260.0" y="251.0" font-size="15" fill="#15181d" text-anchor="middle">versioned releases</text>
+<path d="M260,150 L260,200" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<rect x="740" y="70" width="400" height="80" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="940.0" y="104.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Private harness</text>
+<text x="940.0" y="126.0" font-size="15" fill="#15181d" text-anchor="middle">private config layered on the template</text>
+<rect x="740" y="200" width="400" height="70" rx="10" fill="#fdf1e3" stroke="#9a5b13" stroke-width="2"/>
+<text x="940.0" y="229.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Adapter and capability entry</text>
+<text x="940.0" y="251.0" font-size="15" fill="#15181d" text-anchor="middle">which machines enable it</text>
+<path d="M940,150 L940,200" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<path d="M460,235 L740,235" fill="none" stroke="#4f5763" stroke-width="2" marker-end="url(#a)"/>
+<text x="600" y="222" font-size="14" fill="#15181d" text-anchor="middle">installed from the registry</text>
+<rect x="450" y="320" width="300" height="90" rx="10" fill="#f9e9e9" stroke="#8a2d2d" stroke-width="2"/>
+<text x="600.0" y="348.0" font-size="15" fill="#15181d" text-anchor="middle" font-weight="700">Private-detail gate</text>
+<text x="600.0" y="370.0" font-size="15" fill="#15181d" text-anchor="middle">every name explained by a</text>
+<text x="600.0" y="392.0" font-size="15" fill="#15181d" text-anchor="middle">public source; a person signs</text>
+<path d="M940,270 L940,365 L750,365" fill="none" stroke="#4f5763" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M450,365 L30,365 L30,110 L60,110" fill="none" stroke="#4f5763" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="1000" y="395" font-size="14" fill="#15181d" text-anchor="middle">a general change moves upstream</text>
+</svg>

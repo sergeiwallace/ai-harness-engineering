@@ -17,6 +17,8 @@ An eval-driven loop has seven parts: a generator, a case set, graders, a ratchet
 
 *The seven parts of one round. Diagram drawn for this page.*
 
+To watch these parts work over several rounds, open the [loop visualization]({{ '/loop-visualization/' | relative_url }}), which steps through a baseline, a kept round, a reverted round and the stop rule.
+
 ## Contents
 {: .no_toc .text-delta }
 

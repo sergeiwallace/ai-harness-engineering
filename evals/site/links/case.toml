@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "links"
-summary = "Every relative or site-absolute Markdown link and image, HTML href and src, relative_url target and link tag in the Markdown and HTML files under sections/ and talk/ and in _includes/*.html resolves to a page or a file, and links in _includes/*.html are site-absolute; at least one link is found"
+summary = "Every relative or site-absolute Markdown link and image, HTML href and src, relative_url target and link tag in the Markdown and HTML files under sections/, talk/ and loop-visualization/ and in _includes/*.html resolves to a page or a file, and links in _includes/*.html are site-absolute; at least one link is found"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }

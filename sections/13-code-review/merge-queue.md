@@ -2,7 +2,7 @@
 title: "Merge queue"
 parent: "Code review"
 nav_order: 4
-last_updated: "2026-12-02"
+last_updated: "2026-12-09"
 ---
 
 {% include page_nav.html %}
@@ -151,6 +151,8 @@ Only one route may merge at a time. Every merge tool reads the switch when it ru
 | A follow timer on every machine | 2 | Moves each machine's main checkout to the new `main`, installs when needed, and checks the merged result matches what was tested |
 
 To start: turn on your Git host's merge queue for one repository, require one check on the candidate, and stop merging by hand.
+
+Since December 2026 the busiest repository in my harness no longer merges through the queue. Its candidate test runs became the slowest step, so each session merges its own ready change in parallel. A no-revert check, the exact-head pin and a patch comparison after the merge take the queue's place. The scheduled full run on `main` catches what selection misses. [Merging at agent speed]({{ '/sections/22-shipping-with-agents/merging-at-agent-speed.html' | relative_url }}) describes that model. The queue design on this page still fits a repository whose candidate runs are fast compared with its merge rate.
 
 ## Sources
 

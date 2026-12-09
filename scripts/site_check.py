@@ -10,7 +10,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-PAGE_DIRS = ("sections", "talk")
+PAGE_DIRS = ("sections", "talk", "loop-visualization")
 REQUIRED_KEYS = ("title", "nav_order", "last_updated")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 DECK = Path("talk/loop-engineering/slides/slides.md")
@@ -28,6 +28,7 @@ TEXT_GLOBS = (
     "sections/**/*.html",
     "talk/**/*.md",
     "talk/**/*.html",
+    "loop-visualization/*.md",
     "_includes/*.html",
     "_data/*.yml",
     "README.md",

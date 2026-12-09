@@ -273,6 +273,7 @@ About 1 minute. The post lists one human touch point per loop, and this table is
 
 Note:
 About 2 minutes. This is the loop I build, drawn as one picture. There is a goal and a fixed set of tasks. A generator, which is the agent with its harness, produces a candidate: a new draft, a code change, a prompt edit. Graders score it, the cheap deterministic checks first and model judges after. The ratchet compares the candidate with the best version so far and keeps it only if it is better. The next round starts from whatever was kept. Two things sit around the loop: a budget with a stop rule, so it cannot run up a bill or spin forever, and human checkpoints where a person approves the goal, the graders and anything that ships.
+To show the loop running round by round, open the [loop visualization](../../../loop-visualization/app/) in a new tab.
 
 ---
 

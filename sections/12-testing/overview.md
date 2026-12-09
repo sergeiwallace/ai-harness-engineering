@@ -4,7 +4,7 @@ nav_order: 22
 has_children: true
 has_toc: false
 permalink: /sections/12-testing/
-last_updated: "2026-12-02"
+last_updated: "2026-12-09"
 talk_stop: "9"
 stop_minutes: "2"
 ---
@@ -423,6 +423,15 @@ flock /tmp/test-suite.lock pytest -n 4
 - A run that cannot get the lock within a time limit reports "waiting" instead of failing, so a queue does not read as a broken test.
 - When a gate always fails on one machine, people skip it there, so each gate needs to pass on every machine it runs on.
 
+### Since November
+
+Running this at the scale of many sessions on a few machines taught four more lessons. [Testing at agent speed]({{ '/sections/22-shipping-with-agents/testing-at-agent-speed.html' | relative_url }}) covers each with its measurements.
+
+- A small selection can still pay for the whole suite. One documentation-only push spent 190 seconds collecting 56,775 tests and ran none of its 24 selected files before its budget ran out. Collection now covers only the files the selection depends on.
+- The single lock became a pool of slots. A run with no `serial` test shares the machine; a run with one takes the whole pool. A shared test plugin fails any unmarked test that touches a machine-wide resource.
+- Admission reads measured stall, not load. A parallel run starts only when the machine's pressure-stall figures say tasks are not waiting on CPU, memory or I/O.
+- A red result is checked against the merge base. A failure that also fails at the base is reported as inherited and does not block the change.
+
 <details markdown="1">
 <summary>Aside: how flaky end-to-end tests cost real time</summary>
 
@@ -492,7 +501,8 @@ The descriptions below are conceptual, one per layer where it applies:
 | Live end-to-end runs | 4 | Send real messages between real sessions and check they arrive |
 | A push gate that selects tests from the diff | 4 | Runs the mapped tests; pull requests never run the full suite |
 | A scheduled full run on `main` | 4 | Runs the whole suite twice a day on a pinned commit and files a red run against the authors of the commits it covers |
-| A machine-wide test lock | 3 | Queues heavy runs on a shared machine |
+| A machine-wide pool of test slots | 3 | Queues heavy runs on a shared machine; a run that needs the machine to itself takes every slot |
+| A shared test plugin | 3 | Fails a test that touches a machine-wide resource without a `serial` marker |
 
 To start, write one end-to-end test per feature that runs the real entry point, and add the three-line policy to briefs that ask an agent to change code.
 
