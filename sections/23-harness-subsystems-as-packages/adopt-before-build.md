@@ -80,8 +80,8 @@ An outside tool or technique counts as a best practice only when there is record
 
 ## Sources
 
-- Mergify's merge queue: [Mergify docs: Merge queue](https://docs.mergify.com/merge-queue/), read 2026-12-02 for [Merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}).
-- Zuul's speculative gating: [Zuul documentation: Gating](https://zuul-ci.org/docs/zuul/latest/gating.html). Kodiak's queue: [Kodiak docs](https://kodiakhq.com/docs/why-and-how). Both read in November 2026 by the harness's own design work. Not re-checked for this version.
+- Mergify's merge queue: Mergify, [Merge Queue](https://docs.mergify.com/merge-queue/), also cited in [Merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}). Verified 2026-12-09.
+- Zuul's speculative gating: Zuul project, [Project Gating](https://zuul-ci.org/docs/zuul/latest/gating.html). Kodiak's queue: Kodiak, [Why and How](https://kodiakhq.com/docs/why-and-how). Verified 2026-12-09.
 - The survey rule, the order of preference and the merge queue comparison: the author's own harness and its build procedure, described conceptually. Plan limits and prices are as recorded in November 2026 and change often.
 
 {% include page_nav.html %}
