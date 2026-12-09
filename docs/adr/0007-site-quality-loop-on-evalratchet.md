@@ -41,7 +41,16 @@ round of the same suite, by `evalratchet compare`.
 Each case's summary states every rule its check enforces, and each case blocks on its exit code
 and summary line. The measures case is advisory: its quality graders never block, and its
 blocking graders only assert that the report ran on a deck and pages with content. The sources
-case blocks, because no citation on the loop pages is unverified.
+case blocks, because no citation on the loop pages is unverified. It covers sections 20 and 21
+and the loop engineering talk. Sections 22 and 23 have verified citations in the ledger but are not
+yet in the check, which narrows the rule that every outside source is cited; a later change
+extends it.
+
+A case is admitted only by `evalratchet admit` with a task-validity review from a model family
+other than the one that wrote it, and `run` refuses a case that is not admitted. The site/checker
+and measures cases are admitted. The other six are not yet: their third review asked for fixes,
+and they stay unadmitted until a review rates them valid, so the site, deck and sources suites do
+not run until then.
 
 Until the pin moves, the trial clone carries `scripts/site_check.py`, so a change under review
 could rewrite it to print passing summaries. The interim measure is the `site/checker` case: it
