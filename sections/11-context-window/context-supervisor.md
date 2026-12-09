@@ -5,7 +5,7 @@ grand_parent: "Context window and memory"
 nav_order: 1
 redirect_from:
   - /sections/11-context-window/advanced.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -93,6 +93,7 @@ The numbers follow my own practice of compacting at about 50 to 60 percent; tune
   - targets the right session by name,
   - skips any pane a person is using,
   - and lets the supervisor check afterwards that the fill level dropped.
+- Before typing, the library checks the input box holds no leftover text and no dialog is still settling; afterwards it reads the transcript to confirm `/compact` landed as sent. [Self-healing injection]({{ '/sections/07-templates-and-stubs/injected-prompts.html#self-healing-injection' | relative_url }}) covers those checks.
 
 [Templates and stubs]({{ '/sections/07-templates-and-stubs/' | relative_url }}) covers injected prompts.
 
@@ -140,8 +141,8 @@ Registered for every tool in `.claude/settings.json`:
 #### Compaction that never fires
 
 - Sign: the fill level did not drop after the injection.
-- Causes: the session was mid-turn, or the terminal was not where the library expected.
-- Response: retry once after the turn ends, then raise it to a person or the coordinator.
+- Causes: the session was mid-turn, the terminal was not where the library expected, or text left in the input box turned `/compact` into a different command.
+- Response: retry once after the turn ends, then raise it to a person or the coordinator. The library's report says whether the command landed, so a retry never sends it twice.
 
 #### Saving the wrong state
 

@@ -4,7 +4,7 @@ nav_order: 15
 has_children: true
 has_toc: false
 permalink: /sections/05-skills-and-plugins/
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -154,7 +154,7 @@ The other 29 bodies never load in that session.
 
 - A person-only skill (`disable-model-invocation: true`) keeps its description out of the window too, so it costs nothing until someone types it.
 - A skill with `context: fork` runs in its own sub-agent context; its reading stays there and only the result returns. The [anatomy page]({{ '/sections/05-skills-and-plugins/skill-anatomy.html' | relative_url }}#running-in-a-forked-context) covers when that helps.
-- An edited `SKILL.md` is picked up with `/reload-skills`; until then the session uses the old version.
+- An edited `SKILL.md` is picked up within the session, except in bare mode; run `/reload-skills` if a new skill does not appear ([Claude Code skills documentation](https://code.claude.com/docs/en/skills.md)).
 
 ## Writing descriptions
 
@@ -284,7 +284,7 @@ Everything typed after a `/` in Claude Code is either a built-in command or a sk
 
 ### Four commands the talk uses
 
-Checked against Claude Code v2.1.319. Several commands changed meaning in recent releases, so check the commands reference for your version.
+Checked against the [Claude Code commands reference](https://code.claude.com/docs/en/commands.md) on 2026-12-02. Several commands changed meaning in recent releases, so check the reference for your version.
 
 | Command | What it does | Worked example |
 |---|---|---|
@@ -298,25 +298,27 @@ Checked against Claude Code v2.1.319. Several commands changed meaning in recent
 | Command | Use it to |
 |---|---|
 | `/skills` | List the skills this session can see |
-| `/reload-skills` | Pick up an edited `SKILL.md` without a restart |
+| `/reload-skills` | Load a new skill that does not appear; edits to an existing `SKILL.md` are picked up on their own |
 | `/skill-doctor` | See what each skill costs in context and how often it runs |
 | `/plugin` | List, install, enable and disable plugins |
 | `/reload-plugins` | Apply plugin changes without a restart |
 
-#### Example: editing a skill mid-session
+#### Example: a new skill mid-session
 
 ```text
-> /pr-description
-  (writes a description without the Rollout notes heading)
+  You add .claude/skills/changelog/SKILL.md while the session runs.
 
-  You edit the skill's SKILL.md to add the heading.
+> /changelog
+  (the skill is not in the menu yet)
 
 > /reload-skills
-  Reloaded 14 skills.
+  Reloaded 15 skills.
 
-> /pr-description
-  (the description now ends with Rollout notes)
+> /changelog
+  (the new skill runs)
 ```
+
+An edit to a skill that already exists needs no command: the session watches the skill folders and uses the new text. The excerpt is an illustration.
 
 The full list of built-in commands, with the ones each section of this site uses, is on the [Claude Code and Codex overview]({{ '/sections/03-claude-code-and-codex/' | relative_url }}).
 
@@ -364,7 +366,7 @@ Every enabled plugin costs context on every turn:
 |---|---|
 | Model-invocable skill | Its name and description |
 | Sub-agent profile | Its name and description |
-| MCP server | The name and schema of each tool |
+| MCP server | Its tool names, and the full schemas unless tool search loads them on demand ([Claude Code plugins overview](https://code.claude.com/docs/en/plugins/overview.md)) |
 | Hook that injects text | That text, each time the hook fires |
 
 `/skill-doctor` shows what each skill costs and how often it runs. Install what you use and disable the rest.
@@ -470,10 +472,10 @@ To start: turn the prompt you type most often into a skill.
 
 ## Sources
 
-- Skills, the file format, arguments, injected command output and invocation settings: [Claude Code skills documentation](https://code.claude.com/docs/en/skills.md), verified 2026-11-09.
-- Several skills in one message, up to six; `/plugin`, `/reload-plugins`, `/skill-doctor`: [Claude Code commands reference](https://code.claude.com/docs/en/commands.md), verified 2026-11-09.
-- Plugins, marketplaces, the hooks module and mods: [Claude Code plugins overview](https://code.claude.com/docs/en/plugins/overview.md) and [Claude Code mods overview](https://code.claude.com/docs/en/plugins/mods/overview.md), verified 2026-11-08.
-- Codex skills: [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-11-08.
+- Skills, the file format, arguments, injected command output and invocation settings: [Claude Code skills documentation](https://code.claude.com/docs/en/skills.md), verified 2026-12-02, including the in-session pickup of edited skills.
+- Several skills in one message, up to six; `/plugin`, `/reload-plugins`, `/skill-doctor`: [Claude Code commands reference](https://code.claude.com/docs/en/commands.md), verified 2026-12-02.
+- Plugins, marketplaces, the hooks module and mods: [Claude Code plugins overview](https://code.claude.com/docs/en/plugins/overview.md) and [Claude Code mods overview](https://code.claude.com/docs/en/plugins/mods/overview.md), verified 2026-12-02.
+- Codex skills: [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills.md), verified 2026-12-02.
 - The shared library, chained launch path, core plugin and mods are from the author's own harness, described conceptually. The example skills and plugin are illustrations written for this page. The loading-layers diagram was drawn for this page; the sequence diagrams were made with archify.
 
 {% include page_nav.html %}

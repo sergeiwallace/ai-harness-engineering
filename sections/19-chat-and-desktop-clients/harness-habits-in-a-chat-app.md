@@ -5,7 +5,7 @@ nav_order: 1
 redirect_from:
   - /sections/19-chat-and-desktop-clients/detail.html
   - /sections/19-chat-and-desktop-clients/advanced.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 ---
 
 {% include page_nav.html %}
@@ -192,7 +192,7 @@ To start: add the notes-block instruction to one chat project and keep a notes f
 
 ## Sources
 
-- Surfaces and what they share: [Claude Code docs: Platforms](https://code.claude.com/docs/en/platforms.md), verified 2026-11-08.
-- Project instructions and files as the chat app's context: unverified; check the claude.ai help pages.
+- Surfaces and what they share: [Claude Code docs: Platforms](https://code.claude.com/docs/en/platforms.md), verified 2026-12-02.
+- Project instructions and files as the chat app's context: [Claude help: What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects), read 2026-12-02.
 
 {% include page_nav.html %}

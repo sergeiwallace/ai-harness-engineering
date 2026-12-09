@@ -3,7 +3,7 @@ title: "Goal and loop commands"
 parent: "Native commands"
 grand_parent: "Claude Code and Codex basics"
 nav_order: 1
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "4"
 stop_minutes: "6"
 ---
@@ -29,7 +29,7 @@ stop_minutes: "6"
 | What should start the next turn | Use | Stops when |
 |---|---|---|
 | The previous turn finishing, until a condition holds | `/goal` | A model judges the condition met or impossible, an error you must fix, or `/goal clear` |
-| A time interval | `/loop` | You stop it, Claude decides the work is done (self-paced), or 7 days pass |
+| A time interval | `/loop` | You stop it, Claude decides the work is done (self-paced), or 30 days pass (7 days before v2.1.330) |
 | The previous turn finishing, judged by your own script | A Stop hook in settings | Your script decides |
 | A command or sub-agent this session started finishing | Nothing extra: its result wakes the session; add a [Monitor]({{ '/sections/03-claude-code-and-codex/background-work-and-headless-runs.html' | relative_url }}#monitor) to react to lines before then | The command ends |
 | A schedule, with no open session | A cloud scheduled task (`/schedule`) or a desktop scheduled task | You delete it |
@@ -63,7 +63,7 @@ stop_minutes: "6"
 
 - While a goal is active, an `◎ /goal active` indicator shows how long it has run, and each verdict appears in the transcript; `Ctrl+O` shows the reason.
 - In `-p` mode, add `--output-format stream-json --verbose` to see each turn; with plain text output a long goal can look stuck.
-- Resuming a session (`-c`, `-r`) restores an active goal, with the turn count, timer and token baseline reset.
+- Resuming a session (`-c`, `-r`) restores an active goal, with the turn count and timer reset.
 
 ### How evaluation works
 
@@ -152,7 +152,7 @@ For a check that must hold every time, a Stop hook running a script is the enfor
 | Item | Detail |
 |---|---|
 | Evaluator model | Your configured small fast model; `ANTHROPIC_DEFAULT_HAIKU_MODEL` changes it (and every other use of that model) |
-| Cost | Evaluation tokens are billed on that model and are typically small next to the main turns |
+| Cost | Evaluation tokens are billed on that model, in addition to the main turns |
 | Provider | Runs on the session's provider, cloud providers such as Amazon Bedrock included |
 | Codex | Its own `/goal` |
 
@@ -181,7 +181,7 @@ For a check that must hold every time, a Stop hook running a script is the enfor
 
 ### The maintenance prompt and loop.md
 
-A bare `/loop` works through, in order: unfinished work from the conversation; the current branch's pull request (review comments, failed CI, conflicts); then cleanup passes. It does not start new work, and pushes or deletions proceed only when they continue something the transcript already authorized.
+A bare `/loop` works through, in order: unfinished work from the conversation; the current branch's pull request (review comments, failed CI, conflicts); then cleanup passes. It does not start new work, and each run goes through the session's permission checks before it pushes or deletes anything ([Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md)).
 
 To replace it, write `.claude/loop.md` (project, takes precedence) or `~/.claude/loop.md` (user):
 
@@ -200,7 +200,7 @@ Edits apply on the next iteration; content past 25,000 bytes is truncated.
 |---|---|
 | Self-paced | `Esc` while it waits for the next iteration, or `Ctrl+C` while Claude is idle; Claude can also end it once the task is done |
 | Fixed interval | Ask Claude to cancel it: "cancel the deploy check loop"; `Esc` and `Ctrl+C` do not stop it |
-| Any | It ends 7 days after creation, after one final run |
+| Any | A recurring task ends 30 days after creation, after one final run (7 days before v2.1.330) |
 
 Ask "what scheduled tasks do I have?" to list them. A session holds up to 50 scheduled tasks.
 
@@ -239,16 +239,16 @@ Each iteration is a turn, and each turn adds to the context.
 
 | | `/goal` | `/loop` |
 |---|---|---|
-| Ends when | The condition is judged met or impossible | You stop it, Claude ends a self-paced loop, or 7 days pass |
+| Ends when | The condition is judged met or impossible | You stop it, Claude ends a self-paced loop, or 30 days pass |
 | Checked by | A small evaluator model | Nobody; it repeats |
 | Typical use | Fix, build or migrate until done | Watch something external |
 | Main risk | A weak condition stops early | Context fills with repeated turns |
 
 ## Sources
 
-- `/goal`: [Claude Code: keep Claude working toward a goal](https://code.claude.com/docs/en/goal.md), read 2026-11-09.
-- `/loop`, scheduling options, limits and jitter: [Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md), read 2026-11-09.
-- Codex `/goal` and the absence of `/loop`: [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-11-09.
+- `/goal`: [Claude Code: keep Claude working toward a goal](https://code.claude.com/docs/en/goal.md), read 2026-12-02.
+- `/loop`, scheduling options, limits and jitter: [Claude Code: run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks.md), read 2026-12-02; recurring tasks expire after 30 days from v2.1.330.
+- Codex `/goal` and the absence of `/loop`: [Codex: CLI slash commands](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli), read 2026-12-02.
 - The example conditions and the failure-mode table are written for this page from those docs.
 
 {% include page_nav.html %}

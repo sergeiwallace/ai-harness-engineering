@@ -4,7 +4,7 @@ nav_order: 23
 has_children: true
 has_toc: false
 permalink: /sections/13-code-review/
-last_updated: "2026-11-09"
+last_updated: "2026-12-02"
 talk_stop: "9"
 stop_minutes: "2"
 ---
@@ -35,6 +35,7 @@ Around those stages sit the rules that keep review from running forever: fixed c
 | [Finding verification](#verify-each-finding) | Separate agents confirm or refute each finding | [Verifying review findings]({{ '/sections/13-code-review/verifying-findings.html' | relative_url }}) |
 | [Bounded rounds](#bounded-rounds-and-stop-rules) | Fixed criteria, re-review of the new diff, a stop rule | [Review rounds and stop rules]({{ '/sections/13-code-review/review-loops.html' | relative_url }}) |
 | [Human approval](#human-approval) | A person where policy requires one | [Human gates]({{ '/sections/14-human-gates/' | relative_url }}) |
+| [Merging at scale](#merging-at-scale) | A merge queue tests each change on top of the latest main and merges it | [Merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) |
 
 <details markdown="1">
 <summary>Terms used in this section</summary>
@@ -290,14 +291,19 @@ GitHub rulesets can enforce the middle row in code: required status checks, and 
 
 When many agents finish at once, merges queue up, and the merged result is a combination nobody tested. What helps:
 
-1. Route merges through one owner or a merge queue.
-   - A merge queue tests each change combined with the latest main branch, and with the changes ahead of it in the queue, before merging it.
+1. Route merges through a merge queue.
+   - It tests each change combined with the latest main branch, and with the changes ahead of it in the queue, before merging it.
+   - No person or coordinator session has to say go for each merge.
 2. Run the affected tests on the merged result as well as on each branch.
    - Two branches that pass alone can fail together when they touch the same function.
 3. Measure where merge time goes before optimising it.
    - Waiting for CI, waiting for review and fixing conflicts need different fixes.
 
-<!-- IMAGE NEEDED: a merge queue, several pull requests lined up, each tested against main plus the ones ahead of it before merging; search: GitHub merge queue diagram, merge queue how it works -->
+![A flow of one change through a merge queue: marked ready on one commit, queued, built into a candidate with main and the changes ahead, tested, then merged on green or sent back on red.]({{ '/assets/images/13-code-review/merge-queue.svg' | relative_url }}){: style="width:100%"}
+
+*One change through a merge queue.*
+
+[Merge queue]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) covers readiness on one commit, a worked example with a red candidate, the priority lane, pauses and the fallback route.
 
 ## Where review sits in the harness
 
@@ -347,6 +353,7 @@ The descriptions below are conceptual, with the harness layer each one sits in:
 | An audit skill that reviews in rounds | 2 | Sorts findings into must-fix, worth considering, and take it or leave it; only must-fix starts another round |
 | Review briefs | 1 | Pair "look for improvements" with "no change warranted is a valid result" |
 | A branch sweep | 4 | Reviews every unmerged branch across the repositories and lands the ready ones |
+| A merge queue | 4 | Tests each ready change on top of the latest main and the changes ahead of it, and merges it with no manual go-ahead |
 
 To start, have a model from another family review one change and count which of its findings were real.
 
