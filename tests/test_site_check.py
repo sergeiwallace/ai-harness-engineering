@@ -723,3 +723,57 @@ def test_url_listed_only_in_comment_or_prose_when_sources_checked_then_reported(
     assert "sections/23-packages/index.md:1: source not in docs/research/sources-verified.md: https://example.org/hidden" in lines
     assert "sections/23-packages/index.md:2: source not in docs/research/sources-verified.md: https://example.org/prose" in lines
     assert "1 listed" in result.stdout
+
+
+def test_quoted_keys_and_whitespace_values_when_pages_checked_then_keys_read_and_blanks_missing(tmp_path):
+    root = build_site(tmp_path)
+    replace(root / "sections/01-basics/loops.md", 'title: "Loops"\n', '"title": "Loops"\n')
+    replace(root / "sections/01-basics/overview.md", 'title: "Basics"\n', 'title: "   "\n')
+    result = run(root, "pages")
+    assert "sections/01-basics/loops.md:1: front matter has no title" not in result.stdout
+    assert "sections/01-basics/overview.md:1: front matter has no title" in result.stdout
+
+
+def test_link_tag_outside_repository_and_colon_schemes_when_links_checked_then_tag_reported(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", "See {% link /etc/passwd %}, [mail](MAILTO:x) and [tel](tel:123).\n")
+    result = run(root, "links")
+    assert result.returncode == 1
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:9: link tag target does not exist: /etc/passwd" in lines
+    assert len([line for line in lines if ": link" in line]) == 1
+
+
+def test_multiline_code_span_and_localhost_uri_and_entity_dash_when_text_checked(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "sections/01-basics/loops.md", "Run `notify\nme@example.com` now.\n")
+    assert run(root, "text").returncode == 0
+    append(root / "sections/01-basics/loops.md", "\nOpen file://localhost/home/user/site and A &mdash; B.\n")
+    result = run(root, "text")
+    lines = result.stdout.splitlines()
+    assert "sections/01-basics/loops.md:12: absolute local path: file://localhost/home/" in lines
+    assert "sections/01-basics/loops.md:12: em dash" in lines
+
+
+def test_fenced_separator_note_and_unterminated_directive_when_deck_checked(tmp_path):
+    root = build_site(tmp_path)
+    deck = root / "talk/loop-engineering/slides/slides.md"
+    replace(deck, "- One point about s2\n", "- One point about s2\n\n```\n\n---\n\n```\n")
+    assert run(root, "deck").returncode == 0
+    replace(deck, "Note:\nSpeaker notes for s4.\n", "```\nNote:\nSpeaker notes for s4.\n```\n")
+    replace(deck, '<!-- .slide: id="s5" -->\n', '<!-- .slide: id="s5"\n')
+    result = run(root, "deck")
+    assert result.returncode == 1
+    assert "slide has no Note: block" in result.stdout
+    assert "slide has no id" in result.stdout
+
+
+def test_pipe_line_outside_a_table_when_sources_checked_then_not_verified(tmp_path):
+    root = build_site(tmp_path)
+    append(root / "docs/research/sources-verified.md", "\n| https://example.org/loose |\n")
+    page = root / "sections/21-x/index.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("Loose: https://example.org/loose\n", encoding="utf-8")
+    result = run(root, "sources")
+    assert result.returncode == 1
+    assert "https://example.org/loose" in result.stdout

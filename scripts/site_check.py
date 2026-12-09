@@ -49,10 +49,10 @@ RELATIVE_URL = re.compile(r"""['"](/[^'"]*)['"]\s*\|\s*relative_url""")
 LINK_TAG = re.compile(r"\{%-?\s*link\s+(\S+?)\s*-?%\}")
 HTML_ATTR = re.compile(r"""\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.IGNORECASE)
 PLACEHOLDER_UPPER = re.compile(r"\b(?:FILL|TODO|TBD|FIXME|XXX)\b|\b[Ll]orem\b")
-LOCAL_PATH = re.compile(r"(?<![\w/.~-])/(?:home|Users|data)/|\b(?i:file):/+(?:home|Users|data)/")
+LOCAL_PATH = re.compile(r"(?<![\w/.~-])/(?:home|Users|data)/|\b(?i:file):(?://(?i:localhost))?/+(?:home|Users|data)/")
 EMAIL = re.compile(r"[\w.%+-]+@(?:[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}|\[[^\]\s]+\])")
 URL = re.compile(r"https://[^\s\"'<>\]`|]+", re.IGNORECASE)
-SLIDE_ID = re.compile(r"<!--\s*\.slide:[^>]*\bid=\"([^\"]+)\"")
+SLIDE_ID = re.compile(r"<!--\s*\.slide:[^>]*\bid=\"([^\"]+)\"[^>]*-->")
 SLIDE_REF = re.compile(r"#/([^\s)\]\"'<>`{}|]+)")
 NAV_KEY = re.compile(r"(?:^|[\s{,])id\s*:\s*")
 NAV_VALUE = re.compile(r"""("[^"]*"|'[^']*'|[^\s,}]+)""")
@@ -62,7 +62,8 @@ COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
 TAG = re.compile(r"<[^>]+>")
 SVG = re.compile(r"<svg\b.*?</svg>", re.DOTALL)
 HTML_CODE = re.compile(r"<(code|pre)\b[^>]*>.*?</\1\s*>", re.DOTALL | re.IGNORECASE)
-SCHEME = re.compile(r"[a-z][a-z0-9+.-]*://", re.IGNORECASE)
+SCHEME = re.compile(r"[a-z][a-z0-9+.-]*:", re.IGNORECASE)
+TABLE_RULE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
 
 
@@ -96,7 +97,7 @@ def front_matter(text: str) -> tuple[dict[str, str], dict[str, int], list[str]] 
             return meta, where, redirects
         if line[:1] not in (" ", "-") and ":" in line:
             key, _, value = line.partition(":")
-            current = key.strip()
+            current = yaml_scalar(key.strip())
             value = strip_yaml_comment(value).strip()
             meta[current] = "" if value in NULLS else yaml_scalar(value)
             where[current] = number
@@ -236,7 +237,7 @@ def check_pages() -> list[str]:
     titles = {page.meta.get("title") for page in pages}
     for page in pages:
         for key in REQUIRED_KEYS:
-            if not page.meta.get(key):
+            if not page.meta.get(key, "").strip():
                 findings.append(f"{rel(page.path)}:1: front matter has no {key}")
         updated = page.meta.get("last_updated", "")
         if updated and not DATE.fullmatch(updated):
@@ -292,21 +293,33 @@ def strip_spans(line: str) -> str:
             kept.append(line[index:end])
             index = end
         else:
+            kept.append("\n" * line.count("\n", index, close + run))
             index = close + run
     return "".join(kept)
 
 
 def strip_code(lines: list[str]) -> list[str]:
-    out = []
+    out: list[str] = []
     fence = ""
+    block: list[str] = []
+
+    def flush() -> None:
+        if block:
+            out.extend(strip_spans("\n".join(block)).split("\n"))
+            block.clear()
+
     for line in lines:
         match = FENCE.match(line)
         if not fence:
             if match:
+                flush()
                 fence = match.group(1)
                 out.append("")
+            elif line.strip():
+                block.append(line)
             else:
-                out.append(strip_spans(line))
+                flush()
+                out.append(line)
             continue
         if (
             match
@@ -316,6 +329,7 @@ def strip_code(lines: list[str]) -> list[str]:
         ):
             fence = ""
         out.append("")
+    flush()
     return out
 
 
@@ -362,9 +376,7 @@ def link_sources() -> list[Path]:
 
 
 def external(target: str) -> bool:
-    return target.lower().startswith(("{", "#", "mailto:", "data:", "//", "javascript:")) or bool(
-        SCHEME.match(target)
-    )
+    return target.startswith(("{", "#", "//")) or bool(SCHEME.match(target))
 
 
 def check_links() -> list[str]:
@@ -403,7 +415,7 @@ def check_links() -> list[str]:
                     findings.append(f"{rel(path)}:{number}: relative_url target does not resolve: {match.group(1)}")
             for match in LINK_TAG.finditer(line):
                 checked += 1
-                if not Path(match.group(1)).is_file():
+                if not (inside_repo(Path(match.group(1))) and Path(match.group(1)).is_file()):
                     findings.append(f"{rel(path)}:{number}: link tag target does not exist: {match.group(1)}")
     print(f"links: {checked} links, {len(findings)} findings")
     return findings
@@ -434,7 +446,7 @@ def check_text() -> list[str]:
             marker = PLACEHOLDER_UPPER.search(plain)
             if marker:
                 findings.append(f"{where}: placeholder marker: {marker.group(0)}")
-            if "\u2014" in line:
+            if "\u2014" in html.unescape(line):
                 findings.append(f"{where}: em dash")
             match = LOCAL_PATH.search(line)
             if match:
@@ -453,31 +465,34 @@ class Slide:
     notes: str
 
 
-def notes_state(body: list[str]) -> str:
-    for index, part in enumerate(body):
+def note_index(body: list[str]) -> int:
+    for index, part in enumerate(strip_code(body)):
         if part.startswith("Note:"):
-            rest = "\n".join([part[len("Note:") :], *body[index + 1 :]])
-            visible = html.unescape(TAG.sub("", COMMENT.sub("", rest)))
-            return "present" if visible.strip() else "empty"
-    return "absent"
+            return index
+    return len(body)
+
+
+def notes_state(body: list[str]) -> str:
+    index = note_index(body)
+    if index == len(body):
+        return "absent"
+    rest = "\n".join([body[index][len("Note:") :], *body[index + 1 :]])
+    visible = html.unescape(TAG.sub("", COMMENT.sub("", rest)))
+    return "present" if visible.strip() else "empty"
 
 
 def slide_content(body: list[str]) -> list[str]:
-    kept = []
-    for line in body:
-        if line.startswith("Note:"):
-            break
-        kept.append(line)
-    return kept
+    return body[: note_index(body)]
 
 
 def deck_slides(path: Path) -> list[Slide]:
     lines = read(path).splitlines()
     chunks: list[tuple[int, list[str]]] = [(1, [])]
+    in_code = [not part and line.strip() for part, line in zip(strip_code(lines), lines)]
     for index, line in enumerate(lines):
         before = lines[index - 1] if index else ""
         after = lines[index + 1] if index + 1 < len(lines) else ""
-        if line.strip() == "---" and not before.strip() and not after.strip() and index:
+        if line.strip() == "---" and not in_code[index] and not before.strip() and not after.strip() and index:
             chunks.append((index + 2, []))
         else:
             chunks[-1][1].append(line)
@@ -565,12 +580,24 @@ def normalize(url: str) -> str:
     return f"{scheme.lower()}://{host.lower()}{slash}{path}"
 
 
+def table_rows(text: str) -> list[str]:
+    rows: list[str] = []
+    group: list[str] = []
+    for line in [*text.splitlines(), ""]:
+        if line.lstrip().startswith("|"):
+            group.append(line)
+            continue
+        if len(group) >= 2 and TABLE_RULE.match(group[1]):
+            rows.extend(group[2:])
+        group = []
+    return rows
+
+
 def check_sources() -> list[str]:
     findings = []
     verified = set()
     if SOURCES_FILE.is_file():
-        rows = [line for line in COMMENT.sub("", read(SOURCES_FILE)).splitlines() if line.lstrip().startswith("|")]
-        verified = {normalize(u) for row in rows for u in URL.findall(row)}
+        verified = {normalize(u) for row in table_rows(COMMENT.sub("", read(SOURCES_FILE))) for u in URL.findall(row)}
     files: list[Path] = []
     for pattern in SOURCE_GLOBS:
         for path in sorted(Path(".").glob(pattern)):
