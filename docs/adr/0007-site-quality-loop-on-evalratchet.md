@@ -6,8 +6,8 @@ Governs `evalratchet.toml`, the `evals/` case directory and the check script the
 
 The site's pages, the loop talk's slide deck and the loop visualization are checked by a quality loop
 that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), the open-source
-eval-loop engine, pinned to its `v0.2.0` tag (commit `8b41fb6945dcb09b5b87ff4071fad175142f2acf`) and installed with uv
-from git (`uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.0"`),
+eval-loop engine, pinned to its `v0.2.1` tag (commit `7bfe55eb733637467461b25d601386307df31f77`) and installed with uv
+from git (`uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.1"`),
 since no package index carries it yet. The site does not carry an engine of its own.
 
 The loop has these parts:
@@ -104,3 +104,21 @@ adds record integrity:
 - `compare` exit code 3 also means a fix-gate hold, and exit code 2 also covers reach, diff and
   signature failures. `scripts/site-ratchet.sh` already treats 2 as the most severe outcome and 3
   as a hold, so its exit handling needed no change.
+
+## The v0.2.1 upgrade
+
+The pin moved from the `v0.2.0` tag to the `v0.2.1` tag. Its sandbox mounts an interpreter's whole
+install when the directory above the interpreter's `bin` is a real Python prefix, one that holds
+the standard library or a virtual environment's `pyvenv.cfg`. So a uv-managed `python3` first on
+`PATH` now runs every case, and the system interpreter no longer has to come first. A wrapper
+script in a home-level `bin` directory still fails, because the sandbox does not mount that
+directory's parent.
+
+The move needed no change to a case or a baseline:
+
+- Every case was admitted again under the new tag with a uv-managed `python3` first on `PATH`.
+  The reference passed, the null tree failed and each adversarial tree failed on the same
+  graders as before.
+- Records written under `v0.2.0` still verify.
+- The release does not carry over model-judged rounds or judge calibrations, and the site has
+  neither.
