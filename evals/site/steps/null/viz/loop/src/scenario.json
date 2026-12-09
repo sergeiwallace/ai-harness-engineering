@@ -1,0 +1,20 @@
+[
+  {
+    "id": "goal",
+    "phase": "Setup",
+    "happens": "Step goal runs.",
+    "caption": "What step goal shows.",
+    "state": {
+      "node": "goal"
+    }
+  },
+  {
+    "id": "measure",
+    "phase": "Setup",
+    "happens": "Step measure runs.",
+    "caption": "",
+    "state": {
+      "node": "measure"
+    }
+  }
+]

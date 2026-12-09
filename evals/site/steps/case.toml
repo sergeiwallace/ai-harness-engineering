@@ -1,0 +1,23 @@
+schema_version = 1
+case_id = "steps"
+summary = "viz/loop/src/scenario.json is a non-empty JSON list of steps, each an object with a unique non-empty id, non-empty phase, caption and happens text and a state object, and loop-visualization/app/index.html exists"
+kind = "regression"
+runner = "command"
+origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
+author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
+prompt = "Run site_check.py steps on the site at this commit."
+workspace = { repo = "@self", commit = "@candidate" }
+
+[command]
+argv = ["python3", "-I", "scripts/site_check.py", "steps"]
+requires = ["python3"]
+
+[[graders]]
+type = "exit_code"
+spec = { equals = 0 }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^steps: [1-9]\\d* steps, 0 findings$" }
+blocking = true
