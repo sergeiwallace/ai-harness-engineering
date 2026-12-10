@@ -1,7 +1,7 @@
 url: "/talk/loop-engineering/slides/"
 
 pages:
-  "/talk/loop-engineering/": { id: "title", title: "Loop engineering" }
+  "/talk/loop-engineering/": { id: "title", title: "Self-Improving AI Loops: Hill-Climbing with Evals" }
   "/sections/20-loop-engineering/": { id: "four-loops", title: "Four loops, stacked" }
   "/sections/20-loop-engineering/beginner-on-ramp.html": { id: "manual-loop", title: "A loop you can run by hand" }
   "/sections/20-loop-engineering/from-prompts-to-loops.html": { id: "prompt-context-loop", title: "Prompt, context, loop" }

@@ -1,13 +1,13 @@
 ---
-title: "Loop engineering talk"
+title: "Self-Improving AI Loops: Hill-Climbing with Evals"
 parent: "Talk slides"
 nav_order: 1
-last_updated: "2026-12-09"
+last_updated: "2026-12-10"
 ---
 
 {% include page_nav.html %}
 
-# Loop engineering talk
+# Self-Improving AI Loops: Hill-Climbing with Evals
 
 This deck is a 45-minute talk on loop engineering: the loops we build around a coding or writing agent. Its focus is the eval-driven loop, which scores each change and keeps only those that raise the measured score. It is for an intermediate technical audience. A four-slide on-ramp serves people who use Claude Desktop or the Claude Code CLI as installed. The talk runs 38 minutes, including a live demo of about 2.5 minutes, then 7 minutes of questions. The backup slides answer likely questions and list every source.
 
@@ -37,7 +37,7 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 
 | # | Slide | Minutes |
 |---:|---|---:|
-| 1 | [Loop engineering]({{ deck_url }}#/title){:target="_blank" rel="noopener"} | 1 |
+| 1 | [Self-Improving AI Loops: Hill-Climbing with Evals]({{ deck_url }}#/title){:target="_blank" rel="noopener"} | 1 |
 | 2 | [Who this is for]({{ deck_url }}#/who-this-is-for){:target="_blank" rel="noopener"} | 1 |
 | 3 | [The agent loop]({{ deck_url }}#/the-agent-loop){:target="_blank" rel="noopener"} | 1.5 |
 | 4 | [What a harness is]({{ deck_url }}#/what-a-harness-is){:target="_blank" rel="noopener"} | 1.5 |
