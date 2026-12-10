@@ -1,6 +1,6 @@
 <!-- .slide: id="title" class="center-slide" -->
 
-# Loop engineering
+# Self-Improving AI Loops: Hill-Climbing with Evals
 
 ## Eval-driven agent loops that keep only measured gains
 

@@ -5,7 +5,7 @@
   title: "Talk slides"
   level: 0
 - url: "/talk/loop-engineering/"
-  title: "Loop engineering talk slides"
+  title: "Self-Improving AI Loops: Hill-Climbing with Evals"
   level: 0
 - url: "/loop-visualization/"
   title: "Loop visualization"
