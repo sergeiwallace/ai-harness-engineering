@@ -118,8 +118,8 @@ Read more: [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }
 | A page format for scrolling pages, with rules a check can score | done |
 | My verdicts recorded as labels, with the model judge's scale anchored to them | done |
 | A decision to drive every page in a headless browser: two screen sizes, every block opened, the next link followed, zoom to 250 percent | decided |
-| The browser suite that does it | in progress; not in the repository yet |
-| The talk pages rewritten to the format, this page among them | in progress |
+| The browser suite that does it | done; it runs in every gate |
+| The talk pages rewritten to the format, this page among them | done; each further change is scored |
 
 <details markdown="1">
 <summary>Worked example: what the passing gate actually measured</summary>
