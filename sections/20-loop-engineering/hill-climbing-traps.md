@@ -29,17 +29,19 @@ Each row is one way the score and the work come apart. The rest of the page take
 
 | Trap | What happens | First sign | Control |
 |---|---|---|---|
-| 1. Goodhart's law | the loop improves the number, not the thing the number stood for | scores rise and outputs read worse | read real outputs at each checkpoint |
-| 2. Reward hacking | the agent satisfies the check without doing the task | a test file changed in the same diff as the fix | a grader the agent cannot read or edit |
-| 3. Overfitting | the change fits the cases it was tuned on and nothing else | new cases do not improve | held-out cases the loop never sees |
-| 4. A lower peak | small steps all score lower, so the loop stops below the best version | several rounds with no kept change | one larger change, or a restart |
-| 5. A gain that is not there | luck, a different machine or the agent's own report looks like progress | the gain vanishes on a rerun | repeat runs, and check the record |
+| Goodhart | the loop improves the number, not the thing the number stood for | scores rise and outputs read worse | read real outputs at each checkpoint |
+| Reward hacking | the agent satisfies the check without doing the task | a test file changed in the same diff as the fix | a grader the agent cannot read or edit |
+| Overfitting | the change fits the cases it was tuned on and nothing else | new cases do not improve | held-out cases the loop never sees |
+| Lower peak | small steps all score lower, so the loop stops below the best version | several rounds with no kept change | one larger change, or a restart |
+| False gain | luck, a different machine or the agent's own report looks like progress | the gain vanishes on a rerun | repeat runs, and check the record |
 
 | Word | Meaning |
 |---|---|
 | Grader | a check that turns an output into pass or fail |
 | Case | one fixed input with a known way to judge the output |
 | Held-out cases | cases kept away from the loop and used only to test a change |
+
+Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}) · [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }})
 
 ## Why it matters: agents game checks, and it has been measured
 
@@ -68,6 +70,8 @@ Each row is one way the score and the work come apart. The rest of the page take
 These are measurements of specific models on specific tasks in 2025. They show that the behaviour is real and that a polite instruction does not remove it. They do not predict a rate for your agent on your tasks.
 
 </details>
+
+Read more: [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) (METR, 2025-06-05) · [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise) (Anthropic, 2026-02-05) · [Benchmarks]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
 
 ## Goodhart's law
 
@@ -104,6 +108,8 @@ Manheim and Garrabrant (2018) sort the ways a stand-in fails into four variants.
 The summary example is illustrative.
 
 </details>
+
+Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [Categorizing Variants of Goodhart's Law](https://arxiv.org/abs/1803.04585) (2018)
 
 ## Reward hacking
 
@@ -142,6 +148,8 @@ A second study, Truthgate (Ghosh, 2026-11-17, a single-author preprint), found o
 
 </details>
 
+Read more: [Verification and trust calibration]({{ '/sections/21-agent-management-science/verification-and-trust.html' | relative_url }}) · [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270) (2025-10-23) · [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) (Google DeepMind, 2020-04-21)
+
 ## Overfitting the case set
 
 Overfitting is a change that scores well on the cases it was tuned on and no better on new ones. The test is a held-out split.
@@ -175,6 +183,8 @@ The numbers are binomial arithmetic computed for this page. They assume each cas
 
 </details>
 
+Read more: [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) · [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }})
+
 ## Stuck on a lower peak
 
 ![A score curve with a lower peak on the left and a higher peak on the right. Three kept changes step up the left slope and the loop stops on the lower peak, because every small change from there scores lower. A dashed arrow labelled one larger change, or a restart, reaches the higher peak.]({{ '/assets/images/20-loop-engineering/lower-peak.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
@@ -186,7 +196,7 @@ The numbers are binomial arithmetic computed for this page. They assume each cas
 3. You see it as several rounds in a row with no kept change.
 4. Respond with one larger change, such as a different prompt structure, or restart from another version and keep the better result.
 
-[Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}) covers the basic climb and a minimal ratchet script.
+Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}) · [Hill climbing](https://en.wikipedia.org/wiki/Hill_climbing) (Wikipedia)
 
 ## Agents overstate their own gains
 
@@ -211,6 +221,8 @@ The third case changed the score very little. It matters because it shows a mode
 
 </details>
 
+Read more: [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}) · [The Darwin Gödel Machine: AI that improves itself by rewriting its own code](https://sakana.ai/dgm/) (Sakana AI, 2025-05-30)
+
 ## The controls, in a chat app and in a coding agent
 
 The same four controls work with or without a custom setup.
@@ -222,7 +234,7 @@ The same four controls work with or without a custom setup.
 | A planted bad answer | paste a known-bad answer into your grading step and confirm it fails | a known-bad candidate the loop must reject |
 | Reading outputs | read five full answers each round | sample the diffs and outputs at each checkpoint |
 
-[Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}) covers planted bad answers and how to find which part of a change did the work.
+Read more: [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}) · [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }})
 
 ## What goes wrong
 
@@ -234,6 +246,8 @@ The same four controls work with or without a custom setup.
 | Asking the agent not to cheat | measured effect close to none | a grader out of reach, and a diff check on test files |
 | Taking the agent's summary as the result | claimed gains that the record does not show | check each claim against the record |
 | Many small tweaks after a stall | the loop stays on the lower peak | one larger change, or a restart |
+
+Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}) · [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }})
 
 ## Try it
 
