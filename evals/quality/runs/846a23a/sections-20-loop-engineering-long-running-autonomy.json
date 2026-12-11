@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/long-running-autonomy.html",
+ "title": "Long-running autonomy with a person in the loop | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "6ffb123a8a234d7e6081418ae3ee804edb41e3df3e22ef3cfef5d88bd95016f0",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "bf697eaa2f77f3151c237c4fc3bd43c7e9dd15c1039eb2b2a65780d7bddc6bad",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "1c5f9017b499976301de90f4e864d248ae7629ee3be818220a077e52b081fe36",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "46861a6038555391764f79060f5294744bcdabcbad59b814090c9b5400d0319d",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, four short key points and the full labelled timeline diagram; no multi-sentence paragraph comes before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "afff5b1ae40318c734549f8a9c38de417b3a373b560252d67b24410a389bd238",
+   "verdict": "fail",
+   "reason": "In the screen 1 timeline diagram, the teal and grey round dots have no legend or label, and the three text lines below point to no part of the figure."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "cf662507c894a496d203338446cad1ad7355bb4e440ca2cabdbc19f8f629add9",
+   "verdict": "pass",
+   "reason": "Across all seven screens the longest prose runs two lines: the Bainbridge paragraph on screen 5, the chart caption on screen 2 and the source entries."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "6ca3ea0e6228e5a9da7d5ecf4409a37a2c16371f8943927e98b67e12d6e31b40",
+   "verdict": "fail",
+   "reason": "Screens 4 and 5 each hold three headed sections with their own tables (state in files, budget, review schedule; ironies, without a coding agent), so no screen makes one point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "1ecbc7a7dc3c1d3cf422ba538f1ddba9c2c52d49bba60cae1c6bccaf8fe6924a",
+   "verdict": "pass",
+   "reason": "Every section opens with a table, figure or list, from 'What a long run is' through 'What goes wrong', 'Try it' and 'Sources', with clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "1f5e56cd66db9101ddfdeb35dd05bb6ae04860c84de7b90f3ee4167959ee36be",
+   "verdict": "fail",
+   "reason": "Every content section ends with a \"Read more\" line except the \"Try it\" section, which closes on its four steps with no link to a deeper page or source."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "2ab6fd6f2490cf16c93451a2bf8e627ce4f204709209456f3410e4bbed8d2a33",
+   "verdict": "pass",
+   "reason": "The page has a worked example with $9 vs $200 and 20 minutes vs 6 hours, a one-chat vs long-run comparison table, and a \"What goes wrong\" pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "c1423bd54a4d49226dbdc78f58a25524ab0a25e065175b3829e3e148f0f424c6",
+   "verdict": "fail",
+   "reason": "Terms such as \"harness\" in Key points, \"planner, generator, evaluator\" in Why it matters, and \"graders\" and \"held-out score\" in part 4 are used without definition."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "4e0793b7b9c4d4e9c8345ca22800d07deb6233f6f387974a30ad5e76c641fd27",
+   "verdict": "pass",
+   "reason": "Each outside number and quotation traces to a named entry in Sources: the $9/$200 runs, the compiler costs, METR's figures, and the Weng, Bainbridge and Anthropic quotations."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "580a887ff0d5cccfa5a965a4d6c6c7b24c1741c3ab76676e87a6b97e0eb3f546",
+   "verdict": "pass",
+   "reason": "Sections run in order: 'What a long run is', 'Why it matters', 'How it works' parts 1–4, 'What goes wrong', 'Try it', then 'Sources'; extra sections never reverse it."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13976,
+  "output_tokens": 2852,
+  "cache_read_tokens": 54910,
+  "cache_write_tokens": 16096,
+  "cost_usd": 0.224847
+ }
+}

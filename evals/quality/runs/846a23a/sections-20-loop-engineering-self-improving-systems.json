@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "24253d0c3a7df0b8d05e116435ca80ae6ad1e9c35eb6b41ecbd21140a90f24f7",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "0dcdcc06fb7b453ef925751daa5b20e86317c15ef7c14b3bbb6b11506b1224c5",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "0a41e07d0e27fbf053f5aec49aee5e17296fac40ab045d65940d88f543d8ecb8",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "44478ac1d98224db7c6479c23d72aa8979f3143c1739b48132308ef6fb19092b",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lead rather than a paragraph, five short key points, and a full labelled diagram of what improves around a fixed model."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "7a5c820531afa208eded89f1e0b50d82af53dc581eeb010f4fd3b223056a45b5",
+   "verdict": "pass",
+   "reason": "All four figures (system rows on screen 1, edit levels with one arrow on screen 2, two bar charts on screens 2–4) are uniform, undistorted, labelled and explanatory."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "e9ab51141652d38483f8a3cd3c124b14659a13ee6d3d03ba6968543df0621498",
+   "verdict": "pass",
+   "reason": "Across all seven closed-block screens, the prose is short: figure captions run two lines at most, and table cells and list items run three lines at most."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "23124eac9220274c7b253473779728e9c9f46b499f502798d065af6397e1abdf",
+   "verdict": "fail",
+   "reason": "Screen 7 is a dense wall of source citations with no point to grasp, and screen 5 crams three separate sections and lists onto one screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "673d1eea70775ede1ca96fcb85d52238547c4762428177c3d28794af0232eb60",
+   "verdict": "pass",
+   "reason": "Every section opens with a figure, table or list, at most after a one-line lead-in (screens 1–6), and blocks are clearly separated by white space throughout."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "c2ada2065f1dab75daab873efde06afd5b8baa9dbeb033bbf50695361e30d436",
+   "verdict": "fail",
+   "reason": "The \"Try it\" section, and the opening key-points section with its first diagram, end without a \"Read more\" line, unlike the other sections."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "ad423b81fb854e4576462185201228f011c7778bee1caca8390fe9a79abb1a66",
+   "verdict": "pass",
+   "reason": "The page has a worked example with concrete pass counts in the accept-rule block, comparison tables such as the five levels and measured results, and a 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "8862092baf7453b6313ec526742d102adb929a0e2f60c601f198e0d5685ad533",
+   "verdict": "fail",
+   "reason": "Key points use \"harness code\" before the definition after the levels table, and \"traces\", \"tokens\" and \"SWE-bench\" are never defined, though the Try-it box needs no custom tooling."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "ec543254001c191ffa30c00e5fc32238e9e349558cccba531fecd9a21f8f11b5",
+   "verdict": "pass",
+   "reason": "Every external number, quotation and finding, including GEPA, AlphaEvolve, DGM, Self-Harness, the RSI Tax, the Weng quotes and the Copilot quote, maps to a named entry in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "ec31002ae8d40616b0f106c946b68d18c8a40b0b798b779270763da0f1996924",
+   "verdict": "pass",
+   "reason": "The sections run in order: definition and 'What the loop edits', 'Why it matters', 'How it works', then limits, 'What goes wrong', 'Try it', and 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15209,
+  "output_tokens": 3289,
+  "cache_read_tokens": 62498,
+  "cache_write_tokens": 17993,
+  "cost_usd": 0.251989
+ }
+}
