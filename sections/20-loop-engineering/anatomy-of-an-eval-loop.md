@@ -30,6 +30,19 @@ An eval-driven loop has seven parts, and each part guards against one way the lo
 
 </details>
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Candidate | one proposed version: a changed prompt, setting or tool setup |
+| Harness | everything around the model: instructions, tools, checks and settings |
+| Model judge | a model asked one question about another model's output |
+| Held-out cases | cases the loop never tunes on, kept to confirm a gain |
+| Reliable case | a case that passed every run for the best version |
+| Climb | one run of the loop, from the baseline to the stop |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
+
 ## The seven parts
 
 | Part | What it is | Without it |
@@ -41,8 +54,6 @@ An eval-driven loop has seven parts, and each part guards against one way the lo
 | Budget | a limit on money, time or rounds, checked before each round | cost has no ceiling |
 | Stop rule | when the loop ends, decided before it starts | the loop runs until something looks like a gain |
 | Human checkpoints | where a person reads results and decides | output a grader wrongly passes reaches users unseen |
-
-A candidate is one proposed version of the thing being improved: a prompt, a setting or a piece of the harness.
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}).
 
@@ -59,7 +70,7 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 
 ## Worked example: five rounds on one prompt
 
-The prompt writes test names. There are 40 development cases, run 3 times each, and a case passes when at least 2 of its 3 runs pass.
+The prompt writes test names, on 40 development cases run 3 times each, and a case passes when at least 2 of its 3 runs pass.
 
 | Round | Change | Score | Best before | Reliable cases broken | Verdict |
 |---|---|---|---|---|---|
