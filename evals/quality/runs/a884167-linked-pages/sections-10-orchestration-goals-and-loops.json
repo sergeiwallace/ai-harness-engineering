@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/10-orchestration/goals-and-loops.html",
+ "title": "Goals and loops | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "455b8b99cf511177b890309bb2554ac038869272f7a07e08186159657f2c657d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "af9504478a89a41b8628e2abf1de541e8b806a6e5ac0965f5ad72152fb29d62c",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "9f2586f45c505d79f9460334874cb54ff792f86c917690a1181efb5c546dae75",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.highlight needs 153 px of sideways scrolling; overflow was measured at 200, 250 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "541e62b3ef9b4c674e09b5873f0eb406b66e8c191e2fb256f72e06d72e0920e1",
+   "verdict": "fail",
+   "reason": "Screen 1 opens with a paragraph before the list, the list has six items, and no diagram appears on the screen."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "f34578aca6062e33b308f19fe2080ae91974216ab382dbf5c17ee782a9daaf47",
+   "verdict": "fail",
+   "reason": "On screens 3–4 the /goal sequence diagram's legend labels the You, Agent, Test suite and Evaluator boxes as 'External system', 'Front end or client' and 'Service', which misdescribes them."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "80b01ab91157cc1c82610749d1d8a301ca5e49dfd4e552a985551748fa740680",
+   "verdict": "pass",
+   "reason": "The longest paragraphs, the Backlog pickup intro on screen 9 and the reminders paragraph on screens 10–11, run exactly three lines; no paragraph exceeds three."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "48fe686905b637d748f360e60749173b9f6f3095d903fab286df8515a6a853cd",
+   "verdict": "fail",
+   "reason": "By measurement the section \"/goal\" is 3089 px tall, more than one 1080 px screen, and 3 more section(s) are also taller than a screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "7108b39ba03369b482788bee8b56b7b44733d9eb1e7bcd44c2a99676d385cbc2",
+   "verdict": "fail",
+   "reason": "The \"Backlog pickup\" section opens with five sentences over three lines before its figure, and \"A Stop hook as an enforced goal\" puts two sentences before its list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "32eafd46fa434a95f4b45488c4fb719761538a4d2a608facf5bff68c94675300",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line; sections such as /goal, Stop hook and Backlog pickup end on tables or examples with long detail inline."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "48d8b5d7a6b65c78b19d2e43e4122bf59f8ac904a2ee85475aa862f243692a00",
+   "verdict": "pass",
+   "reason": "The page has worked examples with numbers (afternoon-of-pickup timestamps, stop report '4 of 6' at turn limit 30), a /goal-versus-Stop-hook comparison table, and a Pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "eb7283a7b6b13f5c4817dc8c81ffec70919ee1ffdb88dffcec1f1a17bcd6623a",
+   "verdict": "fail",
+   "reason": "Terms like Stop hook, cron, worktrees, jq, Auto mode and sub-agents appear without explanation, and the first two screens have no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "610162cef96e54bb537db8eaa7a765ccf6c1b17f97ce4746a3761d51c6762a8a",
+   "verdict": "fail",
+   "reason": "The 'How goals and loops end' table gives a 7-day expiry for a stalled /loop, which contradicts the 30-day expiry the scheduled-tasks source supports elsewhere on the page."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "bd53c3f82462c45144a7c494d72f63820eb510b2bf08b351101afedf59161129",
+   "verdict": "fail",
+   "reason": "The \"To start\" try-it line sits in \"Examples from my own harness\" before \"Pitfalls and lessons\", so try it comes before what goes wrong."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 20290,
+  "output_tokens": 2630,
+  "cache_read_tokens": 47570,
+  "cache_write_tokens": 38712,
+  "cost_usd": 0.370517
+ }
+}

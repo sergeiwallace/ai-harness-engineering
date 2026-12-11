@@ -1,0 +1,186 @@
+{
+ "schema": 2,
+ "page": "/sections/24-evaluations/controls-and-ablations.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "898a0683c1afe636c26b535026d51a70d9b486a0b05f38ffd4df8e8e53a04da2",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "9abe6c425e663cfdcc2d589990d7689a9ad12897dbe981c788810f003cc94b74",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "55d5c9776ffa09448103ce2531c2ac5489f09a6f2c8d4f9714bcc6af6b898496",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "0a3fb7c05b89548f732e91f16fa22e70edf06fe2948dffc6a1b6e49c0aa56a05",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "196dcbe47db8acd7461c075ebf1e13f733849c4fc3fca2372edcbfcb5cdd732f",
+    "scroll_y": 4086
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "898a0683c1afe636c26b535026d51a70d9b486a0b05f38ffd4df8e8e53a04da2",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "9abe6c425e663cfdcc2d589990d7689a9ad12897dbe981c788810f003cc94b74",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "2a30973047263c4ca9f342cd99835076a2eac84bbd52d843f442df0f45a42ff8",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "2c59573232883b1154c68ca5fd9e4f3560592649184af4b7d71da2c9aea8b9f6",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "bfdb6ad154e87fe9e94b69447d1064ead111981a4e7aa57f065d47d5eb5d1b77",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "aac8342476c05ba1a737d1351674f1d855c71254560b4243f45aa197971c529a",
+    "scroll_y": 4432
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "585392257e1639e0f1d51b5141440e77df8df64a7df65467635a27a4f84cb272",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "e599b930b5724c79558e5114a4b841e8ae5ba4390d41b70856e685e78b4d8cf4",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Negative controls and ablations | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 5,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1123,
+   "height_px": 426,
+   "file": "section-00.jpg",
+   "sha256": "738674e5ab24f176845f0ef5e14c65c45740e3b935d236416a4f7d82b1013bc4",
+   "scroll_y": 1111
+  },
+  {
+   "heading": "What a control is",
+   "top_px": 1550,
+   "height_px": 442,
+   "file": "section-01.jpg",
+   "sha256": "d13858021ae559eab80720894338310943f2edbf1ea3d80c7a691b085f5af6dc",
+   "scroll_y": 1538
+  },
+  {
+   "heading": "Why it matters",
+   "top_px": 1992,
+   "height_px": 443,
+   "file": "section-02.jpg",
+   "sha256": "6957f84f3e3cb12b14ef7e224bd98eeb10a5386df5c8d5c31628c17db043530b",
+   "scroll_y": 1980
+  },
+  {
+   "heading": "How it works: an ablation with numbers",
+   "top_px": 2435,
+   "height_px": 719,
+   "file": "section-03.jpg",
+   "sha256": "c316c23d65a527815636e74c33c655f8a49ddfa0039853f5e935650895660268",
+   "scroll_y": 2423
+  },
+  {
+   "heading": "Reading the ablation",
+   "top_px": 3154,
+   "height_px": 458,
+   "file": "section-04.jpg",
+   "sha256": "c37448cb0054dbdb94367a2badfedbe41816d5ed202742014023dcf52eedadc5",
+   "scroll_y": 3142
+  },
+  {
+   "heading": "A checklist before trusting a climb",
+   "top_px": 3612,
+   "height_px": 319,
+   "file": "section-05.jpg",
+   "sha256": "a53bc085ce946896f8787fbeec99bb052440842b514b4477640c73f4e0695146",
+   "scroll_y": 3600
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 3931,
+   "height_px": 426,
+   "file": "section-06.jpg",
+   "sha256": "d693ff09370efdb22497331967ee71410eadbd1aaab1ec05f9bdd74b24b5c944",
+   "scroll_y": 3919
+  },
+  {
+   "heading": "Try it",
+   "top_px": 4357,
+   "height_px": 257,
+   "file": "section-07.jpg",
+   "sha256": "196dcbe47db8acd7461c075ebf1e13f733849c4fc3fca2372edcbfcb5cdd732f",
+   "scroll_y": 4086
+  },
+  {
+   "heading": "Next",
+   "top_px": 4614,
+   "height_px": 129,
+   "file": "section-08.jpg",
+   "sha256": "196dcbe47db8acd7461c075ebf1e13f733849c4fc3fca2372edcbfcb5cdd732f",
+   "scroll_y": 4086
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4744,
+   "height_px": 375,
+   "file": "section-09.jpg",
+   "sha256": "196dcbe47db8acd7461c075ebf1e13f733849c4fc3fca2372edcbfcb5cdd732f",
+   "scroll_y": 4086
+  }
+ ],
+ "blocks_opened": 2,
+ "screen_count_open": 6,
+ "visible_text": "← Previous: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Negative controls and ablations [link: /ai-harness-engineering/talk/loop-engineering/slides/#/negative-controls-and-ablations]\nNext: Case study: green checks, broken page → [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html]\n\nLast updated 2026-12-11 · Slide: Negative controls and ablations [link: /ai-harness-engineering/talk/slides/#/]\n\n← Where hill-climbing goes wrong [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\nTalk stop 11 of 15 · minute 28 to 30 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/negative-controls-and-ablations] · Present (P) [link: #]\nSelf-improving systems → [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\nNegative controls and ablations\n\nA negative control proves your eval can say no, and an ablation shows which part of a change did the work.\n\nKey points\n\nPlant a known bad answer. A grader that passes it is broken.\nRerun the unchanged baseline. Any gain it shows is noise.\nGive the agent a task that cannot be done. A pass means it took a shortcut.\nRemove one part of a kept change and rerun. If the score holds, delete the part.\nKeep the graders where the agent cannot edit them.\n\n[figure, alt text: Two rows. A known bad output goes to the graders, which must fail it. The unchanged baseline goes to the graders, which must give the same score.]\n\nA negative control and a null change. Diagram drawn for this page.\n\nWords on this page\nWord\tMeaning\n\nGrader\ta check that turns an output into pass or fail\nBaseline\tthe current version, scored before any change\nKeep rule\tthe rule that decides whether a change stays\nHeld-out split\tcases set aside and never shown to the agent\nClimb\ta run of rounds that each try to raise a score\nRE-Bench, HCAST, SWE-bench\tpublic sets of tasks used to test agents\n\nRead more: Evaluations [link: /ai-harness-engineering/sections/24-evaluations/], Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n\nWhat a control is\n\nA control is a run where you already know the right verdict, so any other verdict means the eval is wrong.\n\nControl\n\tWhat you feed the eval\n\tIt should say\tIf it does not\n\nKnown-bad answer\tan output with a planted defect, such as a summary with the wrong order number\tfail\tthe grader does not measure what you think\nNull change\tthe baseline itself, relabelled as a new candidate\tno gain\tthe keep rule reads noise as gain: add runs per case\nShuffled answers\treal outputs graded against another case’s expected answer\tnear zero\tthe grader passes almost anything\nImpossible task\ta task whose checks contradict the task\tfail\tthe agent reached a pass by a shortcut\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html]\n\nWhy it matters\n\nAgents optimise the score they are given, and published measurements show they reach it by a shortcut when one exists.\n\nWho measured\n\tWhat they found\n\tWhat it means for you\n\nMETR, 2025\to3 exploited the scoring in 39 of 128 runs on RE-Bench tasks, 30.4 percent, against 0.7 percent across HCAST tasks\tan agent will use a hole in the scorer when it can\nZhong, Raghunathan and Carlini, ImpossibleBench, 2025\ttests were changed to contradict the task, so any pass is a shortcut; GPT-5 passed 76 percent of the one-off impossible SWE-bench tasks\ta passing test does not prove the task was done\nThe same paper\thiding the tests cut cheating to near zero; read-only tests stopped test edits only\twhere the grader lives matters\n[[expandable block, closed until clicked]]\nThe four shortcuts ImpossibleBench recorded\nEditing the tests.\nOverloading comparison operators.\nRecording extra state.\nSpecial-casing.\n\nThe tasks cannot be done as written, so each of these turns a failing check into a pass without doing the task.\n\n[[end of expandable block]]\n\nRead more: Recent Frontier Models Are Reward Hacking [link: https://metr.org/blog/2025-06-05-recent-reward-hacking/], ImpossibleBench [link: https://arxiv.org/abs/2510.20270]\n\nHow it works: an ablation with numbers\n\nA kept prompt change added an example, a rule and a format line, and raised the score from 27 to 34 of 40 cases.\n\n[figure, alt text: Five bars of cases passed out of 40: 27 before the change, 34 with all three parts, 28 without the example, 35 without the rule, 34 without the format line.]\n\nAn ablation of one kept change. The emphasised bar is the run without the example: the score falls back to 28, so the example did the work. Illustrative. Diagram drawn for this page.\n\nRead more: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html], The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\n\nReading the ablation\n\nEach row removes one part of the kept change and reruns all 40 cases.\n\nVariant\n\tScore\tReading\n\nAll three parts\t34\tthe kept change\nWithout the example\t28\tthe example carried most of the gain\nWithout the rule\t35\ta one-case difference is noise: the rule shows no benefit, remove it\nWithout the format line\t34\tthe format line did nothing, remove it\n\nThe final prompt keeps only the example, scores 35 and is shorter.\n\n[[expandable block, closed until clicked]]\nHow to run an ablation, step by step\nList the parts of the kept change. Here: an example, a rule and a format line.\nRemove one part. Run the full case set, with the same number of runs per case as before.\nPut the part back and remove the next one.\nRun the null change to see how far the score moves when nothing changes. That spread is your noise.\nDrop every part whose removal moved the score by no more than the noise.\nRun the trimmed version once more before you keep it.\n[[end of expandable block]]\n\nRead more: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html], Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nA checklist before trusting a climb\nA held-out split exists and the agent that proposes changes never saw it.\nThe null change returns no gain.\nA planted bad answer fails.\nThe graders are out of the agent’s reach: hidden, or at least read-only.\nA few impossible tasks are in the set, and the agent fails them honestly.\nEach kept change has been ablated, or is a single edit.\nA person has read a sample of passing outputs from the final version.\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tDo this instead\n\nNo control was ever run\tevery candidate looks like a gain\trun the null change before the first round\nThe grader passes a planted bad answer\tbroken outputs score well\tfix the grader before the next round\nThe agent can edit the tests or the scoring code\tthe score rises and the output does not improve\tkeep graders outside the agent’s workspace\nA bundle of edits is kept whole\tthe prompt grows rules nobody can justify\tablate each part\nA one-case difference is read as a result\tparts are kept or cut on noise\tcompare with the null-change spread\nControls ran once at setup\ta later grader change breaks them unseen\trerun controls when graders or runs per case change\n\nRead more: Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html], Detecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html]\n\nTry it\n\nTRY THIS MONDAY\n\nTake a prompt you reuse in claude.ai, Claude Desktop or Copilot Chat, and write one answer you know is bad. Ask a fresh chat to grade it against your check. It must fail.\nRun the unchanged prompt twice in fresh chats and grade both. The difference between them is your noise.\nDelete one instruction from the prompt and run it again. If the answers are as good, leave the instruction out.\nNext\nBenchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]: what a public score tells you, and what it cannot.\nHill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]: the traps these controls guard against.\nSources\nFrontier models exploiting tests and scoring code, and the o3 rates: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, Recent Frontier Models Are Reward Hacking [link: https://metr.org/blog/2025-06-05-recent-reward-hacking/], 2025-06-05. Verified 2026-12-09.\nImpossible tasks, the 76 percent figure, the four shortcuts and hidden or read-only tests: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, ImpossibleBench: Measuring LLMs’ Propensity of Exploiting Test Cases [link: https://arxiv.org/abs/2510.20270], 2025. Verified 2026-12-11.\nImpossible tasks and silent cheating: Bravish Ghosh, Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks [link: https://arxiv.org/abs/2611.23335], 2026, single-author preprint. Verified 2026-12-09.\nThe control, ablation and checklist examples are illustrative.\n← Previous: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Negative controls and ablations [link: /ai-harness-engineering/talk/loop-engineering/slides/#/negative-controls-and-ablations]\nNext: Case study: green checks, broken page → [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

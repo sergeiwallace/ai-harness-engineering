@@ -1,0 +1,197 @@
+{
+ "schema": 1,
+ "page": "/sections/16-logging-and-evaluation/evaluating-changes.html",
+ "title": "Evaluating a harness change | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "0c8b12fa479792b93445035d0a37811b50a5f5c82556f2bc09fa7c278e5b596c",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "e0a8cc48d61a45d9deae23078ddc7e1692325a270a4614b35ec9f079c718b6da",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "f5de8bbebb8240242712e1bbb06378a1c69cebfbe39557c2556379c57286af72",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "2cf0414bd30b66ba56495468d03237071217e3b5540bdb7f5cefa3e7b2b4633f",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, five short key points and the full evaluation-loop diagram, with no prose paragraph before the list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line summary, five short key points and the full evaluation-loop diagram, with no multi-sentence paragraph before the list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line summary, five short key points and the full evaluation-loop diagram, with no paragraph before the list."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "fbf74cc10d7eb542f3c6498f23be2c85fde57e63f8aece0a13351459f179a988",
+   "verdict": "pass",
+   "reason": "The loop flowchart on screen 1 and the opened sequence diagram on expanded screen 4 are both undistorted, fully labelled, use consistent arrowheads and explain the evaluation loop.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The loop flowchart on screen 1 and the opened sequence diagram on expanded screen 4 are evenly drawn, undistorted, with consistent arrows and labelled boxes and participants."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The screen 1 loop flowchart and the screen 4 expanded sequence diagram have uniform boxes, consistent arrows, labelled parts and a legend, and both explain the evaluation loop."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "6456193115c9e822ec45cfbabcb55dd1a88356317ed97bb4b9a2f91b77c0f241",
+   "verdict": "pass",
+   "reason": "No screen shows a paragraph over three lines; the longest prose, such as the LangChain intro on screen 2 and the worked-evaluation intro on screen 6, runs two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "9f780ab16751e8b42e99c34132d8cda2e1d639405d63d6804a568bc6bde9989a",
+   "verdict": "pass",
+   "reason": "Every counted section, from \"Words on this page\" to \"Examples from my own harness\", is under 500 px and pairs its heading with one table or short list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from 'Words on this page' to 'Examples from my own harness', is under 500 px and pairs its heading with one table or short list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from 'Words on this page' to 'Examples from my own harness', fits on one screen with its heading plus a single table or short list."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "7fa9555a3bccb91c6a1b8f1d7fd54b5edd0f4d639b7e62abe229da30a5417cc6",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table or list after at most one sentence of two lines or fewer, and blocks are evenly spaced.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table or list on its first screen after at most one sentence of two lines or fewer, with clear spacing."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table or list after at most one sentence of two lines or fewer, with clear space between blocks."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "15edc1576bbba2c27186259d9fbac3bdd3fdd94310ef44b2b7a8090db63394d6",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line linking a deeper page or named source; longer detail sits in expandable blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from \"Words on this page\" to \"What goes wrong\", ends with a Read more line to a deeper page or a named source, with longer detail in expandable blocks."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from \"Words on this page\" through \"What goes wrong\", ends with a Read more line to a deeper page or named source, with extra detail in expandable blocks."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "f86c8fb1c7d98786ab9dc9ae1a0ed00e8d09d488489231b87234e43467309ea6",
+   "verdict": "pass",
+   "reason": "The \"A worked evaluation\" section gives 58 vs 71 runs passed with cost and time, the chat-app and coding-agent comparison table, and a \"What goes wrong\" pitfall table.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The page has a worked evaluation with concrete numbers (58 vs 71 of 90 runs, $0.42 vs $0.47), a without/with comparison table and a 'What goes wrong' pitfall table."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The 'A worked evaluation' section gives 58 vs 71 of 90 runs with times and costs, the chat-app vs coding-agent table compares, and 'What goes wrong' tabulates pitfalls."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "a4d29de541b65294dd6626cc974c4a3f4c509ebec5673a06de2d1902b2367a66",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as hook, commit, friction log, Terminal Bench 2.0 and reasoning effort xhigh, are never explained and are missing from the 'Words on this page' list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "c3e122ca227ada8ae528525db98b385d0e3cf840f681c8c557311672b0d4e456",
+   "verdict": "pass",
+   "reason": "Every outside figure, quote and finding (the Anthropic quote and the 20–50 tasks, LangChain's scores, the 30 percent broken-benchmark figure, plugin eval) maps to a named entry in Sources.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every outside figure and quotation has a named entry in Sources: Anthropic's quote and 20-50 tasks, LangChain's Terminal Bench scores, the 30 percent figure (OpenAI), and plugin eval."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The Anthropic quote and 20–50 task advice, the LangChain scores, the OpenAI benchmark figure and the plugin eval each map to a named entry in Sources; the remaining figures are marked illustrative."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "2d5edb8ef7666330660f0bdb00ab30876d9f3c688f22aba1b3b938463a4df812",
+   "verdict": "pass",
+   "reason": "The page runs in order: definition and key terms, 'Why it matters', the loop and its parts, 'What goes wrong', 'Try it', then 'Sources'.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The page runs from the intro, key points and glossary, to 'Why it matters', to the how-to sections, then 'What goes wrong', 'Try it' and 'Sources', in that order."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The page opens with definition, key points and terms, then \"Why it matters\", then the loop, grading and running sections, then \"What goes wrong\", \"Try it\" and Sources."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 19176,
+  "output_tokens": 3569,
+  "cache_read_tokens": 70710,
+  "cache_write_tokens": 49964,
+  "cost_usd": 0.453251
+ }
+}

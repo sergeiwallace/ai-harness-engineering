@@ -1,0 +1,195 @@
+{
+ "schema": 1,
+ "page": "/sections/10-orchestration/goals-and-loops.html",
+ "title": "Goals and loops | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "236684d7401e5dfa00a2fa332c26eb9b6f7f014ea725a191b84121d347915778",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "75265810ab080db3e37a868823c4e662c6eb2b6aaa1e235c59a0dbe4fa0d8f75",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "f9e4818c592921e707bb2cd7ddebeae05ee4cbdb52d585c89179598c5d3532ad",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "2b87f00ba51747a771dd9bbc6892e3f25824affb873875e4694bee1d8ca3e8a0",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lede, five short key points and the full labelled goal-loop diagram, with no paragraph before the list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line summary, five short key points and the full goal-loop diagram, with no multi-sentence paragraph before the list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line summary, five short key points and the full labelled goal-loop diagram; no paragraph comes before the list."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "54bf6cbe6f676ad3dd062bcc5b5fb5487d809acea974fd2c79426bce88be1cd8",
+   "verdict": "pass",
+   "reason": "Both diagrams, the goal loop on screen 1 and backlog pickup on screen 7, have labelled boxes, consistent arrowheads, no distortion, and each explains a clear process.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The goal diagram (screen 1) and the backlog pickup diagram (screen 7) each keep one consistent style and arrow size, have labelled parts, and explain a flow."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Both diagrams, the goal loop on screen 1 and backlog pickup on screen 7, have consistent arrows, fully labelled boxes and branches, no distortion, and each explains a flow."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "d528b8fa4ef9a26696b714d9568c2146f8ac9f11f07930f2d32b100b23d85d4c",
+   "verdict": "pass",
+   "reason": "Across all ten screens, prose runs at most two lines, such as the Read more line on screen 2 and the backlog intro on screen 7; the rest is tables, lists and diagrams."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "52bab2b448f1fe63d8194fac9569316507e06583dcfd0ef9e7fd160c809d742c",
+   "verdict": "pass",
+   "reason": "Every counted section, from \"Words on this page\" to \"Examples from my own harness\", is under 1080 px and carries one table, figure or short list under a clear heading.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from 'Words on this page' to 'Examples from my own harness', is under 1080 px and carries one table, figure or short list under its heading."
+    },
+    {
+     "verdict": "fail",
+     "reason": "The \"Loop limits and behaviour\" section fits one screen but mixes unrelated facts (task cap, jitter, missed runs, tool names, disable flag, cloud alternatives), so it makes no single point."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section fits within one screen (tallest is Backlog pickup at 622 px) and pairs its heading with a single table, short list or the labelled backlog figure."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section is under 1080 px, from \"Words on this page\" to \"Examples from my own harness\", and each pairs its heading with one table, short list or the labelled backlog figure."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "b4100b4340c85f47eaa99ad605b7726a366b6085addf72739297dd352194e1b1",
+   "verdict": "pass",
+   "reason": "Every section opens on a table, list, figure or callout, with at most one short lead sentence (Backlog pickup's runs two lines), and blocks are clearly spaced.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, list or labelled figure after at most one short sentence, and blocks are clearly spaced."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, list or labelled figure after at most one short sentence, and blocks are clearly spaced."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "47b5b53cd1704d02821ff68639d6ad3eda906dac38f83dca1a15b3dfa6d5e5a9",
+   "verdict": "pass",
+   "reason": "Every content section, from the opening through 'What goes wrong', ends with a Read more line to deeper pages or Claude Code docs; long examples sit in expandable blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from \"Why it matters\" through \"What goes wrong\", ends with a Read more line to deeper pages or named Claude Code docs; examples, code and settings sit in expandable blocks."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from \"Why it matters\" through \"What goes wrong\", ends with a Read more line to deeper pages or Claude Code docs, and long examples sit in expandable blocks."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "e253e669907d943ab7edf193f47d9df727596ddf513f1ad4f63b4c9577856562",
+   "verdict": "pass",
+   "reason": "The page has a worked example with concrete numbers (the timestamped 'afternoon of pickup' trace and the '4 of 6 tasks' stop report), the '/goal or a Stop hook' comparison table, and the 'What goes wrong' pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "07ed36fbb441aab9a74b7a386cd90bc051645884f374ba9c6787d6654724c0ab",
+   "verdict": "fail",
+   "reason": "The word list covers six terms, but Claude Code, /goal, exit code, standard input, cron, worktrees, epics and sub-agents are used without explanation across later sections."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "7f0a68eb0d8c1d443cf8bcfe73a2f8476f515ce4266633167d8219a395ffd918",
+   "verdict": "pass",
+   "reason": "The Sources list ties the /goal facts, the Stop hook block cap, the /loop limits and 30-day expiry, and the backlog-pickup numbers to named docs or the author's harness.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The external figures (30-day expiry, 4,000 characters, block cap of eight, 50 tasks, jitter, check-in minutes) all fall under named Claude Code docs in the Sources list; pickup figures are attributed to the author."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The Sources list ties the external figures (30-day expiry, eight-block cap, 4,000 characters, 50 tasks, jitter, v2.1.330) to the goal, hooks and scheduled-tasks docs."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "42ebd5bad069aa50318d6b96e63398e4507375cb1355c687d133d19edacc62aa",
+   "verdict": "pass",
+   "reason": "The page opens with a definition and key points, then \"Why it matters\", then how-it-works sections, \"What goes wrong\", \"Try it\", and \"Sources\" last.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The page runs in order: the opening definition, \"Why it matters\", the how-it-works sections, \"What goes wrong\", \"Try it\", then \"Sources\" at the end."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The opening summary and key points say what it is, then come \"Why it matters\", the how-it-works sections, \"What goes wrong\", \"Try it\" and \"Sources\", in that order."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 20409,
+  "output_tokens": 4088,
+  "cache_read_tokens": 85406,
+  "cache_write_tokens": 57409,
+  "cost_usd": 0.514274
+ }
+}
