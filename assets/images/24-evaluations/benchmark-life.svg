@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>The life of one public benchmark, SWE-bench Verified</title>
+<desc>Four boxes in a row joined by labelled arrows. Built in 2024: 93 developers review 1,699 samples. Models improve, and scores rise from 40 percent to over 80 percent in one year. Gains shrink: the top score moves from 74.9 to 80.9 percent in six months. An audit finds flaws, and the benchmark is retired in 2026 with material issues in 59.4 percent of 138 audited problems. The retired box is emphasised.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="24" y="48" font-size="26" fill="#1f2a44">The life of one public benchmark: SWE-bench Verified</text>
+<rect x="24" y="110" width="166" height="190" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="107" y="152" text-anchor="middle" font-size="22" fill="#1f2a44">Built, 2024</text>
+<text x="107" y="196" text-anchor="middle" font-size="17" fill="#5b6474">93 developers</text>
+<text x="107" y="220" text-anchor="middle" font-size="17" fill="#5b6474">review 1,699</text>
+<text x="107" y="244" text-anchor="middle" font-size="17" fill="#5b6474">samples</text>
+<line x1="194" y1="205" x2="270" y2="205" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="233" y="170" text-anchor="middle" font-size="17" fill="#1f2a44">models</text>
+<text x="233" y="190" text-anchor="middle" font-size="17" fill="#1f2a44">improve</text>
+<rect x="276" y="110" width="166" height="190" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="359" y="152" text-anchor="middle" font-size="22" fill="#1f2a44">Scores rise</text>
+<text x="359" y="196" text-anchor="middle" font-size="17" fill="#5b6474">from 40% to</text>
+<text x="359" y="220" text-anchor="middle" font-size="17" fill="#5b6474">over 80%</text>
+<text x="359" y="244" text-anchor="middle" font-size="17" fill="#5b6474">in one year</text>
+<line x1="446" y1="205" x2="522" y2="205" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="485" y="170" text-anchor="middle" font-size="17" fill="#1f2a44">gains</text>
+<text x="485" y="190" text-anchor="middle" font-size="17" fill="#1f2a44">shrink</text>
+<rect x="528" y="110" width="166" height="190" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="611" y="152" text-anchor="middle" font-size="22" fill="#1f2a44">Scores flatten</text>
+<text x="611" y="196" text-anchor="middle" font-size="17" fill="#5b6474">top score 74.9%</text>
+<text x="611" y="220" text-anchor="middle" font-size="17" fill="#5b6474">to 80.9% in</text>
+<text x="611" y="244" text-anchor="middle" font-size="17" fill="#5b6474">six months</text>
+<line x1="698" y1="205" x2="774" y2="205" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="737" y="170" text-anchor="middle" font-size="17" fill="#1f2a44">after an</text>
+<text x="737" y="190" text-anchor="middle" font-size="17" fill="#1f2a44">audit</text>
+<rect x="780" y="110" width="166" height="190" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="863" y="152" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2a44">Retired, 2026</text>
+<text x="863" y="196" text-anchor="middle" font-size="17" fill="#5b6474">issues in 59.4%</text>
+<text x="863" y="220" text-anchor="middle" font-size="17" fill="#5b6474">of 138 audited</text>
+<text x="863" y="244" text-anchor="middle" font-size="17" fill="#5b6474">problems</text>
+<text x="24" y="350" font-size="21" fill="#1f2a44">A benchmark is useful for a while, then it mostly measures its own flaws.</text>
+<text x="24" y="382" font-size="18" fill="#5b6474">Figures as published by OpenAI and Anthropic, listed under Sources.</text>
+</svg>

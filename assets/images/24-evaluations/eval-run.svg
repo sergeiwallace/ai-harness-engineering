@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>One run of an eval, from the case set to keep or revert</title>
+<desc>Six boxes joined by five labelled arrows. The case set sends each input to your system. Your system, run three times per case, writes outputs. The outputs are checked by the graders, the emphasised box, which decide what counts as good. Each pass or fail is counted into a scorecard, one row per case. The scorecard is compared with the last kept version to decide keep or revert.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<rect x="25" y="40" width="230" height="120" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="140" y="88" text-anchor="middle" font-size="26" fill="#1f2a44">1. Case set</text>
+<text x="140" y="120" text-anchor="middle" font-size="19" fill="#5b6474">40 inputs that</text>
+<text x="140" y="144" text-anchor="middle" font-size="19" fill="#5b6474">never change</text>
+<rect x="365" y="40" width="230" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="480" y="88" text-anchor="middle" font-size="26" fill="#1f2a44">2. Your system</text>
+<text x="480" y="120" text-anchor="middle" font-size="19" fill="#5b6474">the prompt or agent</text>
+<text x="480" y="144" text-anchor="middle" font-size="19" fill="#5b6474">you want to improve</text>
+<rect x="705" y="40" width="230" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="820" y="88" text-anchor="middle" font-size="26" fill="#1f2a44">3. Outputs</text>
+<text x="820" y="120" text-anchor="middle" font-size="19" fill="#5b6474">three answers</text>
+<text x="820" y="144" text-anchor="middle" font-size="19" fill="#5b6474">for every case</text>
+<rect x="705" y="270" width="230" height="120" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="820" y="318" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2a44">4. Graders</text>
+<text x="820" y="350" text-anchor="middle" font-size="19" fill="#5b6474">decide what</text>
+<text x="820" y="374" text-anchor="middle" font-size="19" fill="#5b6474">counts as good</text>
+<rect x="365" y="270" width="230" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="480" y="318" text-anchor="middle" font-size="26" fill="#1f2a44">5. Scorecard</text>
+<text x="480" y="350" text-anchor="middle" font-size="19" fill="#5b6474">one row per case,</text>
+<text x="480" y="374" text-anchor="middle" font-size="19" fill="#5b6474">not only a total</text>
+<rect x="25" y="270" width="230" height="120" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="140" y="318" text-anchor="middle" font-size="26" fill="#1f2a44">6. Keep or revert</text>
+<text x="140" y="350" text-anchor="middle" font-size="19" fill="#5b6474">against the last</text>
+<text x="140" y="374" text-anchor="middle" font-size="19" fill="#5b6474">kept version</text>
+<line x1="255" y1="100" x2="360" y2="100" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="310" y="84" text-anchor="middle" font-size="17" fill="#1f2a44">feeds each</text>
+<text x="310" y="128" text-anchor="middle" font-size="17" fill="#1f2a44">input to</text>
+<line x1="595" y1="100" x2="700" y2="100" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="650" y="84" text-anchor="middle" font-size="17" fill="#1f2a44">runs 3 times,</text>
+<text x="650" y="128" text-anchor="middle" font-size="17" fill="#1f2a44">writes</text>
+<line x1="820" y1="160" x2="820" y2="265" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="806" y="220" text-anchor="end" font-size="17" fill="#1f2a44">are checked by</text>
+<line x1="705" y1="330" x2="600" y2="330" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="650" y="314" text-anchor="middle" font-size="17" fill="#1f2a44">mark pass</text>
+<text x="650" y="358" text-anchor="middle" font-size="17" fill="#1f2a44">or fail into</text>
+<line x1="365" y1="330" x2="260" y2="330" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="310" y="314" text-anchor="middle" font-size="17" fill="#1f2a44">is compared,</text>
+<text x="310" y="358" text-anchor="middle" font-size="17" fill="#1f2a44">case by case</text>
+<text x="25" y="225" font-size="20" fill="#5b6474">Change one thing in box 2, run it all again, and read box 5.</text>
+</svg>
