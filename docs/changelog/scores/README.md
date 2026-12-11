@@ -57,6 +57,11 @@ never outrank a person's verdict.
    Put the real list prices in US dollars per million tokens in `PAGE_JUDGE_PRICES`. Leave the
    variable unset and the run reports tokens only and says "not priced".
 
+   Add `--carry-from evals/quality/runs/<earlier commit>` to skip pages that did not change. A
+   page whose capture is byte for byte the one the earlier run judged, with the same judge, takes
+   that run's verdict. The table lists those pages and where each was judged, and their calls
+   stay in the earlier run's cost.
+
 5. Write the table:
 
    ```bash
@@ -124,7 +129,7 @@ How well the judge agrees with a person's labels is in
 
 | Path | What it holds |
 |---|---|
-| `evals/quality/runs/<commit>/<page>.json` | The verdict and sentence per criterion, the judge id and the token counts |
+| `evals/quality/runs/<commit>/<page>.json` | The verdict and sentence per criterion, the judge id and the token counts. `carried_from` names the run that judged the page when the verdict was carried over |
 | `evals/quality/runs/<commit>/<page>.manifest.json` | The capture's findings and visible text that were judged |
 | `evals/quality/runs/<commit>/run.json` | Judge id, model, page count, token totals and the prices used |
 | `docs/changelog/scores/keep-<before>-to-<after>.md` | The keep rule run between two tables, with any second reading and its outcome |
