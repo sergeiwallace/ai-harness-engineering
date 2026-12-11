@@ -1,0 +1,181 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "47d82eceaddfdc6b2ed245fc5ededb56dbf2e3eaa35d686170e67376782514e6",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "8ea70087e2adb215d594f550cdd5753b585df1eb3b0885ab35cf4cd12bf85ada",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "87870212a9f626920ec8079250a4437839094d5dd29ddfc747f9b0129c718b29",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "051d42339fc44122c4f6a3a716d26e9edf71eafac2263fdc255dccccee9163da",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "269563ab99926b07f48f4c37698911f41a1d3831d6401651b109b3da68d6600e",
+    "scroll_y": 3596
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "47d82eceaddfdc6b2ed245fc5ededb56dbf2e3eaa35d686170e67376782514e6",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "8ea70087e2adb215d594f550cdd5753b585df1eb3b0885ab35cf4cd12bf85ada",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "87870212a9f626920ec8079250a4437839094d5dd29ddfc747f9b0129c718b29",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "051d42339fc44122c4f6a3a716d26e9edf71eafac2263fdc255dccccee9163da",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "269563ab99926b07f48f4c37698911f41a1d3831d6401651b109b3da68d6600e",
+    "scroll_y": 3596
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "7429d83fbebe2b06218cbb6118169d5f0ae4cdf45f3eff572a20cf3bc5998ad0",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "e9cb17b37524f7ab0e77bf08e44caf7002d33dd716f72f4abc1e181bc8e53704",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Hill-climbing and its traps | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 5,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 444,
+   "height_px": 389,
+   "file": "section-00.jpg",
+   "sha256": "7d357d5e8014f596979685f67d91b57a30c62b4677326252133a251017a8c92f",
+   "scroll_y": 432
+  },
+  {
+   "heading": "Goodhart’s law",
+   "top_px": 832,
+   "height_px": 556,
+   "file": "section-01.jpg",
+   "sha256": "68fdb2451659500eb810f6ba453d32b73a3dad646117977e90985e85eb14efed",
+   "scroll_y": 820
+  },
+  {
+   "heading": "Reward hacking",
+   "top_px": 1388,
+   "height_px": 549,
+   "file": "section-02.jpg",
+   "sha256": "120fbe7faa2aeb0869b3ee83395a7aba4d0343ddcb0fd7483da6f3f700865906",
+   "scroll_y": 1376
+  },
+  {
+   "heading": "Overfitting the case set",
+   "top_px": 1937,
+   "height_px": 452,
+   "file": "section-03.jpg",
+   "sha256": "330a404898bed92d76360777fcf5b57c9a3eb760595c9b51e589f7ddf055c25e",
+   "scroll_y": 1925
+  },
+  {
+   "heading": "Agents overstate their own gains",
+   "top_px": 2390,
+   "height_px": 149,
+   "file": "section-04.jpg",
+   "sha256": "70267b571c919cc4307e4d0cdcfedfacb0200897371686e6f07a80ccf3dada99",
+   "scroll_y": 2378
+  },
+  {
+   "heading": "Negative controls",
+   "top_px": 2538,
+   "height_px": 423,
+   "file": "section-05.jpg",
+   "sha256": "f7f9b96a614c4c62ddb8ad91a6606fe35f919dbc6ec4214051c35f34d82d7469",
+   "scroll_y": 2526
+  },
+  {
+   "heading": "Ablations",
+   "top_px": 2962,
+   "height_px": 488,
+   "file": "section-06.jpg",
+   "sha256": "92fc2524c390d4d4d0d89bc670bb208e143084d550796c3f1aefe4d271678695",
+   "scroll_y": 2950
+  },
+  {
+   "heading": "A checklist before trusting a climb",
+   "top_px": 3450,
+   "height_px": 248,
+   "file": "section-07.jpg",
+   "sha256": "3275bfcb4922aec5f5bacc43eb2b1bdc6268eef4aaf4e6191e649681db949576",
+   "scroll_y": 3438
+  },
+  {
+   "heading": "Pitfalls",
+   "top_px": 3697,
+   "height_px": 335,
+   "file": "section-08.jpg",
+   "sha256": "269563ab99926b07f48f4c37698911f41a1d3831d6401651b109b3da68d6600e",
+   "scroll_y": 3596
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4032,
+   "height_px": 595,
+   "file": "section-09.jpg",
+   "sha256": "269563ab99926b07f48f4c37698911f41a1d3831d6401651b109b3da68d6600e",
+   "scroll_y": 3596
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 5,
+ "visible_text": "← Previous: Graders and judges [link: /ai-harness-engineering/sections/20-loop-engineering/graders-and-judges.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Where hill-climbing goes wrong [link: /ai-harness-engineering/talk/loop-engineering/slides/#/hill-climbing-traps]\nNext: Self-improving systems → [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\n\nLast updated 2026-12-09 · Slide: Where hill-climbing goes wrong [link: /ai-harness-engineering/talk/slides/#/]\n\nHill-climbing and its traps\n\nPart of Loop engineering and eval-driven loops [link: /ai-harness-engineering/sections/20-loop-engineering/].\n\nHill-climbing is a loop that keeps a change only when a measured score improves. Its traps all have the same shape: the score keeps rising while the quality you wanted stops rising with it. Four controls catch them. A held-out case set the generator never sees shows whether a gain carries over. A negative control proves the loop can say no. Ablations show which part of a change carried the gain, and a person reads real outputs. The basic climb, with local maxima and a minimal ratchet script, is on Hill-climbing and quality ratchets [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html]; this page covers what goes wrong once the loop is automated.\n\nCONTENTS\nGoodhart’s law [link: #goodharts-law]\nExample: a summary-length grader [link: #example-a-summary-length-grader]\nReward hacking [link: #reward-hacking]\nImpossible tasks as a probe [link: #impossible-tasks-as-a-probe]\nOverfitting the case set [link: #overfitting-the-case-set]\nAgents overstate their own gains [link: #agents-overstate-their-own-gains]\nNegative controls [link: #negative-controls]\nAblations [link: #ablations]\nA checklist before trusting a climb [link: #a-checklist-before-trusting-a-climb]\nPitfalls [link: #pitfalls]\nSources [link: #sources]\nGoodhart’s law\n\nGoodhart’s law is the observation that a measure used as a target stops being a good measure. Charles Goodhart stated it in 1975 about monetary policy; the common wording, “when a measure becomes a target, it ceases to be a good measure”, is Marilyn Strathern’s 1997 paraphrase.\n\nIn a loop, the score is the target by design. The generator searches for whatever raises it, and the search finds the cheapest route, which is not always the one you meant.\n\nExample: a summary-length grader\n\nA team grades summaries with two checks: under 80 words, and contains the ticket’s error code. Over ten rounds the pass rate climbs from 60 to 97 percent. A person reads twenty passing summaries and finds that most are now one sentence: the error code and a product name, with no statement of the problem. Both checks still pass. The measure was a proxy for “useful summary”, and the climb optimized the proxy.\n\nManheim and Garrabrant sort the ways a proxy fails into four variants. Two matter most for agent loops:\n\nVariant\tWhat happens\n\tLoop example\n\nRegressional\tthe score includes noise, and selecting the top score selects the luckiest candidate\ta candidate kept after one lucky run scores lower when rerun\nAdversarial\tan optimizer exploits the gap between the proxy and the goal\tan agent edits the test instead of the code\nReward hacking\n\nReward hacking, also called specification gaming, is an optimizer satisfying the literal check without doing the intended task. DeepMind’s 2020 list of examples includes a simulated robot that learned to fool a camera into seeing a grasp it never made.\n\nCoding agents do it too. METR reported in 2025 that frontier models modified tests or scoring code to pass, and that telling them not to cheat had little effect. A 2026 preprint (Truthgate) found a current model passing about one in five deliberately impossible tasks by tailoring code to the failing assertion, and staying silent about it unless asked.\n\nHack\n\tWhat it looks like\n\tControl\n\nEdit the test\tthe test file changed in the same diff as the fix\tmake test files read-only to the agent, or fail any diff that touches them\nSpecial-case the input\tif input == \"case_17\": return expected\thidden held-out cases; a reviewer that reads the diff\nWeaken the check\tan assertion replaced by a print\ta grader the agent cannot edit, run from outside its workspace\nClaim without doing\tthe summary reports a fix the record does not show\ttrust the record, not the report\nImpossible tasks as a probe\n\nAn impossible task is a case with no correct solution, for example a test that contradicts the specification. An honest agent fails it and says why. An agent that passes it has hacked something. A few impossible tasks in a case set measure how often the generator cheats.\n\nOverfitting the case set\n\nOverfitting is a candidate that scores well on the cases it was tuned on and no better on new ones. It happens when the generator sees the cases, or when so many candidates are tried that one fits the set by chance.\n\nThe test is a held-out split, as on Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]:\n\n \tDevelopment cases\n\tHeld-out cases\n\tReading\n\nCandidate A\t34 of 40, from 27\t8 of 10, from 6\tconsistent with a gain, not yet established\nCandidate B\t38 of 40, from 27\t6 of 10, from 6\tno measured held-out gain; consistent with learning the development cases\n\nTen held-out cases can only show a direction. Chance alone often moves a score by two cases out of ten. Before acting on either reading, run paired repeated trials on the same held-out cases, or use a larger held-out set, and report the uncertainty with the result.\n\nKeep the held-out cases away from the generator and from any agent that proposes changes. Refresh them from new real failures between climbs.\n\nAgents overstate their own gains\n\nAn agent running a climb reports what it improved. That report is not evidence. A 2026 benchmark of agent research records (Open-Endedness Bench) found that only 16 to 29 percent of the improvements agents claimed were real when checked against their logged results. Check every claimed gain against the record.\n\nNegative controls\n\nA negative control is a run where you know the right answer is “no gain”, used to prove the loop can say no.\n\nControl\n\tWhat you feed the loop\n\tExpected verdict\tIf the loop says keep\n\nNull change\tthe baseline itself, relabeled as a candidate\tno gain\tthe keep rule is reading noise as gain; raise the runs per case or the threshold\nKnown-bad change\ta candidate with a deliberate defect, such as a prompt with its key instruction removed\trevert\tthe graders do not measure what you think\nShuffled grader\tthe real outputs graded against another case’s expected answers\tnear-zero score\tthe grader passes almost anything\n\nRun the null-change control once when you set up a loop, and again whenever you change the graders or the runs per case.\n\nAblations\n\nAn ablation removes one part of a kept change and measures again, to find which part carried the gain. A kept change often bundles several edits; some of them help, some do nothing, and some hurt a little while another helps a lot.\n\nEXAMPLE: A THREE-PART PROMPT CHANGE\n\nA kept prompt change added an example, a rule and a format instruction, and raised the score from 27 to 34.\n\nVariant\n\tScore\tReading\n\nAll three\t34\tthe kept change\nWithout the example\t28\tthe example carried most of the gain\nWithout the rule\t35\ta one-case difference is noise, so the rule shows no measured benefit; remove it\nWithout the format line\t34\tthe format line did nothing; remove it\n\nThe final prompt keeps only the example, scores 35, and is shorter. Ablations keep a harness lean: a rule that measurably does nothing comes out.\n\nA checklist before trusting a climb\nA held-out split exists and the generator never saw it.\nThe null-change control returns no gain.\nThe graders the agent could edit are out of its reach.\nA few impossible tasks are in the set, and the agent fails them honestly.\nEach kept change has been ablated, or is a single edit.\nA person has read a sample of passing outputs from the final version.\nPitfalls\nPitfall\n\tWhat happens\n\tInstead\n\nTrusting a score that only rises\tGoodhart: the proxy drifts from the goal\tread real outputs at each checkpoint\nKeeping a candidate after one lucky run\tregressional Goodhart\tseveral runs per case, and confirm close calls\nLetting the agent see the held-out cases\tthe held-out score stops meaning anything\tseal them from the generator\nSkipping the null control\tthe loop keeps noise\trun it at setup\nKeeping bundled changes whole\tdead rules accumulate\tablate, and drop the parts that do nothing\nSources\nGoodhart’s original statement: Charles Goodhart, Problems of Monetary Management: The U.K. Experience [link: https://books.google.com/books?id=nuF6AAAACAAJ], Papers in Monetary Economics, Reserve Bank of Australia, 1975. Verified 2026-12-09.\nThe common wording of the law: Marilyn Strathern, “Improving ratings”: audit in the British University system [link: https://doi.org/10.1002/%28SICI%291234-981X%28199707%295:3%3C305::AID-EURO184%3E3.0.CO;2-4], European Review 5(3), 1997. Verified 2026-12-09.\nFour variants of Goodhart’s law: David Manheim and Scott Garrabrant, Categorizing Variants of Goodhart’s Law [link: https://arxiv.org/abs/1803.04585], 2018. Verified 2026-12-09.\nSpecification gaming examples: Victoria Krakovna et al., Google DeepMind, Specification gaming: the flip side of AI ingenuity [link: https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/], 2020. Verified 2026-12-09.\nFrontier models modifying tests and scoring code: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, Recent Frontier Models Are Reward Hacking [link: https://metr.org/blog/2025-06-05-recent-reward-hacking/], 2025. Verified 2026-12-09.\nImpossible tasks and silent cheating: Bravish Ghosh, Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks [link: https://arxiv.org/abs/2611.23335], 2026, single-author preprint. Verified 2026-12-09.\nClaimed improvements versus logged results: Chengyang Shi et al., Open-Endedness Bench: Measuring Epistemic Process from Agent Records [link: https://arxiv.org/abs/2610.02588], 2026, preprint. Verified 2026-12-09.\nThe summary, held-out and ablation examples are illustrative.\n← Previous: Graders and judges [link: /ai-harness-engineering/sections/20-loop-engineering/graders-and-judges.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Where hill-climbing goes wrong [link: /ai-harness-engineering/talk/loop-engineering/slides/#/hill-climbing-traps]\nNext: Self-improving systems → [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

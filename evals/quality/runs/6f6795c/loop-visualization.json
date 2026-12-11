@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/loop-visualization/",
+ "title": "Loop visualization | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "475389885ca942f9e0ced6f0131b51cf122ac04291a23f4e8191255051c15c08",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "a7d8b136fb447c671d5c213f5ae411ebe93e83a6d59bf44fada029f7a3335628",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "42b08dff5487aeddb5ff27a04167c88a3ffda19de54aced14b48ef26519ca176",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "17b00e5e295e6fcacb4b2311de939e5ae067c23c772ec2278ee542270a48bf7f",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed directly by long paragraphs and a controls table, with no short key-point list and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "20f233e5f55e7c9725e65cfbe8240ff875ef8706983d0c6f6aad0e008a0c3ede",
+   "verdict": "fail",
+   "reason": "Neither screen shows any diagram, only prose, a button and a controls table; the loop diagram is described in the text but appears only behind a link."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "fb48c92f674a88e88b5c9bcbfb747db1c58252fdb2c7c29aa195a0d4d14d813c",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the paragraph beginning \"The example follows a coding agent\" running to six lines, and the opening paragraph spans four lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "c3564e21433180d9895d6f4239c69684d778ed67ec67c2fd47a4dad32c942365",
+   "verdict": "fail",
+   "reason": "No section screenshots or measured heights were provided, so there is no evidence that any section fits one screen or makes one quick point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "23351b7062ba6171dffe180c3456b6f9cacbff2fafee3114346eef7af77973bf",
+   "verdict": "pass",
+   "reason": "The Sources section opens directly with a three-item bulleted list under its heading, with no lead-in prose and clear spacing between heading, list and navigation."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "1e438caf84933ec51968bfe50c999a0692e1850a6bef5b10d394008c68a13811",
+   "verdict": "fail",
+   "reason": "The content section \"An eval-driven loop, step by step\" ends with repository details, not a \"Read more\" line, and its long scenario paragraph sits inline."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "c1e502b9b3eda31aa9daf4c423d4066c94b1929b8dcb53666ba7d9c08c6d4453",
+   "verdict": "fail",
+   "reason": "The page's only table lists visualization controls; it has no comparison table and no table of what goes wrong, and the example gives case counts but no scores."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "3c68bd15f3cbe5429719f1e4113546547d09c89eb2856418514db346e234c88d",
+   "verdict": "fail",
+   "reason": "In the opening paragraphs, terms such as baseline, regression, overfit, revert and ratchet are used without explanation, and there is no word list for a chat-app user."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "0d531d21b4cd2fa7d1682172510c9e9b295d78b13ba0bb78c72cad2e8475928a",
+   "verdict": "pass",
+   "reason": "The example's numbers are labelled illustrative, and the outside ideas (loop structure, human checkpoint, held-out sets, regression checks, Motion) are each tied to named entries in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "80d2ad6c00505f82d61a852de641fb04ac0aaa19016e48f0ecb86a09c2a56fd0",
+   "verdict": "fail",
+   "reason": "The page moves from what the visualization is straight into the example and controls, with no part explaining why it matters or what goes wrong."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 8078,
+  "output_tokens": 1571,
+  "cache_read_tokens": 16098,
+  "cache_write_tokens": 7418,
+  "cost_usd": 0.114446
+ }
+}
