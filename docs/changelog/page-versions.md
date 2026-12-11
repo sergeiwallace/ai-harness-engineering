@@ -35,6 +35,56 @@ One table per judged commit. A judge id names the model, the prompt and the word
 criteria, so a reworded criterion is a new judge and scores are never compared across judge ids.
 The judge is the same model family as the page authors, so its scores are advisory.
 
+### Commit `e494454`, judge `judge-593e49d653fa75cd` (after round 1 of the page fixes)
+
+Judged 2026-12-11. This is the first measured step of the climb: the same judge scored the same
+18 pages before round 1, at `a884167`, and after it. Full table with the judge's sentence for
+each failed criterion: [scores/e494454.md](scores/e494454.md).
+
+| Band (out of 5) | Pages at `a884167`, of 18 | Pages at `e494454`, of 18 | Which, at `e494454` |
+|---|---|---|---|
+| 1/5 | 3 | 0 | None. No page needs sideways scrolling under zoom any more |
+| 2/5 | 11 | 7 | The talk's landing page (3 of 12), Case studies, Long-running autonomy, The self-improving harness, Self-improving systems, How to start on Monday, and the green-checks case study (10 of 12 each) |
+| 3/5 | 4 | 11 | Loop Engineering overview (10 of 12), Evaluations overview (12 of 12), and nine pages at 11 of 12 |
+
+Sixteen of the 18 pages score higher, two are unchanged and none is lower. 3/5 is the most the
+judge alone can give, so a page there waits for Sergei's verdict.
+
+| Criterion | Pages failing at `a884167` | Pages failing at `e494454` |
+|---|---|---|
+| 2 Reflows under zoom | 3 | 0 |
+| 3 First screen | 4 | 1 |
+| 6 Skimmable | 13 | 6 |
+| 7 Structure | 12 | 1 |
+| 10 Audience fit | 18 | 17 |
+| 12 Story order | 5 | 2 |
+
+Four linked pages were scored for the first time. Their before scores are at `a884167`, their
+after scores at `e494454`:
+[scores/keep-a884167-linked-pages-to-e494454.md](scores/keep-a884167-linked-pages-to-e494454.md).
+
+| Linked page | Before | After |
+|---|---|---|
+| Evaluating a harness change | 2/5 (3 of 12) | 3/5 (11 of 12) |
+| pass@k and pass^k | 2/5 (6 of 12) | 3/5 (11 of 12) |
+| Self-improving harness research | 2/5 (6 of 12) | 2/5 (10 of 12) |
+| Harness habits in a chat app | 1/5 (4 of 12) | 2/5 (8 of 12) |
+
+The keep rule, step by step:
+
+| Step | Outcome | Record |
+|---|---|---|
+| `a884167` to `e494454`, the whole round | Keep | [scores/keep-a884167-to-e494454.md](scores/keep-a884167-to-e494454.md) |
+| `a884167` to `29808a3` | Keep, after one second reading | [scores/keep-a884167-to-29808a3.md](scores/keep-a884167-to-29808a3.md) |
+| `29808a3` to `bdd6113` | Revert, on one page and one criterion | [scores/keep-29808a3-to-bdd6113.md](scores/keep-29808a3-to-bdd6113.md) |
+
+The revert in the middle is judge noise, not a worse page. The table at `29808a3` stored a pass
+on criterion 6 for Self-improving systems from one reading, and four of six readings of the same
+unchanged section fail. Nothing was reverted. The keep rule now settles a changed verdict by the
+majority of repeated readings: decision record 0009, "A gain read once can be one lucky
+reading". Round 2 targets every sentence the judge wrote at `e494454` for criteria 6, 9, 10, 11
+and 12.
+
 ### Commit `a884167`, judge `judge-593e49d653fa75cd` (criteria 6, 7, 8 and 10 reworded)
 
 Judged 2026-12-11, main before round 1 of the page fixes. Full table with the judge's sentence
@@ -87,6 +137,7 @@ is why they were reworded in decision record 0009.
 
 | Landed (UTC) | Pull request | Merge commit | Page | Score before | Score after | Criteria that changed | What changed | Live page | Source |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11 12:51 | [#57](https://github.com/sergeiwallace/ai-harness-engineering/pull/57) | `d4e8dbb` | Loop visualization, in the appendix (site version 0.10.9) | Not judged. An appendix page, outside the judged pages | Not judged. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom | 4 targeted: the page had no picture | One still of the visualization under the Present button, with a caption: the app at step 9 of 24, where the ratchet keeps round 1. The image links to the app. Built by the coordinator, so its review is the session lead's look at the live page | [live](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/loop-visualization/index.md) |
 | 2026-12-11 12:28 | [#54](https://github.com/sergeiwallace/ai-harness-engineering/pull/54) | `ee0becf` | Goals and loops (site version 0.10.8) | Not judged. A linked page, outside the 18 judged pages | Not judged. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open. No section over 950 px | Skim format applied: 3, 4, 6, 7, 10 targeted | 22 short sections with key points and a word list. New first-screen diagram of one goal from condition to verdict. The sequence diagram is linked, not embedded. One stale cell corrected: the stalled row for a loop said a 7-day expiry where the page and its source say 30 days | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/10-orchestration/goals-and-loops.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/10-orchestration/goals-and-loops.md) |
 | 2026-12-11 12:28 | [#54](https://github.com/sergeiwallace/ai-harness-engineering/pull/54) | `ee0becf` | Hill-climbing and quality ratchets (site version 0.10.8) | Not judged. A linked page, outside the 18 judged pages | Not judged. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open. No section over 950 px | Skim format applied: 3, 4, 6, 7, 10 targeted | New first-screen chart of the page's worked example, five rounds on 50 cases with kept and reverted rounds marked. The flow chart is linked, not embedded. A link to the talk page on traps | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/10-orchestration/hill-climbing.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/10-orchestration/hill-climbing.md) |
 | 2026-12-11 12:28 | [#54](https://github.com/sergeiwallace/ai-harness-engineering/pull/54) | `ee0becf` | Test tampering and oracle integrity (site version 0.10.8) | Not judged. A linked page, outside the 18 judged pages | Not judged. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open. No section over 950 px | Skim format applied: 3, 4, 6, 7, 10 targeted | New first-screen bar chart of the tampering rate with and without a policy line and an escalation tool, 23.6 percent and 5.3 percent. The hook, its script and the worked dispute sit behind a click | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/12-testing/oracle-integrity.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/12-testing/oracle-integrity.md) |
