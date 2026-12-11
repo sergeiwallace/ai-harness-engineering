@@ -164,7 +164,7 @@ Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/
 | Position | favours the first option shown | run both orders and keep only verdicts that agree | Zheng and colleagues, measured |
 | Length | favours the longer answer | ask one narrow question, not "which is better" | Zheng and colleagues, measured |
 | Self-preference | favours text its own model wrote, which it can recognise | judge with a different model family | Zheng and colleagues, measured; Panickssery and colleagues |
-| Leniency | finds a real problem, then talks itself out of it | a separate judge with a strict rubric, reason first | Rajasekaran, Anthropic, "Harness design for long-running application development" |
+| Leniency | finds a real problem, then talks itself out of it | a separate judge with a strict rubric, reason first | Rajasekaran, Anthropic, observed |
 | Criteria drift | your own standard moves as you read outputs | label some outputs before you fix the rubric | Shankar and colleagues, who named it |
 
 Read more: [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076)
