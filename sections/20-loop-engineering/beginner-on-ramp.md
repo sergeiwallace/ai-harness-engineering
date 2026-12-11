@@ -29,12 +29,7 @@ You can run an eval-driven loop today in a chat app, with ten examples, a check 
 
 </details>
 
-## The agent loop in four steps
-
-1. You give a task.
-2. The model reads its context and asks for a tool call, such as "search the docs" or "run the tests".
-3. The app runs the tool and puts the result back into the context.
-4. The model reads again. It asks for another tool, or it answers and the loop ends.
+## Words on this page
 
 | Word | Meaning |
 |---|---|
@@ -42,6 +37,17 @@ You can run an eval-driven loop today in a chat app, with ten examples, a check 
 | Tool | something the model can ask the app to do: search, read a file, run code |
 | Context | everything the model can see at this step |
 | Agent | a model calling tools in a loop until it decides the task is done |
+| Case set | the fixed list of real inputs you test on |
+| Grader | a check that turns an output into pass or fail |
+
+Read more: [Agentic AI fundamentals]({{ '/sections/01-agentic-ai-fundamentals/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+
+## The agent loop in four steps
+
+1. You give a task.
+2. The model reads its context and asks for a tool call, such as "search the docs" or "run the tests".
+3. The app runs the tool and puts the result back into the context.
+4. The model reads again. It asks for another tool, or it answers and the loop ends.
 
 A chat app runs this same loop when it searches or reads a file before it answers. The model decides when to stop, and nothing in the loop checks that it was right.
 
@@ -54,9 +60,9 @@ A harness is the set of parts around the model that shape what it does. You pick
 | Part of a harness | What it does | In a coding agent | In a chat app |
 |---|---|---|---|
 | Standing instructions | tell the model how to work every time | a context file such as `CLAUDE.md` or `AGENTS.md` | project instructions |
-| Tools | let the model act and look things up | file edits, commands, MCP servers | connectors, file uploads, search |
-| Repeated procedures | package a task you do often | skills and commands | skills, or a saved prompt |
-| Checks in code | block or flag a bad action | hooks and scripts | none: you are the check |
+| Tools | let the model act and look things up | file edits, commands, MCP servers (links to other apps) | connectors, file uploads, search |
+| Repeated procedures | package a task you do often | skills: saved instructions for one task | skills, or a saved prompt |
+| Checks in code | block or flag a bad action | hooks: scripts that run on each action | none: you are the check |
 | Tests | decide whether the work is done | a test suite the agent must pass | a checklist you read against |
 
 Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}).
@@ -82,6 +88,10 @@ Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/
 ![One round of a loop run by hand. Collect ten cases once. Then four steps repeat in a circle: run the same prompt on all ten cases, mark each answer pass or fail, keep the new prompt only if the score rose and no pass turned to fail, and change one line of the prompt before the next run. The keep-or-undo step is highlighted.]({{ '/assets/images/20-loop-engineering/manual-loop.svg' | relative_url }}){: style="width:100%;max-width:60rem"}
 
 *One round of a hand-run loop. The highlighted step, keep or undo, is what makes it a loop and not a guess. Diagram drawn for this page.*
+
+Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}), [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}).
+
+## The hand-run loop, step by step
 
 The example improves a prompt that summarizes support tickets.
 
@@ -129,7 +139,7 @@ The tickets, prompts and scores are illustrative.
 
 </details>
 
-Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
 
 ## What made it a loop and not a guess
 

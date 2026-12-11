@@ -23,6 +23,19 @@ Hill-climbing keeps a change only when a score rises, and every trap on this pag
 
 *The shape of every trap: the grader score climbs and real quality turns down. Illustrative diagram drawn for this site.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Grader | a check that turns an output into pass or fail |
+| Case | one fixed input with a known way to judge the output |
+| Held-out cases | cases kept away from the loop and used only to test a change |
+| Diff | the lines a change added and removed |
+| Checkpoint | a planned point where a person reviews the work |
+| RE-Bench, HCAST | two sets of tasks METR uses to test AI agents |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}).
+
 ## Five traps at a glance
 
 Each row is one way the score and the work come apart. The rest of the page takes them in this order.
@@ -34,12 +47,6 @@ Each row is one way the score and the work come apart. The rest of the page take
 | Overfitting | the change fits the cases it was tuned on and nothing else | new cases do not improve | held-out cases the loop never sees |
 | Lower peak | small steps all score lower, so the loop stops below the best version | several rounds with no kept change | one larger change, or a restart |
 | False gain | luck, a different machine or the agent's own report looks like progress | the gain vanishes on a rerun | repeat runs, and check the record |
-
-| Word | Meaning |
-|---|---|
-| Grader | a check that turns an output into pass or fail |
-| Case | one fixed input with a known way to judge the output |
-| Held-out cases | cases kept away from the loop and used only to test a change |
 
 Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}) · [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }})
 
