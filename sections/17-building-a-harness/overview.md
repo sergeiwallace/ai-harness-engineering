@@ -53,12 +53,17 @@ The model and everything around it form one system. When the output is wrong, so
 
 A harness has four layers. The first guides the model; the other three enforce.
 
+<style>
+  @media (max-width: 1000px) { .main-content table.fit-narrow .tf-spacer { width: 0 !important; } }
+</style>
+
 | Layer | What it contains | How it acts | Reliability over a long session |
 |---|---|---|---|
 | 1. Instructions | Context files, prompts, and the guidance text in skills | Guides the model while it reads them | Applied inconsistently when the model juggles several things, switches tasks or has a nearly full context window |
 | 2. Workflows and tools | Commands and skills that run fixed steps, scripts, templates | Builds the right steps into how the work is done | Holds whenever the workflow is used |
 | 3. Hooks, scripts and linters | Checks at the moment of action | Applies your conventions (formatting, structure, required sections) and refuses or flags a wrong action as it happens | Runs on every matching event |
 | 4. Validation and tests | Test suites, merge gates, review | Checks that the result meets your standard, and catches what slipped through, before it lands | Runs before every change lands |
+{: .fit-narrow }
 
 Layers 2 to 4 do the enforcing. Layer 1 is the second line of defence: a context-file line can tell the agent about a guard, or cover knowledge that no check can encode, such as taste.
 
@@ -196,14 +201,17 @@ Each guard has a cost:
 In a mature harness, an agent files the bug, writes the fix, adds the check and opens the pull request, and you review the result. An illustrative exchange, shortened:
 
 ```text
-> This is the second time a session said "done" with a failing test. Fix the harness so it cannot happen again.
+> This is the second time a session said "done" with a failing test.
+  Fix the harness so it cannot happen again.
 
   Reading the last two transcripts...
   Both sessions ran the tests, then edited a file and did not re-run them.
-  CLAUDE.md already has the rule, so another line there will not help. I will add a Stop hook
-  that refuses to finish while any edit is newer than the last passing test run.
+  CLAUDE.md already has the rule, so another line there will not help.
+  I will add a Stop hook that refuses to finish while any edit is newer
+  than the last passing test run.
 
-  Wrote: the hook script, its settings entry, and a test that feeds the hook a stale stamp.
+  Wrote: the hook script, its settings entry, and a test that feeds the
+  hook a stale stamp.
   Test: the hook exits 2 on a stale stamp and 0 on a fresh one. Both pass.
   Shortened the CLAUDE.md line to point at the hook.
   Opened a pull request with the diff and the test output for your review.
