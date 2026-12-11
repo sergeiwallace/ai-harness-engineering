@@ -40,7 +40,7 @@ round of the same suite, by `evalratchet compare`.
 Each case's summary states every rule its check enforces, and each case blocks on its exit code
 and summary line. The measures case is advisory: its quality graders never block, and its
 blocking graders only assert that the report ran on a deck and pages with content. The sources
-case blocks, because no citation on the loop pages is unverified. It covers sections 20 to 23
+case blocks, because no citation on the loop pages is unverified. It covers sections 20 to 24
 and the loop engineering talk, and a URL counts as verified only in a table row of the verified
 source list, outside HTML comments.
 

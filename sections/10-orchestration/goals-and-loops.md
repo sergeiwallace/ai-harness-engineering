@@ -26,7 +26,7 @@ This page covers:
 
 The [section overview]({{ '/sections/10-orchestration/' | relative_url }}) is the short version. The sub-topic page [hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}) covers loops that keep only improvements.
 
-For the loops built around a goal (graders, a keep-best ratchet, budgets, review cadence and self-improving systems), see [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}), in particular [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}).
+For the loops built around a goal (graders, a keep-best ratchet, budgets, review cadence and self-improving systems), see [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}), in particular [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}).
 
 ## Contents
 {: .no_toc .text-delta }

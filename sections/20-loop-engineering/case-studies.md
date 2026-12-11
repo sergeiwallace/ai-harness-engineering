@@ -1,6 +1,6 @@
 ---
 title: "Case studies"
-parent: "Loop engineering and eval-driven loops"
+parent: "Loop Engineering"
 nav_order: 8
 last_updated: "2026-12-09"
 ---
@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 # Case studies
 
-Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
 Three eval-driven loops from my own work, described in general terms. The first generates regulated documents that must match or exceed documents written by human experts. The second is this wiki, its talk slides and an interactive visualization, improved by a loop whose first graders are deterministic. The third is an open-source engine for running such loops, evalratchet. Each case names its case set, graders, keep rule and human checkpoints, using the parts from [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}).
 

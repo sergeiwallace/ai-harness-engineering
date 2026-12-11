@@ -1,6 +1,6 @@
 ---
 title: "Hill-climbing and its traps"
-parent: "Loop engineering and eval-driven loops"
+parent: "Loop Engineering"
 nav_order: 5
 last_updated: "2026-12-09"
 ---
@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 # Hill-climbing and its traps
 
-Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
 Hill-climbing is a loop that keeps a change only when a measured score improves. Its traps all have the same shape: the score keeps rising while the quality you wanted stops rising with it. Four controls catch them. A held-out case set the generator never sees shows whether a gain carries over. A negative control proves the loop can say no. Ablations show which part of a change carried the gain, and a person reads real outputs. The basic climb, with local maxima and a minimal ratchet script, is on [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}); this page covers what goes wrong once the loop is automated.
 
@@ -72,43 +72,9 @@ Keep the held-out cases away from the generator and from any agent that proposes
 
 An agent running a climb reports what it improved. That report is not evidence. A 2026 benchmark of agent research records (Open-Endedness Bench) found that only 16 to 29 percent of the improvements agents claimed were real when checked against their logged results. Check every claimed gain against the record.
 
-## Negative controls
+## Negative controls and ablations
 
-A negative control is a run where you know the right answer is "no gain", used to prove the loop can say no.
-
-| Control | What you feed the loop | Expected verdict | If the loop says keep |
-|---|---|---|---|
-| Null change | the baseline itself, relabeled as a candidate | no gain | the keep rule is reading noise as gain; raise the runs per case or the threshold |
-| Known-bad change | a candidate with a deliberate defect, such as a prompt with its key instruction removed | revert | the graders do not measure what you think |
-| Shuffled grader | the real outputs graded against another case's expected answers | near-zero score | the grader passes almost anything |
-
-Run the null-change control once when you set up a loop, and again whenever you change the graders or the runs per case.
-
-## Ablations
-
-An ablation removes one part of a kept change and measures again, to find which part carried the gain. A kept change often bundles several edits; some of them help, some do nothing, and some hurt a little while another helps a lot.
-
-#### Example: a three-part prompt change
-
-A kept prompt change added an example, a rule and a format instruction, and raised the score from 27 to 34.
-
-| Variant | Score | Reading |
-|---|---|---|
-| All three | 34 | the kept change |
-| Without the example | 28 | the example carried most of the gain |
-| Without the rule | 35 | a one-case difference is noise, so the rule shows no measured benefit; remove it |
-| Without the format line | 34 | the format line did nothing; remove it |
-
-The final prompt keeps only the example, scores 35, and is shorter. Ablations keep a harness lean: a rule that measurably does nothing comes out.
-
-## A checklist before trusting a climb
-
-1. A held-out split exists and the generator never saw it.
-2. The null-change control returns no gain.
-3. The graders the agent could edit are out of its reach.
-4. A few impossible tasks are in the set, and the agent fails them honestly.
-5. Each kept change has been ablated, or is a single edit.
-6. A person has read a sample of passing outputs from the final version.
+The cheapest protections against these traps are a known-bad candidate the loop must revert, a null change it must not keep, and ablations that remove what does no work. They are on [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}), in [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 
 ## Pitfalls
 

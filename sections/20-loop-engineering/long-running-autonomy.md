@@ -1,6 +1,6 @@
 ---
 title: "Long-running autonomy with a person in the loop"
-parent: "Loop engineering and eval-driven loops"
+parent: "Loop Engineering"
 nav_order: 7
 last_updated: "2026-12-09"
 ---
@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 # Long-running autonomy with a person in the loop
 
-Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
 A loop that runs for days needs four things fixed before it starts. They are a goal condition a check can confirm, a budget, state kept outside the model's context, and a review cadence. With those in place the agent can keep working between reviews. The person's time then goes to the decisions only a person can make: whether the measure still tracks the goal, and whether a kept version is good enough to use.
 

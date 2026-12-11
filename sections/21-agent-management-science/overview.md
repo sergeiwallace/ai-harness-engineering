@@ -66,7 +66,7 @@ These examples mainly expose management failures rather than model limits, and e
 | [Coordinating several sessions]({{ '/sections/09-session-coordination/' | relative_url }}) | messaging, locks and shared ownership between sessions |
 | [Merge queues]({{ '/sections/13-code-review/merge-queue.html' | relative_url }}) | how a queue lands many changes without breaking the main branch |
 | [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}) | which acts a person must approve |
-| [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}) | measuring and improving agent work with evals |
+| [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}) | measuring and improving agent work with evals |
 
 ## Sources
 

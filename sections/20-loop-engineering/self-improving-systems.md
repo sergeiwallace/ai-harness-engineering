@@ -1,6 +1,6 @@
 ---
 title: "Self-improving systems"
-parent: "Loop engineering and eval-driven loops"
+parent: "Loop Engineering"
 nav_order: 6
 last_updated: "2026-12-09"
 ---
@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 # Self-improving systems
 
-Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
 A self-improving system is a loop whose generator changes the system itself: its prompts, its code, its tools or its harness. The published methods differ in what they change and how they search. Some, such as self-critique, run with no outside evaluator at all, and then nothing outside the system confirms a gain. A gain is trustworthy only when an evaluator the system cannot change confirms it, so that evaluator is a safety requirement. Where that evaluator is strong and the task is checkable, these methods find real gains. Where the evaluator is weak or editable, they find ways to raise the score without improving the work. The 2026 harness-specific papers are summarized on [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}); this page places them among the earlier methods.
 

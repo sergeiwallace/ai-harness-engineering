@@ -1,6 +1,6 @@
 ---
 title: "From prompts to context to loops"
-parent: "Loop engineering and eval-driven loops"
+parent: "Loop Engineering"
 nav_order: 2
 last_updated: "2026-12-09"
 ---
@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 # From prompts to context to loops
 
-Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
 An agent already runs one loop: the model calls a tool, reads the result and decides what to do next, until it decides it is finished. Loop engineering is about the loops you put around that one. Those outer loops decide whether the finished work is good and when the agent runs again. They also decide how the system changes between runs. The focus of practitioners moved in three steps, from the wording of one prompt, to everything in the model's context, to the loops around the agent.
 
