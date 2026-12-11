@@ -25,13 +25,30 @@ An evaluation, or eval, is a repeatable test that scores what an AI system produ
 
 *A case set with held-out cases. Diagram drawn for this page.*
 
-The terms and method follow Anthropic's [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) and Hamel Husain's [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/). The full list is under [Sources](#sources).
+## Words on this page
+
+The terms and method follow Anthropic's guide and Hamel Husain's, both linked below, with the full list under [Sources](#sources).
+
+| Word | Meaning |
+|---|---|
+| Eval | a repeatable test that scores what an AI system produced |
+| Case | one input plus a way to judge its output |
+| Grader | the check that turns one output into pass or fail |
+| Model judge | a model that reads an output and answers one question |
+| Agent loop | an AI system working in repeated rounds on one job |
+| Climb | a run of rounds that each try to raise a score |
+
+Read more: [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/)
 
 ## What an eval is
 
 ![Six boxes in a loop: the case set feeds each input to your system, which runs three times and writes outputs. The graders check the outputs and mark pass or fail into a scorecard, which is compared case by case to decide keep or revert.]({{ '/assets/images/24-evaluations/eval-run.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *One run of an eval. The graders, box 4, are emphasised: they decide what "good" means, so they decide what the loop climbs toward. Diagram drawn for this page.*
+
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
+
+## The five parts of an eval
 
 | Part | Plain meaning | Example: a prompt that summarizes support tickets |
 |---|---|---|
@@ -52,7 +69,7 @@ Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/an
 | You test on whichever example is open | the same cases every time |
 | An agent loop has no reason to stop or to undo a change | the loop keeps a change only when the score holds |
 
-An agent that improves its own work needs this more than a person does. It tries many changes quickly, and each one needs a verdict that is not the agent's own opinion. [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}) shows where the eval sits in that loop.
+An agent that improves its own work needs this more than a person does. It tries many changes quickly, and each one needs a verdict that is not the agent's own opinion.
 
 <details markdown="1">
 <summary>Two kinds of eval suite: one to climb, one to guard</summary>
@@ -69,7 +86,7 @@ Anthropic's guide separates two suites, and a loop needs both.
 
 </details>
 
-Read more: [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}), [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/)
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), which shows where the eval sits in that loop, [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}), [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/)
 
 ## This section in seven pages
 
@@ -87,19 +104,21 @@ Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url
 
 ## How it works: one climb with numbers
 
+Three versions of a ticket-summary prompt are scored on 30 development cases and 10 held-out cases.
+
 ![Paired bars for three versions of a prompt. Version A passes 21 of 30 development cases and 7 of 10 held-out cases. Version B passes 26 and 8. Version C passes 29 development cases and only 6 held-out cases.]({{ '/assets/images/24-evaluations/climb-held-out.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *Three versions of a ticket-summary prompt, every case run three times. The outlined bar is the one to watch: version C's held-out score falls while its development score rises. Illustrative numbers. Diagram drawn for this page.*
+
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }})
+
+## The climb, version by version
 
 | Version | What changed | Development, of 30 | Held out, of 10 | Verdict |
 |---|---|---|---|---|
 | A | the starting prompt | 21 | 7 | baseline |
 | B | one rule: "always include the error code" | 26 | 8 | keep |
 | C | five example summaries copied from development tickets | 29 | 6 | revert |
-
-1. Version B gains five development cases, and the held-out score moves the same way. Keep it.
-2. Version C scores highest on development and drops on the held-out cases. It learned those 30 tickets, not the task. Revert it.
-3. The total alone would have picked C.
 
 <details markdown="1">
 <summary>Worked example: how each number in the table is counted</summary>
@@ -121,16 +140,20 @@ A one-case move on ten held-out cases can be noise. A two-case drop while the de
 
 Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }})
 
+## What the numbers say
+
+1. Version B gains five development cases, and the held-out score moves the same way. Keep it.
+2. Version C scores highest on development and drops on the held-out cases. It learned those 30 tickets, not the task. Revert it.
+3. The total alone would have picked C.
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }})
+
 ## The case set: tune on some, hold some back
 
 | Split | Used for | Who may see the results |
 |---|---|---|
 | Development | scoring every round | the loop, and whoever is writing the change |
 | Held out | confirming a kept change | only the keep rule; the writer learns keep or revert, nothing more |
-
-- Freeze the cases. An edit to a case changes the score for a reason that has nothing to do with your change.
-- Take cases from real work, and include the ones that went badly.
-- Split by the thing that could leak. If five tickets came from one customer, they all go on the same side.
 
 <details markdown="1">
 <summary>Caveat: why the held-out results stay secret, and why the set still wears out</summary>
@@ -143,16 +166,26 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 
 Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }})
 
+## Three rules for a case set
+
+- Freeze the cases. An edit to a case changes the score for a reason that has nothing to do with your change.
+- Take cases from real work, and include the ones that went badly.
+- Split by the thing that could leak. If five tickets came from one customer, they all go on the same side.
+
+Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
+
 ## Run each case more than once
+
+The same prompt on the same input gives different outputs on different runs.
 
 | View of a case | It counts when | Used for |
 |---|---|---|
 | Capability | at least 2 of its 3 runs pass | the development score the climb tries to raise |
 | Reliable | every run passed for the last kept version | the guard: a change that breaks one is reverted |
 
-The same prompt on the same input gives different outputs on different runs. Three runs per case are enough to flag an unstable case, and they are weak proof that a case is solid. [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) has the numbers.
+Three runs per case are enough to flag an unstable case, and they are weak proof that a case is solid.
 
-Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }})
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), which has the numbers, [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }})
 
 ## What goes wrong
 
@@ -176,7 +209,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 > 2. In a spreadsheet, write one row per input with the two facts a good answer must contain. That sheet is your case set.
 > 3. Run the prompt on all ten, each in a fresh chat, and mark pass or fail. Write the score down before you change anything.
 
-## Related pages
+## Next
 
 - [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}): the same idea by hand, in a chat app.
 - [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}): where the evaluation sits in one round of the loop.
