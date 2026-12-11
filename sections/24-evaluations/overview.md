@@ -164,7 +164,7 @@ Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repea
 | Only the total is read | a case that always passed breaks unnoticed | compare case by case |
 | The checks never use the product | every check passes and the page is broken | check it the way a person uses it, as on [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) |
 
-Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }})
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}), [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }})
 
 ## Try it
 
