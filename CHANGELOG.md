@@ -15,6 +15,19 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.2] - 2026-12-11T10:15:40Z
+
+[Pull request #43](https://github.com/sergeiwallace/ai-harness-engineering/pull/43): Five Evaluations pages get a word list, one block per section and a reordered case study.
+
+### Changed
+
+- `assets/images/24-evaluations/ablation.svg`
+- Benchmarks and saturation (`sections/24-evaluations/benchmarks.md`)
+- Case study: green checks, broken page (`sections/24-evaluations/case-study-green-checks-broken-page.md`)
+- Negative controls and ablations (`sections/24-evaluations/controls-and-ablations.md`)
+- Model judges and how to trust them (`sections/24-evaluations/model-judges.md`)
+- Repeated runs: pass@k and pass^k (`sections/24-evaluations/repeated-runs.md`)
+
 ## [0.10.1] - 2026-12-11T09:20:16Z
 
 [Pull request #37](https://github.com/sergeiwallace/ai-harness-engineering/pull/37): Twelve more talk slides carry a diagram or a table.
