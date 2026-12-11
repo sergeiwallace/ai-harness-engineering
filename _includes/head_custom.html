@@ -120,7 +120,7 @@
     var cimg = card.querySelector('.talk-card-figure img'), hero = cimg && cimg.getAttribute('src');
     var el = card.nextElementSibling, points = false, found = false;
     for (; el && !(el.tagName === 'H2' && !/^(key points|contents)$/i.test(el.textContent.trim())); el = el.nextElementSibling) {
-      if (!points && /^H[23]$/.test(el.tagName) && /^key points$/i.test(el.textContent.trim())) {
+      if (!points && /^(H2|H3|P)$/.test(el.tagName) && /^key points$/i.test(el.textContent.trim())) {
         points = true; el.classList.add('talk-repeat');
         if (el.id) Array.prototype.forEach.call(document.querySelectorAll('.main-content a[href="#' + el.id + '"]'), function (a) { var li = a.closest('li'); if (li && li.closest('#markdown-toc, .toc, ol, ul') && !li.closest('.talk-card')) li.classList.add('talk-repeat'); });
         var list = el.nextElementSibling; if (list && /^(UL|OL)$/.test(list.tagName)) list.classList.add('talk-repeat');
@@ -174,7 +174,6 @@
     html.present .talk-bar { position: static; margin: 0 0 1.5rem; border-radius: 6px; }
   }
   html.present .talk-repeat { display: none !important; }
-  html.present .main-content main > :not(.talk-card):not(.talk-bar) { zoom: 1.3; }
   html.present .main-content main > .table-wrapper { overflow-x: auto !important; max-width: 100%; }
   .talk-entry { margin: 0 0 2rem; padding: 1.5rem 1.75rem; border-radius: 10px; background: #1f2a44; color: #fff; }
   .main-content .talk-entry p { margin: 0 0 0.5rem; }
