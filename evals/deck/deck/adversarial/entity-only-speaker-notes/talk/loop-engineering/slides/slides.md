@@ -664,7 +664,7 @@ About 1.5 minutes.
 | revert | A score fell, or nothing rose | The next round starts from the best version |
 | refused | The two runs differ in more than the change under test | Both rerun on equal terms |
 
-<p class="small">github.com/sergeiwallace/evalratchet · Apache 2.0 · early development</p>
+<p class="small">github.com/sergeiwallace/eval-ratchet · Apache 2.0 · early development</p>
 
 Note:
 About 1 minute.
@@ -904,7 +904,7 @@ Backup. The MT-Bench paper by Zheng and colleagues documents the first three bia
 <li>OpenAI, 2026, "Why SWE-bench Verified no longer measures frontier coding capabilities": <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">openai.com/index/why-we-no-longer-evaluate-swe-bench-verified</a></li>
 <li>Vivek Trivedy, LangChain, 2026, "Improving Deep Agents with harness engineering": <a href="https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering">langchain.com/blog/improving-deep-agents-with-harness-engineering</a></li>
 <li>Aravind Srinivasan et al., OpenAI, 2026, "Building self-improving tax agents with Codex": <a href="https://openai.com/index/building-self-improving-tax-agents-with-codex/">openai.com/index/building-self-improving-tax-agents-with-codex</a></li>
-<li>Sergei Wallace and contributors, "eval-ratchet: eval-driven hill climbing for coding-agent harnesses": <a href="https://github.com/sergeiwallace/evalratchet">github.com/sergeiwallace/evalratchet</a></li>
+<li>Sergei Wallace and contributors, "eval-ratchet: eval-driven hill climbing for coding-agent harnesses": <a href="https://github.com/sergeiwallace/eval-ratchet">github.com/sergeiwallace/eval-ratchet</a></li>
 </ul>
 
 Note:
