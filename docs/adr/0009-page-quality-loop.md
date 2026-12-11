@@ -465,3 +465,34 @@ depth stays in linked pages. Confidence: high.
 Post-build review: a founding requirement is narrowed here. The talk landing page is exempt from
 criteria 9 and 12, so its judged score stays at 2/5 by design. The judge is not changed to know
 about hub pages; if more hub pages appear, the criteria should name the page kind.
+
+### The third measured step, and the last rounds before the talk
+
+The third measured step read main at `b28e65f` against the stored table at `d4eef2e`. It covers
+the word lists on twelve pages (pull request 63), the reworked talk landing page (68) and round 3
+on six pages (66). The table and the keep record are in
+[scores](../changelog/scores/README.md). The rule said keep: no page scored lower and nine scored
+higher. With each page at its latest reading, the 18 talk pages stand at 0, 2 and 16 across 1/5,
+2/5 and 3/5, against 0, 8 and 10 before the step.
+
+Four things were decided while it ran and just after.
+
+| Question | Decision | Why |
+|---|---|---|
+| The research page had a fallback: back to its `645cfc4` content if it read below 10 of 12 | No revert | It read 2/5 (10 of 12), the same as at `645cfc4`. Criteria 4 and 12, which round 2 broke, pass again on three readings each |
+| Round 4 (the traps page and the verification page) had a 16:10Z limit, and another session's change took the version number the layout fix was gating with | Round 4 went first; the layout fix's running gate was stopped and it re-gated after | The gate's result could not be used once main moved, and the item with the limit should not wait behind it. Round 4 merged at 15:47Z |
+| The talk landing page still failed 6, 7 and 10 after its rework | A fifth round: the one-sentence "Why it matters" section becomes a fourth key point, the key points say their terms in plain words, and a link on the first screen jumps to the word list | A section with one sentence and no figure fails two criteria by itself. Moving the word list above the 15 stops would push the path below the second screen, which an earlier ruling forbids. Outcome: the judge passed nothing new on that page. On 6 and 7 it named two other sections, Slides and Sources, that show only closed blocks. The same round moved the research page to 3/5 (11 of 12) |
+| The research page's sequence diagram was shown 704 px wide, so its text rendered at 5 to 9 px and could not be read on a screen share | A sixth round: the figure fills the content column and the font sizes inside the file go up. Message and participant labels render at 14.6 px and the smallest text at 12.2 px | Readable labels matter more than the section fitting one screen. The cost: that section is now 1066 px tall at 1920 wide, over the 950 px this loop aims for, and four labels were shortened to fit their boxes |
+
+The layout fix on the building-your-own-harness overview (pull request 70) carries its table rule
+in a style block inside the page. The stylesheets belong to another work stream today, and a
+page-local rule was the smallest change that fixed the 200 percent zoom reading. It should move
+to the stylesheet after the talk.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: land the
+fixes the judge names while a score can still be read before the talk, one gate at a time, and
+revert only when a page reads worse than the version it would go back to. Confidence: medium.
+Post-build review: one requirement is narrowed. Pages changed by rounds 4, 5 and 6 were read as
+short follow-ons on those pages only, not as a full fourth step over every page, because the time
+before the talk did not allow one. A page-local style block is on the site against the rule that
+styles live in the stylesheet.

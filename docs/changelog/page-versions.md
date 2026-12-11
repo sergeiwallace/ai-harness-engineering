@@ -39,10 +39,11 @@ The judge is the same model family as the page authors, so its scores are adviso
 
 Judged 2026-12-11. 22 pages were read fresh and 4 carried their verdicts, because their capture
 was byte for byte the one judged at `d4eef2e`. 17 first readings differed from the stored verdict
-and were read again under the majority rule: 9 settled on three readings and 8 on five. Rounds 4
-and 5 landed after this capture, so their pages were read again as two short follow-ons, at
-`35ee31e` and at `b2311b4`. Full tables: [scores/b28e65f.md](scores/b28e65f.md),
-[scores/35ee31e.md](scores/35ee31e.md), [scores/b2311b4.md](scores/b2311b4.md).
+and were read again under the majority rule: 9 settled on three readings and 8 on five. Rounds 4,
+5 and 6 landed after this capture, so their pages were read again as three short follow-ons, at
+`35ee31e`, `b2311b4` and `04fe54d`. Full tables: [scores/b28e65f.md](scores/b28e65f.md),
+[scores/35ee31e.md](scores/35ee31e.md), [scores/b2311b4.md](scores/b2311b4.md),
+[scores/04fe54d.md](scores/04fe54d.md).
 
 | Band (out of 5) | The 18 talk pages at `d4eef2e` | At `b28e65f` | With each page at its latest reading | All 26 pages at `d4eef2e` | At `b28e65f` | With each page at its latest reading |
 |---|---|---|---|---|---|---|
@@ -50,12 +51,13 @@ and 5 landed after this capture, so their pages were read again as two short fol
 | 2/5 | 8 | 3 | 2 | 10 | 5 | 3 |
 | 3/5 | 10 | 15 | 16 | 16 | 21 | 23 |
 
-The keep rule said keep at all three commits: no page scores lower than the kept version. The
+The keep rule said keep at all four commits: no page scores lower than the kept version. The
 records are [scores/keep-d4eef2e-to-b28e65f.md](scores/keep-d4eef2e-to-b28e65f.md),
-[scores/keep-b28e65f-to-35ee31e.md](scores/keep-b28e65f-to-35ee31e.md) and
-[scores/keep-b28e65f-to-b2311b4.md](scores/keep-b28e65f-to-b2311b4.md).
+[scores/keep-b28e65f-to-35ee31e.md](scores/keep-b28e65f-to-35ee31e.md),
+[scores/keep-b28e65f-to-b2311b4.md](scores/keep-b28e65f-to-b2311b4.md) and
+[scores/keep-b2311b4-to-04fe54d.md](scores/keep-b2311b4-to-04fe54d.md).
 
-The pages rounds 3, 4 and 5 edited:
+The pages rounds 3 to 6 edited:
 
 | Page | Before | After | Read at | What moved |
 |---|---|---|---|---|
@@ -66,7 +68,7 @@ The pages rounds 3, 4 and 5 edited:
 | Long-running autonomy with a person in the loop | 2/5 (10 of 12) | 3/5 (11 of 12) | `b28e65f` | 6 passes, three readings of three |
 | Hill-climbing and its traps | 2/5 (10 of 12) | 3/5 (11 of 12) | `35ee31e` | 6 passes, three readings of three |
 | Verification, trust and incentives | 3/5 (10 of 12) | 3/5 (11 of 12) | `35ee31e` | 11 passes, three readings of three |
-| Self-improving harness research | 2/5 (9 of 12) | 3/5 (11 of 12) | `b28e65f`, then `b2311b4` | 4 and 12 pass again after round 3 (10 of 12, no revert); 6 passes after round 5 |
+| Self-improving harness research | 2/5 (9 of 12) | 3/5 (11 of 12) | `b28e65f`, `b2311b4`, then `04fe54d` | 4 and 12 pass again after round 3 (10 of 12, no revert); 6 passes after round 5; unchanged after round 6 enlarged its diagram |
 | Talk landing page | 2/5 (4 of 12) | 2/5 (7 of 12) | `b28e65f`, then `b2311b4` | 3, 4 and 8 pass after its rework; round 5 moved nothing |
 
 Three pages are still at 2/5:
@@ -261,6 +263,7 @@ is why they were reworded in decision record 0009.
 
 | Landed (UTC) | Pull request | Merge commit | Page | Score before | Score after | Criteria that changed | What changed | Live page | Source |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11 16:39 | [#75](https://github.com/sergeiwallace/ai-harness-engineering/pull/75) | `04fe54d` | Self-improving harness research (site version 0.11.9) | 3/5 (11 of 12) at `b2311b4`. Measured before: the sequence diagram was 704 px wide and its text rendered at 5 to 9 px | 3/5 (11 of 12) at `04fe54d`, unchanged; criterion 4 on the diagrams passes as before. Measured on the live page: the diagram is 1136 px wide, message and participant labels render at 14.6 px and the smallest text at 12.2 px; no sideways scrolling at 100, 150, 200 and 250 percent zoom; the section is 1066 px tall, over one screen | None moved; a readability fix found on a live check, not by the judge | The sequence diagram fills the content column and the font sizes inside the file go up; four labels are shortened to fit their boxes and the empty bands above and below are trimmed | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/17-building-a-harness/self-improving-harnesses.md) |
 | 2026-12-11 16:19 | [#72](https://github.com/sergeiwallace/ai-harness-engineering/pull/72) | `b2311b4` | Self-Improving AI Loops: Hill-Climbing with Evals, the talk landing page (site version 0.11.8) | 2/5 (7 of 12) at `b28e65f` | 2/5 (7 of 12) at `b2311b4`. The judge passes nothing new: on 6 and 7 it now names the Slides and Sources sections, which show closed blocks only, and on 10 the terms in the stop list. Measured on the live page: lead, four key points, diagram and both buttons on the first screen at 1920 by 1080; page height 3074 px to 3022 px | 6, 7 and 10 targeted; none moved. 9 and 12 are declared exceptions for a hub page | The one-sentence "Why it matters" section becomes a fourth key point with its three links; the key points say evals, test cases and graders in plain words; a link under them jumps to the word list; Grader is the tenth word-list row | [live](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/talk/loop-engineering/index.md) |
 | 2026-12-11 16:19 | [#72](https://github.com/sergeiwallace/ai-harness-engineering/pull/72) | `b2311b4` | Self-improving harness research (site version 0.11.8) | 2/5 (10 of 12) at `b28e65f` | 3/5 (11 of 12) at `b2311b4` | 6 now passes (three readings of three); 10 still fails | The evidence table is one line per study with one headline number, and the dense figures sit in a closed block under it; promotion, diff, commit, inference cost, deterministic checks and Wilson interval are explained where they first appear | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/17-building-a-harness/self-improving-harnesses.md) |
 | 2026-12-11 16:19 | [#72](https://github.com/sergeiwallace/ai-harness-engineering/pull/72) | `b2311b4` | Building your own harness (site version 0.11.8) | Not in the judged set. Measured before: one log block was 7 px wider than its box at 200 percent zoom | Not in the judged set. Measured after: the block is as wide as its box at 200 and 250 percent | None; a layout fix | The illustrative log's longest line goes from 87 to 80 characters; two cells are shortened | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/17-building-a-harness/) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/17-building-a-harness/overview.md) |
