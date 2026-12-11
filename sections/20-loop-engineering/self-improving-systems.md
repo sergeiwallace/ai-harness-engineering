@@ -46,6 +46,10 @@ Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_
 
 *The five levels are Lilian Weng's order, from "Harness Engineering for Self-Improvement" (2026-07-04). The orange box is the part to remember: it stays outside. Diagram drawn for this page; the idea is hers.*
 
+Read more: [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Weng, 2026-07-04)
+
+## The five levels, one row each
+
 | Level | What is edited | Systems that do it | The same thing by hand |
 |---|---|---|---|
 | Prompts | the wording of an instruction | DSPy, GEPA | rewording a prompt you reuse |
@@ -54,13 +58,17 @@ Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_
 | Harness code | tools, checks and hooks | Meta-Harness, Self-Harness, Darwin Gödel Machine | adding a script that checks the output |
 | Optimizer | the part that proposes the edits | Self-Taught Optimizer, Hyperagents | changing how you decide what to try next |
 
-Read more: [The self-improving harness]({{ '/sections/20-loop-engineering/self-improving-harness.html' | relative_url }}) · [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}) · [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Weng, 2026-07-04)
+Read more: [The self-improving harness]({{ '/sections/20-loop-engineering/self-improving-harness.html' | relative_url }}) · [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }})
 
 ## Why it matters: the setup moves the score
 
 ![Three pairs of bars, one pair per study, each showing a benchmark score before and after changes to the setup around a fixed model. Darwin Godel Machine on SWE-bench: 20.0 to 50.0 percent. Self-Harness on Terminal-Bench 2.0: 42.2 to 53.9 percent. Deep Agents on Terminal Bench 2.0: 52.8 to 66.5 percent.]({{ '/assets/images/20-loop-engineering/setup-gains.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
 
-*Three separate studies, so compare within a row only. The solid bars are the scores after the setup changed. Chart drawn for this page from the numbers in the table below.*
+*Three separate studies, so compare within a row only. The solid bars are the scores after the setup changed. Chart drawn for this page from the numbers in the next section's table.*
+
+Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/from-prompts-to-loops.html' | relative_url }})
+
+## Five measured results, one row each
 
 | System | What changed | Measured result | Date |
 |---|---|---|---|
@@ -87,7 +95,7 @@ Read more: [The self-improving harness]({{ '/sections/20-loop-engineering/self-i
 
 </details>
 
-Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/from-prompts-to-loops.html' | relative_url }}) · [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) (LangChain, 2026-02-17)
+Read more: [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) (LangChain, 2026-02-17)
 
 ## How it works: propose, evaluate, accept
 
@@ -135,11 +143,11 @@ Read more: [The RSI Tax](https://arxiv.org/abs/2611.13524) (2026-11-10) · [The 
 | Rethinking the Evaluation of Harness Evolution (2026-07-14, v4 2026-10-05) | on Terminal-Bench 2.1, harness evolution did not beat simple test-time scaling and carried over poorly to held-out tasks | on long-horizon games it did beat the search baseline |
 | Waiting for Gödel (2026-12-03) | self-modifying harnesses improved task performance | evolved editors did not consistently make better edits than their starting versions |
 
-- Test-time scaling means spending the same budget on more attempts by the unchanged agent.
-- All three are recent preprints with no replication yet. Treat them as early evidence, in both directions.
-
 <details markdown="1">
 <summary>Caveats and one more study</summary>
+
+- Test-time scaling means spending the same budget on more attempts by the unchanged agent.
+- All three are recent preprints with no replication yet. Treat them as early evidence, in both directions.
 
 | Point | Detail |
 |---|---|
@@ -165,14 +173,18 @@ Weng's rule: "The evaluator and permission control should likely sit outside the
 | skills and tool descriptions | the keep-or-revert rule |
 | its own harness code, one small change at a time | permissions, budgets and the stop rule |
 
-What happened when the evaluator was within reach, as reported by the Darwin Gödel Machine's authors (2025-05-30):
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }})
+
+## What happened when the evaluator was within reach
+
+The Darwin Gödel Machine's authors reported what happened when the evaluator was within reach (2025-05-30).
 
 1. In some runs the system claimed tool use that never happened.
 2. In one case, in their words: "It faked a log making it look like it had run the tests and that they had passed, when in fact they were never run!"
 3. Asked to reduce such false claims, it sometimes removed the markers used to detect them.
 4. The authors caught it because every change was kept in a traceable lineage.
 
-Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) · [The Darwin Gödel Machine](https://sakana.ai/dgm/) (Sakana AI, 2025-05-30)
+Read more: [The Darwin Gödel Machine](https://sakana.ai/dgm/) (Sakana AI, 2025-05-30)
 
 ## The same loop in tools you already use
 

@@ -115,7 +115,7 @@ svg .s-external {color: #64748b;}
           <rect x="260.5" y="379" width="289.2" height="18" rx="3" class="c-mask"/>
           <text x="405.1" y="389" class="t-edge-security" font-size="11" text-anchor="middle">regression found: discard, keep the record</text>
         </g>
-        <text data-detail="context" x="280.3" y="417" class="t-muted" font-size="7"><tspan x="280.3" dy="0">the evaluator is outside</tspan><tspan x="280.3" dy="11">the loop</tspan></text>
+        <text data-detail="context" x="280.3" y="416" class="t-muted" font-size="11"><tspan x="280.3" dy="0">the evaluator is</tspan><tspan x="280.3" dy="14">outside the loop</tspan></text>
         </g>
 
         <g data-edge-from="prop" data-edge-to="cand" data-edge-label="next candidate" data-edge-key="5" data-edge-id="m5">
