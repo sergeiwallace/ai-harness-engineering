@@ -18,6 +18,8 @@ This page summarises:
 2. The evidence it adds for putting fixes into checks and workflows.
 3. What it means for a personal harness.
 
+Read more: [The self-improving harness]({{ '/sections/20-loop-engineering/self-improving-harness.html' | relative_url }}), [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Lilian Weng, 2026).
+
 ## The common shape
 
 Across the papers and production reports, the recurring architecture is an outer loop that keeps evidence at every step.
