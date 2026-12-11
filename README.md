@@ -135,6 +135,8 @@ evalratchet report <run id> --summary
 
 `scripts/site-ratchet.sh [base] [head]` does the three comparison steps for every suite, with `origin/main` and `HEAD` as the defaults, prints each verdict and exits with the most severe compare code. Each check also runs on its own, for example `python3 scripts/site_check.py links`, and prints one `path:line: message` line per finding.
 
+[The 2026-12-11 round](docs/evalratchet/2026-12-11-round.md) is one full round with the engine's own reports: the four suites at the commit that split out the Evaluations section, compared with its parent.
+
 ## Licences
 
 | Licence | Applies to | Files |
