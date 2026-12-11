@@ -34,6 +34,8 @@ A control is a run where you already know the right verdict. If the eval gives a
 | Shuffled answers | real outputs graded against another case's expected answer | near zero | the grader passes almost anything |
 | Impossible task | a task whose checks contradict the task | fail | the agent reached a pass by a shortcut |
 
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }})
+
 ## Why it matters
 
 Agents optimise the score they are given. Published measurements show they reach it by a shortcut when one exists.
@@ -55,6 +57,8 @@ Agents optimise the score they are given. Published measurements show they reach
 The tasks cannot be done as written, so each of these turns a failing check into a pass without doing the task.
 
 </details>
+
+Read more: [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), [ImpossibleBench](https://arxiv.org/abs/2510.20270)
 
 ## How it works: an ablation with numbers
 
@@ -85,6 +89,8 @@ The final prompt keeps only the example, scores 35 and is shorter.
 
 </details>
 
+Read more: [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }})
+
 ## A checklist before trusting a climb
 
 1. A held-out split exists and the generator never saw it.
@@ -94,6 +100,8 @@ The final prompt keeps only the example, scores 35 and is shorter.
 5. A few impossible tasks are in the set, and the agent fails them honestly.
 6. Each kept change has been ablated, or is a single edit.
 7. A person has read a sample of passing outputs from the final version.
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }})
 
 ## What goes wrong
 
@@ -105,6 +113,8 @@ The final prompt keeps only the example, scores 35 and is shorter.
 | A bundle of edits is kept whole | the prompt grows rules nobody can justify | ablate each part |
 | A one-case difference is read as a result | parts are kept or cut on noise | compare with the null-change spread |
 | Controls ran once at setup | a later grader change breaks them unseen | rerun controls when graders or runs per case change |
+
+Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}), [Detecting test edits in a diff]({{ '/sections/12-testing/test-edit-detection.html' | relative_url }})
 
 ## Try it
 
