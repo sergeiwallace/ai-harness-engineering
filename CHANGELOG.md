@@ -15,6 +15,18 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.2] - 2026-12-11T15:02:24Z
+
+[Pull request #68](https://github.com/sergeiwallace/ai-harness-engineering/pull/68): The talk page opens with three key points and a loop diagram, defines six more terms, and ends each section with a Read more line.
+
+### Added
+
+- `assets/images/talk-loop-engineering/hill-climbing-loop.svg`
+
+### Changed
+
+- Self-Improving AI Loops: Hill-Climbing with Evals (`talk/loop-engineering/index.md`)
+
 ## [0.11.1] - 2026-12-11T14:35:50Z
 
 [Pull request #64](https://github.com/sergeiwallace/ai-harness-engineering/pull/64): Two More reading backup slides at the end of the loop talk deck, with four posts and guides and four 2026 papers, each linking to the further reading page.
