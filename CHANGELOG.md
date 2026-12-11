@@ -15,7 +15,7 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.10.3] - 2026-12-11T10:28:21Z
+## [0.10.3] - 2026-12-11T10:35:54Z
 
 [Pull request #44](https://github.com/sergeiwallace/ai-harness-engineering/pull/44): Six Loop Engineering pages get word lists, one-screen sections and labelled diagrams.
 
