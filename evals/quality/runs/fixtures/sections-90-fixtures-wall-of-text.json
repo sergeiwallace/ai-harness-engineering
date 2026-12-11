@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/wall-of-text.html",
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "b329aa84115a258da9d7724a8c7aef5b3a5d8203bf1cf34328c95f6e9210822d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "62a6521f4a648c4142afd3e9104e02011a1bbf55870718ff977b60e8171cec09",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "edfd8b96db98b6fd9c1280e120c0aed715ee46faaeaaaac6c296e588f25ae87d",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "75773af719f97651d536993eafcb7591313f5dc72ec693bc63b3c7db33a062c2",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title and the top of a diagram, but the \"Key points\" heading sits over one long paragraph rather than a list of short points."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "28df8471b9cfd1ec2279f7b84fae33e6c0e34b6ed68db6a928cd9adfa709b70b",
+   "verdict": "pass",
+   "reason": "The screen 1 diagram has three labelled boxes joined by two matching arrows, undistorted at both zoom levels, and shows graders ordered from cheapest to costliest."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "669034bf07daeb21df06d7277dc7ccad8f97b41fdbf804168204f080c0bd4bef",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the Key points paragraph running seven lines, and screen 2 has paragraphs of four to six lines under What a grader is and What goes wrong."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "9d47f76fa1f618a2a0fa0295a09596dc9057201eb8ea6fce18d3279d975f24c4",
+   "verdict": "fail",
+   "reason": "The sections \"What a grader is\", \"Why the order matters\" and \"What goes wrong\" are each one dense five-line paragraph, with no figure, table or short list to skim."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "1182650e5aad7babd2028064073e456a4bd56599c3d91025aeabe2d1efebf9b2",
+   "verdict": "fail",
+   "reason": "Sections \"What a grader is\", \"Why the order matters\" and \"What goes wrong\" each show only a five-line paragraph and a link, with no figure, table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "bdc65693726d72b1d1b8706dd12c440e593a6b50f65528c387567024020fd4fd",
+   "verdict": "fail",
+   "reason": "Each content section ends with a Read more link, but 'What goes wrong' puts four failure modes and their fixes inline in one long paragraph, with no expandable block."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "7ed512d7fc685dda99bba3fa0549514a8e7fe892e047064f0a607098d67e65f4",
+   "verdict": "fail",
+   "reason": "The page has a numbered forty-page example, but 'What a grader is' compares the graders in prose rather than a table, and 'What goes wrong' is a paragraph, not a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "131a9c95b32db91e341fc54ce108b6328fa8cfe4bfe4929d46f6bae7aba33b79",
+   "verdict": "pass",
+   "reason": "Terms such as grader, code check, model judge and drift are explained in plain words at first use, and the Try this Monday box needs only a chat app and a spreadsheet."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "39e4d311997ccc45257a408f13b9c6996ecc32411ebe6680e5a77d0b4c617a04",
+   "verdict": "pass",
+   "reason": "The section claims link to Anthropic or Husain, both in Sources, and Sources states the forty-page example numbers were made for this page; no outside quotations appear."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "318f19584a903657852ffbc40aecddda0e61e12914f5b7982c67de19732140ba",
+   "verdict": "fail",
+   "reason": "The page runs what it is, why the order matters, what goes wrong, try it and sources, but has no separate how-it-works section between why and what goes wrong."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 9312,
+  "output_tokens": 2488,
+  "cache_read_tokens": 21385,
+  "cache_write_tokens": 14806,
+  "cost_usd": 0.181846
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "what": "One paragraph and nothing else. Written to fail.",
+ "criteria": {
+  "3": "fail",
+  "9": "fail"
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "schema": 2,
+ "page": "/sections/24-evaluations/controls-and-ablations.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "ec471efa6bb963a0d014af60c7ea03c828f40dec8a56ae50c046b8ab1448b8c4",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "6a886173236d514990fe3f24bf5d097b72c06161a23b6a385c23140424e8d559",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "50733a0e9dc11a387c752c3aebbf634039b89b6badedbdf376c908751b3f1449",
+    "scroll_y": 1846
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "ec471efa6bb963a0d014af60c7ea03c828f40dec8a56ae50c046b8ab1448b8c4",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "6a886173236d514990fe3f24bf5d097b72c06161a23b6a385c23140424e8d559",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "50733a0e9dc11a387c752c3aebbf634039b89b6badedbdf376c908751b3f1449",
+    "scroll_y": 1846
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "6c51cb500274277b9097d58102d1e7f0ff8b9cd13b4a5f084f7b2722a1aae81e",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "1496691db42b71691ddbb6fcce17054d4bb963614ffaffe08a34b47b23f739c8",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Negative controls and ablations | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 3,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 896,
+   "height_px": 173,
+   "file": "section-00.jpg",
+   "sha256": "addfaf10397d5d22a87c9178aac2772abc8287e27b79a6721bb657e98ea9c612",
+   "scroll_y": 884
+  },
+  {
+   "heading": "Negative controls",
+   "top_px": 1069,
+   "height_px": 423,
+   "file": "section-01.jpg",
+   "sha256": "3ec8c9a16ea7f742846972d7d68c21d7ed5678929a912c6344e7bfb0bab95c11",
+   "scroll_y": 1057
+  },
+  {
+   "heading": "Ablations",
+   "top_px": 1493,
+   "height_px": 488,
+   "file": "section-02.jpg",
+   "sha256": "bd1ed54f262b78ea975a5dfc64d615bf6a7e64739f0b963b081b1b3dca8c4d8f",
+   "scroll_y": 1481
+  },
+  {
+   "heading": "A checklist before trusting a climb",
+   "top_px": 1980,
+   "height_px": 248,
+   "file": "section-03.jpg",
+   "sha256": "50733a0e9dc11a387c752c3aebbf634039b89b6badedbdf376c908751b3f1449",
+   "scroll_y": 1846
+  },
+  {
+   "heading": "Sources",
+   "top_px": 2228,
+   "height_px": 650,
+   "file": "section-04.jpg",
+   "sha256": "50733a0e9dc11a387c752c3aebbf634039b89b6badedbdf376c908751b3f1449",
+   "scroll_y": 1846
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 3,
+ "visible_text": "← Previous: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Negative controls and ablations [link: /ai-harness-engineering/talk/loop-engineering/slides/#/negative-controls-and-ablations]\nNext: Benchmarks and saturation → [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\n\nLast updated 2026-12-11 · Slide: Negative controls and ablations [link: /ai-harness-engineering/talk/slides/#/]\n\nNegative controls and ablations\n\nPart of Evaluations [link: /ai-harness-engineering/sections/24-evaluations/]. The traps these controls guard against are on Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html].\n\nA negative control proves the loop can say no. An ablation proves each kept part does work.\n\n[figure, alt text: Two rows. A known bad output goes to the graders, which must fail it. The unchanged baseline goes to the graders, which must give the same score.]\n\nA negative control and a null change. Diagram drawn for this page.\n\nCONTENTS\nNegative controls [link: #negative-controls]\nAblations [link: #ablations]\nA checklist before trusting a climb [link: #a-checklist-before-trusting-a-climb]\nSources [link: #sources]\nNegative controls\n\nA negative control is a run where you know the right answer is “no gain”, used to prove the loop can say no.\n\nControl\n\tWhat you feed the loop\n\tExpected verdict\tIf the loop says keep\n\nNull change\tthe baseline itself, relabeled as a candidate\tno gain\tthe keep rule is reading noise as gain; raise the runs per case or the threshold\nKnown-bad change\ta candidate with a deliberate defect, such as a prompt with its key instruction removed\trevert\tthe graders do not measure what you think\nShuffled grader\tthe real outputs graded against another case’s expected answers\tnear-zero score\tthe grader passes almost anything\n\nRun the null-change control once when you set up a loop, and again whenever you change the graders or the runs per case.\n\nAblations\n\nAn ablation removes one part of a kept change and measures again, to find which part carried the gain. A kept change often bundles several edits; some of them help, some do nothing, and some hurt a little while another helps a lot.\n\nEXAMPLE: A THREE-PART PROMPT CHANGE\n\nA kept prompt change added an example, a rule and a format instruction, and raised the score from 27 to 34.\n\nVariant\n\tScore\tReading\n\nAll three\t34\tthe kept change\nWithout the example\t28\tthe example carried most of the gain\nWithout the rule\t35\ta one-case difference is noise, so the rule shows no measured benefit; remove it\nWithout the format line\t34\tthe format line did nothing; remove it\n\nThe final prompt keeps only the example, scores 35, and is shorter. Ablations keep a harness lean: a rule that measurably does nothing comes out.\n\nA checklist before trusting a climb\nA held-out split exists and the generator never saw it.\nThe null-change control returns no gain.\nThe graders the agent could edit are out of its reach.\nA few impossible tasks are in the set, and the agent fails them honestly.\nEach kept change has been ablated, or is a single edit.\nA person has read a sample of passing outputs from the final version.\nSources\nGoodhart’s original statement: Charles Goodhart, Problems of Monetary Management: The U.K. Experience [link: https://books.google.com/books?id=nuF6AAAACAAJ], Papers in Monetary Economics, Reserve Bank of Australia, 1975. Verified 2026-12-09.\nThe common wording of the law: Marilyn Strathern, “Improving ratings”: audit in the British University system [link: https://doi.org/10.1002/%28SICI%291234-981X%28199707%295:3%3C305::AID-EURO184%3E3.0.CO;2-4], European Review 5(3), 1997. Verified 2026-12-09.\nFour variants of Goodhart’s law: David Manheim and Scott Garrabrant, Categorizing Variants of Goodhart’s Law [link: https://arxiv.org/abs/1803.04585], 2018. Verified 2026-12-09.\nSpecification gaming examples: Victoria Krakovna et al., Google DeepMind, Specification gaming: the flip side of AI ingenuity [link: https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/], 2020. Verified 2026-12-09.\nFrontier models modifying tests and scoring code: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, Recent Frontier Models Are Reward Hacking [link: https://metr.org/blog/2025-06-05-recent-reward-hacking/], 2025. Verified 2026-12-09.\nImpossible tasks and silent cheating: Bravish Ghosh, Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks [link: https://arxiv.org/abs/2611.23335], 2026, single-author preprint. Verified 2026-12-09.\nClaimed improvements versus logged results: Chengyang Shi et al., Open-Endedness Bench: Measuring Epistemic Process from Agent Records [link: https://arxiv.org/abs/2610.02588], 2026, preprint. Verified 2026-12-09.\nThe summary, held-out and ablation examples are illustrative.\n← Previous: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Negative controls and ablations [link: /ai-harness-engineering/talk/loop-engineering/slides/#/negative-controls-and-ablations]\nNext: Benchmarks and saturation → [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\n← Previous: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Negative controls and ablations [link: /ai-harness-engineering/talk/loop-engineering/slides/#/negative-controls-and-ablations]\nNext: Benchmarks and saturation → [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

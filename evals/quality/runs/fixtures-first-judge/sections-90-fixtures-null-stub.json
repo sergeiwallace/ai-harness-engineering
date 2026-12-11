@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/null-stub.html",
+ "title": "Graders | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "11bbdefd771ca8eb27174e2ce6b60547deb9c8952f90f48ecb5055174ff4a85d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "d6d9a31025737ce0f1ff6ac5778c7b6e6f1fd4ebcba713db4befc959f6c25224",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "5cf4d104811b16af1ba06604562192e2bb5f2179340aae2fe85cb03bf251390a",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "5b30b930f97b19d902e7c1d35398dc00972da0835b771f2091a67a2963dac0e2",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title 'Graders' and a single short paragraph, with no list of key points and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "3f9e6b81a687142f2f1e0d7e7687ca8faa5942b6eebfba00dba1668a7ffaa02f",
+   "verdict": "fail",
+   "reason": "Screen 1 holds only a heading, a two-sentence placeholder paragraph and a license line, with no diagram to judge for labels, arrows or explanation."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "3d1737e0ff170f7cb31449ccaaae2849c80a09a421adcf2ca639f8472a000814",
+   "verdict": "pass",
+   "reason": "Screen 1 shows only a one-line intro under the \"Graders\" heading and a one-line footer note, so no paragraph exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "d86181e38fee134bfb59ae142656869e0b9212dbe3e81a0322c0339c8bddca5e",
+   "verdict": "fail",
+   "reason": "Screen 1 has only the heading \"Graders\" and one plain sentence, with no figure, table or short list to carry its point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "587a5d9529186dfc95844a415e0aad38dceb0adf9af3ee17d3bcf8311cddb05c",
+   "verdict": "fail",
+   "reason": "Screen 1 has only a title and one short paragraph under \"Graders\", with no figure, table or list opening the section."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "2148b0e150f6eef1de0cf25ccad3375fe5abd5caba72897d6ddc2430a8704dbb",
+   "verdict": "fail",
+   "reason": "The Graders section has no \"Read more\" line linking a deeper page or a named source; the only link returns to the landing page."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "7177ba5d25d89fbf5acc99ad3399dcc3e5fb9de9e77b183ea4abf5a1311cd400",
+   "verdict": "fail",
+   "reason": "The page is two sentences defining a grader; it has no worked example with numbers, no comparison table and no table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "138579e6f939bb8a91a949ab76a166c3d82ac44c75fdcb539a0626118f380176",
+   "verdict": "fail",
+   "reason": "The page is two sentences defining 'grader', with no 'Try this Monday' box anywhere, so that required part of the criterion is absent."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "546fbc11c356e2cdccf0b8f28f633958008cdd828bb3839bd2840e1cc16e02f5",
+   "verdict": "pass",
+   "reason": "The page's single paragraph contains no numbers, quotations or named outside findings, so nothing on it needs a source."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "3becbc8b8a354ced814ae4f41853bd37ec21f28923755fdb29ab44d7c59662d3",
+   "verdict": "fail",
+   "reason": "The page has only a one-line definition and a vague importance claim, with no how-it-works, pitfalls, try-it or sources sections."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 5340,
+  "output_tokens": 1081,
+  "cache_read_tokens": 10504,
+  "cache_write_tokens": 3148,
+  "cost_usd": 0.066903
+ }
+}

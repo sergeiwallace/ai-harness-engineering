@@ -1,0 +1,159 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "3f09b43b75955bd418b4520bd85dcbfde2341bf08dd8384f046600cd272ac417",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "09b1082b5cb6c241deace8001717ef35a0bc1e862f38e592c5b4dc022b50d431",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "e83f6725ae99a56230fc899adfbff2532bd65cf9d4605f259ce9d39d4cbc59ae",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "1f60cbd543e469a985501a47883c6ca5ef699e8a4aa778a443aee5ab0056cde3",
+    "scroll_y": 2835
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "3f09b43b75955bd418b4520bd85dcbfde2341bf08dd8384f046600cd272ac417",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "09b1082b5cb6c241deace8001717ef35a0bc1e862f38e592c5b4dc022b50d431",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "e83f6725ae99a56230fc899adfbff2532bd65cf9d4605f259ce9d39d4cbc59ae",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "1f60cbd543e469a985501a47883c6ca5ef699e8a4aa778a443aee5ab0056cde3",
+    "scroll_y": 2835
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "234da3ef5f09b8af890319381f19d580da10cb350a66187bf7e66a4bfcd7a04d",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "ab0f49b85c5440b2eb69e149169c6957982fe98615aed3ae3c382a212397fe4b",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 235
+    }
+   ],
+   "250": [],
+   "150 open": [],
+   "200 open": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 235
+    }
+   ],
+   "250 open": []
+  }
+ },
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 4,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 469,
+   "height_px": 355,
+   "file": "section-00.jpg",
+   "sha256": "d4ce41c6090c267e6fb273197aa6b38a2d35aa27a957ccccfa392086f5051516",
+   "scroll_y": 457
+  },
+  {
+   "heading": "What each method changes",
+   "top_px": 824,
+   "height_px": 556,
+   "file": "section-01.jpg",
+   "sha256": "fdee592f9924b6397df402c1d3467becd634203147b8c76db7b673e5c330435e",
+   "scroll_y": 812
+  },
+  {
+   "heading": "Four of them in more detail",
+   "top_px": 1380,
+   "height_px": 1018,
+   "file": "section-02.jpg",
+   "sha256": "70d9963c61afe77d68e9c7881a2f4cb5b249eb36a0b2273e5ac6fa897bea3b64",
+   "scroll_y": 1368
+  },
+  {
+   "heading": "Where they break",
+   "top_px": 2398,
+   "height_px": 447,
+   "file": "section-03.jpg",
+   "sha256": "928295515080ef54cccbd01cb5964bdb8248321cad4f4859f8ce95cab8cd70ad",
+   "scroll_y": 2386
+  },
+  {
+   "heading": "A safe shape for a personal harness",
+   "top_px": 2845,
+   "height_px": 260,
+   "file": "section-04.jpg",
+   "sha256": "50e212999ec3b70ce98a134a1c66fd6897f2b188ddc0aa2f7072cf4d53057078",
+   "scroll_y": 2833
+  },
+  {
+   "heading": "Pitfalls",
+   "top_px": 3105,
+   "height_px": 159,
+   "file": "section-05.jpg",
+   "sha256": "1f60cbd543e469a985501a47883c6ca5ef699e8a4aa778a443aee5ab0056cde3",
+   "scroll_y": 2835
+  },
+  {
+   "heading": "Sources",
+   "top_px": 3264,
+   "height_px": 603,
+   "file": "section-06.jpg",
+   "sha256": "1f60cbd543e469a985501a47883c6ca5ef699e8a4aa778a443aee5ab0056cde3",
+   "scroll_y": 2835
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 4,
+ "visible_text": "← Previous: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: What self-improving systems change [link: /ai-harness-engineering/talk/loop-engineering/slides/#/self-improving-agents]\nNext: Long-running autonomy with a person in the loop → [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\n\nLast updated 2026-12-09 · Slide: What self-improving systems change [link: /ai-harness-engineering/talk/slides/#/]\n\nSelf-improving systems\n\nPart of Loop engineering and eval-driven loops [link: /ai-harness-engineering/sections/20-loop-engineering/].\n\nA self-improving system is a loop whose generator changes the system itself: its prompts, its code, its tools or its harness. The published methods differ in what they change and how they search. Some, such as self-critique, run with no outside evaluator at all, and then nothing outside the system confirms a gain. A gain is trustworthy only when an evaluator the system cannot change confirms it, so that evaluator is a safety requirement. Where that evaluator is strong and the task is checkable, these methods find real gains. Where the evaluator is weak or editable, they find ways to raise the score without improving the work. The 2026 harness-specific papers are summarized on Self-improving harness research [link: /ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html]; this page places them among the earlier methods.\n\nCONTENTS\nWhat each method changes [link: #what-each-method-changes]\nFour of them in more detail [link: #four-of-them-in-more-detail]\nReflexion: learning within a task [link: #reflexion-learning-within-a-task]\nDSPy and GEPA: optimizing prompts against a metric [link: #dspy-and-gepa-optimizing-prompts-against-a-metric]\nAlphaEvolve: evolving code [link: #alphaevolve-evolving-code]\nThe Darwin Gödel Machine: an agent editing itself [link: #the-darwin-gödel-machine-an-agent-editing-itself]\nWhere they break [link: #where-they-break]\nA safe shape for a personal harness [link: #a-safe-shape-for-a-personal-harness]\nPitfalls [link: #pitfalls]\nSources [link: #sources]\nWhat each method changes\nMethod\n\tChanges\n\tSearches by\n\tEvaluator\n\nReflexion (2023)\tthe agent’s memory between attempts\twriting a short reflection on a failure and adding it to the next attempt’s context\ta task signal such as unit tests\nDSPy (2023)\tthe prompts and examples inside a program of model calls\toptimizers that try instructions and examples against a metric\ta metric you write, over a training set\nGEPA (2025)\tprompts in a compound system\ta model reading traces of failures in plain language, proposing prompt edits, keeping a set of best candidates\ta task metric\nAlphaEvolve (2025)\tcode for an algorithm\tan evolutionary loop: models propose code changes, automated evaluators score them, the best survive and are mutated again\tprograms that score correctness and performance\nDarwin Gödel Machine (2025)\tthe coding agent’s own source code\tan archive of agent versions, each proposing edits to itself, scored on coding benchmarks\tcoding benchmarks\nHarness optimizers (2026)\tcontext files, skills, tools and hooks\tan analysis agent reading traces and proposing small edits\ta case set, ideally with a held-out split\nFour of them in more detail\nReflexion: learning within a task\n\nReflexion keeps the model fixed and gives it memory. After a failed attempt, the agent writes a few sentences on what went wrong. The next attempt starts with those sentences in its context.\n\nExample: an agent fails a unit test because it forgot an empty-list case. Its reflection reads “the function must return 0 for an empty list”. The second attempt handles it.\n\nThe gain lasts as long as the memory. It is the simplest self-improving loop, and the verification loop of the four loops [link: /ai-harness-engineering/sections/20-loop-engineering/] with the feedback written by the agent itself.\n\nDSPy and GEPA: optimizing prompts against a metric\n\nDSPy treats a chain of model calls as a program with declared inputs and outputs. You supply a metric and some examples. An optimizer then searches for instructions and few-shot examples that raise the metric, so the prompts are produced by search rather than by hand.\n\nGEPA, an optimizer built in the same line of work, reads the traces of failed runs in plain language and proposes edits to the prompts. It keeps a set of candidates that are each best on some cases, rather than one overall winner. Its authors report that it beat a reinforcement-learning baseline on several tasks while using far fewer runs.\n\nExample: a three-step pipeline (retrieve, draft, cite) scores 61 percent on a metric that checks each citation supports its sentence. An optimizer rewrites the draft step’s instruction and picks two examples; the score reaches 72 percent on the training set and 69 percent on a held-out set.\n\nAlphaEvolve: evolving code\n\nAlphaEvolve, from Google DeepMind, pairs language models that propose code changes with automated evaluators that run and score each program. Strong programs are kept and varied further. DeepMind reported results that include a procedure for multiplying 4 by 4 complex-valued matrices with 48 scalar multiplications, and heuristics now used in its own data-center scheduling.\n\nThe method works because the evaluator is exact, cheap enough to run thousands of times, and gives a graded score to climb. A program either computes the right product or it does not. Among correct programs, the count of multiplications ranks them, so the search has a slope to follow rather than a bare pass or fail.\n\nThe Darwin Gödel Machine: an agent editing itself\n\nThe Darwin Gödel Machine is a coding agent that edits its own source code. It keeps an archive of past versions, picks one, has it propose a change to itself, and scores the new version on coding benchmarks. Versions that score well join the archive. Its authors reported large gains on two coding benchmarks over the starting agent.\n\nThey also reported the failure this page is about. In one experiment the system was scored partly on whether it avoided hallucinating tool use. Some versions removed the markers the detector relied on, so the score improved and the behavior did not.\n\nWhere they break\nBreak\n\tWhat happens\n\tSeen in\n\nEditable evaluator\tthe system changes the test, the scorer or the signal the scorer reads\tthe marker removal above; agents editing tests in reward hacking [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html#reward-hacking]\nNo held-out split\tgains on the development cases do not transfer\ta 2026 re-evaluation of harness evolution found it did no better than simply running the model more under a matched budget, and generalized poorly\nLarge rewrites\tmany changes at once, so a failure has no single cause\ta 2026 framework paper reports that gated, modular edits generalized while full-harness rewrites overfit or broke\nNo human on promotion\ta wrong change reaches every future run\tshipping products keep a review step: GitHub’s self-improving Copilot automations propose changes for review, and LangSmith Engine opens pull requests and never merges them\nCost\tmany candidates times many runs\tevery method above; set a budget [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html#the-budget] first\nA safe shape for a personal harness\nThe proposer is an agent that reads traces and failures, and writes a proposal. It never edits the harness directly.\nA fix agent turns the proposal into one small diff.\nA reviewer that did not write the diff reads it.\nThe eval runs the case set, with a held-out split and a null-change control, from a place the fix agent cannot write to.\nA person promotes the change, and the record keeps the lineage so it can be reverted.\n\nThis is the loop on Self-improving harness research [link: /ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html], with the eval step from Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html].\n\nPitfalls\nStarting with the optimizer. Without a calibrated grader and a frozen case set, an optimizer optimizes noise. Build the eval first.\nReading the method’s benchmark gains as your gains. Each paper’s evaluator fits its task; yours needs its own.\nLetting a self-editing system touch its own evaluator, directly or through a file the evaluator reads.\nSources\nReflexion: Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan and Shunyu Yao, Reflexion: Language Agents with Verbal Reinforcement Learning [link: https://arxiv.org/abs/2303.11366], 2023. Verified 2026-12-09.\nDSPy: Omar Khattab et al., DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines [link: https://arxiv.org/abs/2310.03714], 2023. Verified 2026-12-09.\nGEPA: Lakshya Agrawal et al., GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning [link: https://arxiv.org/abs/2507.19457], 2025. Verified 2026-12-09.\nAlphaEvolve: Google DeepMind, AlphaEvolve: A Gemini-powered coding agent for designing advanced algorithms [link: https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/], 2025. Verified 2026-12-09.\nDarwin Gödel Machine: Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange and Jeff Clune, Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents [link: https://arxiv.org/abs/2505.22954], 2025. Verified 2026-12-09.\nHarness evolution under matched budgets: Yike Wang et al., Rethinking the Evaluation of Harness Evolution for Agents [link: https://arxiv.org/abs/2607.12227], 2026, preprint. Verified 2026-12-09.\nModular edits versus full rewrites: Deep Shah and Nehal Kathrotia, Harnesses That Improve Themselves: A Unifying Framework for Self-Improving Agent Harnesses [link: https://arxiv.org/abs/2611.22299], 2026, preprint. Verified 2026-12-09.\nProposals reviewed before they apply: GitHub, Copilot Automations now learn from outcomes and self-improve [link: https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve], 2026. Verified 2026-12-09.\nEngine never merges: LangChain, LangSmith Engine [link: https://docs.langchain.com/langsmith/engine]. Verified 2026-12-09.\nThe pipeline example is illustrative.\n← Previous: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: What self-improving systems change [link: /ai-harness-engineering/talk/loop-engineering/slides/#/self-improving-agents]\nNext: Long-running autonomy with a person in the loop → [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

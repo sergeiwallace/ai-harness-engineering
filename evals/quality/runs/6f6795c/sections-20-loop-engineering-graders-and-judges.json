@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/graders-and-judges.html",
+ "title": "Graders and judges | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "46030b8c74cb0e396657361182b62b1b370a11ef80386c10dac67d0677154b87",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "d5fbc613d3da62d03523c67ec3e5c43cc2f46e7085747040d87fa650bfd243a9",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "e772fa27a1b0362f8574bccf35f67c38cc6264eb30690be91f3b9baf0487b65a",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 272 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "ca23d272cc79bc5fe9b879c305b114f96800446b5a75c90d0f805fd7f101bd5a",
+   "verdict": "fail",
+   "reason": "Screen 1 shows a four-sentence paragraph under the title, a nine-item contents list instead of short key points, and only a table, with no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "f962a2b776af436e421a9ae93b71369eef3e8938b26a39e3eeaaafd20306d84a",
+   "verdict": "pass",
+   "reason": "Screens 1 to 5 contain only tables, a code block and lists, with no diagrams, so no figure is distorted, mislabelled or uneven."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "4b5388df3209796e22a56162edf7df0dfa68ec77694b58de574ad81c89d4499e",
+   "verdict": "fail",
+   "reason": "On screen 1, the opening paragraph under the title \"Graders and judges\" wraps to four lines, ending with \"confident climb in the wrong direction.\""
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "bff97140e04688ebb0569d682e77b5a68df6951aa4398bda90a3741dcd3c938f",
+   "verdict": "fail",
+   "reason": "The 'Calibrate the judge before it blocks anything' section packs a numbered procedure, a confusion table, an example table and a traps list, more than one point in a few seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "2d8be114c8a17e64b2671559926a97c4df9114d5a8255a2680ebb0c877271880",
+   "verdict": "fail",
+   "reason": "The \"Grade the outcome, not the route\" section is two paragraphs with no figure, table or list, and \"Repeated runs\" is a single paragraph."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "4d7d9d61815791591183195a29d23b6590ce9d498476a7589fe173f08d6f9c85",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line; sections such as \"Two kinds of grader\" and \"Deterministic first\" end on a table or a sentence with no further link."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "5b0eb645c58bd946456ac5ddee97af321295e2d4cea57151851dda878be2777e",
+   "verdict": "pass",
+   "reason": "The calibration example gives concrete numbers (12 of 15, 80 percent; 41 of 45, 91 percent), 'Two kinds of grader' is a comparison table, and 'Pitfalls' tabulates failures."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "55dce8ef50e6fb7c0f1d8876eaa5a625ef32de89077be043e792e5bc5ec3dadc",
+   "verdict": "fail",
+   "reason": "The 'Deterministic first' table uses regex, YAML front matter, shell exit codes and clean containers, and the intro's 'climb' and 'held-out set' are never defined for chat-only users."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "2b51fbcc8661e9a141158713c82a1cbcf8e679cd1c2b6e31ad471de90a80066c",
+   "verdict": "fail",
+   "reason": "In 'Calibrate the judge', the figure '50 to 100 real outputs' and the rule about asking for the reason before the verdict match no Sources entry."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "a05f57094a66fb83ccf97c3a9c984d58bf9f684647fb89895e567a9fa2574721",
+   "verdict": "fail",
+   "reason": "The page has what-it-is, how-it-works, what-goes-wrong and sources sections, but no try-it section. The Repeated runs section also sits among the failure sections."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 2775,
+  "cache_read_tokens": 40383,
+  "cache_write_tokens": 26079,
+  "cost_usd": 0.265192
+ }
+}

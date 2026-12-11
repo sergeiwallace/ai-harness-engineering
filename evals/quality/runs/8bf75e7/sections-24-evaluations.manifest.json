@@ -1,0 +1,113 @@
+{
+ "schema": 2,
+ "page": "/sections/24-evaluations/",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "e1d169f1e8a5aeea98a3e4f89ca35e1a1b001fa1dd0bad556682ef979a9dd17f",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "3777b8a0ea94839fd14ecc8d8ab701135160424f278f0f689956b331256bc3be",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "c953df2123c7028cdd56a1043bce37779045b580911437f541971ae5d4d48693",
+    "scroll_y": 1647
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "e1d169f1e8a5aeea98a3e4f89ca35e1a1b001fa1dd0bad556682ef979a9dd17f",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "3777b8a0ea94839fd14ecc8d8ab701135160424f278f0f689956b331256bc3be",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "c953df2123c7028cdd56a1043bce37779045b580911437f541971ae5d4d48693",
+    "scroll_y": 1647
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "69f5b4f57ea5feec36e164c3375995b4fc92c501896f3a40aff0f69c784ea04f",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "2ef4f79b31f5d374742c2f2aac277c06e3169dddbbaf0d7b281aeacf48ae68c2",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Evaluations | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 3,
+ "sections": [
+  {
+   "heading": "At a glance",
+   "top_px": 923,
+   "height_px": 377,
+   "file": "section-00.jpg",
+   "sha256": "869522dfd7db5cdd8ae7542182ba9476a68fa361f2888c1c5d9711ae8678f41d",
+   "scroll_y": 911
+  },
+  {
+   "heading": "The case set",
+   "top_px": 1299,
+   "height_px": 427,
+   "file": "section-01.jpg",
+   "sha256": "83eaa449b212993b136336b45ed5ac4ba85bf338a33d728d1e332f0fea728766",
+   "scroll_y": 1287
+  },
+  {
+   "heading": "Run each case more than once",
+   "top_px": 1726,
+   "height_px": 714,
+   "file": "section-02.jpg",
+   "sha256": "c953df2123c7028cdd56a1043bce37779045b580911437f541971ae5d4d48693",
+   "scroll_y": 1647
+  },
+  {
+   "heading": "Related pages",
+   "top_px": 2440,
+   "height_px": 239,
+   "file": "section-03.jpg",
+   "sha256": "c953df2123c7028cdd56a1043bce37779045b580911437f541971ae5d4d48693",
+   "scroll_y": 1647
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 3,
+ "visible_text": "← Previous: How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Graders: deterministic first → [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n\nLast updated 2026-12-11\n\nEvaluations\n\nAn evaluation, or eval, is a repeatable test that scores an output. This section covers how to build one you can trust: the case set, the graders, model judges, repeated runs and the controls that prove a grader works. Loop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/] covers the loops that use them to decide which change to keep.\n\n[figure, alt text: Forty fixed cases: thirty development cases the loop tunes against and ten held-out cases it never sees.]\n\nA case set with held-out cases. Diagram drawn for this page.\n\nAt a glance\nTopic\tIn one line\n\tPage\n\nCase sets\tfixed inputs, each with a known way to judge it, split into development and held-out cases\tthis page\nGraders\tdeterministic checks first, a model judge only where code cannot check\tGraders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\nModel judges\tadvisory until calibrated against human labels; known biases and fixes\tModel judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\nRepeated runs\tpass@k when one success is enough, pass^k when every run must work\tRepeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nControls\ta known-bad candidate, a null change and ablations\tNegative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\nBenchmarks\tpublic suites saturate; your own case set predicts better\tBenchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\nThe case set\n\nA case is one input plus a way to judge its output. A case set is frozen: nobody edits it during a climb, because a change to the cases changes the score for reasons unrelated to the candidate.\n\nSplit it in two:\n\nSplit\tUsed for\n\tWho may see it\n\nDevelopment\tscoring each round\tthe loop and the generator’s failure reports\nHeld out\tconfirming a kept candidate, each round or at the end\tonly the ratchet’s check; the generator sees at most a generic revert notice\n\nA candidate that climbs on the development cases and stays flat on the held-out cases has learned the development cases, not the task.\n\nTell the generator nothing about the held-out results beyond keep or revert. If it learns which held-out cases failed, it can tune to them, and they stop being held out. A held-out set checked every round still leaks a little through which candidates survive. Refresh it between climbs.\n\nRun each case more than once\n\nAgents give different results on the same input. One run per case measures luck. Run each case several times, and read the results with pass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html]. Three runs per case is enough to flag an unstable case during a climb. It is weak evidence that a case is reliable, as the table below shows.\n\nThis page uses two views of a case, and keeps them apart:\n\nView\tA case counts when\n\tUsed for\n\nCapability\tat least 2 of its 3 runs pass\tthe development score, which the climb tries to raise\nReliable\tall k of its k runs passed at baseline, the pass^k view\tthe regression guard: the ratchet reverts a candidate that breaks one\n\nA pass count also bounds how reliable a case is. Assume the runs are independent trials with a fixed failure probability. If a case passed all k runs, the one-sided 95 percent upper confidence limit on its failure rate is 1 - 0.05^(1/k). Agent runs that share a cache, a seed or a flaky service are correlated, and then the true limit is higher.\n\nPassed in a row\tOne-sided 95 percent upper confidence limit on the failure rate\n3 of 3\t63 percent\n10 of 10\t26 percent\n29 of 29\t10 percent\n59 of 59\t5 percent\n\nThree clean runs is a weak claim. State the bound with the result.\n\nRelated pages\nAnatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]: where the evaluation sits in one round of the loop.\nEvaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]: the same ideas applied to a change in your own harness.\n← Previous: How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Graders: deterministic first → [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

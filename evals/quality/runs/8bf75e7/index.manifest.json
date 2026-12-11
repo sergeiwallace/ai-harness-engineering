@@ -1,0 +1,281 @@
+{
+ "schema": 2,
+ "page": "/",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "bbbebba17de6bc0b4dab1499898579d84886a9a34ec1aa558916f1f7bc37b1a0",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "524fe66032eb588bf7ccd75c1040ef928d60f2864b8080133f206dd6a42c61ca",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "0a16667e926995aa562805ae20e30c3610d1c7366527c0b4d58d2ee8b9b25655",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "d2b80bba2ef0975b68a990eb9a788bac79e4c92508b4813f8209200941334a6b",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "32b9d40d371277c32421c60ec8947ad513f1f1d1eb39494b0bacf2d4158d4a19",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "16811e1ecda5f439dd1f9e488895003b3f934cd7fd6e0486aef34b58e1a124e6",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "160d1658336a1babf06e1da7c2730fe33a79b5deb5cadd107993215bc8460b6b",
+    "scroll_y": 6480
+   },
+   {
+    "file": "closed-07.jpg",
+    "sha256": "dad0bb8419e84aae12a40a28895a4e90be26aba3f115636062e09ced59a01f85",
+    "scroll_y": 7560
+   },
+   {
+    "file": "closed-08.jpg",
+    "sha256": "962afdd1d44fab801531c9b62543f2dd6b0813729a82201c05adeb30fbbcbea0",
+    "scroll_y": 8640
+   },
+   {
+    "file": "closed-09.jpg",
+    "sha256": "3762250c312bd0316dd6a48de8fa0970e901d662c1b312c8c9d2af9f304c6289",
+    "scroll_y": 9720
+   },
+   {
+    "file": "closed-10.jpg",
+    "sha256": "cea5c4b33b2b34b019a46f7c590958f68523f06ecf8d22d14e9863179b716327",
+    "scroll_y": 10800
+   },
+   {
+    "file": "closed-11.jpg",
+    "sha256": "045e86cddaf77d71ee0d6d21ef219d09e3446e8c341559389ab2100f37146ba1",
+    "scroll_y": 11880
+   },
+   {
+    "file": "closed-12.jpg",
+    "sha256": "e310e478928bccce6910cc006c64a901fa0a620dbe88fc533a5c55d6ff4c1e4e",
+    "scroll_y": 12943
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "bbbebba17de6bc0b4dab1499898579d84886a9a34ec1aa558916f1f7bc37b1a0",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "524fe66032eb588bf7ccd75c1040ef928d60f2864b8080133f206dd6a42c61ca",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "0a16667e926995aa562805ae20e30c3610d1c7366527c0b4d58d2ee8b9b25655",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "d2b80bba2ef0975b68a990eb9a788bac79e4c92508b4813f8209200941334a6b",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "32b9d40d371277c32421c60ec8947ad513f1f1d1eb39494b0bacf2d4158d4a19",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "16811e1ecda5f439dd1f9e488895003b3f934cd7fd6e0486aef34b58e1a124e6",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "160d1658336a1babf06e1da7c2730fe33a79b5deb5cadd107993215bc8460b6b",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "dad0bb8419e84aae12a40a28895a4e90be26aba3f115636062e09ced59a01f85",
+    "scroll_y": 7560
+   },
+   {
+    "file": "open-08.jpg",
+    "sha256": "962afdd1d44fab801531c9b62543f2dd6b0813729a82201c05adeb30fbbcbea0",
+    "scroll_y": 8640
+   },
+   {
+    "file": "open-09.jpg",
+    "sha256": "3762250c312bd0316dd6a48de8fa0970e901d662c1b312c8c9d2af9f304c6289",
+    "scroll_y": 9720
+   },
+   {
+    "file": "open-10.jpg",
+    "sha256": "cea5c4b33b2b34b019a46f7c590958f68523f06ecf8d22d14e9863179b716327",
+    "scroll_y": 10800
+   },
+   {
+    "file": "open-11.jpg",
+    "sha256": "045e86cddaf77d71ee0d6d21ef219d09e3446e8c341559389ab2100f37146ba1",
+    "scroll_y": 11880
+   },
+   {
+    "file": "open-12.jpg",
+    "sha256": "e310e478928bccce6910cc006c64a901fa0a620dbe88fc533a5c55d6ff4c1e4e",
+    "scroll_y": 12943
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "58fb673157922d98283d2dca4a666f8f10b9c88841f1a89f9ed32227c241cd39",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "1d440a86085f7f6d225ad8b08981ccef8b625588bff1df2529a7f7db08ab58a7",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 179
+    }
+   ],
+   "250": [],
+   "150 open": [],
+   "200 open": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 179
+    }
+   ],
+   "250 open": []
+  }
+ },
+ "title": "Introduction | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 13,
+ "sections": [
+  {
+   "heading": "Who this is for",
+   "top_px": 1121,
+   "height_px": 701,
+   "file": "section-00.jpg",
+   "sha256": "cddca374392b84293a81730a134c9d2b4d6ed9dc8e4df94c95d332e3b79cef17",
+   "scroll_y": 1109
+  },
+  {
+   "heading": "What a harness is",
+   "top_px": 1822,
+   "height_px": 685,
+   "file": "section-01.jpg",
+   "sha256": "a697533185241df14a344871ab7ac061a9b9d4e6e6e320e5d7c7fb09cffa7a18",
+   "scroll_y": 1810
+  },
+  {
+   "heading": "The conductor model",
+   "top_px": 2506,
+   "height_px": 1330,
+   "file": "section-02.jpg",
+   "sha256": "94ecdde0b56f7abb058608899f45b9d06b7280db4e8a4ba4850c5b6ffa036ada",
+   "scroll_y": 2494
+  },
+  {
+   "heading": "The story",
+   "top_px": 3837,
+   "height_px": 346,
+   "file": "section-03.jpg",
+   "sha256": "4da2ad1bdedb2cc4cfb4ce22174993de0b585979ddeb6593c60eafe7c940f01e",
+   "scroll_y": 3825
+  },
+  {
+   "heading": "A systems approach",
+   "top_px": 4183,
+   "height_px": 2286,
+   "file": "section-04.jpg",
+   "sha256": "500686f4121bd2114539b727cd0f3f687d5453c236ad17eb9c9ac835fedf9019",
+   "scroll_y": 4171
+  },
+  {
+   "heading": "How the site is organised",
+   "top_px": 6469,
+   "height_px": 711,
+   "file": "section-05.jpg",
+   "sha256": "76c24a3a6cda3eef5b4e1cd272fa06d67fe31b9e05ad842d98034c8e37f0e801",
+   "scroll_y": 6457
+  },
+  {
+   "heading": "Talk path",
+   "top_px": 7180,
+   "height_px": 1043,
+   "file": "section-06.jpg",
+   "sha256": "6afc35384cba22082d0280d596e0656d6c9b82de899d7baee6a608c94eee78e3",
+   "scroll_y": 7168
+  },
+  {
+   "heading": "Pitfalls and lessons",
+   "top_px": 8223,
+   "height_px": 361,
+   "file": "section-07.jpg",
+   "sha256": "0af2b96d540c6ab449c13d4d072c1f9b1d78bead70f9b7a98fb717964d976c3e",
+   "scroll_y": 8211
+  },
+  {
+   "heading": "Sources",
+   "top_px": 8584,
+   "height_px": 155,
+   "file": "section-08.jpg",
+   "sha256": "1af0494a632fc97cb13c22431c7cb97bf2db27bbce714335c39e6b384deb9895",
+   "scroll_y": 8572
+  },
+  {
+   "heading": "Licence and credits",
+   "top_px": 8739,
+   "height_px": 328,
+   "file": "section-09.jpg",
+   "sha256": "6ba4c4bcfcae9283d95484fd967e4627d2e1f60a9625fddd3442732d85e0157a",
+   "scroll_y": 8727
+  },
+  {
+   "heading": "Contents",
+   "top_px": 9067,
+   "height_px": 4908,
+   "file": "section-10.jpg",
+   "sha256": "35e6567a35b9a0141a9b82c89d797079041c1a0cd576d75cd23dbae89ce84073",
+   "scroll_y": 9055
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 13,
+ "visible_text": "Table of contents [link: /ai-harness-engineering/#contents] · Slide: Agentic AI Workflows & Harness Engineering [link: /ai-harness-engineering/talk/slides/#/0]\nNext: Talk slides → [link: /ai-harness-engineering/talk/]\n\nLast updated 2026-11-09 · Slide: Agentic AI Workflows & Harness Engineering [link: /ai-harness-engineering/talk/slides/#/0]\n\nAgentic AI Workflows & Harness Engineering\n\nFundamentals & How to Build Your Own\n\n[figure, alt text: Illustration: a huge many-eyed monster labelled LLM, held by a harness of straps and reins, with a small agent at its head spraying a stream of code labelled your code]\n\nThis wiki is a guide to working with AI agents such as Claude Code and Codex, and to building a harness around them: the context, tools, checks and helpers that make an agent work the way you want to work.\n\nThe same content serves a 45-minute talk and this set of linked pages.\nThis page is stop 1 on the talk path, about 2 minutes.\nWho this is for\n\nAnyone who uses AI models for work. The examples come from software engineering, where agents run in a terminal and change code, and most of the ideas also apply, in adapted form, to the chat and desktop apps.\n\nIf you use\n\tStart with\n\tThen read\n\nClaude Code or Codex in a terminal\tAgentic AI fundamentals [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/]\tthe building blocks, sections 3 to 7\nA chat, desktop or web app\tDesktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/]\tcontext files and skills, which have chat-app equivalents\nSeveral agents already\tDelegation [link: /ai-harness-engineering/sections/08-delegation/] and orchestration [link: /ai-harness-engineering/sections/10-orchestration/]\ttesting, review and human gates\n\nYou do not need a harness to start. The site shows what one is, how the parts fit, and a first week of steps to build your own [link: /ai-harness-engineering/sections/17-building-a-harness/].\n\nKey points\nThe audience ranges from engineers running coding agents to technical and non-technical workers who use desktop or web chat interfaces.\nTo leverage all the tools at one’s disposal for AI harness engineering, it’s recommended to use Claude Code / Code or other agentic AI CLI clients, though some of what is discussed will apply to desktop and web interfaces to varying degrees.\nThe methods apply to personal projects and goals as well as to professional work. As a person’s skill and harness grow, the amount of work they can direct grows with them.\nThe main tools are Claude Code, then optionally Codex.\nIn a more advanced setup, agents coordinate among themselves on long tasks. The person gives the starting direction and steps in on key decisions, blockers and feedback.\nThe aim is to show what is possible and how to start, so each reader can build a harness that fits how they work.\nWhat a harness is\n\nA coding agent is a model in a loop: it reads its context, asks for an action, and reads the result (Agentic AI fundamentals [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/]). The harness is everything you put around that loop so the agent works the way you need it to.\n\nPart\n\tWhat it does\n\tExample\n\tCovered in\n\nContext files\ttell every session the project’s facts and conventions\ta CLAUDE.md naming the test command\tContext files [link: /ai-harness-engineering/sections/04-context-files/]\nSkills and templates\tgive the agent procedures and structures to follow\ta release skill that runs the steps in order\tSkills [link: /ai-harness-engineering/sections/05-skills-and-plugins/], Templates [link: /ai-harness-engineering/sections/07-templates-and-stubs/]\nTools\tdecide what the agent can do\tan MCP server for the issue tracker\tFundamentals: tools [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/tools.html]\nPermissions, hooks and linters\tenforce how you want the output to be (conventions, structure, style), and stop the mistakes you have seen, at the moment of each action\ta linter that requires a docstring on every public function; a hook that refuses a commit while tests fail\tHooks, scripts and linters [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/]\nTests and validation\tcheck the output meets your standards, such as required sections or passing behaviour, and catch what got past the earlier parts, before a change lands\ta CI job on every merge\tTesting [link: /ai-harness-engineering/sections/12-testing/]\nMemory and plans\tcarry state from one session to the next\ta plan file with done, next and watch out\tContext window and memory [link: /ai-harness-engineering/sections/11-context-window/]\nCoordination\tsplit work across agents and bring it back together\ta coordinator that briefs sub-agents\tDelegation [link: /ai-harness-engineering/sections/08-delegation/], Orchestration [link: /ai-harness-engineering/sections/10-orchestration/]\n\nThe model is the same in every setup; the harness decides what it sees, what it may do, and what gets checked before its work lands. What is a harness? [link: /ai-harness-engineering/sections/02-what-is-a-harness/] takes the parts in turn.\n\nThe conductor model\n\n[figure, alt text: Diagram: the conductor model. You give the goal and direction to a coordinating agent, which sends briefs to a code agent, a tests agent and a review agent; they commit to, run against and read the repository; the coordinator sends decisions and blockers back to you; you adjust the harness after each friction, and the harness is loaded into every agent's session] Figure: the conductor model. Solid arrows are work; dashed arrows are what comes back to you and what you feed into the harness.\n\nThink of yourself as a conductor with an orchestra. On a long task the parts work together like this:\n\nYou give a coordinating agent the goal and the direction.\nThe coordinator splits the work and sends each agent a brief.\nOne agent may write the change, another the tests, another a review; the split depends on the task.\nEach agent works in its own session, and the harness is loaded into every one of them.\nThe coordinator collects the results and sends decisions and blockers back to you.\nWhen something goes wrong in a way that could repeat, you adjust the harness, so the next session starts with the fix.\n\nIn a simpler setup you are the coordinator yourself and run one agent at a time; the same harness applies.\n\nMy own harness appears throughout as one example of what is possible:\n\nit is described conceptually: what each mechanism does and how it is wired, without the code itself\na copied harness brings its author’s habits and problems with it, so take the ideas and build from the problems you hit yourself.\nThe story\n\nThe talk runs from the basics to building your own harness.\n\nWhat makes a model agentic, and what a harness is (fundamentals [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/], harnesses [link: /ai-harness-engineering/sections/02-what-is-a-harness/]).\nA quick tour of the building blocks that Claude Code and Codex provide: the clients [link: /ai-harness-engineering/sections/03-claude-code-and-codex/], context files [link: /ai-harness-engineering/sections/04-context-files/], skills and plugins [link: /ai-harness-engineering/sections/05-skills-and-plugins/], hooks and checks [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/] and templates [link: /ai-harness-engineering/sections/07-templates-and-stubs/].\nHow the blocks combine into a harness: delegation [link: /ai-harness-engineering/sections/08-delegation/], coordination [link: /ai-harness-engineering/sections/09-session-coordination/], orchestration [link: /ai-harness-engineering/sections/10-orchestration/], context management [link: /ai-harness-engineering/sections/11-context-window/], testing [link: /ai-harness-engineering/sections/12-testing/], review [link: /ai-harness-engineering/sections/13-code-review/], human gates [link: /ai-harness-engineering/sections/14-human-gates/] and measurement [link: /ai-harness-engineering/sections/16-logging-and-evaluation/].\nHow to build your own harness [link: /ai-harness-engineering/sections/17-building-a-harness/] with a systems approach, and how to keep it current as models change [link: /ai-harness-engineering/sections/18-trends/].\n\nThe basics move fast on the talk path. Most of the time goes to how the blocks combine, because that is where a harness differs from a default setup.\n\nA systems approach\n\nThe talk takes a systems approach to harness engineering and to working with agentic AI:\n\nthe model, its instructions, its tools, its checks and the person directing it form one system\nwhen the output is wrong or a gap shows up, the fix goes into the system\nthe same approach is applied again to each new issue, often by the agents themselves, so the harness improves with use and the output gets better in a way the system enforces.\n\nContext files and instructions guide the model, but the model applies them unevenly. It drops rules more often:\n\nwhen it handles several things at once\nwhen it switches tasks\nwhen its context window is nearly full.\n\nClaude Code’s own documentation says it treats CLAUDE.md “as context, not enforced configuration”. So:\n\nadding another detailed rule to a context file each time the model does something wrong is an anti-pattern\nhow you want the output to be, and the fix for each issue, belong in a layer that enforces them.\n\n[figure, alt text: Diagram: the systems approach as a loop. A work session hits an issue or gap; you or the agent ask which layer can enforce the fix; the fix goes into layer 2, workflows and tools, layer 3, hooks, scripts and linters, or layer 4, validation and tests, with a context-file line as layer 1, the second line of defence; the next session runs inside the improved system] Figure: each issue goes back into the system. The enforcing layers carry the fix; the instruction layer repeats it for the model.\n\nA harness enforces its rules in four layers:\n\nInstructions in context files, skills and prompts describe the expected behaviour.\nThey shape what the model does by default.\nOver many sessions they are never enough on their own.\nWorkflows and tools build the steps into what the agent runs.\nA skill runs the steps in a fixed order; a tool accepts only valid input; a template gives the structure to fill in.\nHooks, scripts and linters act at the moment the model tries something.\nProactively, they enforce how you want the output to be: naming, structure, style, required sections.\nReactively, they refuse or flag a mistake you have seen before.\nValidation and tests run before a change lands.\nThey check the output meets your standards, and catch what got past the earlier layers.\n\nLayers 2 to 4 do the enforcing. Layer 1 stays as a second line of defence, so the model’s default behaviour already matches what the checks require.\n\nHooks, scripts and linters [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/] covers layer 3 in depth.\nBuilding your own harness [link: /ai-harness-engineering/sections/17-building-a-harness/] covers the opposite risk: a harness that keeps adding mechanisms until nobody can follow it.\nWorked example: commits with a failing test suite\nThe issue: agents sometimes commit while tests fail, usually late in a long session.\nThe ad hoc fix would be a new context-file line, “run the tests before committing”. It holds most days and slips on the long ones.\nThe systems fix goes into the enforcing layers:\nlayer 3: a pre-commit hook runs the suite and refuses the commit on a failure, with a message naming the failing tests\nlayer 4: the CI gate runs the same suite before a merge, for anything committed outside the hook.\nThe context-file line stays as layer 1, and the hook’s refusal message repeats it at the moment it applies.\nEvery later session, by any agent, runs inside the same checks.\nHow the site is organised\n\nEach section has an overview and, where a subject needs more depth, topic pages under it.\n\nPage kind\tWhat it holds\n\tExample\n\nOverview\tevery idea in the section, each with a worked example; readable on its own\tAgentic AI fundamentals [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/]\nTopic page\tone concept, tool or technique in depth: diagrams, snippets, fuller examples, pitfalls, sources\tThe agent loop [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/the-agent-loop.html]\nSub-topic page\ta part of a topic that needs its own page\tHow an agent run ends [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/how-a-run-ends.html]\n\nSome sections have several topic pages, and some have none because the overview covers the subject. Links inside the text lead from a term to the page that covers it in more depth.\n\nHow to move around:\n\nevery page has previous and next links at the top and bottom, in reading order\nthe left sidebar lists every section, with its topic pages nested under it\nthe talk slides [link: /ai-harness-engineering/talk/] page lists the slides in order.\n\nThe talk path and the linked pages are the same content at two depths. During the talk I can open any page when a question calls for it, and listeners can read the pages afterwards.\n\nConventions used on every page:\n\nExamples from my own harness are described conceptually: what a mechanism does, how it fits, and what you could build.\nA source marked “verified” with a date was fetched that day and supports the claim.\nA claim marked “not yet verified against the primary source” has not yet been checked there.\nTalk path\nStop\tMinutes\tPages\n\tWhat it covers\n\n1\t2\tIntroduction [link: /ai-harness-engineering/]\tWho the talk is for, the conductor model, how to use the linked pages\n2\t2\tAgentic AI fundamentals [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/]\tThe agent loop, tools, and the context window\n3\t3\tWhat is a harness? [link: /ai-harness-engineering/sections/02-what-is-a-harness/]\tWhat a harness is, and a systems approach to building one\n4\t6\tClaude Code and Codex basics [link: /ai-harness-engineering/sections/03-claude-code-and-codex/], Context files [link: /ai-harness-engineering/sections/04-context-files/], Skills, commands and plugins [link: /ai-harness-engineering/sections/05-skills-and-plugins/], Templates, prompt stubs and injected prompts [link: /ai-harness-engineering/sections/07-templates-and-stubs/]\tThe building blocks, one line each with its main use\n5\t4\tHooks, scripts and linters [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/]\tEnforcing rules in code, and the soft-to-hard ladder\n6\t4\tAgent profiles, sub-agents and delegation [link: /ai-harness-engineering/sections/08-delegation/]\tDelegation and sub-agents\n7\t4\tCoordinating several sessions [link: /ai-harness-engineering/sections/09-session-coordination/], Orchestration and workflows [link: /ai-harness-engineering/sections/10-orchestration/]\tCoordinating sessions, and the two kinds of orchestration\n8\t2\tContext window and memory [link: /ai-harness-engineering/sections/11-context-window/]\tContext window management and memory\n9\t4\tTesting agent-written code [link: /ai-harness-engineering/sections/12-testing/], Code review [link: /ai-harness-engineering/sections/13-code-review/]\tTesting and code review\n10\t3\tHuman gates, decisions and alignment [link: /ai-harness-engineering/sections/14-human-gates/]\tHuman gates and staying aligned\n11\t2\tLogging, observability and evaluation [link: /ai-harness-engineering/sections/16-logging-and-evaluation/]\tLogging and evaluation\n12\t5\tBuilding your own harness [link: /ai-harness-engineering/sections/17-building-a-harness/]\tBuilding your own harness, and complexity creep\n13\t1\tTrends and model changes [link: /ai-harness-engineering/sections/18-trends/]\tModel changes and trends\n \t42\t \tTalk total\n \t3\t \tQuestions\n \t45\t \tSession total\n\nTwo sections are for reading only, off the talk path:\n\nBrowser automation and computer use [link: /ai-harness-engineering/sections/15-browser-automation/], which stop 9 mentions in one line about screenshots;\nDesktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/], which stop 1 mentions in one line for chat and desktop users.\n\nDemos come later, after the talk and these pages are settled.\n\nPitfalls and lessons\nPitfall\n\tWhat happens\n\tInstead\n\nCopying someone else’s harness\tit brings its author’s habits and problems with it\tbuild from the problems you hit yourself\nA new context-file rule for every mistake\tthe file grows, and the model follows each rule less reliably\tput the fix in an enforcing layer, and keep one line explaining it\nAdding mechanisms faster than you remove them\tnobody can follow the harness, including its agents\tremove what no longer earns its place (Building your own harness [link: /ai-harness-engineering/sections/17-building-a-harness/])\nTrusting an agent’s summary of its own work\treported work that was never done goes unnoticed\tcheck the tool calls, the files and the test results\nSources\nThe meeting description I wrote for this talk.\n“Context, not enforced configuration”: Claude Code’s documentation on memory, Claude Code docs: How Claude remembers your project [link: https://code.claude.com/docs/en/memory.md], verified 2026-11-09.\nLicence and credits\nContent\n\tLicence\nProse and diagrams\tCC BY 4.0\nCode and configuration snippets\tApache-2.0\n\nThe repository README [link: https://github.com/sergeiwallace/ai-harness-engineering#licences] maps each licence to its files.\n\nThe coordination examples use firstmate [link: https://github.com/kunchenguid/firstmate], an open-source project by GitHub user kunchenguid. I use my own public fork of firstmate [link: https://github.com/sergeiwallace/firstmate] with customizations for my setup.\n\nContents\nIntroduction [link: /ai-harness-engineering/]\nTalk slides [link: /ai-harness-engineering/talk/]\nSelf-Improving AI Loops: Hill-Climbing with Evals [link: /ai-harness-engineering/talk/loop-engineering/]\nLoop visualization [link: /ai-harness-engineering/loop-visualization/]\nAgentic AI fundamentals [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/]\nThe agent loop [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/the-agent-loop.html]\nHow an agent run ends [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/how-a-run-ends.html]\nTools and tool calling [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/tools.html]\nMCP servers [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/mcp-servers.html]\nPermissions and untrusted input [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/permissions-and-untrusted-input.html]\nThe context window and tokens [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/context-window-and-tokens.html]\nSessions and state [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/sessions-and-state.html]\nWhat is a harness? [link: /ai-harness-engineering/sections/02-what-is-a-harness/]\nHarness context files [link: /ai-harness-engineering/sections/02-what-is-a-harness/context-files.html]\nContext file layering [link: /ai-harness-engineering/sections/02-what-is-a-harness/context-file-layering.html]\nContext file size budgets [link: /ai-harness-engineering/sections/02-what-is-a-harness/context-file-budgets.html]\nCompiling context files [link: /ai-harness-engineering/sections/02-what-is-a-harness/compiling-context-files.html]\nHarness skills [link: /ai-harness-engineering/sections/02-what-is-a-harness/skills.html]\nNative commands and tools [link: /ai-harness-engineering/sections/02-what-is-a-harness/native-commands-and-tools.html]\nPlugins and MCP servers [link: /ai-harness-engineering/sections/02-what-is-a-harness/plugins-and-mcp-servers.html]\nPermissions and settings [link: /ai-harness-engineering/sections/02-what-is-a-harness/permissions-and-settings.html]\nHarness hooks [link: /ai-harness-engineering/sections/02-what-is-a-harness/hooks.html]\nHook lifecycle events [link: /ai-harness-engineering/sections/02-what-is-a-harness/hook-lifecycle-events.html]\nGuard hooks [link: /ai-harness-engineering/sections/02-what-is-a-harness/guard-hooks.html]\nHook failure modes [link: /ai-harness-engineering/sections/02-what-is-a-harness/hook-failure-modes.html]\nAgent profiles [link: /ai-harness-engineering/sections/02-what-is-a-harness/agent-profiles.html]\nGuides, sensors and enforcement [link: /ai-harness-engineering/sections/02-what-is-a-harness/guides-sensors-and-enforcement.html]\nHarness memory and context [link: /ai-harness-engineering/sections/02-what-is-a-harness/memory-and-context.html]\nClaude Code and Codex basics [link: /ai-harness-engineering/sections/03-claude-code-and-codex/]\nClaude Code and Codex compared [link: /ai-harness-engineering/sections/03-claude-code-and-codex/claude-code-and-codex-compared.html]\nNative commands [link: /ai-harness-engineering/sections/03-claude-code-and-codex/native-commands.html]\nGoal and loop commands [link: /ai-harness-engineering/sections/03-claude-code-and-codex/goal-and-loop.html]\nConfiguration and permissions [link: /ai-harness-engineering/sections/03-claude-code-and-codex/configuration-and-permissions.html]\nBackground work and headless runs [link: /ai-harness-engineering/sections/03-claude-code-and-codex/background-work-and-headless-runs.html]\nContext files [link: /ai-harness-engineering/sections/04-context-files/]\nHow context files load [link: /ai-harness-engineering/sections/04-context-files/how-context-files-load.html]\nContext files after compaction [link: /ai-harness-engineering/sections/04-context-files/after-compaction.html]\nWriting rules that get followed [link: /ai-harness-engineering/sections/04-context-files/writing-rules.html]\nHub and spoke and path rules [link: /ai-harness-engineering/sections/04-context-files/hub-and-spoke-and-path-rules.html]\nCompiled shared context files [link: /ai-harness-engineering/sections/04-context-files/compiled-shared-context.html]\nSkills, commands and plugins [link: /ai-harness-engineering/sections/05-skills-and-plugins/]\nSkill anatomy and loading [link: /ai-harness-engineering/sections/05-skills-and-plugins/skill-anatomy.html]\nWriting skill descriptions [link: /ai-harness-engineering/sections/05-skills-and-plugins/skill-descriptions.html]\nInvocation and chaining [link: /ai-harness-engineering/sections/05-skills-and-plugins/invocation-and-chaining.html]\nPlugins, marketplaces and mods [link: /ai-harness-engineering/sections/05-skills-and-plugins/plugins-and-mods.html]\nMods and function hooks [link: /ai-harness-engineering/sections/05-skills-and-plugins/mods-and-function-hooks.html]\nHooks, scripts and linters [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/]\nThe enforcement ladder [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/enforcement-ladder.html]\nHooks [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/hooks.html]\nWriting a guard [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/writing-a-guard.html]\nGit hooks, CI and linters [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/git-hooks-ci-and-linters.html]\nTemplates, prompt stubs and injected prompts [link: /ai-harness-engineering/sections/07-templates-and-stubs/]\nSub-agent briefs [link: /ai-harness-engineering/sections/07-templates-and-stubs/briefs.html]\nThe original-request block [link: /ai-harness-engineering/sections/07-templates-and-stubs/original-request-block.html]\nInjected prompts [link: /ai-harness-engineering/sections/07-templates-and-stubs/injected-prompts.html]\nDocument and goal templates [link: /ai-harness-engineering/sections/07-templates-and-stubs/document-and-goal-templates.html]\nAgent profiles, sub-agents and delegation [link: /ai-harness-engineering/sections/08-delegation/]\nAgent profiles [link: /ai-harness-engineering/sections/08-delegation/agent-profiles.html]\nModel choice [link: /ai-harness-engineering/sections/08-delegation/model-choice.html]\nWorktree isolation [link: /ai-harness-engineering/sections/08-delegation/worktree-isolation.html]\nNesting and concurrency [link: /ai-harness-engineering/sections/08-delegation/nesting-and-concurrency.html]\nChecking delegated work [link: /ai-harness-engineering/sections/08-delegation/checking-delegated-work.html]\nCoordinating several sessions [link: /ai-harness-engineering/sections/09-session-coordination/]\nCoordinator and chief-of-staff sessions [link: /ai-harness-engineering/sections/09-session-coordination/coordinator-sessions.html]\nOwning shared actions [link: /ai-harness-engineering/sections/09-session-coordination/shared-action-ownership.html]\nMessage channels and fallbacks [link: /ai-harness-engineering/sections/09-session-coordination/message-channels.html]\nSendMessage and ListAgents [link: /ai-harness-engineering/sections/09-session-coordination/sendmessage-and-listagents.html]\nOrchestration and workflows [link: /ai-harness-engineering/sections/10-orchestration/]\nPrompt-driven orchestration [link: /ai-harness-engineering/sections/10-orchestration/prompt-driven-orchestration.html]\nChaining skills into a pipeline [link: /ai-harness-engineering/sections/10-orchestration/skill-pipelines.html]\nProgrammatic workflows [link: /ai-harness-engineering/sections/10-orchestration/programmatic-workflows.html]\nOrchestration frameworks [link: /ai-harness-engineering/sections/10-orchestration/orchestration-frameworks.html]\nGoals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html]\nHill-climbing and quality ratchets [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html]\nContext window and memory [link: /ai-harness-engineering/sections/11-context-window/]\nCompaction and saving state [link: /ai-harness-engineering/sections/11-context-window/compaction.html]\nA context supervisor [link: /ai-harness-engineering/sections/11-context-window/context-supervisor.html]\nContext in Claude Code and Codex [link: /ai-harness-engineering/sections/11-context-window/claude-code-and-codex-context.html]\nMemory files and lessons [link: /ai-harness-engineering/sections/11-context-window/memory-files.html]\nTesting agent-written code [link: /ai-harness-engineering/sections/12-testing/]\nTesting at the real entry point [link: /ai-harness-engineering/sections/12-testing/entry-point-testing.html]\nTest tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html]\nDetecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html]\nThe bug-fix regression test [link: /ai-harness-engineering/sections/12-testing/regression-tests.html]\nCode review [link: /ai-harness-engineering/sections/13-code-review/]\nCross-family review [link: /ai-harness-engineering/sections/13-code-review/cross-family-review.html]\nHow much of the diff to read [link: /ai-harness-engineering/sections/13-code-review/review-depth.html]\nReview rounds and stop rules [link: /ai-harness-engineering/sections/13-code-review/review-loops.html]\nVerifying review findings [link: /ai-harness-engineering/sections/13-code-review/verifying-findings.html]\nMerge queue [link: /ai-harness-engineering/sections/13-code-review/merge-queue.html]\nHuman gates, decisions and alignment [link: /ai-harness-engineering/sections/14-human-gates/]\nDecision authority and escalation [link: /ai-harness-engineering/sections/14-human-gates/decision-authority.html]\nHeld decisions and the review queue [link: /ai-harness-engineering/sections/14-human-gates/held-decisions.html]\nAlignment with the original request [link: /ai-harness-engineering/sections/14-human-gates/alignment-and-drift.html]\nPermission rules and auto mode [link: /ai-harness-engineering/sections/14-human-gates/permission-rules.html]\nWriting a gate hook [link: /ai-harness-engineering/sections/14-human-gates/gate-hooks.html]\nBrowser automation and computer use [link: /ai-harness-engineering/sections/15-browser-automation/]\nClaude in Chrome and computer use [link: /ai-harness-engineering/sections/15-browser-automation/vendor-routes.html]\nDriving a browser over CDP [link: /ai-harness-engineering/sections/15-browser-automation/cdp-and-playwright.html]\nBackground browser profiles [link: /ai-harness-engineering/sections/15-browser-automation/background-profiles.html]\nScreenshots as evidence [link: /ai-harness-engineering/sections/15-browser-automation/screenshots-as-evidence.html]\nUntrusted page content [link: /ai-harness-engineering/sections/15-browser-automation/prompt-injection.html]\nLogging, observability and evaluation [link: /ai-harness-engineering/sections/16-logging-and-evaluation/]\nLogging and observability [link: /ai-harness-engineering/sections/16-logging-and-evaluation/logging-and-observability.html]\nSpend tracking and budget checks [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html]\nEvaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]\npass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html]\nBuilding your own harness [link: /ai-harness-engineering/sections/17-building-a-harness/]\nThe improvement loop [link: /ai-harness-engineering/sections/17-building-a-harness/reflexivity-loop.html]\nSelf-improving harness research [link: /ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html]\nWriting refusal messages [link: /ai-harness-engineering/sections/17-building-a-harness/refusal-messages.html]\nA first-week harness [link: /ai-harness-engineering/sections/17-building-a-harness/first-week.html]\nComplexity creep and pruning [link: /ai-harness-engineering/sections/17-building-a-harness/complexity-creep.html]\nTrends and model changes [link: /ai-harness-engineering/sections/18-trends/]\nRe-testing after a model change [link: /ai-harness-engineering/sections/18-trends/retesting-after-a-model-change.html]\nBuilding a task set [link: /ai-harness-engineering/sections/18-trends/building-a-task-set.html]\nMoving a harness between tools [link: /ai-harness-engineering/sections/18-trends/harness-portability.html]\nTaste and spiky capabilities [link: /ai-harness-engineering/sections/18-trends/taste-and-spiky-capabilities.html]\nDesktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/]\nHarness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html]\nMCP Apps: interactive UI in chat clients [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/mcp-apps.html]\nChat, Projects, Cowork, Code and mobile [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/tabs-and-surfaces.html]\nLoop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/]\nStart here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\nFrom prompts to context to loops [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\nAnatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nThe ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\nHill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\nSelf-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\nLong-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\nCase studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\nHow to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\nEvaluations [link: /ai-harness-engineering/sections/24-evaluations/]\nGraders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\nModel judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\nRepeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nNegative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\nBenchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\nAgent management science [link: /ai-harness-engineering/sections/21-agent-management-science/]\nDelegation and briefs [link: /ai-harness-engineering/sections/21-agent-management-science/delegation-and-briefs.html]\nSpan of control and coordinator structures [link: /ai-harness-engineering/sections/21-agent-management-science/span-of-control.html]\nVerification, trust and incentives [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html]\nFlow and throughput [link: /ai-harness-engineering/sections/21-agent-management-science/flow-and-throughput.html]\nSplitting work between people and agents [link: /ai-harness-engineering/sections/21-agent-management-science/human-agent-teams.html]\nShipping with agents [link: /ai-harness-engineering/sections/22-shipping-with-agents/]\nTasks, claims and handoffs [link: /ai-harness-engineering/sections/22-shipping-with-agents/tasks-claims-and-handoffs.html]\nCI for agent-written code [link: /ai-harness-engineering/sections/22-shipping-with-agents/ci-for-agent-code.html]\nMerging at agent speed [link: /ai-harness-engineering/sections/22-shipping-with-agents/merging-at-agent-speed.html]\nTesting at agent speed [link: /ai-harness-engineering/sections/22-shipping-with-agents/testing-at-agent-speed.html]\nIsolation and cleanup [link: /ai-harness-engineering/sections/22-shipping-with-agents/isolation-and-cleanup.html]\nReview after it is live [link: /ai-harness-engineering/sections/22-shipping-with-agents/review-after-live.html]\nHarness subsystems as packages [link: /ai-harness-engineering/sections/23-harness-subsystems-as-packages/]\nAdopt before you build [link: /ai-harness-engineering/sections/23-harness-subsystems-as-packages/adopt-before-build.html]\nPublic packages, private config [link: /ai-harness-engineering/sections/23-harness-subsystems-as-packages/public-packages-private-config.html]\nKeeping private details out [link: /ai-harness-engineering/sections/23-harness-subsystems-as-packages/private-detail-gate.html]\nThe packages [link: /ai-harness-engineering/sections/23-harness-subsystems-as-packages/the-packages.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Agentic AI Workflows & Harness Engineering [link: /ai-harness-engineering/talk/slides/#/0]\nNext: Talk slides → [link: /ai-harness-engineering/talk/]\n\nProse on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

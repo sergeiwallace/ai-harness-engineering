@@ -1,0 +1,183 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/case-studies.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "1db2ff23bc2af90f7b1eb7f56a7e95b37e88bd5c0eb33676a989d1b2992983fd",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "a021f57b36aaea82bff0eb47b6c9bba1850547920b12418a60ff5a3243436566",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "e191c43ae9ec52053fab94ca635bb7096d060cd713ce2d9b5c65e1b1dd611ae3",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "0250f8ea8d7af70d46584b0244d4f93a076c373f5557cfd0db1ec1f562ac3115",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "cb35f8406e8c29739d9dc82706cf369740a8682b37ec2b1bbcbf64fdbe2b8cdc",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "821f5c5b2f52c4222cf453e889c45927563020df66af7aa424def02f60856a97",
+    "scroll_y": 4643
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "1db2ff23bc2af90f7b1eb7f56a7e95b37e88bd5c0eb33676a989d1b2992983fd",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "a021f57b36aaea82bff0eb47b6c9bba1850547920b12418a60ff5a3243436566",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "e191c43ae9ec52053fab94ca635bb7096d060cd713ce2d9b5c65e1b1dd611ae3",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "ec5ce190878ae23c791bcb6f4025a002902d7f840deecc8a107d63d37137afbc",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "062487f6eda246ed551d3c96fea915bf357bf456a4c4b933b6251eba091f36d3",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "0c7a60eebf6c0534754048ea08a89a5ea30aba3ddaa0378dbba3f66a40f8a4c7",
+    "scroll_y": 5231
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "19f2486ee10c8b56b97de36f5c451bc8279bd661f7a86a460a34aeaa433dafc1",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "2f87f23108c1810a9fd6a6a4c9f587184c0431852d21bdfa2c8e7f6f5d898a54",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Case studies | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "sections": [
+  {
+   "heading": "The cases at a glance",
+   "top_px": 932,
+   "height_px": 557,
+   "file": "section-00.jpg",
+   "sha256": "b4b4ec0c459b1bf3560c0575080a074e4ceabecf112f9c9e229dc8ad9cfa2963",
+   "scroll_y": 920
+  },
+  {
+   "heading": "Why it matters: published loops with numbers",
+   "top_px": 1489,
+   "height_px": 880,
+   "file": "section-01.jpg",
+   "sha256": "d09cb1e318a561cc01ac7af1bfd398fbb403f4bffc51103b13158dc8f2ae3da1",
+   "scroll_y": 1477
+  },
+  {
+   "heading": "This wiki: every check passed and the page was broken",
+   "top_px": 2369,
+   "height_px": 478,
+   "file": "section-02.jpg",
+   "sha256": "d31322f09b412b4e4b8b7687d2c6a7d160f63e9a5485d2b09298265a3a02bab7",
+   "scroll_y": 2357
+  },
+  {
+   "heading": "This wiki: what changed",
+   "top_px": 2847,
+   "height_px": 576,
+   "file": "section-03.jpg",
+   "sha256": "94422a09607cf95831aac37e5d98735c7fb16977fe466a4b16b9178eab478815",
+   "scroll_y": 2835
+  },
+  {
+   "heading": "eval-ratchet: an engine that is mostly refusals",
+   "top_px": 3423,
+   "height_px": 553,
+   "file": "section-04.jpg",
+   "sha256": "9041670f80a27dce7417de05ba2b1ed8a45fb3886c60798a0f2d3892db8ab6b4",
+   "scroll_y": 3411
+  },
+  {
+   "heading": "Regulated documents: a case set that already existed",
+   "top_px": 3976,
+   "height_px": 529,
+   "file": "section-05.jpg",
+   "sha256": "ae291ba57d38a95168ba7135912443996c58fb613f02cd16a14cf0fb8b7093bf",
+   "scroll_y": 3964
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 4505,
+   "height_px": 475,
+   "file": "section-06.jpg",
+   "sha256": "93f62c92e5f0ae99928efbd91cfe61c0f979bc5abf3664fa46436f7de2371676",
+   "scroll_y": 4493
+  },
+  {
+   "heading": "Try it",
+   "top_px": 4980,
+   "height_px": 232,
+   "file": "section-07.jpg",
+   "sha256": "821f5c5b2f52c4222cf453e889c45927563020df66af7aa424def02f60856a97",
+   "scroll_y": 4643
+  },
+  {
+   "heading": "Sources",
+   "top_px": 5211,
+   "height_px": 463,
+   "file": "section-08.jpg",
+   "sha256": "821f5c5b2f52c4222cf453e889c45927563020df66af7aa424def02f60856a97",
+   "scroll_y": 4643
+  }
+ ],
+ "blocks_opened": 2,
+ "screen_count_open": 6,
+ "visible_text": "← Previous: Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Case study: document generation in a regulated industry [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-document-generation]\nNext: How to start on Monday → [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\n\nLast updated 2026-12-11 · Slide: Case study: document generation in a regulated industry [link: /ai-harness-engineering/talk/slides/#/]\n\n← Long runs with a human in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\nTalk stop 14 of 15 · minute 34.5 to 40 of 42 · slides ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-document-generation] · Present (P) [link: #]\nHow to start on Monday → [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\nCase studies\n\nReal eval-driven loops, published and my own, including one where every check passed and the page was still broken.\n\nKey points\n\nEvery case has the same parts: cases, a check, a keep rule and a person’s review.\nPublished loops report measured gains, and each names what a person still decides.\nThis site’s own checks passed while its loop visualization was broken.\nThe checks read files. Nobody used the page in a browser.\nThe fix is a check that uses the page, and a person who looks.\n\n[figure, alt text: Three boxes side by side, one per case. Regulated documents: past expert documents as the case set, every number traced to a source. This site and talk: browser checks, advisory judges, a daily human review. eval-ratchet: an open-source engine for the keep-or-revert gate.]\n\nThree of my own cases. The middle box names browser checks, which are still being built, as the section below says. Diagram drawn for this site.\n\nThe cases at a glance\nCase\tWhat the loop improves\n\tThe check\n\tWho decides\n\nautoresearch\tone training file\tone metric, after a run of exactly 5 minutes\tthe loop keeps or discards; a person edits the instructions\nTax agents\tan agent that prepares tax returns\tthe agent’s fields against the filed return\tengineers review each proposed fix\nThis wiki\tpages, slides and a visualization\tfile checks, and now the page in a browser\tthe author, reading the rendered site\nRegulated docs\ta drafting pipeline\ttraceable numbers, required sections, a comparison with expert documents\tsubject experts\neval-ratchet\ta coding-agent harness\trecorded tasks, compared case by case\ta keep, hold or revert verdict, then a person\nMy harness\tits own rules and skills\tan eval on fixed cases\ta person promotes each change\n\nThe first two are published by others. The other four are mine.\n\nRead more: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html] · The improvement loop [link: /ai-harness-engineering/sections/17-building-a-harness/reflexivity-loop.html]\n\nWhy it matters: published loops with numbers\n\n[figure, alt text: Two horizontal bars on one scale from 0 to 100 percent. At launch, about a quarter of tax returns reached 75 percent correct fields. Six weeks later, 86 percent did.]\n\nThe solid bar is six weeks later. Numbers from OpenAI, “Building self-improving tax agents with Codex”, 2026-05-27. Chart drawn for this page.\n\nLoop\n\tHow it runs\n\tMeasured result\n\tDate\nTax agents, OpenAI\treviewed errors become eval targets; an agent proposes a fix, reruns the suites and opens a pull request\t7,000 returns in one season; the share with 75 percent of fields correct rose from about a quarter to 86 percent in six weeks\t2026-05-27\nautoresearch, Karpathy\tan agent edits one file, trains for exactly 5 minutes, then keeps or discards the change\tabout 12 experiments an hour\tno date shown\nDeep Agents, LangChain\ta team read traces and changed the harness, with the model fixed\t52.8 to 66.5 percent on Terminal Bench 2.0\t2026-02-17\nError analysis, Husain\ta team sorted its failures into groups before fixing anything\tdate handling went from 33 to 95 percent\t2025-03-24\nIn the tax case, engineers keep ownership of architecture, product decisions and shipping.\nIn autoresearch, three files split the roles: one is fixed, the agent edits one, and the person edits the instructions.\n\nRead more: Building self-improving tax agents with Codex [link: https://openai.com/index/building-self-improving-tax-agents-with-codex/] (OpenAI, 2026-05-27) · autoresearch [link: https://github.com/karpathy/autoresearch] (Karpathy) · Self-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\n\nThis wiki: every check passed and the page was broken\n\nWhat happened:\n\n2026-12-09: agents built an animated loop visualization for this talk. It merged the same day in pull request 5.\nThe pull request’s notes listed 46 passing tests and 0 findings from the page, link, text and deck checks.\nThe pull request records no review by anyone.\n2026-12-11: a round of the site’s quality loop ran. All four suites returned “keep”.\nThe same day I opened the visualization to present from it. My recorded verdict: “The demo did not work: arrows were distorted and the steps ran out of order”.\nWhy the checks missed it\n\tIn the repository’s own words\n\nThey read files\t“The checks from 0007 read files. A broken visualization and thin pages passed all of them”\nNothing used the page\t“no check used the site the way a presenter does and nothing scored whether a page teaches”\n\nRead more: Graders [link: /ai-harness-engineering/sections/24-evaluations/graders.html] · decision record 0009, docs/adr/0009-page-quality-loop.md in this site’s repository\n\nThis wiki: what changed\nChange\n\tStatus on 2026-12-11\nThe visualization is out of the talk, in an appendix of work in progress, until it is ready\tdone\nA page format for scrolling pages, with rules a check can score\tdone\nMy verdicts recorded as labels, with the model judge’s scale anchored to them\tdone\nA decision to drive every page in a headless browser: two screen sizes, every block opened, the next link followed, zoom to 250 percent\tdecided\nThe browser suite that does it\tin progress; not in the repository yet\nThe talk pages rewritten to the format, this page among them\tin progress\n[[expandable block, closed until clicked]]\nWorked example: what the passing gate actually measured\nCheck\n\tIts result\tWhat it looked at\n\nTests\t46 passed\tcode, through its test suite\nPage, link, text and deck checks\t0 findings\tfiles in the repository\nsteps case in the quality loop\tpass\tthe 24 steps in the step data file\nThe picture a viewer sees\tnot checked\tnothing\n\nEvery number was true. None of them was about the thing the audience would look at.\n\n[[end of expandable block]]\nThe lesson is the one on Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]: a passing check is evidence only about what it reads.\nA model judge of the same family as the page’s writer stays advisory, so a person’s look remains part of the gate.\n\nRead more: Model judges [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html] · the page format, docs/procedures/page-format.md in this site’s repository\n\neval-ratchet: an engine that is mostly refusals\nSuite\tBaseline\tCandidate\tVerdict\nsite\t4 of 5 cases pass\t5 of 5 cases pass\tkeep\ndeck\t1 of 1\t1 of 1\tkeep\nsources\t1 of 1\t1 of 1\tkeep\nmeasures\t1 of 1\t1 of 1\tkeep\n\nOne real round on this site, 2026-12-11. The full report is docs/evalratchet/2026-12-11-round.md in this site’s repository.\n\neval-ratchet [link: https://github.com/sergeiwallace/evalratchet] is an open-source Python package, in early development. It checks changes to a coding-agent harness the way a test suite checks code.\nIt refuses to compare unlike runs, to spend past a budget, or to keep a change that broke a reliable case.\nWith one trial per case, a pass supports only a weak claim: a failure rate of at most 0.95 at 95 percent confidence.\n[[expandable block, closed until clicked]]\nHow eval-ratchet maps to the parts of a loop\nPart\tIn eval-ratchet\n\nCase set\tone folder per case; suites are marked regression or capability, development or sealed\nGraders\tdeterministic graders first; a model judge is advisory unless a recorded policy says otherwise\nRatchet\tcompare returns keep, hold for confirmation, or revert, case by case\nBudget\ta cost is reserved before any paid model call, and a round over the hard limit is refused\nRecord\tappend-only, hash-chained records, so a later edit to an earlier line breaks the chain\nSealing\ttrials run in a fresh clone, so the agent cannot read the cases’ expected results\n[[end of expandable block]]\n\nRead more: The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html] · Repeated runs [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\n\nRegulated documents: a case set that already existed\n\nThe table describes the loop’s design. It reports no results.\n\nPart\n\tIn this project\n\nTask\tdrafts of large regulatory documents that must match or exceed the ones experts wrote by hand\nCase set\thistorical documents paired with their inputs, split by source project so none appears in both sets\nDeterministic graders\tevery required section present and in order; every number traced to a source table\nModel judge, advisory\tone question at a time, generated section against expert section, in both orders\nKeep rule\tno section type gets worse on the graders, and the judge’s win-or-tie rate does not fall\nHuman checkpoints\texperts label a sample of judge verdicts and review drafts before any use\nA corpus written by experts is a case set that already exists.\nTraceability is the strongest grader: a number with no source fails, whatever a judge thinks of the prose.\n\nRead more: Graders [link: /ai-harness-engineering/sections/24-evaluations/graders.html] · Model judges [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\n\nWhat goes wrong\nBreak\n\tSeen in\n\tInstead\n\nChecks that read files while people look at screens\tthis wiki’s visualization\tone check that uses the product the way its user does\nA green gate taken as a review\tpull request 5, merged with no review\ta person or a second agent looks before the merge\nA case set built from easy examples\ta risk in every case here\tcases from real documents, real reader tasks, real failures\nA model judge made a gate before it was calibrated\ta risk my cases guard against by design\tkeep it advisory until it agrees with a person’s labels\nA loop the person stops looking at\tthe two days before I opened the visualization\ta fixed review time, with the real output open\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html] · Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\n\nTry it\n\nTRY THIS MONDAY\n\nPick one thing Claude or Copilot made for you last week that you passed along: a summary, a chart, a script.\nAsk what you checked before you sent it. Then use it the way its reader would: open the file, click the link, run the numbers.\nWrite down the first thing that was wrong. That is your first case.\nSources\nTax agents: Aravind Srinivasan, Samay Shamdasani, Arthur Fernandes Araujo and John de Wasseige, OpenAI, Building self-improving tax agents with Codex [link: https://openai.com/index/building-self-improving-tax-agents-with-codex/], 2026-05-27. Verified 2026-12-11.\nautoresearch: Andrej Karpathy, autoresearch [link: https://github.com/karpathy/autoresearch], repository with no date shown. Verified 2026-12-11.\nDeep Agents: Vivek Trivedy, LangChain, Improving Deep Agents with harness engineering [link: https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering], 2026-02-17. Verified 2026-12-11.\nError analysis and the date-handling example: Hamel Husain, A Field Guide to Rapidly Improving AI Products [link: https://hamel.dev/blog/posts/field-guide/], 2025-03-24. Verified 2026-12-11.\nThe engine’s design and status: Sergei Wallace and contributors, eval-ratchet [link: https://github.com/sergeiwallace/evalratchet], its README. Verified 2026-12-09.\nThis wiki’s case: this repository’s history, pull request 5, decision records 0007 and 0009, the recorded review verdicts and the 2026-12-11 round report.\nThe regulated-documents case describes my own project in general terms.\n← Previous: Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Case study: document generation in a regulated industry [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-document-generation]\nNext: How to start on Monday → [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

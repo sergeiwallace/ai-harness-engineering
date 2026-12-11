@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+ "title": "Hill-climbing and its traps | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "c17c504258108e5468b46000e3952078e4f3b8a7858e91c1122932288fe3b2ac",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "a75c008e7c8fc701d4d1f1fff4535f1a10dec7b9a0d126800e889a6d6a924463",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "c3b9e3f6fe0ce39f7d7d84606f0b1bd8b9e2764d19ca7871e2294a56e50ae352",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "ea12b8995e6ef7cf5413ebf84be492dc9f4c260fb9400b99d225ae79d8520627",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by a long paragraph and a nine-item contents list, with no short key-point list and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "870b7a045ae9361ae24e80249e6048ac132c88929c80f0c43a9cf245ba69157b",
+   "verdict": "fail",
+   "reason": "All five screens hold only text, tables and lists, with no diagram anywhere, so there is no labelled, undistorted figure that explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "bd39f335ded8b91956f2759a4f346f02db6e91cefe26c3b1169da2ddff18b905",
+   "verdict": "fail",
+   "reason": "On screen 1, the introductory paragraph under the page title runs to five lines, more than the three-line limit."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "a58970d144e30c8478b04b061760adbd6c6fc858fe85001f1b3457da3aeedd47",
+   "verdict": "fail",
+   "reason": "The section \"Agents overstate their own gains\" is a single paragraph with no figure, table or list, so its point has to be read rather than skimmed."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "ea8f9fdc1e616329b2174a4d2b8d506e685c93971530c4853c7f49d8e927631b",
+   "verdict": "fail",
+   "reason": "The \"Goodhart's law\" and \"Reward hacking\" sections open with several paragraphs before any table, and \"Agents overstate their own gains\" has no figure, table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "786eb6fe9ae39dc40a1ba546c25e739c2e8f99db602c85e7bd8c0e61de4ce687",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line, including Goodhart's law, Reward hacking and Ablations; sources appear only in the final Sources list."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "07b05b726015eaffcf3e43d67f65809467e239b641053f14bfe859c91524c018",
+   "verdict": "pass",
+   "reason": "Worked examples with numbers (summary grader 60 to 97 percent, ablation scores 27 to 35), held-out comparison table of Candidates A and B, and a Pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "639f52521572ee1b5bfd7fc6ad9c3743df92c2c956af1f2389a6abb72188c618",
+   "verdict": "fail",
+   "reason": "The opening screen uses \"generator\", \"grader\", \"ratchet\" and \"proxy\" without explaining them, terms a chat-app-only user would not know; no word list is given."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "ab8e0369d4e63eb3356806f33a0d4f3d72f2326a69af592bd2d92708b136e8db",
+   "verdict": "pass",
+   "reason": "Every external claim in the body (Goodhart, Strathern quote, four variants, DeepMind robot, METR, Truthgate one-in-five, Open-Endedness 16–29 percent) matches a named entry in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "7f3b20259d32b7e9f9efdc815a8bd3909f9d9ea84536830fca24cc7b4a82472c",
+   "verdict": "fail",
+   "reason": "The page has no hands-on 'try it' section, and its closest substitute, the checklist, comes before Pitfalls rather than after it, so the stated order breaks."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 2418,
+  "cache_read_tokens": 40026,
+  "cache_write_tokens": 25983,
+  "cost_usd": 0.256731
+ }
+}

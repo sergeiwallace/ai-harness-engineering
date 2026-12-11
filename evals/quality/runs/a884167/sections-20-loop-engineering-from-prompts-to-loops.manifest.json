@@ -1,0 +1,192 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/from-prompts-to-loops.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "0e24f15ba50e265859d31bd1443585e72e0877dcc6ba91303d92281d0bea9e61",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "4bed6d47ad9568d37e40f3e179910aeca5a4a5e47267d4f55afab3caadaffe8d",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "f27890975892eec672405c0957a8e17e52b4ffcf903da7a9afe162ba27975ca5",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "e091d5c14439e93adcb92a15ed31b46c01c9154619abe5fd241cf3a038fec927",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "e847163ad47e6b4427b2ab68d7ab2e573edb73057f926819e5f56a65e8361c54",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "5d8cdf4867841a692357405049208e4f5078c37119b54205c678fbf43eb05c0e",
+    "scroll_y": 4408
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "0e24f15ba50e265859d31bd1443585e72e0877dcc6ba91303d92281d0bea9e61",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "dccee2bd1ddf1de49f7df8f362d1499b151959b280103aa08715aaae314bab99",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "b3d0c503027c608f4be6536e7ee5f3914001281d58af60c63bf9f926869206aa",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "7f31d703019ab9477fde31efd27184bfafae24f0bf4114ef0f07a543bf12fe93",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "9f019c93aedbb5f04d701fd2ad19a5e197fea998aadb8126b8ec2a7bfc768bf3",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "503eb582a146a52a836e26148770c268ae4ff974426329cacd06edd2a5a7c794",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "a9289a19caaec30002685d000360ad55844775af2f46aaa5ce4faab501ed4347",
+    "scroll_y": 5639
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "28ff008621dc5d5c76a2edc10c05f5626b9c3011df378f849e4e4bb314a37911",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "f83c18a939f9e812695739030f6c6b775767fa71125badc1cbaea97428dc0d27",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 263
+    }
+   ],
+   "250": [],
+   "150 open": [],
+   "200 open": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 263
+    }
+   ],
+   "250 open": []
+  }
+ },
+ "title": "From prompts to context to loops | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "sections": [
+  {
+   "heading": "Three shifts in where the effort goes",
+   "top_px": 1185,
+   "height_px": 489,
+   "file": "section-00.jpg",
+   "sha256": "f6cd5f650bcd6f7d74bdb579b67e640f4f07d9d95b919283f874b693f687962b",
+   "scroll_y": 1173
+  },
+  {
+   "heading": "The inner loop: one task",
+   "top_px": 1674,
+   "height_px": 506,
+   "file": "section-01.jpg",
+   "sha256": "c4c21ad65b345f7b7ba6524e6a7e0f5b485b7b0e23227b931e3b73a3f9a99acc",
+   "scroll_y": 1662
+  },
+  {
+   "heading": "The outer loops: what they add",
+   "top_px": 2180,
+   "height_px": 889,
+   "file": "section-02.jpg",
+   "sha256": "50806bf8c06aefdc2b877d7450f7e0de2ed70f41d59779473c8f06a84fccb060",
+   "scroll_y": 2168
+  },
+  {
+   "heading": "Why it matters: same model, better harness",
+   "top_px": 3069,
+   "height_px": 678,
+   "file": "section-03.jpg",
+   "sha256": "2bcf976c9dbbea5b7aae465a396705f0a057f3ac6edfab0075e4bb1a469d446e",
+   "scroll_y": 3057
+  },
+  {
+   "heading": "Where each layer lives in your tools",
+   "top_px": 3747,
+   "height_px": 471,
+   "file": "section-04.jpg",
+   "sha256": "defaf7eb6c88490a320bcf476a5eb870d5b64dfa0845afb0d8ca532a4e4dc337",
+   "scroll_y": 3735
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 4219,
+   "height_px": 433,
+   "file": "section-05.jpg",
+   "sha256": "e3259e24ce117065692dae9996302defa56fccd257601c09f4428bf580f58eb8",
+   "scroll_y": 4207
+  },
+  {
+   "heading": "Try it",
+   "top_px": 4652,
+   "height_px": 273,
+   "file": "section-06.jpg",
+   "sha256": "5d8cdf4867841a692357405049208e4f5078c37119b54205c678fbf43eb05c0e",
+   "scroll_y": 4408
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4925,
+   "height_px": 515,
+   "file": "section-07.jpg",
+   "sha256": "5d8cdf4867841a692357405049208e4f5078c37119b54205c678fbf43eb05c0e",
+   "scroll_y": 4408
+  }
+ ],
+ "blocks_opened": 4,
+ "screen_count_open": 7,
+ "visible_text": "← Previous: Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Prompt, context, loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/prompt-context-loop]\nNext: Anatomy of an eval-driven loop → [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\n\nLast updated 2026-12-11 · Slide: Prompt, context, loop [link: /ai-harness-engineering/talk/slides/#/]\n\n← Start here: the agent loop and its harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\nTalk stop 3 of 15 · minute 7.5 to 9.5 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/prompt-context-loop] · Present (P) [link: #]\nFour loops, stacked → [link: /ai-harness-engineering/sections/20-loop-engineering/]\nFrom prompts to context to loops\n\nThe effort in working with models moved outward in three steps: from the wording of one prompt, to what the model sees, to the loops that check its work.\n\nKey points\n\nPrompt engineering tunes one message.\nContext engineering tunes what the model sees at each step.\nLoop engineering tunes what runs around the agent: what checks it and how it improves.\nThese are layers, not replacements. A loop still needs a good prompt and the right context.\n\n[figure, alt text: Three nested rounded rectangles. Inside is prompt engineering, which tunes one message. Around it is context engineering, which tunes what the model sees at each step: instructions, retrieved files, memory and tool results. Outside is loop engineering, which tunes what runs around the agent: graders, triggers, budgets and the improvement loop.]\n\nPrompt, context and loop engineering as layers. Diagram drawn for this site.\n\n[[expandable block, closed until clicked]]\nOn this page\nThree shifts in where the effort goes [link: #three-shifts-in-where-the-effort-goes]\nThe inner loop: one task [link: #the-inner-loop-one-task]\nThe outer loops: what they add [link: #the-outer-loops-what-they-add]\nWhy it matters: same model, better harness [link: #why-it-matters-same-model-better-harness]\nWhere each layer lives in your tools [link: #where-each-layer-lives-in-your-tools]\nWhat goes wrong [link: #what-goes-wrong]\nTry it [link: #try-it]\nSources [link: #sources]\n[[end of expandable block]]\nThree shifts in where the effort goes\nPhase\n\tThe question people asked\n\tWhere the effort went\n\tThe failure it addressed\n\nPrompt engineering\thow do I word the instruction?\texamples, role, format, step-by-step requests\tthe model misunderstood one request\nContext engineering\twhat should the model see at each step?\twhich files, tool results, memories and instructions enter a limited context window\tthe model had the wrong information, or too much of it\nLoop engineering\twhat checks the work, and what changes between runs?\tgraders, triggers, keep-or-revert rules, budgets, human checkpoints\tthe model finished confidently with wrong work, and nothing caught it\nEach phase includes the one before it.\nA loop adds a way to measure whether the prompt and the context are good, and to change them on evidence.\nLilian Weng’s survey of self-improving harnesses orders what a loop can tune the same way, from prompts outward to harness code.\n[[expandable block, closed until clicked]]\nWorked example: one problem at each of the three stages\n\nA team’s agent writes release notes that miss breaking changes.\n\nStage\tWhat the team does\n\tWhat happens\n\nPrompt\tadds “List breaking changes first.”\tit helps on the next release and is forgotten in a long session\nContext\tgives the agent the list of merged changes with their labels\tmisses fall, and the agent still sometimes drops one\nLoop\ta script compares the notes against every change labeled breaking, and fails the notes if one is missing\tthe agent gets the missing items and revises until the script passes\n\nThe team also keeps the twenty past releases as a case set. Any later change to the prompt or the context is scored against all twenty before it ships. The example is illustrative.\n\n[[end of expandable block]]\n\nRead more: Context window and memory [link: /ai-harness-engineering/sections/11-context-window/], Context files [link: /ai-harness-engineering/sections/04-context-files/], Effective context engineering for AI agents [link: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents].\n\nThe inner loop: one task\n\nThe inner loop runs inside a single task. The model decides when it is finished.\n\nThe model reads its context: the instructions, the conversation so far and every tool result.\nIt answers, or it asks for a tool call such as “run the tests”.\nThe harness runs the tool and adds the result to the context.\nThe model reads again and decides the next step.\nThe loop ends when\n\tWho decided\nthe model stops asking for tools\tthe model\na turn limit or a token limit is reached\tthe harness\na person interrupts\tyou\n[[expandable block, closed until clicked]]\nWorked example: five steps to fix one failing test\nStep\tThe model asks for\n\tResult\n\n1\tread test_export.py\tthe test expects a header row\n2\tread export.py\tthe header is written only when a flag is set\n3\tedit export.py\tthe file changes\n4\trun the test\tit passes\n5\tno tool; it writes a summary\tthe task ends\nThe model decided when to stop, after one passing test.\nNothing outside the loop checked that the other tests still pass, or that the summary is true.\nThat gap is what the outer loops close.\n[[end of expandable block]]\n\nRead more: The agent loop [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/the-agent-loop.html], How an agent run ends [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/how-a-run-ends.html].\n\nThe outer loops: what they add\n\n[figure, alt text: A trigger starts one agent run, which is the inner loop. The finished work goes to a grader. The grader sends failures back to the agent and passes accepted work on. Run records feed an improvement step, which changes the setup the agent runs with. The grader is highlighted.]\n\nOne agent run inside its outer loops. The highlighted part, the grader, is what turns “the agent stopped” into “the work passed”. Diagram drawn for this page.\n\nAn outer loop treats a whole agent run as one step. For the test fix above:\n\nOuter loop\n\tWhat it adds to the test fix\n\nVerification\ta grader runs the full test suite; two other tests now fail, so the agent gets the failures and tries again\nEvent-driven\ta failing build on the main branch starts the agent, with nobody typing a prompt\nHill-climbing\tafter a month, an analysis finds that a third of the retries came from not running the full suite, and proposes an instruction that makes the agent run it before stopping\n\nRead more: Loop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/], Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html], Human gates, decisions and alignment [link: /ai-harness-engineering/sections/14-human-gates/].\n\nWhy it matters: same model, better harness\n\nA LangChain team raised a coding agent’s score on the Terminal Bench 2.0 benchmark by changing only the harness. The model stayed the same.\n\nRun\n\tScore on Terminal Bench 2.0\nBefore the harness changes\t52.8 percent\nAfter the harness changes\t66.5 percent\nGain with the model unchanged\t13.7 points\nThe change they made\n\tThe layer it belongs to\na build-and-verify prompt\tprompt\na context map\tcontext\na checklist that blocks the agent from stopping before it has verified\tloop\nloop detection\tloop\n\nThe layer labels in the second table are this site’s reading of the changes, not the authors’ own.\n\n[[expandable block, closed until clicked]]\nCaveats, and two reasons loops became practical\nPoint\n\tDetail\n\nOne benchmark, one team\tthe numbers are the authors’ own report on one benchmark, not a general law\nOverfitting\tthe author warns against changes that fit single tasks instead of the whole set\nAgents run for hours\ta person cannot watch every step, so checks must run without them; Anthropic’s posts describe a progress file and a fixed feature list across sessions\nA grader can be any program\tcoding agents run commands, so a test suite, a link checker or a schema validator can grade; OpenAI’s account describes giving the agent its own logs, metrics and traces to query\n[[end of expandable block]]\n\nRead more: Improving Deep Agents with harness engineering [link: https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering], Self-improving harness research [link: /ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html], Benchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html].\n\nWhere each layer lives in your tools\nLayer\n\tIn a chat app such as Claude Desktop or claude.ai\n\tIn a coding agent such as Claude Code or Codex\n\nPrompt\tthe message you type\tthe task you give\nContext\tproject instructions and the files in a Project\ta context file such as CLAUDE.md or AGENTS.md, plus the files the agent reads\nLoop: checking\tyou, reading against a checklist\ttests, scripts and hooks that can fail the work\nLoop: starting runs\tyou, typing\ta schedule or an event\nLoop: improving\tyou, keeping a score sheet between prompt versions\tan eval suite that scores each change, and a ratchet that keeps or reverts it\n\nThe right column automates what the left column does by hand.\n\nRead more: Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html], Desktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/], What is a harness? [link: /ai-harness-engineering/sections/02-what-is-a-harness/].\n\nWhat goes wrong\nPitfall\n\tWhat happens\n\tInstead\n\nTreating the model’s “done” as “accepted”\tthe model’s decision to stop is a guess about completion\tadd a grader, which makes it a measurement\nAn outer loop with no new information\tasking the same model “are you sure?” mostly produces agreement\tgive the check something new: a test result, a schema, a second model’s reading\nSkipping context because a loop exists\tthe loop spends its rounds rediscovering the right files\tfix what the agent can see first\nRewording the prompt for a context problem\tthe wording improves and the model still lacks the fact it needs\task which layer failed before changing anything\n\nRead more: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html], Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html].\n\nTry it\n\nTRY THIS MONDAY\n\nTake a prompt that keeps disappointing you in Claude Desktop, claude.ai or Copilot Chat, and write down its last bad answer.\nName the layer that failed: the wording (prompt), missing or excess information (context), or nothing checked the answer (loop).\nFix that layer only. Reword one line, or attach the missing file, or write a three-line checklist and read every answer against it.\n\nRead more: How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html].\n\nSources\nThe four loops: Sydney Runkle, The Art of Loop Engineering [link: https://www.langchain.com/blog/the-art-of-loop-engineering], LangChain blog, 2026-06-16. Verified 2026-12-09.\nContext engineering as the step after prompt engineering: Anthropic, Effective context engineering for AI agents [link: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents], 2025. Verified 2026-12-09.\nWhat a loop can tune, ordered from prompts outward to harness code: Lilian Weng, Harness Engineering for Self-Improvement [link: https://lilianweng.github.io/posts/2026-07-04-harness/], 2026-07-04. Verified 2026-12-11.\nThe Terminal Bench 2.0 scores before and after harness changes, the four changes and the overfitting warning: Vivek Trivedy, LangChain, Improving Deep Agents with harness engineering [link: https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering], 2026-02-17. Verified 2026-12-11.\nProgress files and a fixed feature list across sessions: Justin Young, Anthropic, Effective harnesses for long-running agents [link: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents], 2025. Verified 2026-12-09.\nLogs, metrics and traces exposed to the agent: Ryan Lopopolo, OpenAI, Harness engineering: leveraging Codex in an agent-first world [link: https://openai.com/index/harness-engineering/], 2026. Verified 2026-12-09.\nThe test-fix and release-notes examples are illustrative.\n← Previous: Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Prompt, context, loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/prompt-context-loop]\nNext: Anatomy of an eval-driven loop → [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}
