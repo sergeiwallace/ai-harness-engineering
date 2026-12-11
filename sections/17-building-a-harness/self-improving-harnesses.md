@@ -29,11 +29,15 @@ What the research on self-improving harnesses means for a personal harness, and 
 | Word | Meaning |
 |---|---|
 | Harness | the instructions, tools, hooks and checks around a model |
+| Hook | a program the harness runs by itself at a set moment |
+| Skill | a saved set of instructions an agent loads for one kind of task |
 | Trace | the record of what an agent did in one run |
 | Evaluator | the tasks and checks that score a change |
 | Regression | something that worked before and fails now |
 | Held-out tasks | tasks kept away from whatever proposes the changes |
 | Lineage | the record of which version came from which |
+| Out-of-distribution | tasks unlike the ones a system was tuned on |
+| Pull request | a proposed change to shared files, waiting for review |
 
 Read more: [The improvement loop]({{ '/sections/17-building-a-harness/reflexivity-loop.html' | relative_url }}), [Building your own harness]({{ '/sections/17-building-a-harness/' | relative_url }}).
 
@@ -126,15 +130,15 @@ Read more: [Rethinking the Evaluation of Harness Evolution for Agents](https://a
 
 ## Evidence for enforcing over instructing
 
-Several 2026 studies measured what the four layers assume: instructions alone hold less well than checks, and hold worse as they multiply and as a session goes on.
+Three 2026 studies measured what the four layers assume: instructions alone hold less well than checks, and hold worse as they multiply and as a session goes on.
 
-| Study | What it measured | Finding |
+| Study | What it found | One number |
 |---|---|---|
-| TRACE | corrections kept in memory, against corrections compiled into runtime checks | memory alone left 57.5% of preference checks violated; compiled checks cut violations to 2.0% on out-of-distribution tasks |
-| Instruction Stacking Collapse | follow rate as the number of instructions grows | about 0.96 at one instruction; 0.604, 0.433 and 0.201 at twenty, by model |
-| Instruction adherence in configuration files | 1,650 Claude Code sessions | no detectable effect of file structure; about 5.6% lower odds of compliance per step |
-| Evaluating AGENTS.md | task success with and without context files | no general gain, and over 20% more inference cost on average |
-| Probe-and-refine tuning | how the context file is produced | 33.0% mean resolve rate, against 28.3% for a static file and 25.5% unguided |
+| TRACE | corrections compiled into runtime checks held; corrections kept in memory did not | 57.5% of checks still violated with memory alone |
+| Instruction Stacking Collapse | each instruction is followed less often as instructions multiply | follow rate about 0.96 at one instruction, 0.201 to 0.604 at twenty |
+| Instruction adherence in configuration files | compliance decays as a session goes on | about 5.6% lower odds of compliance per step |
+
+Every figure, in the papers' own words, is in the first block below.
 
 <details markdown="1">
 <summary>The wording of each finding, in the papers' own words</summary>
@@ -161,6 +165,19 @@ Several 2026 studies measured what the four layers assume: instructions alone ho
 
 Read more: [Building your own harness: the four layers]({{ '/sections/17-building-a-harness/' | relative_url }}#11-the-four-layers), [Complexity creep]({{ '/sections/17-building-a-harness/complexity-creep.html' | relative_url }}).
 
+## Evidence on context files
+
+Two more 2026 studies measured the files of standing instructions that a coding agent reads.
+
+| Study | What it found | One number |
+|---|---|---|
+| Evaluating AGENTS.md | context files gave no general gain in task success | over 20% more inference cost on average |
+| Probe-and-refine tuning | a context file tuned against real probes beat a static one | 33.0% mean resolve rate against 28.3% |
+
+The full wording, with the unguided baseline at 25.5%, is in the block under [Evidence for enforcing over instructing](#evidence-for-enforcing-over-instructing).
+
+Read more: [Context files]({{ '/sections/04-context-files/' | relative_url }}), [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988).
+
 ## What the evidence supports
 
 1. Turn corrections into checks where a program can detect the failure. TRACE's out-of-distribution result is the strongest case, with its caveats.
@@ -184,7 +201,7 @@ Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle
 
 With one person's work the task set is small and scores are noisy, so a change that moves the score by 3 points is inside the noise.
 
-| Tasks in the set | Approximate 95% half-width at an 80% pass rate |
+| Tasks in the set | How far off the score can be, 95 times in 100, at an 80% pass rate |
 |---|---|
 | 20 | about 17 points |
 | 50 | about 11 points |
@@ -195,11 +212,11 @@ So promote changes on deterministic checks and budgets (did the hook block the b
 <details markdown="1">
 <summary>How the table was computed</summary>
 
-The half-width of a normal-approximation interval for a pass rate p over n tasks is 1.96 times the square root of p(1 - p)/n.
+The 95% half-width is how far the true rate could sit either side of the measured one, 95 times in 100. For a pass rate p over n tasks, the normal approximation gives 1.96 times the square root of p(1 - p)/n.
 
 - For p = 0.8: n = 20 gives 0.175, n = 50 gives 0.111, n = 100 gives 0.078.
 - At 100 tasks with a pass rate near 80 percent, the 95 percent confidence interval is roughly plus or minus 8 percentage points.
-- A Wilson interval gives similar values at these sizes.
+- A Wilson interval, another standard way to compute the range, gives similar values at these sizes.
 
 </details>
 

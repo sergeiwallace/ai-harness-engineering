@@ -19,7 +19,7 @@ Five habits from a terminal harness, and how each one works in a chat app where 
 - A chat app has standing instructions, files and your own review. Nothing else checks the model.
 - Five habits carry over: notes, the original ask, a checklist, an approval rule, one task per chat.
 - In a terminal harness a program enforces each habit. In a chat app you do.
-- A model checking its own answer often repeats its mistake. Check in a fresh chat.
+- A model tends to rate its own writing favourably. Check in a fresh chat.
 
 ![Two rows. In a terminal harness the model's output goes to hooks, tests and gates, which check it every time before you review what passed. In a chat app the model's output goes straight to you, and you save the notes, restate the ask, run a checklist and approve before the result is used.]({{ '/assets/images/19-chat-and-desktop-clients/who-enforces.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
@@ -35,6 +35,8 @@ Five habits from a terminal harness, and how each one works in a chat app where 
 | Project | a chat app workspace with standing instructions and files |
 | Context | everything the model can see in one conversation |
 | Sub-agent | a second model session given one task of its own |
+| Brief | the written task handed to a sub-agent |
+| Memory file | a notes file an agent reads at the start of each session |
 
 Read more: [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
 
@@ -142,11 +144,11 @@ A chat model's answer sounds equally confident when it is right and when it is w
 
 | Question | Terminal harness | Chat app |
 |---|---|---|
-| What checks the result | Tests, validators and review | A written checklist |
+| What checks the result | Tests, validators (programs that check a file's format) and review | A written checklist |
 | Who runs the check | A program or a reviewer agent | You |
 | When it runs | Before the result lands, every time | When you remember to |
 
-A model checking its own answer often repeats the mistake it made. For anything that matters, check in a fresh chat, with a different model, or by reading it yourself.
+A model tends to rate its own writing above equal work by others, so its check of its own answer is lenient. For anything that matters, check in a fresh chat, with a different model, or by reading it yourself.
 
 <details markdown="1">
 <summary>Worked example: a checklist for a factual summary</summary>
@@ -160,7 +162,25 @@ You can ask the model to run the checklist on its own answer, which catches some
 
 </details>
 
-Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Code review]({{ '/sections/13-code-review/' | relative_url }}), [Verification, trust and incentives]({{ '/sections/21-agent-management-science/verification-and-trust.html' | relative_url }}).
+Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Code review]({{ '/sections/13-code-review/' | relative_url }}), [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
+
+## Habit 3, worked: one checklist run with counts
+
+You run the four-item checklist on one draft of the survey summary, and count what passes.
+
+| Checklist item | Things to check | Pass | Fail |
+|---|---|---|---|
+| 1. Every number appears in the source | 12 numbers | 10 | 2 |
+| 2. Every claim names where it came from | 8 claims | 7 | 1 |
+| 3. Nothing contradicts the source's conclusion | 1 conclusion | 1 | 0 |
+| 4. The summary answers the request, item by item | 5 items: three findings, one chart, one decision | 4 | 1 |
+| Total | 26 | 22 | 4 |
+
+- 22 of 26 checks pass, which is 85 percent. The draft read as finished, and 4 things in it were wrong.
+- Fix the 4, then run the whole checklist again. A fix can break something that passed.
+- The counts are illustrative, drawn up for this page.
+
+Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), [Verification, trust and incentives]({{ '/sections/21-agent-management-science/verification-and-trust.html' | relative_url }}).
 
 ## Habit 4: decide what needs your approval
 
@@ -179,7 +199,7 @@ Read more: [Human gates, decisions and alignment]({{ '/sections/14-human-gates/'
 
 ## Habit 5: one task per chat
 
-Instructions are applied less consistently when a model juggles several things at once or switches between tasks, and when its context fills up.
+A model follows each instruction less often as instructions stack up and as a session runs on, so one long chat that holds every task works against you.
 
 | Situation | What to do |
 |---|---|
@@ -188,6 +208,19 @@ Instructions are applied less consistently when a model juggles several things a
 | A side question in the middle of a task | Ask it in a separate chat, and bring back only the answer |
 
 A coding harness avoids this by design: each task gets its own session or sub-agent. In a chat app, the design choice is yours.
+
+<details markdown="1">
+<summary>The numbers behind this: two 2026 studies</summary>
+
+| Study | What it measured | Result |
+|---|---|---|
+| Instruction Stacking Collapse | follow rate as the number of instructions grows | about 0.96 at one instruction; 0.604, 0.433 and 0.201 at twenty, by model |
+| Instruction adherence in configuration files | 1,650 Claude Code sessions | about 5.6% lower odds of compliance per step |
+
+- Both studied coding agents, not chat apps. Read them as a direction, not as a measurement of your chat.
+- The figures are the ones on [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}#evidence-for-enforcing-over-instructing), taken from my research survey and not re-read for this page.
+
+</details>
 
 <details markdown="1">
 <summary>Worked example: handing a task from one chat to the next</summary>
@@ -208,27 +241,6 @@ The second chat starts with the project instructions, the notes and the original
 
 Read more: [The context window]({{ '/sections/11-context-window/' | relative_url }}), [Delegation]({{ '/sections/08-delegation/' | relative_url }}).
 
-## What goes wrong
-
-| What goes wrong | How it shows up | Do this instead |
-|---|---|---|
-| A reply has no notes block | the next chat starts from nothing | ask for the block before you move on |
-| The request is not carried along | the final answer drifts from the ask | paste the original request at the top of each new chat |
-| The model checks its own answer | it repeats the mistake it made | check in a fresh chat, with a different model, or by reading |
-| The check runs only when you remember | an unchecked number goes into a decision | decide in advance which outputs you always check |
-| One long chat holds every task | instructions are applied less consistently | one task per chat, continued from the notes |
-
-Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}).
-
-## Try it
-
-{: .new-title }
-> Try this Monday
->
-> 1. Add the notes-block instruction to one chat project in Claude Desktop or claude.ai. In Copilot Chat, paste it at the start of the chat.
-> 2. Keep a notes file for one task. Paste each notes block into it.
-> 3. Start the next chat with "Continue from the notes file" and the original request, word for word.
-
 ## Examples from my own harness
 
 My harness runs in the terminal clients, where each habit is built into the system.
@@ -245,6 +257,27 @@ The chat versions on this page are the same habits with you doing the enforcemen
 
 Read more: [What is a harness]({{ '/sections/02-ai-harnesses/' | relative_url }}), [Building your own harness]({{ '/sections/17-building-a-harness/' | relative_url }}).
 
+## What goes wrong
+
+| What goes wrong | How it shows up | Do this instead |
+|---|---|---|
+| A reply has no notes block | the next chat starts from nothing | ask for the block before you move on |
+| The request is not carried along | the final answer drifts from the ask | paste the original request at the top of each new chat |
+| The model checks its own answer | it rates its own writing favourably and passes it | check in a fresh chat, with a different model, or by reading |
+| The check runs only when you remember | an unchecked number goes into a decision | decide in advance which outputs you always check |
+| One long chat holds every task | instructions are followed less often as the chat runs on | one task per chat, continued from the notes |
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}).
+
+## Try it
+
+{: .new-title }
+> Try this Monday
+>
+> 1. Add the notes-block instruction to one chat project in Claude Desktop or claude.ai. In Copilot Chat, paste it at the start of the chat.
+> 2. Keep a notes file for one task. Paste each notes block into it.
+> 3. Start the next chat with "Continue from the notes file" and the original request, word for word.
+
 ## Next
 
 - [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}): the same habits turned into a loop you run by hand.
@@ -255,6 +288,10 @@ Read more: [What is a harness]({{ '/sections/02-ai-harnesses/' | relative_url }}
 
 - Surfaces and what they share: [Claude Code docs: Platforms](https://code.claude.com/docs/en/platforms.md), verified 2026-12-02.
 - Project instructions and files as the chat app's context: [Claude help: What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects), read 2026-12-02.
-- The worked examples and the table of what goes wrong are this site's own.
+- A model rating its own writing above equal work by others: Arjun Panickssery, Samuel R. Bowman and Shi Feng, [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076), 2024. Verified 2026-12-11 for [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
+- A judge going easy on work it should fail, and separating the worker from the judge: Prithvi Rajasekaran, Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps), 2026-03-24. Verified 2026-12-09.
+- Follow rate falling as instructions stack up: [Instruction Stacking Collapse](https://arxiv.org/html/2608.02639), from my research survey, not yet verified against the primary source.
+- Compliance decaying within a session: [Instruction Adherence in Coding Agent Configuration Files](https://arxiv.org/abs/2605.10039), from my research survey, not yet verified against the primary source.
+- The worked examples, the checklist counts and the table of what goes wrong are this site's own.
 
 {% include page_nav.html %}

@@ -139,7 +139,7 @@ eval-ratchet run --suite browser
 
 `scripts/site-ratchet.sh` builds both commits itself before it runs the `browser` suite.
 
-The builds and screenshots go to `~/.cache/ai-harness-engineering`. Each `browser_check.py` command first keeps the 3 newest site builds and the 2 newest screenshot sets per check there, and deletes older ones.
+The builds and screenshots go to `~/.cache/ai-harness-engineering`. Each `browser_check.py` command first keeps the 8 most recently used site builds and the 2 newest screenshot sets per check there, and deletes older ones. It never deletes a build used in the last hour or one a running check holds, so gates that run at the same time do not delete each other's builds.
 
 Read a run's report:
 

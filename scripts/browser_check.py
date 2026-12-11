@@ -14,15 +14,24 @@ Host commands (they need Docker, so they never run inside a trial):
 A check finds the build for the tree it runs in by that digest, so a trial reads the site built
 from exactly its own files. Run scripts/browser_setup.sh once per machine first.
 
-Every command first prunes the cache: it keeps 3 site builds, the builds of the trees it runs on
-first and then the newest others, and the 2 newest screenshot sets per check, and deletes older
-ones oldest first. Build every tree an admission needs in one `build` call, so none is pruned before
-the admission runs. A read-only cache, as inside a trial, is left as it is.
+Every command first prunes the cache: it keeps 8 site builds (four gates running at once, each
+with a base and a head build), the builds of the trees it runs on first and then the most recently
+used others, and the 2 newest screenshot sets per check, and deletes older ones oldest first. It
+never deletes a build used in the last hour or one a running check holds: `build` and every check
+mark a build as used, and a check holds a shared lock on its build until it exits. A read-only
+cache, as inside a trial, is left as it is.
+
+The deck, pages and zoom checks drive each window size or zoom level in its own browser at the same
+time; BROWSER_CHECK_WORKERS caps how many run at once (1 runs them one after another). The pages
+check also splits each size's walk into BROWSER_CHECK_PAGE_CHUNKS parts (default 2): each part
+opens its first page directly, clicks Next through its own pages and checks that the last Next
+lands on the first page of the following part, so every Next link is still followed once.
 """
 
 from __future__ import annotations
 
 import argparse
+import fcntl
 import functools
 import hashlib
 import http.server
@@ -34,6 +43,7 @@ import sys
 import tempfile
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -57,7 +67,8 @@ MAX_POINTS = 4
 MIN_TITLE_PX = 40
 MIN_VISUAL_SHARE = 0.3
 CHECKS = ("deck", "pages", "talk", "zoom")
-KEEP_BUILDS = 3
+KEEP_BUILDS = 8
+BUILD_GRACE_S = 3600
 KEEP_SHOTS = 2
 BUILD_NAME = re.compile(r"[0-9a-f]{64}")
 SHOTS_NAME = re.compile(r"\d{8}T\d{6}Z-[0-9a-f]{12}")
@@ -67,11 +78,42 @@ def cache_root() -> Path:
     return Path(sys.prefix).resolve().parent
 
 
+def mark_used(build: Path) -> None:
+    try:
+        os.utime(build)
+    except OSError:
+        pass
+
+
+def hold(build: Path) -> int | None:
+    try:
+        fd = os.open(build, os.O_RDONLY | os.O_DIRECTORY)
+    except OSError:
+        return None
+    fcntl.flock(fd, fcntl.LOCK_SH)
+    return fd
+
+
+def claim(build: Path) -> int | None:
+    try:
+        fd = os.open(build, os.O_RDONLY | os.O_DIRECTORY)
+    except OSError:
+        return None
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        os.close(fd)
+        return None
+    return fd
+
+
 def prune_dir(
     parent: Path,
     name: re.Pattern[str],
     keep: int,
     current: frozenset[str] = frozenset(),
+    grace_s: float = 0,
+    locked: bool = False,
 ) -> list[Path]:
     if not parent.is_dir() or parent.is_symlink():
         return []
@@ -84,14 +126,23 @@ def prune_dir(
         and not p.is_symlink()
     ]
     entries.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    cutoff = time.time() - grace_s
     removed = []
     for old in reversed(entries[max(0, keep - len(current)) :]):
         if old.resolve().parent != parent.resolve():
+            continue
+        if grace_s and old.stat().st_mtime > cutoff:
+            continue
+        fd = claim(old) if locked else None
+        if locked and fd is None:
             continue
         try:
             shutil.rmtree(old)
         except OSError:
             break
+        finally:
+            if fd is not None:
+                os.close(fd)
         removed.append(old)
     return removed
 
@@ -99,7 +150,12 @@ def prune_dir(
 def prune(root: Path, current: list[str]) -> list[Path]:
     root = root.resolve()
     removed = prune_dir(
-        root / "site-builds", BUILD_NAME, KEEP_BUILDS, frozenset(current)
+        root / "site-builds",
+        BUILD_NAME,
+        KEEP_BUILDS,
+        frozenset(current),
+        grace_s=BUILD_GRACE_S,
+        locked=True,
     )
     for check in CHECKS:
         removed += prune_dir(root / "shots" / check, SHOTS_NAME, KEEP_SHOTS)
@@ -151,6 +207,7 @@ def build(src: Path) -> Path:
     key = digest(src)
     out = cache_root() / "site-builds" / key
     if (out / BASEURL / "index.html").is_file():
+        mark_used(out)
         return out
     work = Path(tempfile.mkdtemp(prefix="site-build-"))
     try:
@@ -212,31 +269,57 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 256
+    daemon_threads = True
+
+
 class Session:
     def __init__(self, check: str, src: Path) -> None:
         key = digest(src)
         self.root = cache_root() / "site-builds" / key
-        if not (self.root / BASEURL / "index.html").is_file():
+        self.lock = hold(self.root)
+        if self.lock is None or not (self.root / BASEURL / "index.html").is_file():
             print(
                 f"{check}: no build for this tree (digest {key[:12]}); run "
                 "`site-browser-python scripts/browser_check.py build .` first"
             )
             raise SystemExit(2)
+        mark_used(self.root)
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         self.shots = cache_root() / "shots" / check / f"{stamp}-{key[:12]}"
         self.shots.mkdir(parents=True, exist_ok=True)
         handler = functools.partial(Quiet, directory=str(self.root))
-        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        self.server = Server(("127.0.0.1", 0), handler)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.origin = f"http://127.0.0.1:{self.server.server_address[1]}"
         self.base = f"{self.origin}/{BASEURL}"
         self.findings: list[str] = []
         self.check = check
+        self.guard = threading.Lock()
 
     def find(self, where: str, what: str) -> None:
         line = f"{where}: {what}"
-        self.findings.append(line)
-        print(line, flush=True)
+        with self.guard:
+            self.findings.append(line)
+            print(line, flush=True)
+
+    def fan_out(self, run, items) -> list:
+        from playwright.sync_api import sync_playwright
+
+        def one(item):
+            with sync_playwright() as p:
+                browser = launch(p)
+                try:
+                    return run(browser, item)
+                finally:
+                    browser.close()
+
+        workers = max(
+            1, min(len(items), int(os.environ.get("BROWSER_CHECK_WORKERS", len(items))))
+        )
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            return list(pool.map(one, items))
 
     def watch(self, page, where) -> None:
         def console(msg) -> None:
@@ -336,73 +419,69 @@ DECK_STATE = """() => {
 
 
 def check_deck(src: Path) -> int:
-    from playwright.sync_api import sync_playwright
-
     s = Session("deck", src)
     order = re.findall(
         r'<!--\s*\.slide:\s*id="([^"]+)"',
         (src / "talk/loop-engineering/slides/slides.md").read_text(encoding="utf-8"),
     )
-    visited = 0
-    with sync_playwright() as p:
-        browser = launch(p)
-        for w, h in SIZES:
-            page = browser.new_page(viewport={"width": w, "height": h})
-            state = {"where": f"{w}x{h} start"}
-            s.watch(page, lambda st=state: st["where"])
-            page.goto(f"{s.base}/talk/loop-engineering/slides/")
-            settle(page)
-            page.wait_for_function("() => window.Reveal && Reveal.isReady()")
-            page.wait_for_timeout(500)
-            seen: list[str] = []
-            step = 0
-            while True:
-                st = page.evaluate(DECK_STATE)
-                state["where"] = f"{w}x{h} slide {st['h'] + 1} #{st['id']}"
-                if not seen or seen[-1] != st["id"]:
-                    seen.append(st["id"])
-                    s.broken_images(
-                        page, state["where"], ".reveal .slides > section.present"
-                    )
-                if st["others"]:
-                    s.find(
-                        state["where"],
-                        f"another slide still visible: {', '.join(st['others'])}",
-                    )
-                for item in st["overflow"]:
-                    s.find(state["where"], f"content outside the slide: {item}")
-                page.screenshot(
-                    path=str(
-                        s.shots / f"{w}x{h}-{step:03d}-{st['id']}-f{st['f'] + 1}.png"
-                    )
+
+    def one_size(browser, size) -> int:
+        w, h = size
+        page = browser.new_page(viewport={"width": w, "height": h})
+        state = {"where": f"{w}x{h} start"}
+        s.watch(page, lambda st=state: st["where"])
+        page.goto(f"{s.base}/talk/loop-engineering/slides/")
+        settle(page)
+        page.wait_for_function("() => window.Reveal && Reveal.isReady()")
+        page.wait_for_timeout(500)
+        seen: list[str] = []
+        step = 0
+        while True:
+            st = page.evaluate(DECK_STATE)
+            state["where"] = f"{w}x{h} slide {st['h'] + 1} #{st['id']}"
+            if not seen or seen[-1] != st["id"]:
+                seen.append(st["id"])
+                s.broken_images(
+                    page, state["where"], ".reveal .slides > section.present"
                 )
-                if st["last"]:
-                    break
-                before = (st["h"], st["f"])
-                page.keyboard.press("ArrowRight")
-                page.wait_for_timeout(GHOST_WAIT_MS)
-                after = page.evaluate(
-                    "() => { const i = Reveal.getIndices(); return [i.h, i.f === undefined ? -1 : i.f]; }"
-                )
-                if tuple(after) <= before:
-                    s.find(state["where"], "the Right arrow did not move forward")
-                    break
-                step += 1
-                if step > 400:
-                    s.find(
-                        state["where"],
-                        "more than 400 steps without reaching the last slide",
-                    )
-                    break
-            if seen != order:
+            if st["others"]:
                 s.find(
-                    f"{w}x{h}",
-                    f"slides reached in order {len(seen)}, deck has {len(order)}; "
-                    f"first difference at {next((i for i, (a, b) in enumerate(zip(seen, order)) if a != b), min(len(seen), len(order)))}",
+                    state["where"],
+                    f"another slide still visible: {', '.join(st['others'])}",
                 )
-            visited = max(visited, len(seen))
-            page.close()
-        browser.close()
+            for item in st["overflow"]:
+                s.find(state["where"], f"content outside the slide: {item}")
+            page.screenshot(
+                path=str(s.shots / f"{w}x{h}-{step:03d}-{st['id']}-f{st['f'] + 1}.png")
+            )
+            if st["last"]:
+                break
+            before = (st["h"], st["f"])
+            page.keyboard.press("ArrowRight")
+            page.wait_for_timeout(GHOST_WAIT_MS)
+            after = page.evaluate(
+                "() => { const i = Reveal.getIndices(); return [i.h, i.f === undefined ? -1 : i.f]; }"
+            )
+            if tuple(after) <= before:
+                s.find(state["where"], "the Right arrow did not move forward")
+                break
+            step += 1
+            if step > 400:
+                s.find(
+                    state["where"],
+                    "more than 400 steps without reaching the last slide",
+                )
+                break
+        if seen != order:
+            s.find(
+                f"{w}x{h}",
+                f"slides reached in order {len(seen)}, deck has {len(order)}; "
+                f"first difference at {next((i for i, (a, b) in enumerate(zip(seen, order)) if a != b), min(len(seen), len(order)))}",
+            )
+        page.close()
+        return len(seen)
+
+    visited = max(s.fan_out(one_size, list(SIZES)))
     if visited < MIN_SLIDES:
         s.find("deck", f"only {visited} slides reached, expected at least {MIN_SLIDES}")
     return s.close(f"browser deck: {visited} slides, {len(SIZES)} sizes")
@@ -437,78 +516,94 @@ PAGE_STATE = """() => {
 
 
 def check_pages(src: Path) -> int:
-    from playwright.sync_api import sync_playwright
-
     s = Session("pages", src)
     entries = load_yaml(src / "_data/pages.yml") or []
     urls = [e["url"] for e in entries if isinstance(e, dict) and e.get("url")]
-    reached = 0
-    with sync_playwright() as p:
-        browser = launch(p)
-        for w, h in SIZES:
-            page = browser.new_page(viewport={"width": w, "height": h})
-            state = {"where": f"{w}x{h} start"}
-            s.watch(page, lambda st=state: st["where"])
-            if not urls:
+    chunks = max(1, int(os.environ.get("BROWSER_CHECK_PAGE_CHUNKS", "2")))
+    step = max(1, -(-len(urls) // chunks))
+    parts = [
+        (size, a, min(a + step, len(urls)))
+        for size in SIZES
+        for a in range(0, len(urls), step)
+    ]
+
+    def one_part(browser, part) -> tuple[int, bool]:
+        (w, h), a, b = part
+        page = browser.new_page(viewport={"width": w, "height": h})
+        state = {"where": f"{w}x{h} start"}
+        s.watch(page, lambda st=state: st["where"])
+        page.goto(s.base + urls[a])
+        settle(page)
+        count = 0
+        done = False
+        for i in range(a, len(urls)):
+            want = urls[i]
+            state["where"] = f"{w}x{h} {want}"
+            got = (
+                norm(page.url[len(s.base) :])
+                if page.url.startswith(s.base)
+                else page.url
+            )
+            if got != norm(want):
+                s.find(state["where"], f"navigation arrived at {got}")
                 break
-            page.goto(s.base + urls[0])
+            if i == b:
+                done = True
+                break
+            count += 1
+            st = page.evaluate(PAGE_STATE)
+            if not st["h1"]:
+                s.find(state["where"], "no page heading")
+            if st["scroll"] > st["inner"] + 1:
+                s.find(
+                    state["where"],
+                    f"page is {st['scroll']}px wide in a {st['inner']}px window: {'; '.join(st['wide'])}",
+                )
+            s.broken_images(page, state["where"], ".main-content")
+            page.screenshot(
+                path=str(
+                    s.shots
+                    / f"{w}x{h}-{i:03d}-{want.strip('/').replace('/', '_') or 'index'}.png"
+                )
+            )
+            if i == len(urls) - 1:
+                done = True
+                break
+            if not st["next"]:
+                s.find(state["where"], "no Next link")
+                break
+            if not navigate(
+                page,
+                lambda pg=page: pg.locator(".page-nav a[rel=next]").first.click(),
+            ):
+                s.find(state["where"], "clicking Next did not open a page")
+                break
+        if w == SIZES[0][0] and b == len(urls):
+            state["where"] = f"{w}x{h} table of contents"
+            page.goto(s.base + urls[-1])
             settle(page)
-            count = 0
-            for i, want in enumerate(urls):
-                state["where"] = f"{w}x{h} {want}"
-                got = (
-                    norm(page.url[len(s.base) :])
-                    if page.url.startswith(s.base)
-                    else page.url
+            if not navigate(
+                page, lambda pg=page: pg.locator(".page-nav-toc a").first.click()
+            ):
+                s.find(state["where"], "the Table of contents link did not open a page")
+            elif not page.evaluate("() => !!document.getElementById('contents')"):
+                s.find(
+                    state["where"],
+                    f"the Table of contents link arrived at {page.url[len(s.origin) :]} with no #contents",
                 )
-                if got != norm(want):
-                    s.find(state["where"], f"navigation arrived at {got}")
-                    break
-                count += 1
-                st = page.evaluate(PAGE_STATE)
-                if not st["h1"]:
-                    s.find(state["where"], "no page heading")
-                if st["scroll"] > st["inner"] + 1:
-                    s.find(
-                        state["where"],
-                        f"page is {st['scroll']}px wide in a {st['inner']}px window: {'; '.join(st['wide'])}",
-                    )
-                s.broken_images(page, state["where"], ".main-content")
-                page.screenshot(
-                    path=str(
-                        s.shots
-                        / f"{w}x{h}-{i:03d}-{want.strip('/').replace('/', '_') or 'index'}.png"
-                    )
-                )
-                if i == len(urls) - 1:
-                    break
-                if not st["next"]:
-                    s.find(state["where"], "no Next link")
-                    break
-                if not navigate(
-                    page,
-                    lambda pg=page: pg.locator(".page-nav a[rel=next]").first.click(),
-                ):
-                    s.find(state["where"], "clicking Next did not open a page")
-                    break
-            if w == SIZES[0][0]:
-                state["where"] = f"{w}x{h} table of contents"
-                page.goto(s.base + urls[-1])
-                settle(page)
-                if not navigate(
-                    page, lambda pg=page: pg.locator(".page-nav-toc a").first.click()
-                ):
-                    s.find(
-                        state["where"], "the Table of contents link did not open a page"
-                    )
-                elif not page.evaluate("() => !!document.getElementById('contents')"):
-                    s.find(
-                        state["where"],
-                        f"the Table of contents link arrived at {page.url[len(s.origin) :]} with no #contents",
-                    )
-            reached = max(reached, count)
-            page.close()
-        browser.close()
+        page.close()
+        return count, done
+
+    results = dict(zip(parts, s.fan_out(one_part, parts)))
+    reached = 0
+    for size in SIZES:
+        walked = 0
+        for part in [q for q in parts if q[0] == size]:
+            count, done = results[part]
+            walked += count
+            if not done:
+                break
+        reached = max(reached, walked)
     if reached < MIN_PAGES:
         s.find("pages", f"only {reached} pages reached, expected at least {MIN_PAGES}")
     return s.close(f"browser pages: {reached} of {len(urls)} pages, {len(SIZES)} sizes")
@@ -701,8 +796,6 @@ DECK_ZOOM_STATE = """i => {
 
 
 def check_zoom(src: Path) -> int:
-    from playwright.sync_api import sync_playwright
-
     s = Session("zoom", src)
     talk = load_yaml(src / "_data/loop_talk.yml") or {}
     stops = [
@@ -719,71 +812,73 @@ def check_zoom(src: Path) -> int:
             ),
         )
     )
-    views = 0
-    with sync_playwright() as p:
-        browser = launch(p)
-        for zoom, w, h in ZOOMS:
-            page = browser.new_page(viewport={"width": w, "height": h})
-            state = {"where": f"{zoom}%"}
-            s.watch(page, lambda st=state: st["where"])
-            for url, mode in plan:
-                q = "?present" if mode == "present" else "?present=0"
-                state["where"] = f"{zoom}% {mode} {url}"
-                page.goto(s.base + url + q)
-                settle(page)
-                page.wait_for_timeout(150)
-                if mode == "present" and not page.evaluate(
-                    "() => document.documentElement.classList.contains('present')"
-                ):
-                    s.find(state["where"], "present mode did not turn on")
-                    continue
-                st = page.evaluate(ZOOM_STATE, [MAX_STRETCH, MIN_COLUMN_PX])
-                for item in st["issues"]:
-                    s.find(state["where"], item)
-                if st["visual"] is not None and st["visual"] < MIN_VISUAL_SHARE:
-                    s.find(
-                        state["where"],
-                        f"the stop's visual is {st['visual']:.0%} of the window width, under {MIN_VISUAL_SHARE:.0%}",
-                    )
-                if st["column"] is not None:
-                    s.find(
-                        state["where"],
-                        f"the sidebar squeezes the page to {st['column']}px instead of collapsing",
-                    )
-                s.broken_images(page, state["where"], ".main-content")
-                name = url.strip("/").replace("/", "_") or "index"
-                page.screenshot(
-                    path=str(s.shots / f"{zoom:03d}-{mode}-{name}.png"),
-                    full_page=True,
-                )
-                views += 1
-            state["where"] = f"{zoom}% deck"
-            page.goto(f"{s.base}/talk/loop-engineering/slides/")
+
+    def one_level(browser, level) -> int:
+        zoom, w, h = level
+        views = 0
+        page = browser.new_page(viewport={"width": w, "height": h})
+        state = {"where": f"{zoom}%"}
+        s.watch(page, lambda st=state: st["where"])
+        for url, mode in plan:
+            q = "?present" if mode == "present" else "?present=0"
+            state["where"] = f"{zoom}% {mode} {url}"
+            page.goto(s.base + url + q)
             settle(page)
-            page.wait_for_function("() => window.Reveal && Reveal.isReady()")
-            page.wait_for_timeout(300)
-            total = page.evaluate("() => Reveal.getTotalSlides()")
-            if total < MIN_SLIDES:
+            page.wait_for_timeout(150)
+            if mode == "present" and not page.evaluate(
+                "() => document.documentElement.classList.contains('present')"
+            ):
+                s.find(state["where"], "present mode did not turn on")
+                continue
+            st = page.evaluate(ZOOM_STATE, [MAX_STRETCH, MIN_COLUMN_PX])
+            for item in st["issues"]:
+                s.find(state["where"], item)
+            if st["visual"] is not None and st["visual"] < MIN_VISUAL_SHARE:
                 s.find(
                     state["where"],
-                    f"the deck shows {total} slides, expected at least {MIN_SLIDES}",
+                    f"the stop's visual is {st['visual']:.0%} of the window width, under {MIN_VISUAL_SHARE:.0%}",
                 )
-            elif total != slides:
+            if st["column"] is not None:
                 s.find(
                     state["where"],
-                    f"the deck shows {total} slides, slides.md has {slides}",
+                    f"the sidebar squeezes the page to {st['column']}px instead of collapsing",
                 )
-            for i in range(total):
-                st = page.evaluate(DECK_ZOOM_STATE, i)
-                state["where"] = f"{zoom}% deck slide {i + 1} #{st['id']}"
-                for item in st["issues"]:
-                    s.find(state["where"], item)
-                page.screenshot(
-                    path=str(s.shots / f"{zoom:03d}-deck-{i + 1:02d}-{st['id']}.png")
-                )
+            s.broken_images(page, state["where"], ".main-content")
+            name = url.strip("/").replace("/", "_") or "index"
+            page.screenshot(
+                path=str(s.shots / f"{zoom:03d}-{mode}-{name}.png"),
+                full_page=True,
+            )
             views += 1
-            page.close()
-        browser.close()
+        state["where"] = f"{zoom}% deck"
+        page.goto(f"{s.base}/talk/loop-engineering/slides/")
+        settle(page)
+        page.wait_for_function("() => window.Reveal && Reveal.isReady()")
+        page.wait_for_timeout(300)
+        total = page.evaluate("() => Reveal.getTotalSlides()")
+        if total < MIN_SLIDES:
+            s.find(
+                state["where"],
+                f"the deck shows {total} slides, expected at least {MIN_SLIDES}",
+            )
+        elif total != slides:
+            s.find(
+                state["where"],
+                f"the deck shows {total} slides, slides.md has {slides}",
+            )
+        for i in range(total):
+            st = page.evaluate(DECK_ZOOM_STATE, i)
+            state["where"] = f"{zoom}% deck slide {i + 1} #{st['id']}"
+            for item in st["issues"]:
+                s.find(state["where"], item)
+            page.screenshot(
+                path=str(s.shots / f"{zoom:03d}-deck-{i + 1:02d}-{st['id']}.png")
+            )
+        views += 1
+        page.close()
+        return views
+
+    views = sum(s.fan_out(one_level, list(ZOOMS)))
     if not stops:
         s.find("zoom", "no talk stops in _data/loop_talk.yml")
     if views < len(ZOOMS) * (len(plan) + 1):
