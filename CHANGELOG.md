@@ -15,6 +15,17 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.1] - 2026-12-11T09:26:26Z
+
+[Pull request #31](https://github.com/sergeiwallace/ai-harness-engineering/pull/31): Present mode shows each stop's content once and reflows at 100 to 250 percent zoom; slide links name their deck.
+
+### Changed
+
+- `_includes/head_custom.html`
+- `_includes/page_meta.html`
+- `_includes/page_nav.html`
+- `talk/loop-engineering/slides/slides.md`
+
 ## [0.10.0] - 2026-12-11T09:14:17Z
 
 [Pull request #36](https://github.com/sergeiwallace/ai-harness-engineering/pull/36): Add the self-improving harness page and the green-checks case study.
