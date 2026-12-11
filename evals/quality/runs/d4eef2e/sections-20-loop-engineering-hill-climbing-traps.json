@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+ "title": "Hill-climbing and its traps | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "85618efc44efe27ae85e669ccc87cb8f4b7fc4ff0c19d2452a88faf7a1246314",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "fdb2339f369ab1dfcd1ffb132caed41eae67646345504462060aec1081766c11",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "df1115c143511eb6cf74439020a9a5dfe87dc4f5f95d75282e83b8da6e44fe78",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "1b9ea27a7c1156ca7f2869f5ac9fcaa4b925151ba51791f2dbbf0846b317cf73",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary sentence rather than a paragraph, five short key points and a labelled grader-score versus real-quality diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "7ab1ae0270131fbdb60766ba840c5d2b37240d50fd37f17839c3de59e40d3933",
+   "verdict": "pass",
+   "reason": "The score-versus-quality curve (screen 1), METR bar chart (screens 2–3) and two-peak diagram (screen 5) are clean, labelled, consistently styled, with one arrow, each explaining an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "2af22f6def8a5b5a7a1975944b652c4afa3e02ff0a634ce5f048ef05a1e783fa",
+   "verdict": "pass",
+   "reason": "Across all seven screens, the longest prose runs are two-line captions on screens 3 and 5 and two-line source bullets on screen 7; none exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "0c04bf254f8fc446ed54017c37a35c4a6d0cd6d643ba0bb76ee54db25e12f2ec",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section stacks a chart and a six-row table covering several different traps, so it makes more than one point to absorb in seconds.",
+   "readings": [
+    {
+     "verdict": "fail",
+     "reason": "\"Why it matters\" pairs a bar chart with a six-row table of separate traps from different sources plus caveats, so it carries several points, not one."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section fits on one screen; the tallest, \"Why it matters\" at 922 px, gets its point across from the heading and the labelled bar chart."
+    },
+    {
+     "verdict": "fail",
+     "reason": "The \"Why it matters\" section stacks a chart, a long caption and a six-row table covering several different traps, which is more than one point read in seconds."
+    },
+    {
+     "verdict": "fail",
+     "reason": "The \"Why it matters\" section (922 px) stacks a bar chart, a six-row table of separate findings and a caveats block, which is more than one quick point."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "963aa0f7874bbffa5dfee784ab1d0d4aa29e4d0bc47e01902edd07435ca7f56c",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, chart or list, at most after one one-line sentence, and the blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "faa462e2ef27aee69b964564e7e349e6df6a1b69634940befa94da4b50ce215e",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line, and long detail such as worked examples and caveats sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "746bb6fb3b1053d28f1a8b158579fc1bae7e0c1074c2955f3d9965a0fe28583c",
+   "verdict": "pass",
+   "reason": "The page has worked examples with concrete numbers, such as the luck table of 8 of 10 at 16.7 percent, a comparison table of the five traps, and a \"What goes wrong\" pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "4affff06c8dddef4eb9cc90bc5d0f698fd89ca2f61b6d1542a78d3d06300f2f5",
+   "verdict": "fail",
+   "reason": "In the reward hacking worked example, SWE-bench, LiveCodeBench and \"overloading comparison operators\" are never explained, and Terminal-Bench 2.0 in the source notes is not explained either."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "5580da1931f055aefa1a328f81fe6b2655f71c69223240ca6b8861c6d5dead4e",
+   "verdict": "pass",
+   "reason": "Every external figure and quote has a matching named entry in the Sources list: METR rates, ImpossibleBench and Truthgate figures, Anthropic numbers, Open-Endedness Bench and the Goodhart, Strathern and Weng quotes."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "885d08764d2c14cea62e20bea22308b864105c63fe1a0063909e604ec712af31",
+   "verdict": "pass",
+   "reason": "The page opens with a definition, key points and a traps table, then 'Why it matters', the trap sections and controls, then 'What goes wrong', 'Try it' and 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3327,
+  "cache_read_tokens": 60760,
+  "cache_write_tokens": 34888,
+  "cost_usd": 0.351969
+ }
+}

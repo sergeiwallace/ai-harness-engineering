@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "38dfdaa8bc15d1b51c463ee68e2ad60341f34df1e1c39c04654964c8106c12b3",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "2e9258836e81f3e4cf910cf38eb1e44e544d0cd03de8b14547ef3d305074e525",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "3a793c1f7d0b45f6b74a46f8205a497e0e24d05a054cf0c893f47e46883c1585",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "f8170a332ceed89905ad767a0eea76f443cc985e5b68c420c9bbfe976a1a02a7",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, five short key points and a labelled diagram of four improvement layers, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "5cb3f6b2e878994810d2a6e12f0bb7e66604a796a0052e193a2607b62020bfe5",
+   "verdict": "pass",
+   "reason": "All four figures (screens 1–4) are undistorted, consistently styled and fully labelled; screen 2's single arrow is captioned, and each explains a clear idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "ffd8af49121fb21fdd85e72f4458ff229c0218bd8aa06ce3ca13bc720b3a9708",
+   "verdict": "pass",
+   "reason": "Across all eight screens the longest paragraphs, such as the screen 4 intro under 'How it works' and the figure captions, run two lines at most."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "e3a2d33dfd6161f600ed59c28f4cdfb1f072b44a4d3e299fa81e1194e7b87e30",
+   "verdict": "fail",
+   "reason": "\"Why it matters\" stacks a bar chart, a dense five-row results table and an expandable block, and \"What the loop edits\" pairs a diagram with a four-column table."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "b5dac2aad7efa28159525396e3498de111f12e9afdb52c4df3503441603844f0",
+   "verdict": "pass",
+   "reason": "Every section opens on a table, chart or list, with at most one sentence before it (\"How it works\" has two lines, \"Where the evaluator sits\" one), and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "185a2ab357079b4cdc8d2e29bea1bce823e1914b7630e8584ac67932fa77551e",
+   "verdict": "pass",
+   "reason": "Every content section from \"Words on this page\" to \"What goes wrong\" ends with a Read more line, and the long detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "6948a5330fd64e803a0f9752d64de5ff825811936b728a27cbbc3f8503700eee",
+   "verdict": "pass",
+   "reason": "The accept-rule worked example has concrete pass counts, the 'three studies, two sides each' table compares findings, and the 'What goes wrong' table lists breaks and fixes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "9f681de4e37b86a7ba8bd2d268a6b6c7f2c43ce4cbfa6f7aa7b3631a32c37929",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as reward hacking (What goes wrong), preprint (Honest limits) and lineage (Where the evaluator sits), are neither explained nor in the word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "4a4d3a051b3d9637cafadf044c1dddb5bf311869cc6813915815623fe940b54f",
+   "verdict": "pass",
+   "reason": "Every figure, quote and finding, from the GEPA, DGM and Self-Harness results to the RSI Tax, Rethinking and Copilot quote, maps to a named entry in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f3d5a6498253440a1209fdc72c1348cd6a8e7f23ae41195dcba46e02d18fee14",
+   "verdict": "pass",
+   "reason": "The sections run in the required order: the definition and 'What the loop edits', then 'Why it matters', 'How it works', 'What goes wrong', 'Try it' and 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3797,
+  "cache_read_tokens": 62421,
+  "cache_write_tokens": 36199,
+  "cost_usd": 0.369885
+ }
+}
