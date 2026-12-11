@@ -44,10 +44,10 @@ stops:
     alt: "Four nested loops: agent, verification, event-driven and hill-climbing, with a person approving at each."
     caption: "After the four-loop frame in Sydney Runkle's \"The Art of Loop Engineering\", LangChain, 2026. Redrawn for this site; the idea is theirs."
     points:
-      - "Agent loop does the work; verification loop checks it and retries"
-      - "Event-driven loop starts runs with nobody invoking them"
-      - "Hill-climbing loop reads past traces and changes the harness"
-      - "A person approves at a checkpoint in every loop"
+      - "Agent: a model calling tools in a loop"
+      - "Outer loops check, trigger and improve"
+      - "A measured score decides what is kept"
+      - "A person checks every loop"
   - url: "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html"
     title: "Anatomy of an eval-driven loop"
     minutes: 2
