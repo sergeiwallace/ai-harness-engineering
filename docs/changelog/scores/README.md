@@ -127,6 +127,7 @@ How well the judge agrees with a person's labels is in
 | `evals/quality/runs/<commit>/<page>.json` | The verdict and sentence per criterion, the judge id and the token counts |
 | `evals/quality/runs/<commit>/<page>.manifest.json` | The capture's findings and visible text that were judged |
 | `evals/quality/runs/<commit>/run.json` | Judge id, model, page count, token totals and the prices used |
+| `docs/changelog/scores/keep-<before>-to-<after>.md` | The keep rule run between two tables, with any second reading and its outcome |
 | `evals/quality/criteria.json` | The twelve criteria as the judge is asked them |
 | `evals/judges/page-quality.md` | The judge's instructions |
 

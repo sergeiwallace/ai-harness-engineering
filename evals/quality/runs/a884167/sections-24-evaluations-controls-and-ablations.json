@@ -39,7 +39,11 @@
    "decided_by": "judge",
    "item_sha256": "c7494322992a49cbe1343b41cd9c83ebe25db82d160039d0f4a7cc2c0d1b0964",
    "verdict": "fail",
-   "reason": "In the screen 3 bar chart the bars are unevenly spaced: the gap before 'without the rule' is visibly wider than the others, so the chart is not uniform."
+   "reason": "In the screen 3 bar chart the bars are unevenly spaced: the gap before 'without the rule' is visibly wider than the others, so the chart is not uniform.",
+   "confirm": {
+    "verdict": "pass",
+    "reason": "The screen 1 flow diagram has same-size arrows and labelled boxes, and the screen 3 bar chart has proportional, labelled bars; both explain controls and ablation clearly."
+   }
   },
   {
    "id": 5,

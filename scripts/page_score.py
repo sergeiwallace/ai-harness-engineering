@@ -193,6 +193,24 @@ def cmd_table(args) -> int:
             "apart in this run. Whether the pages or the judge is the cause is a calibration question:",
             "the judge is run on a reference fixture written to pass every criterion.",
         ]
+    again = [(page, row) for page in order for row in page["criteria"] if row.get("confirm")]
+    if again:
+        lines += [
+            "",
+            "## Second readings",
+            "",
+            "A criterion that dropped against the last kept version is judged once more. The fail counts",
+            "above only if the second reading also fails. These calls are not in the cost of the run.",
+            "",
+            "| Page | Criterion | First reading | Second reading | Counts as |",
+            "|---|---|---|---|---|",
+        ]
+        for page, row in again:
+            second = row["confirm"]
+            lines.append(
+                f"| `{page['page']}` | {row['id']} {row['name']} | {row['verdict']}: {cell(row['reason'])} "
+                f"| {second['verdict']}: {cell(second['reason'])} | {'fail' if stands(row) else 'pass'} |"
+            )
     usage = meta.get("usage")
     if usage:
         cost = usage.get("cost_usd")

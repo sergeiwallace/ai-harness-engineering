@@ -176,6 +176,7 @@ These are written down, not fixed by wording.
 | The reference fixture failed criterion 6, which asked for one idea per whole screen | First judge | Criterion 6 was reworded and is now judged per section. The reference passes |
 | The first three pages judged at `6f6795c` included the anatomy page, which passed depth | First judge | Same under the second judge. See the section on depth above |
 | The capture counted a heading that only shows in present mode, so each talk stop's opening was measured as one tall section and failed criterion 6 | Second judge, first attempt at `a884167` | Fixed in the capture before any table was written. The verdicts from that attempt were thrown away |
+| On the controls and ablations page at `a884167` the first reading failed criterion 4 for an unevenly spaced bar chart and the second reading passed it. By eye the first reading was right | Second judge | The keep rule counted the drop as noise and kept. Recorded in [scores/keep-8bf75e7-to-a884167.md](scores/keep-8bf75e7-to-a884167.md) |
 | Criterion 10 fails on 18 of 18 pages at `a884167` | Second judge | Not a miss by the evidence so far: each sentence names terms the page does not explain, and the reference fixture passes |
 
 ## How this was run
