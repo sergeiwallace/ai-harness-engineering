@@ -41,6 +41,8 @@ OpenAI reports that 93 developers reviewed 1,699 samples, and that 68.3 percent 
 
 </details>
 
+Read more: [SWE-bench](https://arxiv.org/abs/2310.06770), [Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
+
 ## Why it matters: four ways a benchmark stops working
 
 | Way | What happens | Published example |
@@ -73,6 +75,8 @@ Anthropic checked 1,266 BrowseComp problems. Eleven answers came from benchmark 
 
 </details>
 
+Read more: [Why SWE-bench Verified no longer measures frontier coding capabilities](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), [Eval awareness in Claude Opus 4.6's BrowseComp performance](https://www.anthropic.com/research/eval-awareness-browsecomp)
+
 ## How it works: your own case set saturates too
 
 The same thing happens to your own cases, on a smaller scale. Illustrative numbers for a set of 40:
@@ -90,6 +94,8 @@ When your set saturates:
 2. Add harder cases from new real failures.
 3. Keep some of the new cases held out, as on the [Evaluations overview]({{ '/sections/24-evaluations/' | relative_url }}).
 
+Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}), [Evaluations overview]({{ '/sections/24-evaluations/' | relative_url }})
+
 ## Reading a public score
 
 | Ask | Why |
@@ -99,6 +105,8 @@ When your set saturates:
 | How close is the top score to the ceiling? | near the ceiling, differences are mostly noise and flaws |
 | Could the model have seen the cases? | public cases leak |
 | Does the task look like my work? | a coding benchmark says little about support tickets |
+
+Read more: [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise), [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }})
 
 ## What goes wrong
 
@@ -110,6 +118,8 @@ When your set saturates:
 | A saturated set stays the target | every change passes | add harder cases, keep the old ones for regressions |
 | The grader is trusted unread | correct work fails or wrong work passes | read a sample of passes and failures |
 | Your held-out cases are published | a future model may have seen them | keep them private |
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }})
 
 ## Try it
 
