@@ -15,6 +15,20 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.4] - 2026-12-11T15:19:44Z
+
+[Pull request #66](https://github.com/sergeiwallace/ai-harness-engineering/pull/66): Round 3 on six pages: each section holds one figure, table or list, and the research page gains a Why it matters section.
+
+### Changed
+
+- `assets/images/17-building-a-harness/optimizer-round-sequence.svg`
+- Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
+- Case studies (`sections/20-loop-engineering/case-studies.md`)
+- From prompts to context to loops (`sections/20-loop-engineering/from-prompts-to-loops.md`)
+- Long-running autonomy with a person in the loop (`sections/20-loop-engineering/long-running-autonomy.md`)
+- The self-improving harness (`sections/20-loop-engineering/self-improving-harness.md`)
+- Self-improving systems (`sections/20-loop-engineering/self-improving-systems.md`)
+
 ## [0.11.3] - 2026-12-11T15:09:08Z
 
 [Pull request #68](https://github.com/sergeiwallace/ai-harness-engineering/pull/68): The talk page opens with three key points and a loop diagram, defines six more terms, and ends each section with a Read more line.
