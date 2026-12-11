@@ -4,6 +4,6 @@
 <p class="page-meta">Last updated {{ meta_date }}
 {%- if page.checked_against %}<span class="page-meta-sep" aria-hidden="true"> &middot; </span>checked against {{ page.checked_against | escape }}{%- endif -%}
 {%- if page.talk_stop %}<span class="page-meta-sep" aria-hidden="true"> &middot; </span>Talk stop {{ page.talk_stop }}{%- if page.stop_minutes %}, about {{ page.stop_minutes }} min{%- endif -%}{%- endif -%}
-{%- if nav_slide != nil %}<span class="page-meta-sep" aria-hidden="true"> &middot; </span><a href="{{ deck.url | relative_url }}#/{{ nav_slide.index }}" target="_blank" rel="noopener">Slide: {{ nav_slide.title | escape }}</a>{%- endif -%}
+{%- if nav_slide != nil %}<span class="page-meta-sep" aria-hidden="true"> &middot; </span><a class="page-nav-slide" href="{{ nav_deck_url | relative_url }}#/{{ nav_anchor }}" target="_blank" rel="noopener" title="Opens the slide in a new tab">{{ nav_slide_label }}</a>{%- endif -%}
 </p>
 {%- endunless -%}
