@@ -15,26 +15,20 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.11.0] - 2026-12-11T13:48:37Z
+## [0.10.13] - 2026-12-11T13:48:50Z
 
-[Pull request #58](https://github.com/sergeiwallace/ai-harness-engineering/pull/58): Add a further reading page to Loop Engineering: six themes, 47 verified sources, four of them woven into existing pages, and a stop-rule wording fix.
-
-### Added
-
-- `assets/images/20-loop-engineering/reading-map.svg`
-- Further reading: loops, evals and self-improving harnesses (`sections/20-loop-engineering/further-reading.md`)
+[Pull request #60](https://github.com/sergeiwallace/ai-harness-engineering/pull/60): Round 2 of the page quality climb: eight talk pages get one point a section, sourced claims and fuller word lists.
 
 ### Changed
 
-- `_data/pages.yml`
-- `assets/images/10-orchestration/climb-rounds.svg`
-- Hill-climbing and quality ratchets (`sections/10-orchestration/hill-climbing.md`)
-- Building your own harness (`sections/17-building-a-harness/overview.md`)
-- Hill-climbing and its traps (`sections/20-loop-engineering/hill-climbing-traps.md`)
+- Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
+- Harness habits in a chat app (`sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.md`)
+- Case studies (`sections/20-loop-engineering/case-studies.md`)
+- Long-running autonomy with a person in the loop (`sections/20-loop-engineering/long-running-autonomy.md`)
 - Loop Engineering (`sections/20-loop-engineering/overview.md`)
 - The self-improving harness (`sections/20-loop-engineering/self-improving-harness.md`)
-- Benchmarks and saturation (`sections/24-evaluations/benchmarks.md`)
-- Evaluations (`sections/24-evaluations/overview.md`)
+- Self-improving systems (`sections/20-loop-engineering/self-improving-systems.md`)
+- How to start on Monday (`sections/20-loop-engineering/start-monday.md`)
 
 ## [0.10.12] - 2026-12-11T13:16:49Z
 

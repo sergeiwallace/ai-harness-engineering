@@ -31,7 +31,10 @@ A loop can run for hours or days only if its goal, its budget, its memory and it
 | Context window | the text a model can see at one time |
 | Planner, generator, evaluator | three agents: one plans, one builds, one judges the result |
 | Grader | a check that turns an output into pass or fail |
+| Eval | a repeatable test that scores an output |
+| Verifier | the program that checks whether a task was done |
 | Held-out score | the score on cases the loop never tunes on |
+| Pull request | a proposed change to shared files, waiting for review |
 
 Read more: [Sessions and state]({{ '/sections/01-agentic-ai-fundamentals/sessions-and-state.html' | relative_url }}) · [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }})
 
@@ -59,16 +62,6 @@ Read more: [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html
 
 *The orange bar is the full harness. Numbers from Anthropic, "Harness design for long-running application development", 2026-03-24. Chart drawn for this page.*
 
-| Run | What it did | The numbers | Date |
-|---|---|---|---|
-| Anthropic, harness design | the same prompt, built by one agent alone and by a planner, generator and evaluator | 20 minutes and $9 alone; 6 hours and $200 with the harness | 2026-03-24 |
-| Anthropic, C compiler | sixteen parallel agents built a 100,000-line C compiler | about $20,000 across nearly 2,000 sessions | 2026-02-05 |
-| Anthropic, long-running agents | a feature list starts as all failing, and the agent may change only the pass field | over 200 items on the list | 2025-11-26 |
-| OpenAI, harness engineering | a team shipped a product with no hand-written code | about one million lines in five months, through about 1,500 merged pull requests | 2026-02-11 |
-
-- The compiler write-up's lesson: the verifier decides what an unattended loop builds, and a weak one yields the wrong product.
-- From the harness design post: "Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue."
-
 <details markdown="1">
 <summary>Worked example: is the bigger harness worth it?</summary>
 
@@ -83,7 +76,25 @@ Read more: [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html
 
 </details>
 
-Read more: [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) (Anthropic, 2026-03-24) · [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) (Anthropic, 2026-02-05)
+Read more: [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) (Anthropic, 2026-03-24)
+
+## Four published long runs, one row each
+
+| Run | What it did | The numbers | Date |
+|---|---|---|---|
+| Anthropic, harness design | one prompt, built by one agent alone and by a planner, generator and evaluator | $9 and 20 minutes alone; $200 and 6 hours with the harness | 2026-03-24 |
+| Anthropic, C compiler | sixteen parallel agents built a 100,000-line C compiler | about $20,000, nearly 2,000 sessions | 2026-02-05 |
+| Anthropic, long-running agents | a feature list starts as all failing; the agent may change only the pass field | over 200 items on the list | 2025-11-26 |
+| OpenAI, harness engineering | a team shipped a product with no hand-written code | about one million lines in five months, about 1,500 merged pull requests | 2026-02-11 |
+
+Read more: [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) (Anthropic, 2025-11-26) · [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/) (OpenAI, 2026-02-11)
+
+## The lesson from those runs: the check decides what gets built
+
+- The compiler write-up's lesson: the verifier decides what an unattended loop builds, and a weak one yields the wrong product.
+- From the harness design post: "Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue."
+
+Read more: [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) (Anthropic, 2026-02-05) · [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
 
 ## What a "time horizon" number does and does not tell you
 
@@ -134,7 +145,7 @@ Read more: [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html
 |---|---|---|
 | Round record | each round's candidate, scores and verdict | every round, by adding a line |
 | Progress note | what was tried, what is next, open questions | at the end of each round |
-| Best version pointer | the commit or file of the current best | on every keep |
+| Best version pointer | the commit (a saved snapshot of the files) or file of the current best | on every keep |
 | Case set | the frozen cases | once, before the climb |
 
 - A context window fills and is then compacted or reset. Anything the loop needs after that must be in a file.
@@ -166,7 +177,7 @@ Read more: [Spend and budgets]({{ '/sections/16-logging-and-evaluation/spend-and
 | On an alert | a budget warning, a grader error, a held-out score that fell | what to fix before the loop continues |
 
 - A daily review can be short. What matters is that it happens.
-- Make it easy to start: a link in a message, or a short diff with the scores beside it.
+- Make it easy to start: a link in a message, or a short diff (the lines a change adds and removes) with the scores beside it.
 
 Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) · [Verification and trust calibration]({{ '/sections/21-agent-management-science/verification-and-trust.html' | relative_url }})
 

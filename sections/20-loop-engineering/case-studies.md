@@ -27,12 +27,16 @@ Real eval-driven loops, published and my own, including one where every check pa
 
 | Word | Meaning |
 |---|---|
+| Eval | a repeatable test that scores an output |
+| Grader | a check that turns an output into pass or fail |
+| Model judge | a second model asked one question about an answer |
 | Keep rule | the rule that decides whether a change stays |
 | Ratchet | a keep rule that never lets the score go down |
 | Harness | everything around the model: instructions, tools, checks and settings |
 | Benchmark | a shared public test set, such as Terminal Bench 2.0 |
 | Headless browser | a browser run by a script, with no window |
 | Hash-chained record | a log where each line seals the one before it |
+| Pull request | a proposed change to shared files, waiting for review |
 
 Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) · [Benchmarks]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
 
@@ -57,17 +61,33 @@ Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/an
 
 *The solid bar is six weeks later. Numbers from OpenAI, "Building self-improving tax agents with Codex", 2026-05-27. Chart drawn for this page.*
 
-| Loop | How it runs | Measured result | Date |
-|---|---|---|---|
-| Tax agents, OpenAI | reviewed errors become eval targets; an agent proposes a fix, reruns the suites and opens a pull request | 7,000 returns in one season; the share with 75 percent of fields correct rose from about a quarter to 86 percent in six weeks | 2026-05-27 |
-| autoresearch, Karpathy | an agent edits one file, trains for exactly 5 minutes, then keeps or discards the change | about 12 experiments an hour | no date shown |
-| Deep Agents, LangChain | a team read traces and changed the harness, with the model fixed | 52.8 to 66.5 percent on Terminal Bench 2.0 | 2026-02-17 |
-| Error analysis, Husain | a team sorted its failures into groups before fixing anything | date handling went from 33 to 95 percent | 2025-03-24 |
+Read more: [Building self-improving tax agents with Codex](https://openai.com/index/building-self-improving-tax-agents-with-codex/) (OpenAI, 2026-05-27) · [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }})
+
+## Four published loops, one number each
+
+| Loop | Measured result | Date |
+|---|---|---|
+| Tax agents, OpenAI | returns with 75 percent of fields correct rose from about a quarter to 86 percent in six weeks | 2026-05-27 |
+| autoresearch, Karpathy | about 12 experiments an hour | no date shown |
+| Deep Agents, LangChain | 52.8 to 66.5 percent on Terminal Bench 2.0 | 2026-02-17 |
+| Error analysis, Husain | date handling went from 33 to 95 percent | 2025-03-24 |
+
+<details markdown="1">
+<summary>How each loop runs, and what a person still decides</summary>
+
+| Loop | How it runs |
+|---|---|
+| Tax agents | reviewed errors become eval targets; an agent proposes a fix, reruns the suites and opens a pull request. 7,000 returns in one season |
+| autoresearch | an agent edits one file, trains for exactly 5 minutes, then keeps or discards the change |
+| Deep Agents | a team read traces, the recorded steps of each run, and changed the harness, with the model fixed |
+| Error analysis | a team sorted its failures into groups before fixing anything |
 
 - In the tax case, engineers keep ownership of architecture, product decisions and shipping.
 - In autoresearch, three files split the roles: one is fixed, the agent edits one, and the person edits the instructions.
 
-Read more: [Building self-improving tax agents with Codex](https://openai.com/index/building-self-improving-tax-agents-with-codex/) (OpenAI, 2026-05-27) · [autoresearch](https://github.com/karpathy/autoresearch) (Karpathy) · [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }})
+</details>
+
+Read more: [autoresearch](https://github.com/karpathy/autoresearch) (Karpathy) · [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) (LangChain, 2026-02-17) · [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/) (Husain, 2025-03-24)
 
 ## This site: every check passed and the page was broken
 
@@ -118,6 +138,32 @@ Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | rela
 
 ## eval-ratchet: an engine that is mostly refusals
 
+[eval-ratchet](https://github.com/sergeiwallace/eval-ratchet) is an open-source Python package, in early development, that checks changes to a coding-agent harness the way a test suite checks code.
+
+| It refuses to | How |
+|---|---|
+| compare unlike runs | two runs that differ in more than the candidate are not compared |
+| spend past a budget | a cost is reserved before any paid model call, and a round over the hard limit is refused |
+| keep a change that broke a reliable case | `compare` returns keep, hold for confirmation, or revert, case by case |
+
+<details markdown="1">
+<summary>How eval-ratchet maps to the parts of a loop</summary>
+
+| Part | In eval-ratchet |
+|---|---|
+| Case set | one folder per case; suites are marked regression or capability, development or sealed (kept where the agent cannot read them) |
+| Graders | deterministic graders first; a model judge is advisory unless a recorded policy says otherwise |
+| Ratchet | `compare` returns keep, hold for confirmation, or revert, case by case |
+| Budget | a cost is reserved before any paid model call, and a round over the hard limit is refused |
+| Record | append-only, hash-chained records, so a later edit to an earlier line breaks the chain |
+| Sealing | trials run in a fresh clone, a new copy of the project's files, so the agent cannot read the cases' expected results |
+
+</details>
+
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) · [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet) (its README)
+
+## eval-ratchet: one real round on this site
+
 | Suite | Baseline | Candidate | Verdict |
 |---|---|---|---|
 | site | 4 of 5 cases pass | 5 of 5 cases pass | keep |
@@ -127,25 +173,9 @@ Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | rela
 
 *One real round on this site, 2026-12-11. The full report is `docs/evalratchet/2026-12-11-round.md` in this site's repository.*
 
-- [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet) is an open-source Python package, in early development. It checks changes to a coding-agent harness the way a test suite checks code.
-- It refuses to compare unlike runs, to spend past a budget, or to keep a change that broke a reliable case.
 - With one trial per case, a pass supports only a weak claim: a failure rate of at most 0.95 at 95 percent confidence.
 
-<details markdown="1">
-<summary>How eval-ratchet maps to the parts of a loop</summary>
-
-| Part | In eval-ratchet |
-|---|---|
-| Case set | one folder per case; suites are marked regression or capability, development or sealed |
-| Graders | deterministic graders first; a model judge is advisory unless a recorded policy says otherwise |
-| Ratchet | `compare` returns keep, hold for confirmation, or revert, case by case |
-| Budget | a cost is reserved before any paid model call, and a round over the hard limit is refused |
-| Record | append-only, hash-chained records, so a later edit to an earlier line breaks the chain |
-| Sealing | trials run in a fresh clone, so the agent cannot read the cases' expected results |
-
-</details>
-
-Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) · [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }})
+Read more: [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) · [Evaluations]({{ '/sections/24-evaluations/' | relative_url }})
 
 ## Regulated documents: a case set that already existed
 

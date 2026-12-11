@@ -35,6 +35,8 @@ This is the depth page behind [Self-improving systems]({{ '/sections/20-loop-eng
 | Token | a piece of a word; models count text in tokens |
 | Verifier | the program that checks whether a task was done |
 | Reinforcement learning | training a model by rewarding the results you want |
+| Metric | a number that scores how good a result is |
+| arXiv | a site where researchers post papers before peer review |
 
 Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 
@@ -88,7 +90,7 @@ Each family answers two questions: what does the outer loop edit, and how does i
 | Harness search: Meta-Harness, 2026 | Edits the code that decides what the model sees. A coding agent reads the code, scores and traces of every earlier attempt | 7.7 points over a leading context-management system on text classification, with 4 times fewer context tokens |
 | Harness search: Agentic Harness Engineering, 2026 | Edits seven harness parts, each a file. Every edit carries a prediction that the next round checks | Terminal-Bench 2 from 69.7 to 77.0 percent in ten rounds |
 
-Few-shot prompting means showing the model a handful of worked examples.
+Few-shot prompting means showing the model a handful of worked examples. A context-management system decides which notes and files the model reads. Text classification is sorting texts into categories.
 
 <details markdown="1">
 <summary>The dates and versions behind each result</summary>
@@ -138,19 +140,6 @@ Section 3.4 of the Self-Harness paper states it: "A candidate is accepted only i
 | fewer | more | reject |
 | the same | the same | reject: nothing improved |
 
-A worked example. The current harness passes 34 of 67 held-in tasks and 12 of 33 held-out tasks.
-
-| Candidate edit | Held-in, of 67 | Held-out, of 33 | Total, of 100 | Verdict |
-|---|---|---|---|---|
-| A: "run the tests before you finish" | 38, up 4 | 12, no change | 50, up 4 | accept |
-| B: seven rules copied from the failed tasks | 41, up 7 | 10, down 2 | 51, up 5 | reject |
-| C: a reworded greeting | 34, no change | 12, no change | 46, no change | reject |
-| D: a shorter time limit | 33, down 1 | 15, up 3 | 48, up 2 | reject |
-
-- B has the best total and is still rejected. It learned the tasks it was shown.
-- The paper repeats each evaluation when scores vary between runs, and applies the rule to the totals.
-- The split sizes, 67 and 33, are the paper's own for SWE-bench Verified. The four candidates and their counts are illustrative.
-
 <details markdown="1">
 <summary>What the rule produced in the paper</summary>
 
@@ -166,7 +155,30 @@ Across three models and three benchmarks, every final harness improved on both g
 
 </details>
 
-Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498) (Zhang et al., 2026).
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498) (Zhang et al., 2026).
+
+## The accept rule, worked on four edits
+
+An illustration: the current harness passes 34 of 67 held-in tasks and 12 of 33 held-out tasks.
+
+| Candidate edit | Held-in, of 67 | Held-out, of 33 | Total, of 100 | Verdict |
+|---|---|---|---|---|
+| A: "run the tests before you finish" | 38, up 4 | 12, no change | 50, up 4 | accept |
+| B: seven rules copied from the failed tasks | 41, up 7 | 10, down 2 | 51, up 5 | reject |
+| C: a reworded greeting | 34, no change | 12, no change | 46, no change | reject |
+| D: a shorter time limit | 33, down 1 | 15, up 3 | 48, up 2 | reject |
+
+B has the best total and is still rejected. It learned the tasks it was shown.
+
+<details markdown="1">
+<summary>Where these numbers come from</summary>
+
+- The paper repeats each evaluation when scores vary between runs, and applies the rule to the totals.
+- The split sizes, 67 and 33, are the paper's own for SWE-bench Verified. The four candidates and their counts are illustrative.
+
+</details>
+
+Read more: [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 
 ## The evaluator sits outside the loop
 
