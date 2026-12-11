@@ -64,6 +64,14 @@ Before a run, build the commit under test: `site-browser-python scripts/browser_
 in a checkout of that commit. Admission builds each null and adversarial tree the same way, so
 those trees fail on the defect they plant, never on a missing build.
 
+The cache grew by about 1.3 GiB an hour while checks ran, so each `browser_check.py` command
+first prunes it. It keeps 3 site builds, the builds of the trees the command runs on first and
+then the newest others, and the 2 newest screenshot sets per check, and deletes the older ones,
+oldest first. It deletes only directories named like a build or a screenshot set, directly under
+`site-builds/` or `shots/<check>/`, and never follows a link. Inside a trial the build cache is
+read-only, so nothing is deleted there. Build every tree an admission needs in one call,
+`browser_check.py build <tree>...`, so none is pruned before the admission runs.
+
 The checks replace the site's search index with an empty one. Building the 2 MB index takes
 about four seconds of script time on every page load, which made a full pass of the pages too
 slow for one trial, and no check reads search results. Only requests to the local site are

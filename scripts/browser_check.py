@@ -7,11 +7,16 @@ Checks (each prints one summary line and exits 1 on any finding):
   zoom   the landing, two talk stops and the deck at 100, 150, 200 and 250 percent browser zoom
 
 Host commands (they need Docker, so they never run inside a trial):
-  digest <src>   the digest of the files Jekyll reads in <src>
-  build <src>    build <src> with the GitHub Pages image into the cache, keyed by that digest
+  digest <src>      the digest of the files Jekyll reads in <src>
+  build <src>...    build each <src> with the GitHub Pages image into the cache, keyed by that digest
 
 A check finds the build for the tree it runs in by that digest, so a trial reads the site built
 from exactly its own files. Run scripts/browser_setup.sh once per machine first.
+
+Every command first prunes the cache: it keeps 3 site builds, the builds of the trees it runs on
+first and then the newest others, and the 2 newest screenshot sets per check, and deletes older
+ones oldest first. Build every tree an admission needs in one `build` call, so none is pruned before
+the admission runs. A read-only cache, as inside a trial, is left as it is.
 """
 
 from __future__ import annotations
@@ -50,10 +55,54 @@ MIN_STOPS = 10
 MAX_POINTS = 4
 MIN_TITLE_PX = 40
 MIN_VISUAL_SHARE = 0.3
+CHECKS = ("deck", "pages", "talk", "zoom")
+KEEP_BUILDS = 3
+KEEP_SHOTS = 2
+BUILD_NAME = re.compile(r"[0-9a-f]{64}")
+SHOTS_NAME = re.compile(r"\d{8}T\d{6}Z-[0-9a-f]{12}")
 
 
 def cache_root() -> Path:
     return Path(sys.prefix).resolve().parent
+
+
+def prune_dir(
+    parent: Path,
+    name: re.Pattern[str],
+    keep: int,
+    current: frozenset[str] = frozenset(),
+) -> list[Path]:
+    if not parent.is_dir() or parent.is_symlink():
+        return []
+    entries = [
+        p
+        for p in parent.iterdir()
+        if name.fullmatch(p.name)
+        and p.name not in current
+        and p.is_dir()
+        and not p.is_symlink()
+    ]
+    entries.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    removed = []
+    for old in reversed(entries[max(0, keep - len(current)) :]):
+        if old.resolve().parent != parent.resolve():
+            continue
+        try:
+            shutil.rmtree(old)
+        except OSError:
+            break
+        removed.append(old)
+    return removed
+
+
+def prune(root: Path, current: list[str]) -> list[Path]:
+    root = root.resolve()
+    removed = prune_dir(
+        root / "site-builds", BUILD_NAME, KEEP_BUILDS, frozenset(current)
+    )
+    for check in CHECKS:
+        removed += prune_dir(root / "shots" / check, SHOTS_NAME, KEEP_SHOTS)
+    return removed
 
 
 def jekyll_excludes(src: Path) -> set[str]:
@@ -754,19 +803,24 @@ def main() -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    ap.add_argument(
-        "command", choices=["deck", "pages", "talk", "zoom", "digest", "build"]
-    )
-    ap.add_argument("src", nargs="?", default=".")
+    ap.add_argument("command", choices=[*CHECKS, "digest", "build"])
+    ap.add_argument("src", nargs="*", default=["."])
     args = ap.parse_args()
-    src = Path(args.src).resolve()
+    srcs = [Path(s).resolve() for s in args.src]
+    if args.command != "build" and len(srcs) > 1:
+        ap.error(f"{args.command} takes one tree")
+    keys = [digest(s) for s in srcs]
+    for old in prune(cache_root(), keys):
+        print(f"pruned: {old}", file=sys.stderr)
+    src = srcs[0]
     if args.command == "digest":
-        print(digest(src))
+        print(keys[0])
         return 0
     if args.command == "build":
-        start = time.monotonic()
-        out = build(src)
-        print(f"build: {out} ({time.monotonic() - start:.0f}s)")
+        for tree in srcs:
+            start = time.monotonic()
+            out = build(tree)
+            print(f"build: {out} ({time.monotonic() - start:.0f}s)")
         return 0
     os.environ.setdefault(
         "PLAYWRIGHT_BROWSERS_PATH", str(Path(sys.prefix) / "browsers")
