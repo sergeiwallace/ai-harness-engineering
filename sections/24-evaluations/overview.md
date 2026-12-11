@@ -100,7 +100,7 @@ Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/an
 | 6. A real failure | What if every check passes and the page is broken? | [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}) |
 | 7. Benchmarks | Why not use a public leaderboard? | [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}) |
 
-Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }})
+Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}), [Further reading: loops, evals and self-improving harnesses]({{ '/sections/20-loop-engineering/further-reading.html' | relative_url }})
 
 ## How it works: one climb with numbers
 
