@@ -39,6 +39,20 @@
   text-align: center;
 }
 
+.reveal .slides section#title h1 {
+  font-size: 1.45em;
+  margin-bottom: 0.25em;
+}
+
+.reveal .slides section#title h2 {
+  font-size: 0.95em;
+  margin-bottom: 0.4em;
+}
+
+.reveal .slides section#title p {
+  margin: 0.3em 0;
+}
+
 .reveal h2 {
   border-bottom: 4px solid var(--le-teal);
   padding-bottom: 0.15em;
