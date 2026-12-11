@@ -127,7 +127,7 @@ Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | rela
 
 *One real round on this site, 2026-12-11. The full report is `docs/evalratchet/2026-12-11-round.md` in this site's repository.*
 
-- [eval-ratchet](https://github.com/sergeiwallace/evalratchet) is an open-source Python package, in early development. It checks changes to a coding-agent harness the way a test suite checks code.
+- [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet) is an open-source Python package, in early development. It checks changes to a coding-agent harness the way a test suite checks code.
 - It refuses to compare unlike runs, to spend past a budget, or to keep a change that broke a reliable case.
 - With one trial per case, a pass supports only a weak claim: a failure rate of at most 0.95 at 95 percent confidence.
 
@@ -192,7 +192,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 - autoresearch: Andrej Karpathy, [autoresearch](https://github.com/karpathy/autoresearch), repository with no date shown. Verified 2026-12-11.
 - Deep Agents: Vivek Trivedy, LangChain, [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), 2026-02-17. Verified 2026-12-11.
 - Error analysis and the date-handling example: Hamel Husain, [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/), 2025-03-24. Verified 2026-12-11.
-- The engine's design and status: Sergei Wallace and contributors, [eval-ratchet](https://github.com/sergeiwallace/evalratchet), its README. Verified 2026-12-09.
+- The engine's design and status: Sergei Wallace and contributors, [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet), its README. Verified 2026-12-09.
 - This site's case: this repository's history, pull request 5, decision records 0007 and 0009, the recorded review verdicts and the 2026-12-11 round report.
 - The regulated-documents case describes my own project in general terms.
 

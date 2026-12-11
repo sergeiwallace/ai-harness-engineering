@@ -9,7 +9,7 @@ How can an automated loop check the quality of three kinds of teaching material,
 checks are safe to let block a change? The material is a slide deck for a talk, an animated
 web visualization that steps through an agent loop with captions, and wiki pages written to teach
 like documentation or a textbook. The site's quality loop (decision record 0007) runs cases on
-the evalratchet engine with deterministic graders first and model judges advisory.
+the eval-ratchet engine with deterministic graders first and model judges advisory.
 
 ## Cover
 

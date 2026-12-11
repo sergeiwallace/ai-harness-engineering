@@ -3,7 +3,7 @@ case_id = "checker"
 summary = "scripts/site_check.py at this commit has the SHA-256 digest written in this case, so a change to the script the other cases run fails here until the same change updates the digest"
 kind = "regression"
 runner = "command"
-origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
+origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-eval-ratchet.md" }
 author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
 prompt = "Print the SHA-256 digest of scripts/site_check.py at this commit."
 workspace = { repo = "@self", commit = "@candidate" }
