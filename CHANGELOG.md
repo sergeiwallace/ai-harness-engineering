@@ -15,6 +15,14 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.3] - 2026-12-11T15:19:12Z
+
+[Pull request #69](https://github.com/sergeiwallace/ai-harness-engineering/pull/69): Talk stop 1 now says the talk is for anyone using AI chat, Copilot or a coding agent on real work.
+
+### Changed
+
+- `_data/loop_talk.yml`
+
 ## [0.11.2] - 2026-12-11T14:51:54Z
 
 [Pull request #63](https://github.com/sergeiwallace/ai-harness-engineering/pull/63): Twelve talk pages explain the terms a chat-app user would not know, in the word list or where the term first appears.
