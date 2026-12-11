@@ -56,10 +56,10 @@ stops:
     alt: "Goal and case set, generator, graders, ratchet and best so far, under a budget and human checkpoints."
     caption: "Diagram drawn for this site."
     points:
-      - "A case set: fixed inputs with a known way to judge each output"
-      - "Graders score each candidate, code checks first"
-      - "The ratchet keeps a candidate only if it beats the best so far"
-      - "A budget and stop rule, and a person at each checkpoint"
+      - "Cases: fixed inputs"
+      - "Graders: code first"
+      - "Ratchet: keep gains"
+      - "Budget, stop, person"
   - url: "/sections/24-evaluations/graders.html"
     title: "Evaluations: graders, deterministic first"
     minutes: 1.5
