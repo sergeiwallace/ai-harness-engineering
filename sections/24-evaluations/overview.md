@@ -171,7 +171,7 @@ The same prompt on the same input gives different outputs on different runs. Thr
 
 - Cases, graders, capability and regression suites, repeated trials and held-out sets: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
 - Starting from your own real examples and pass or fail labels: Hamel Husain, with contributions from Shreya Shankar, [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), 2026. Verified 2026-12-09.
-- Averages hiding per-case regressions, and overfitting to the development cases: Dhruv Santhanam, LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026. Verified 2026-12-09.
+- Averages hiding per-case regressions, and overfitting to the development cases: Divya Santhanam, LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026-11-09. Verified 2026-12-11.
 - The climb table, its counts and the support-ticket example are illustrative and were written for this page.
 
 {% include page_nav.html %}
