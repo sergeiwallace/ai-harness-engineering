@@ -39,7 +39,7 @@ A self-improving system is a loop that changes its own setup, and its gains can 
 
 A harness is everything around the model: instructions, tools, checks and settings.
 
-Read more: [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}) · [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Weng, 2026-07-04)
+Read more: [The self-improving harness]({{ '/sections/20-loop-engineering/self-improving-harness.html' | relative_url }}) · [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}) · [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Weng, 2026-07-04)
 
 ## Why it matters: the setup moves the score
 

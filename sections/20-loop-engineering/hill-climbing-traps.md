@@ -109,7 +109,7 @@ The summary example is illustrative.
 
 </details>
 
-Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [Categorizing Variants of Goodhart's Law](https://arxiv.org/abs/1803.04585) (2018)
+Read more: [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}) · [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [Categorizing Variants of Goodhart's Law](https://arxiv.org/abs/1803.04585) (2018)
 
 ## Reward hacking
 
