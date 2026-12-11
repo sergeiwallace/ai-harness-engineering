@@ -15,6 +15,36 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.0] - 2026-12-11T09:14:17Z
+
+[Pull request #36](https://github.com/sergeiwallace/ai-harness-engineering/pull/36): Add the self-improving harness page and the green-checks case study.
+
+### Added
+
+- `assets/images/20-loop-engineering/self-improving-harness.svg`
+- `assets/images/24-evaluations/case-study/before-step-01.png`
+- `assets/images/24-evaluations/case-study/before-step-02.png`
+- `assets/images/24-evaluations/case-study/before-steps-1-to-4.png`
+- `assets/images/24-evaluations/green-checks-timeline.svg`
+- The self-improving harness (`sections/20-loop-engineering/self-improving-harness.md`)
+- Case study: green checks, broken page (`sections/24-evaluations/case-study-green-checks-broken-page.md`)
+
+### Changed
+
+- `_data/pages.yml`
+- Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
+- Graders: deterministic first (`sections/24-evaluations/graders.md`)
+- Evaluations (`sections/24-evaluations/overview.md`)
+
+## [0.9.5] - 2026-12-11T08:57:41Z
+
+[Pull request #35](https://github.com/sergeiwallace/ai-harness-engineering/pull/35): Record five page versions and the first slide batch.
+
+### Changed
+
+- Anatomy of an eval-driven loop (`sections/20-loop-engineering/anatomy-of-an-eval-loop.md`)
+- The ratchet (`sections/20-loop-engineering/the-ratchet.md`)
+
 ## [0.9.4] - 2026-12-11T08:51:27Z
 
 [Pull request #33](https://github.com/sergeiwallace/ai-harness-engineering/pull/33): Fill the talk deck's thin slides with diagrams, tables and stepwise notes.
