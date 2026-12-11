@@ -39,6 +39,12 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
     ("walk", "counter-total-grows"): [
         ("src/main.js", "`Step ${index + 1} of ${steps.length}`", "`Step ${index + 1} of ${steps.length + index}`"),
     ],
+    ("walk", "back-moves-only-the-counter"): [
+        ("src/main.js", "  index = next;\n  render(prev);", "  index = next;\n  if (next < prev) {\n    ui.count.textContent = `Step ${index + 1} of ${steps.length}`;\n    return;\n  }\n  render(prev);"),
+    ],
+    ("shapes", "counter-hidden"): [
+        ("src/main.js", "  ui.count.textContent = `Step ${index + 1} of ${steps.length}`;", "  ui.count.textContent = `Step ${index + 1} of ${steps.length}`;\n  ui.count.style.visibility = \"hidden\";"),
+    ],
     ("shapes", "arrowheads-scaled-by-length"): [
         ("src/graph.js", "  const base = { x: tip.x - ux * ARROW.length, y: tip.y - uy * ARROW.length };", "  const k = len / 200;\n  const base = { x: tip.x - ux * ARROW.length * k, y: tip.y - uy * ARROW.length * k };"),
         ("src/graph.js", "  const px = -uy * (ARROW.width / 2);\n  const py = ux * (ARROW.width / 2);", "  const px = -uy * (ARROW.width / 2) * k;\n  const py = ux * (ARROW.width / 2) * k;"),
@@ -61,6 +67,9 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
     ],
     ("shapes", "log-wider-than-its-panel"): [
         ("src/style.css", "  font-size: 0.78rem;\n  width: 100%;", "  font-size: 0.78rem;\n  width: 150%;"),
+    ],
+    ("numbers", "counter-hidden"): [
+        ("src/main.js", "  ui.count.textContent = `Step ${index + 1} of ${steps.length}`;", "  ui.count.textContent = `Step ${index + 1} of ${steps.length}`;\n  ui.count.style.visibility = \"hidden\";"),
     ],
     ("numbers", "typed-in-tally"): [
         ("src/main.js", "`${graded.correct} of ${graded.total} right (${fraction(graded)})`", '"9 of 12 right (0.75)"'),

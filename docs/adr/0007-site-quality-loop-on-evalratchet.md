@@ -31,7 +31,8 @@ The loop has these parts:
   `loop-visualization/app/` over local HTTP and drives it in headless Chromium through Playwright
   at 1920x1080 and 1280x720, by clicking Next at one size and pressing the right arrow at the
   other. `walk` checks that every move follows a drawn arrow, that Back, Restart, Home, End and a
-  step address land where they say, and that the page logs no error; it saves a screenshot of
+  step address land where they say and show what the forward walk showed on that step, and that
+  the page logs no error; it saves a screenshot of
   every step. `shapes` checks that the nodes and arrowheads render at one size, that labels fit
   their boxes, and that nothing runs off screen, is cut off or is too small to read. `numbers`
   recomputes every call, tally, log row, budget count and ratchet verdict from the cases and the

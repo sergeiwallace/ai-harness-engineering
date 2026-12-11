@@ -23,7 +23,8 @@ LABEL_INSET_PX = 4.0
 MIN_CAPTION_PX = 14.0
 MIN_TEXT_CONTRAST = 4.5
 MIN_SHAPE_CONTRAST = 3.0
-SEEN_BY = {"walk": ("diagram", "controls"), "shapes": ("diagram", "panels"), "numbers": ("numbers",)}
+SEEN_BY = {"walk": ("counter", "diagram", "controls"), "shapes": ("counter", "diagram", "panels"), "numbers": ("counter", "numbers")}
+SAME_STATE = ("step", "caption", "devTally", "heldTally", "rule", "log", "control", "budget")
 DEEP_LINK = "round-2-ratchet"
 TALLY = re.compile(r"^(\d+) of (\d+) right \((\d\.\d\d)\)$")
 COUNT = re.compile(r"^Step (\d+) of (\d+)$")
@@ -128,7 +129,8 @@ SNAPSHOT_JS = """
     svg.querySelectorAll('text.edge-label').forEach((t) => need('diagram', `arrow label ${t.textContent}`, t));
   }
   need('diagram', 'diagram', svg, false);
-  ['count', 'prev', 'next', 'restart'].forEach((id) => need('controls', `#${id}`, document.getElementById(id)));
+  need('counter', '#count', document.getElementById('count'));
+  ['prev', 'next', 'restart'].forEach((id) => need('controls', `#${id}`, document.getElementById(id)));
   ['dev-tally', 'held-tally', 'control'].forEach((id) => need('numbers', `#${id}`, document.getElementById(id)));
   need('numbers', 'budget line', document.querySelector('#budget .budget-label'));
   document.querySelectorAll('#rule .word').forEach((w) => need('numbers', `rule word ${w.textContent}`, w));
@@ -529,7 +531,16 @@ def press(rep: Report, page, where: str, selector: str) -> None:
         rep.add(where, f"there is no clickable {selector} button")
 
 
-def check_controls(rep: Report, page, label: str, total: int, motion: bool) -> None:
+def check_state(rep: Report, where: str, s: dict, ref: dict) -> None:
+    if active(s) != active(ref):
+        rep.add(where, f"the highlight is on {active(s)}, the walk showed {active(ref)} on this step")
+    for key in SAME_STATE:
+        if s[key] != ref[key]:
+            rep.add(where, f"the {key} differs from what the walk showed on this step")
+
+
+def check_controls(rep: Report, page, label: str, states: list[dict], motion: bool) -> None:
+    total = len(states)
     def at(expect: int, what: str) -> None:
         settle(page, motion)
         s = snap(page)
@@ -538,6 +549,7 @@ def check_controls(rep: Report, page, label: str, total: int, motion: bool) -> N
             rep.add(f"{label} {what}", f"expected step {expect}, the counter says {got[0]}")
         if got is not None and got[1] != total:
             rep.add(f"{label} {what}", f"the step counter's total changed from {total} to {got[1]}")
+        check_state(rep, f"{label} {what}", s, states[expect - 1])
 
     press(rep, page, f"{label} Back button", "#prev")
     at(total - 1, "Back button")
@@ -589,12 +601,16 @@ def run(checks: set[str], root: Path, shots: Path | None, url: str | None) -> Re
                 if "walk" in checks and total <= 3:
                     rep.add(label, f"the walk has {total} steps, too few to try Back, the left arrow, End, Restart and Home")
                 elif "walk" in checks:
-                    check_controls(rep, page, label, total, motion)
+                    check_controls(rep, page, label, states, motion)
                     page.goto(f"{url}#{DEEP_LINK}", wait_until="networkidle")
                     page.reload(wait_until="networkidle")
                     settle(page, motion)
-                    if snap(page)["step"] != DEEP_LINK:
+                    linked = snap(page)
+                    refs = [s for s in states if s["step"] == DEEP_LINK]
+                    if linked["step"] != DEEP_LINK or not refs:
                         rep.add(label, f"the link #{DEEP_LINK} does not open that step")
+                    else:
+                        check_state(rep, f"{label} link #{DEEP_LINK}", linked, refs[0])
                 if "numbers" in checks and how == "click" and states:
                     check_story(rep, states)
                 if "walk" in checks:
