@@ -12,11 +12,17 @@ last_updated: "2026-12-11"
 
 [Present the visualization]({{ app_url }}){: .btn .btn-primary target="_blank" rel="noopener" }
 
-This page links to a small eval-driven hill-climb that runs in your browser. In an eval-driven loop, an agent proposes a change, graders score it against a fixed set of labelled cases, and a ratchet keeps the change only when the score improves without anything else getting worse. The visualization draws the loop as a diagram and moves the highlight one arrow at a time, so each step follows from the one before.
+[![The loop visualization at round 2: the rule adds meds and account, development rises to 10 of 12, held-out falls to 3 of 6, and the ratchet reverts it]({{ '/assets/images/loop-visualization/round-2-reverted.png' | relative_url }}){: style="width: 100%" }]({{ app_url }}){: target="_blank" rel="noopener" }
+*Round 2: development rises, held-out falls, and the ratchet reverts the rule.*
 
-The toy problem is a spam filter. The rule under tuning is a list of words: a message that contains one of them is flagged as spam. There are 12 labelled development cases, which the agent learns from, and 6 held-out cases, which it never sees. Every number on the screen is computed in the browser by running the rule over the cases shown, so the audience can check any count by eye.
+- A small hill-climb runs in your browser: an agent tunes a spam rule, a list of words, against labelled cases.
+- 12 development cases teach the agent; 6 held-out cases are kept from it.
+- The ratchet keeps a rule only when development rises and held-out does not fall.
+- Every number on screen is computed from the cases shown, so any count can be checked by eye.
+- Arrow keys step, Home restarts, Space plays.
 
-The walk has 26 steps over four rounds:
+<details markdown="1">
+<summary>The four rounds</summary>
 
 | Round | What the rule does | What the loop does |
 |---|---|---|
@@ -27,7 +33,10 @@ The walk has 26 steps over four rounds:
 
 Each round spends one round of a five-round budget. The last step is the human checkpoint: the kept rule still misses one held-out spam message, and a person decides whether that is good enough and which cases to add next.
 
-These controls work in the visualization:
+</details>
+
+<details markdown="1">
+<summary>Controls and links</summary>
 
 | Control | What it does |
 |---|---|
@@ -37,9 +46,23 @@ These controls work in the visualization:
 | End | Jumps to the last step |
 | Space or the Play button | Plays or pauses the steps |
 
-Each step has its own address, such as `loop-visualization/app/#round-2-ratchet`, so a slide or a page can link straight to it. If the operating system asks for reduced motion, each step appears at once with no animation. The source and the build commands are in the `viz/loop/` folder of the [repository](https://github.com/sergeiwallace/ai-harness-engineering). The cases and the rules are in `viz/loop/src/problem.js`, and the loop that scores them is in `viz/loop/src/loop.js`.
+Each step has its own address, such as `loop-visualization/app/#round-2-ratchet`, so a slide or a page can link straight to it. With reduced motion turned on, each step appears at once.
 
-The site's own quality loop drives this page in a headless browser on every change: it clicks and keys through every step at 1920x1080 and 1280x720, checks that each move follows a drawn arrow, that the arrows and boxes are uniform, that nothing is cut off, and that every number on the screen matches the cases and the rule shown. The library choice and the checks are recorded in the repository's decision records.
+</details>
+
+<details markdown="1">
+<summary>How it is built and checked</summary>
+
+The source is in the `viz/loop/` folder of the [repository](https://github.com/sergeiwallace/ai-harness-engineering). The cases and the rules are in `viz/loop/src/problem.js`, and the loop that scores them is in `viz/loop/src/loop.js`.
+
+The site's quality loop drives this page in a headless browser on every change. It clicks and keys through every step at 1920x1080 and 1280x720 and checks four things:
+
+- each move follows a drawn arrow
+- the arrows and boxes are uniform, and no label overlaps a line or another label
+- nothing is cut off or too small to read
+- every number matches the cases and the rule shown
+
+</details>
 
 ## Sources
 

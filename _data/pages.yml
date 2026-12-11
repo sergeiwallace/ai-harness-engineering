@@ -7,9 +7,6 @@
 - url: "/talk/loop-engineering/"
   title: "Self-Improving AI Loops: Hill-Climbing with Evals"
   level: 0
-- url: "/loop-visualization/"
-  title: "Loop visualization"
-  level: 0
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
@@ -391,6 +388,9 @@
 - url: "/sections/20-loop-engineering/case-studies.html"
   title: "Case studies"
   level: 1
+- url: "/loop-visualization/"
+  title: "Loop visualization"
+  level: 0
 - url: "/sections/21-agent-management-science/"
   title: "Agent management science"
   level: 0

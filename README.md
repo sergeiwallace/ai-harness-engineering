@@ -4,6 +4,8 @@ Fundamentals & How to Build Your Own. A set of linked pages on agentic AI workfl
 
 Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
 
+Live demo: [an eval-driven loop, step by step](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/app/). It tunes a small spam rule against labelled cases in your browser, with held-out cases, a ratchet, a budget and a human checkpoint.
+
 <img src="assets/images/harness-llm-agent-code.jpg" alt="Illustration: a huge many-eyed monster labelled LLM, held by a harness of straps and reins, with a small agent at its head spraying a stream of code labelled your code" width="100%">
 
 ## Contents
@@ -12,7 +14,6 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Introduction in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/00-landing-page/detail.html)
 - [Talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/): the slide list, a link to [present the slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/slides/) and the PDF
 - [Self-Improving AI Loops: Hill-Climbing with Evals](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops
-- [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): an animated, step-by-step walk through one eval-driven loop, for presenting live
 - [Agentic AI fundamentals](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/)
   - [Agentic AI fundamentals in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/detail.html)
 - [AI harnesses](https://sergeiwallace.github.io/ai-harness-engineering/sections/02-what-is-a-harness/)
@@ -66,6 +67,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Self-improving systems](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html)
   - [Long-running autonomy with a person in the loop](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html)
   - [Case studies](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/case-studies.html)
+- [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): a live demo that runs a small eval-driven hill-climb in the browser, one step at a time
 - [Agent management science](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/)
   - [Delegation and briefs](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/delegation-and-briefs.html)
   - [Span of control and coordinator structures](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/span-of-control.html)
