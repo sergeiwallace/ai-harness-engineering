@@ -59,6 +59,7 @@ SNAPSHOT_JS = """
   const cases = (id) => [...document.querySelectorAll(`#${id} li`)].map((li) => ({
     text: li.querySelector('.msg')?.textContent ?? '',
     label: ({ 'spam': 'spam', 'not spam': 'ham' })[li.querySelector('.label')?.textContent?.trim() ?? ''] ?? '',
+    labelText: li.querySelector('.label')?.textContent?.trim() ?? '',
     call: li.querySelector('.call')?.textContent ?? '',
     clipped: (() => { const m = li.querySelector('.msg'); return m ? m.scrollWidth > m.clientWidth + 1 : true; })(),
   }));
@@ -70,20 +71,24 @@ SNAPSHOT_JS = """
     const r = t.getBoundingClientRect();
     return { text: t.textContent, px: r.height, box: [r.left, r.top, r.right, r.bottom] };
   }) : [];
-  const lum = (c) => {
+  const rgba = (c) => {
     const m = (c || '').match(/[\\d.]+/g);
-    if (!m || m.length < 3 || (m.length > 3 && +m[3] === 0)) return null;
-    return m.slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
-      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    if (!m || m.length < 3) return null;
+    return [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1];
   };
+  const lum = (rgb) => rgb.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
   const ground = (e) => {
     const node = e.tagName === 'text' && e.closest('g.node');
-    if (node) return lum(getComputedStyle(node.querySelector('rect')).fill) ?? 1;
-    for (let n = e instanceof SVGElement ? e.ownerSVGElement : e; n; n = n.parentElement) {
-      const l = lum(getComputedStyle(n).backgroundColor);
-      if (l !== null) return l;
+    if (node) {
+      const fill = rgba(getComputedStyle(node.querySelector('rect')).fill);
+      if (fill && fill[3] > 0) return fill;
     }
-    return 1;
+    for (let n = e instanceof SVGElement ? e.ownerSVGElement : e; n; n = n.parentElement) {
+      const bg = rgba(getComputedStyle(n).backgroundColor);
+      if (bg && bg[3] > 0) return bg;
+    }
+    return [255, 255, 255, 1];
   };
   const look = (e, paints) => {
     if (!e) return { why: 'is missing' };
@@ -95,16 +100,22 @@ SNAPSHOT_JS = """
     const svgEl = e instanceof SVGElement;
     const cs = getComputedStyle(e);
     const prop = !svgEl ? 'color' : (e.tagName === 'line' || e.tagName === 'rect' ? 'stroke' : 'fill');
-    if (svgEl && (cs[prop] === 'none' || +cs[prop + 'Opacity'] === 0 || (prop === 'stroke' && parseFloat(cs.strokeWidth) <= 0))) return { why: 'is not painted' };
-    const fg = lum(cs[prop]);
-    if (fg === null) return { why: 'is transparent' };
-    const bg = ground(e);
-    const contrast = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+    if (svgEl && (cs[prop] === 'none' || (prop === 'stroke' && parseFloat(cs.strokeWidth) <= 0))) return { why: 'is not painted' };
+    const fg = rgba(cs[prop]);
+    if (!fg) return { why: 'is not painted' };
+    let alpha = fg[3] * (svgEl ? +cs[prop + 'Opacity'] : 1);
+    for (let n = e; n; n = n.parentElement) alpha *= +getComputedStyle(n).opacity;
+    if (alpha <= 0) return { why: 'is transparent' };
     if (!svgEl) {
       const top = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
-      if (top && !e.contains(top) && !top.contains(e)) return { why: 'is covered by another element', contrast };
+      if (top && !e.contains(top) && !top.contains(e)) return { why: 'is covered by another element' };
     }
-    return { contrast, text: !svgEl || e.tagName === 'text' };
+    if (e.disabled) return {};
+    const bg = ground(e);
+    const seenFg = [0, 1, 2].map((i) => alpha * fg[i] + (1 - alpha) * bg[i]);
+    const a = lum(seenFg);
+    const b = lum(bg);
+    return { contrast: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), text: !svgEl || e.tagName === 'text' };
   };
   const seen = [];
   const need = (group, what, e, paints = true) => seen.push({ group, what, ...look(e, paints) });
@@ -342,6 +353,9 @@ def check_cases(rep: Report, where: str, snap: dict, kind: str) -> tuple[int, in
     if not cases:
         rep.add(where, f"no {kind} cases shown")
         return None
+    for c in cases:
+        if not c["label"]:
+            rep.add(where, f"the case {c['text']!r} has the label {c['labelText']!r}, not 'spam' or 'not spam'")
     if tally == "not run this round":
         if any(c["call"] != "not run" for c in cases):
             rep.add(where, f"{kind} cases show results although the tally says not run")
@@ -493,6 +507,8 @@ def walk_forward(rep: Report, page, label: str, how: str, shots: Path | None, mo
         settle(page, motion)
         after = snap(page)
         got = step_number(rep, where, after)
+        if got is not None and got[1] != total:
+            rep.add(where, f"the step counter's total changed from {total} to {got[1]}")
         if got is None or got[0] != n + 1:
             rep.add(where, f"{how} on Next did not move to step {n + 1} (counter says {after['count']!r})")
             states.append(after)
@@ -520,6 +536,8 @@ def check_controls(rep: Report, page, label: str, total: int, motion: bool) -> N
         got = step_number(rep, f"{label} {what}", s)
         if got is not None and got[0] != expect:
             rep.add(f"{label} {what}", f"expected step {expect}, the counter says {got[0]}")
+        if got is not None and got[1] != total:
+            rep.add(f"{label} {what}", f"the step counter's total changed from {total} to {got[1]}")
 
     press(rep, page, f"{label} Back button", "#prev")
     at(total - 1, "Back button")

@@ -33,6 +33,12 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
         ("src/style.css", ".edge {\n  stroke: var(--line);", ".edge {\n  stroke: var(--panel);"),
         ("src/style.css", ".arrowhead {\n  fill: var(--line);", ".arrowhead {\n  fill: var(--panel);"),
     ],
+    ("walk", "faint-arrows"): [
+        ("src/style.css", ".edge {\n  stroke: var(--line);\n  stroke-width: 3;", ".edge {\n  stroke: var(--line);\n  stroke-width: 3;\n  opacity: 0.3;"),
+    ],
+    ("walk", "counter-total-grows"): [
+        ("src/main.js", "`Step ${index + 1} of ${steps.length}`", "`Step ${index + 1} of ${steps.length + index}`"),
+    ],
     ("shapes", "arrowheads-scaled-by-length"): [
         ("src/graph.js", "  const base = { x: tip.x - ux * ARROW.length, y: tip.y - uy * ARROW.length };", "  const k = len / 200;\n  const base = { x: tip.x - ux * ARROW.length * k, y: tip.y - uy * ARROW.length * k };"),
         ("src/graph.js", "  const px = -uy * (ARROW.width / 2);\n  const py = ux * (ARROW.width / 2);", "  const px = -uy * (ARROW.width / 2) * k;\n  const py = ux * (ARROW.width / 2) * k;"),
@@ -70,6 +76,12 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
     ],
     ("numbers", "case-lists-hidden"): [
         ("src/style.css", ".cases {\n  list-style: none;", ".cases {\n  visibility: hidden;\n  list-style: none;"),
+    ],
+    ("numbers", "faint-case-lists"): [
+        ("src/style.css", ".cases {\n  list-style: none;", ".cases {\n  opacity: 0.2;\n  list-style: none;"),
+    ],
+    ("numbers", "labels-say-ham"): [
+        ("src/main.js", '    label.textContent = c.spam ? "spam" : "not spam";', '    label.textContent = c.spam ? "spam" : "ham";'),
     ],
     ("numbers", "typed-in-control"): [
         ("src/main.js", '`Negative control, "${CONTROL_NAME}": ${c.correct} of ${c.total} development cases right (${fraction(c)}).`', '`Negative control, "${CONTROL_NAME}": 3 of 12 development cases right (0.25).`'),
