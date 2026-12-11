@@ -71,7 +71,7 @@ Anthropic's guide separates two suites, and a loop needs both.
 
 Read more: [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}), [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/)
 
-## This section in six pages
+## This section in seven pages
 
 | Step | Question it answers | Page |
 |---|---|---|
@@ -80,7 +80,8 @@ Read more: [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation
 | 3. Model judges | When can a model do the grading? | [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}) |
 | 4. Repeated runs | Was that pass luck? | [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) |
 | 5. Controls | Can my graders say no? | [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}) |
-| 6. Benchmarks | Why not use a public leaderboard? | [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}) |
+| 6. A real failure | What if every check passes and the page is broken? | [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}) |
+| 7. Benchmarks | Why not use a public leaderboard? | [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}) |
 
 Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }})
 

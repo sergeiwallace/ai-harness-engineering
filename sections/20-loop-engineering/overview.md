@@ -28,12 +28,12 @@ Loop engineering is the design of the loops that run around a model: what starts
 
 Each outer loop treats the loop inside it as one step. Read the table from the inside out.
 
-| Loop | Started by | Checked by | Sends back | A person |
-|---|---|---|---|---|
-| 1. Agent loop | a prompt | the model reading each tool result | the next tool call | approves a sensitive tool call |
-| 2. Verification loop | the agent's finished output | a grader against a rubric | the failure, with feedback, for another attempt | grades work where the stakes are high |
-| 3. Event-driven loop | a schedule, a webhook or a message | whatever the run's own loops check | a new run | approves output before it reaches users |
-| 4. Hill-climbing loop | traces and scores from many runs | an analysis of what failed, then an eval | a proposed change to prompts, tools or the harness | approves the change before it is deployed |
+| Loop | Started by | Checked by | Sends back |
+|---|---|---|---|
+| 1. Agent | a prompt | the model reading each tool result | the next tool call |
+| 2. Verification | the agent's finished output | a grader against a rubric | the failure, with feedback, for another attempt |
+| 3. Event-driven | a schedule, a webhook or a message | whatever the run's own loops check | a new run |
+| 4. Hill-climbing | traces and scores from many runs | an analysis of what failed, then an eval | a proposed change to prompts, tools or the harness |
 
 | Word | Meaning |
 |---|---|
@@ -59,6 +59,17 @@ The change in row 4 ships only after the case set scores at least as well as las
 </details>
 
 Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/from-prompts-to-loops.html' | relative_url }}), [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-loop.html' | relative_url }}), [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering).
+
+## Where a person looks in each loop
+
+| Loop | What the person does |
+|---|---|
+| 1. Agent | approves a sensitive tool call |
+| 2. Verification | grades work where the stakes are high |
+| 3. Event-driven | approves output before it reaches users |
+| 4. Hill-climbing | approves the change before it is deployed |
+
+Read more: [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}), [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}).
 
 ## Why it matters: small errors compound
 
