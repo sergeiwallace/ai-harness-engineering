@@ -68,9 +68,9 @@ stops:
     alt: "A ladder of graders: code checks at the bottom, then model judges, then human review, from cheapest to most expensive."
     caption: "Diagram drawn for this site, after Anthropic's \"Demystifying evals for AI agents\", 2026."
     points:
-      - "Tests, schema checks, link checks: same answer every run"
-      - "Grade the outcome, not what the agent says it did"
-      - "A reference solution proves each task is solvable"
+      - "Code checks first"
+      - "Grade results, not reports"
+      - "Use the product like a person"
   - url: "/sections/24-evaluations/model-judges.html"
     title: "Model judges, and how to trust them"
     minutes: 2
@@ -79,9 +79,9 @@ stops:
     alt: "Judge calibration on 60 labeled outputs: 12 failures caught, 3 missed, 4 good outputs failed, 41 passed."
     caption: "The worked example from this page. Diagram drawn for this site."
     points:
-      - "Use a judge where quality is real but not codeable"
-      - "Measure it like a classifier against human labels"
-      - "Watch position, length and self-preference bias"
+      - "Use a judge only where code cannot check"
+      - "Ask one yes-or-no question; scales drift"
+      - "Count misses against a person's labels"
   - url: "/sections/24-evaluations/repeated-runs.html"
     title: "Repeated runs: pass@k and pass^k"
     minutes: 1.5
@@ -90,9 +90,9 @@ stops:
     alt: "At 75 percent per try, pass@k rises toward 100 percent while pass^k falls to 24 percent at five tries."
     caption: "Computed for this page at 75 percent per try. Diagram drawn for this site."
     points:
-      - "Agents are not deterministic: run each case several times"
-      - "pass@k: at least one of k tries succeeds"
-      - "pass^k: all k tries succeed, the number for unattended work"
+      - "One run is one sample: repeat each case"
+      - "pass@k: at least one try succeeds"
+      - "pass^k: every try succeeds"
   - url: "/sections/20-loop-engineering/the-ratchet.html"
     title: "The ratchet keeps only gains"
     minutes: 4
@@ -123,9 +123,9 @@ stops:
     alt: "A planted bad answer sent to the graders: a grader that passes it is broken."
     caption: "Diagram drawn for this site."
     points:
-      - "Plant a known bad answer: a grader that passes it is broken"
-      - "Rerun the baseline unchanged to measure your noise floor"
-      - "Drop one rule and rerun: if the score holds, delete the rule"
+      - "Plant a bad answer: it must fail"
+      - "Rerun the baseline: any gain is noise"
+      - "Drop one rule: if the score holds, delete it"
   - url: "/sections/20-loop-engineering/self-improving-systems.html"
     title: "Self-improving systems"
     minutes: 3.5

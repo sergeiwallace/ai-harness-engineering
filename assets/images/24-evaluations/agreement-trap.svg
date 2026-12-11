@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Two judges on 100 outputs with 5 real failures</title>
+<desc>Two panels. Judge A passes everything: it agrees with the person on 95 of 100 outputs and catches 0 of the 5 real failures, the emphasised figure. Judge B asks one narrow question: it agrees on 90 of 100 and catches 4 of the 5 failures. The judge with the higher agreement is the useless one. Illustrative numbers.</desc>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="40" y="48" font-size="26" fill="#1f2a44">100 outputs, 5 of them real failures, graded by two judges</text>
+<rect x="40" y="76" width="420" height="262" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="250" y="116" text-anchor="middle" font-size="24" fill="#1f2a44">Judge A: passes everything</text>
+<text x="250" y="178" text-anchor="middle" font-size="52" fill="#1f2a44">95%</text>
+<text x="250" y="208" text-anchor="middle" font-size="19" fill="#5b6474">agrees with the person</text>
+<rect x="90" y="232" width="320" height="84" rx="12" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="250" y="272" text-anchor="middle" font-size="28" font-weight="bold" fill="#1f2a44">0 of 5</text>
+<text x="250" y="300" text-anchor="middle" font-size="19" fill="#5b6474">real failures caught</text>
+<rect x="500" y="76" width="420" height="262" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="710" y="116" text-anchor="middle" font-size="24" fill="#1f2a44">Judge B: one narrow question</text>
+<text x="710" y="178" text-anchor="middle" font-size="52" fill="#1f2a44">90%</text>
+<text x="710" y="208" text-anchor="middle" font-size="19" fill="#5b6474">agrees with the person</text>
+<rect x="550" y="232" width="320" height="84" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="3"/>
+<text x="710" y="272" text-anchor="middle" font-size="28" fill="#1f2a44">4 of 5</text>
+<text x="710" y="300" text-anchor="middle" font-size="19" fill="#5b6474">real failures caught</text>
+<text x="40" y="384" font-size="21" fill="#1f2a44">The judge that agrees more often is the one that catches nothing. Illustrative numbers.</text>
+</svg>
