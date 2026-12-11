@@ -4,7 +4,7 @@
 
 ## Eval-driven agent loops that keep only measured gains
 
-<p align="center"><img src="../../../assets/images/20-loop-engineering/hill-climb.svg" alt="A hill with a path of steps climbing it. Each kept change is a step up marked with a dot. Each reverted change is a dashed arrow that went down and was undone. Every step is scored before it is kept." width="560"></p>
+<p align="center"><img src="../../../assets/images/20-loop-engineering/hill-climb.svg" alt="A hill with a path of steps climbing it. Each kept change is a step up marked with a dot. Each reverted change is a dashed arrow that went down and was undone. Every step is scored before it is kept." width="900"></p>
 
 <p class="small">Hill-climbing: keep only the changes that raise a score, with a human in the loop<br>December 2026 · slides and the full write-up: sergeiwallace.github.io/ai-harness-engineering</p>
 
@@ -637,7 +637,7 @@ About 1.5 minutes.
 
 ## Case study: this talk
 
-- The slides, the site pages and the loop visualization are built by agents and improved in rounds
+- The slides and the site pages are built by agents and improved in rounds
 
 <p align="center"><img src="../../../assets/images/24-evaluations/files-vs-screen.svg" alt="Two rows, the same product on the same day. The files are read by file checks, which parse, count and test that a file exists, and report that every check passes. The page on a screen is used by a person or a browser test, which opens it, clicks and looks, and reports that the page is broken: steps out of order and arrows of uneven size." width="760"></p>
 
@@ -747,7 +747,7 @@ About 2 minutes.
 
 # Questions
 
-Slides, the full write-up, the loop visualization and every source:
+Slides, the full write-up and every source:
 
 <p class="lead">sergeiwallace.github.io/ai-harness-engineering</p>
 
@@ -892,9 +892,9 @@ Backup. The MT-Bench paper by Zheng and colleagues documents the first three bia
 
 <span class="tag backup">Backup</span>
 
-## Sources: posts and guides
+## Sources: posts and guides (1 of 2)
 
-<ul class="tiny">
+<ul class="sources">
 <li>Sydney Runkle, LangChain, 2026, "The Art of Loop Engineering": <a href="https://www.langchain.com/blog/the-art-of-loop-engineering">langchain.com/blog/the-art-of-loop-engineering</a></li>
 <li>Erik Schluntz and Barry Zhang, Anthropic, 2024, "Building effective agents": <a href="https://www.anthropic.com/research/building-effective-agents">anthropic.com/research/building-effective-agents</a></li>
 <li>Anthropic, 2025, "Effective context engineering for AI agents": <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">anthropic.com/research/effective-context-engineering-for-ai-agents</a></li>
@@ -904,6 +904,20 @@ Backup. The MT-Bench paper by Zheng and colleagues documents the first three bia
 <li>Eugene Yan, 2024, "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)": <a href="https://eugeneyan.com/writing/llm-evaluators/">eugeneyan.com/writing/llm-evaluators</a></li>
 <li>Victoria Krakovna et al., Google DeepMind, 2020, "Specification gaming: the flip side of AI ingenuity": <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity</a></li>
 <li>OpenAI, 2024, "Introducing SWE-bench Verified": <a href="https://openai.com/index/introducing-swe-bench-verified/">openai.com/index/introducing-swe-bench-verified</a></li>
+</ul>
+
+Note:
+Backup. These are the posts and guides cited in the deck and in its notes, with the author or organization, year and link. The diagrams are drawn for this talk and this site; the four-loop picture redraws the idea from the LangChain post, which is credited on that slide.
+
+---
+
+<!-- .slide: id="backup-sources-2" -->
+
+<span class="tag backup">Backup</span>
+
+## Sources: posts and guides (2 of 2)
+
+<ul class="sources">
 <li>Pier Paolo Ippolito and Elia Secchi, Google Developers Blog, 2026, "Hill-Climbing Agent Quality with Agents CLI Evaluation": <a href="https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/">developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation</a></li>
 <li>Sydney von Arx, Lawrence Chan and Beth Barnes, METR, 2025, "Recent Frontier Models Are Reward Hacking": <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking/">metr.org/blog/2025-06-05-recent-reward-hacking</a></li>
 <li>METR, updated 2026, "Task-Completion Time Horizons of Frontier AI Models": <a href="https://metr.org/time-horizons/">metr.org/time-horizons</a></li>
@@ -915,7 +929,7 @@ Backup. The MT-Bench paper by Zheng and colleagues documents the first three bia
 </ul>
 
 Note:
-Backup. These are the posts and guides cited in the deck and in its notes, with the author or organization, year and link. The diagrams are drawn for this talk and this site; the four-loop picture redraws the idea from the LangChain post, which is credited on that slide.
+Backup. The rest of the posts and guides cited in the deck and its notes, with the author or organization, year and link.
 
 ---
 
