@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/start-monday.html",
+ "title": "How to start on Monday | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "0356e8839154531732b4564def698239cf7d751c8795c2a139e89d17efa6831b",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "2f86001abf5e95e455da81b8e31d4973668d18721105dc6b944bfb06769b9f8d",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "a393afae96be08fec482d4ba3e34d22b2d6677dccd372a094c737335ea39d7aa",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "dd7d9c4f04d78662c991a62195f2c00dc82ebc52e256cc104b9a2c9d53987180",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lede, four short key points and the full six-step diagram, with no multi-sentence paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "cd43b649d3560ce7e95105b6444f34d961a69c3a214639ab517e0599eb23a9fc",
+   "verdict": "pass",
+   "reason": "Screen 1's six-step diagram has uniform labelled boxes and same-size arrows, and screen 2's labelled bar chart clearly shows three groups causing over 60%."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "6552353259f0792228e95178be618d902af2663f91cf4e392b08e8439a6fde4c",
+   "verdict": "pass",
+   "reason": "Across all four screens, text is one-line intros, short bullets, tables and two-line captions or source entries; no paragraph runs past three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "699a988e0e8111461a090c28e05fc5aab6ccb8cf7f0f0b157390af830309fac7",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section stacks a chart, a five-row advice table and two bullets, so it carries several points rather than one quick one."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "8f2f235973758ec414436b9da85041322ecf09f7392d9dc327019b07ea0f487d",
+   "verdict": "pass",
+   "reason": "Every section, from \"What you need\" to \"Sources\", opens straight onto a table, chart or list on its first screen, with no lead-in sentences and clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "999986c2a7d330187fb0dc1d3d3125d5e5bd42519fbe2b9d899d4fe8494fd0df",
+   "verdict": "pass",
+   "reason": "What you need, Why it matters, How it works, Which route fits you and What goes wrong each end with a Read more line; longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "96815cb0788bf14cc56fa6fcd56ee3b73da98815437611d30f4228d23f603a2a",
+   "verdict": "pass",
+   "reason": "The worked example has 6, 8 and 8 of 10 reliable cases, 'Which route fits you' is a comparison table, and the 'What goes wrong' table lists six mistakes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "4192b8f1171bc1097724f7680e5720d947eb3be649f5d2b1f59512e74a018ba2",
+   "verdict": "fail",
+   "reason": "The opening line uses \"eval-driven loop\" and the What you need table uses \"model judge\" and \"coding agent\" without explaining them, though the Try this box needs no tooling."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "de7827d3412bd027684bb3054dae17d8277b229a39b0f972592a438a6678398e",
+   "verdict": "pass",
+   "reason": "Every outside number, quote and finding is attributed to authors who appear in the Sources list: the 60 percent, 33-to-95, the 60-80% quote, 30 outputs, and GitHub Models' retirement."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "e5ad554fc6cf278b35a388c7e2dd62d5c39c1abc6753a3a835f8ef6c80ef13af",
+   "verdict": "pass",
+   "reason": "The page runs in order: opening summary and key points, then 'Why it matters', 'How it works', 'What goes wrong', 'Try it' and 'Sources'. The extra sections never reverse it."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 3322,
+  "cache_read_tokens": 37189,
+  "cache_write_tokens": 17638,
+  "cost_usd": 0.230098
+ }
+}

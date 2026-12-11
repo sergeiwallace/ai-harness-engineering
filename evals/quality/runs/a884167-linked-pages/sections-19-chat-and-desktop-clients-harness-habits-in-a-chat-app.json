@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html",
+ "title": "Harness habits in a chat app | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "dd6263593615e0fe8d1f735f24e9f6020667cdb52ccdec099bf669e64563791b",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "b11b00f7ebff54f2fefaa3f4c22436e3da82349dcf3b63a7541291694cb67bd7",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "6c29af61876f7156043b65b10a95a4aa022e431cf94247093ef98f6dbc3610e9",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.highlight needs 88 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "d259d4a37bfd5ed3b28f9b9dbcb52a61518d07e99b3ace991ac88b8efd986558",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lead-in, three short bullet points, then the top of a labelled sequence diagram (You, Project instructions, Project files, Chat model)."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "27ac01540bf9d443c0c5a456878006015d9bd7d1b3c3adc6face6a305ea8bb5b",
+   "verdict": "pass",
+   "reason": "The single sequence diagram on screens 1–2 is undistorted, with uniform arrowheads, labelled lanes, messages and legend, and clearly shows the durable-notes habit across sessions."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "adf72c0af8cb33d0a78bb330efab51c128dcbd5d1411eb02763c696dcec70b2b",
+   "verdict": "pass",
+   "reason": "Across all six screens, the longest prose paragraphs, such as the Figure 1 caption, the warning on screen 4 and the notes.md paragraph on screen 3, run to two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "a82d80f669e5c87bb8dcf9a4f6943cab7c3480cefa899868e2e4adbc22acd312",
+   "verdict": "fail",
+   "reason": "Section \"1. Durable notes\" fits one screen but stacks a bullet list, a comparison table, two code blocks and a caveat, so it is more than one point at a glance."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "f9465f094d230311905837e6d3c75c4b5926baef4a29a1885d553f250f9e427d",
+   "verdict": "fail",
+   "reason": "In section \"2. Keep the original ask\", two sentences run across two lines before the first list, which is more than the one sentence allowed."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "834b1210607f6361415f7c83ab0fb7ed10368797bd8005d802c379b35fc93d27",
+   "verdict": "fail",
+   "reason": "None of the content sections, from \"1. Durable notes\" through \"Examples from my own harness\", ends with a \"Read more\" line linking a deeper page or named source."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "e2686842e2dc0924d656e86fd489de426f9a0b9b85cd6f74aac30db3685f6ff2",
+   "verdict": "fail",
+   "reason": "The page has comparison tables, such as 'The five habits, side by side', but no section holds a table of what goes wrong, and its worked examples contain no concrete numbers."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "2ca86e1fea045f866efa9182c354be395f31e7f514b3aa3141919dec93981b20",
+   "verdict": "fail",
+   "reason": "Terms a chat-only user would not know, such as \"terminal harness\", \"hook\", \"sub-agent\" and \"brief\", are used from the intro onward without explanation or a word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "6e0148e52dd7849f14b591790816dcda3545aec62975287e1e2f46c8a7a5b7f2",
+   "verdict": "fail",
+   "reason": "Section 5 says instructions are applied less consistently when tasks switch or context fills, and section 3 says self-checks repeat mistakes; neither finding has a Sources entry."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "2f4fb8decfdb93f97ba93cbaf86c5579af6134239c280b51037d16ac0621a566",
+   "verdict": "fail",
+   "reason": "What goes wrong appears only inside habits 1 and 3, and \"try it\" is a single line under \"Examples from my own harness\" rather than its own step before Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13011,
+  "output_tokens": 2792,
+  "cache_read_tokens": 34476,
+  "cache_write_tokens": 23637,
+  "cost_usd": 0.256261
+ }
+}

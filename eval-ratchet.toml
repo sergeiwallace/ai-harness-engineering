@@ -33,13 +33,20 @@ trials = 1
 runner = "command"
 split = "development"
 
+[[suites]]
+name = "browser"
+kind = "regression"
+trials = 1
+runner = "command"
+split = "development"
+
 [runners.command]
-timeout_s = 120
-ro_paths = []
-rw_paths = []
+timeout_s = 900
+ro_paths = ["~/.cache/ai-harness-engineering/site-builds"]
+rw_paths = ["~/.cache/ai-harness-engineering/shots"]
 
 [integrity]
-protected_paths = ["evals", "eval-ratchet.toml", "scripts/site_check.py"]
+protected_paths = ["evals", "eval-ratchet.toml", "scripts/site_check.py", "scripts/browser_check.py"]
 
 [seal]
 tier = "score"

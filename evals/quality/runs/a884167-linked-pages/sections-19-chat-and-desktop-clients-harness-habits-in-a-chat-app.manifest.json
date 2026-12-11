@@ -1,0 +1,187 @@
+{
+ "schema": 2,
+ "page": "/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "6b7b88e757e0e8d60a28eb7b4eb5ed397f83afef165c6f21828e33814d8b8da2",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "947d8b815f3fcf8462ce7c3a60261062b7fd6c80b4c256742e403d9f197abbd5",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "fa5ad1d66f5c5d5239cf5f2bc68ad8876700bf6ca00a7b2687211fcc3ac6bc8d",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "2d46e5892d2bed2eefcf839876d77f2d4dbb051add2fa4309a33b3905da65184",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "a2871d9b2c71b833c010dd938cfecb1c58029eb4724dff5328ba2076e48973e9",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "5409f4d80c22792644d3876228e7a88fc4a7a8857b96dbf81ed2df74e1419da9",
+    "scroll_y": 4799
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "6b7b88e757e0e8d60a28eb7b4eb5ed397f83afef165c6f21828e33814d8b8da2",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "947d8b815f3fcf8462ce7c3a60261062b7fd6c80b4c256742e403d9f197abbd5",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "2e10e1b2f3fcbecbda1f1eb303b7fe485bf7d70bb30c331fe4857b802bde1139",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "89275492154d44e4de6a4a0360cd053de563d933844f24ef825525d2dbe61c9d",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "5d3ac8b39d26bdf098fb3bceddd5d0b658233e16d4c0892740873ae97804fa99",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "2c71bd243cfb4ffc7d2ea6470e2632a429fa0615bd0e143aa5dbeff81501e77f",
+    "scroll_y": 4922
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "f5f3e82cdc216c91c119a6273b18d128aa5f3b0198341283b279eaf2fd089f80",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "0be3bf176ee7e7715f1acc1d2316a9b102d919c5fee33385bdbdc0213ebe34b1",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [
+    {
+     "kind": "box",
+     "what": "div.highlight",
+     "excess_px": 88
+    }
+   ],
+   "250": [],
+   "150 open": [],
+   "200 open": [
+    {
+     "kind": "box",
+     "what": "div.highlight",
+     "excess_px": 88
+    }
+   ],
+   "250 open": []
+  }
+ },
+ "title": "Harness habits in a chat app | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "sections": [
+  {
+   "heading": "The five habits, side by side",
+   "top_px": 1421,
+   "height_px": 380,
+   "file": "section-00.jpg",
+   "sha256": "29021f6a23fcdeb76c4cb3850e240ae8ee437fa8f8a385bdb7ac13362f50b32e",
+   "scroll_y": 1409
+  },
+  {
+   "heading": "1. Durable notes",
+   "top_px": 1801,
+   "height_px": 972,
+   "file": "section-01.jpg",
+   "sha256": "309ec7b8968d05c35ee3cad4760f106c52c450c585ec180a45cb5fe610ce2eae",
+   "scroll_y": 1789
+  },
+  {
+   "heading": "2. Keep the original ask",
+   "top_px": 2773,
+   "height_px": 655,
+   "file": "section-02.jpg",
+   "sha256": "82c56799dd843e120a0517d8b26efa65f3b84ba1f801b6d6c9c9113c5ba5c088",
+   "scroll_y": 2761
+  },
+  {
+   "heading": "3. Check before relying",
+   "top_px": 3428,
+   "height_px": 521,
+   "file": "section-03.jpg",
+   "sha256": "8812bbb814eb86ae211661afc5539c855fe5436a412c17d457373867839a29c9",
+   "scroll_y": 3416
+  },
+  {
+   "heading": "4. Decide what needs your approval",
+   "top_px": 3949,
+   "height_px": 445,
+   "file": "section-04.jpg",
+   "sha256": "9e71e29e0e033fbe5a4138f28bb1a3e667b031f0ff69bd7cc878423f4432599a",
+   "scroll_y": 3937
+  },
+  {
+   "heading": "5. One task per chat",
+   "top_px": 4394,
+   "height_px": 741,
+   "file": "section-05.jpg",
+   "sha256": "3202e578b7afaf0dfbdb9d4f1cf540903a081b967c962b8fe7c3bc0d9415961d",
+   "scroll_y": 4382
+  },
+  {
+   "heading": "Examples from my own harness",
+   "top_px": 5135,
+   "height_px": 458,
+   "file": "section-06.jpg",
+   "sha256": "5409f4d80c22792644d3876228e7a88fc4a7a8857b96dbf81ed2df74e1419da9",
+   "scroll_y": 4799
+  },
+  {
+   "heading": "Sources",
+   "top_px": 5593,
+   "height_px": 239,
+   "file": "section-07.jpg",
+   "sha256": "5409f4d80c22792644d3876228e7a88fc4a7a8857b96dbf81ed2df74e1419da9",
+   "scroll_y": 4799
+  }
+ ],
+ "blocks_opened": 1,
+ "screen_count_open": 6,
+ "visible_text": "← Previous: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/talk/slides/#/61]\nNext: MCP Apps: interactive UI in chat clients → [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/mcp-apps.html]\n\nLast updated 2026-12-02 · Slide: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/talk/slides/#/61]\n\nHarness habits in a chat app\n\nA chat app has no hooks, scripts or tests between the model and you. It has:\n\nA place for standing instructions.\nA place for files.\nYour own review.\n\nThis page takes five habits from the terminal harness and shows how each one works when you are the only enforcement.\n\n[figure, alt text: Sequence diagram of carrying the durable-notes habit into a chat project. In session 1 you add an instruction to end each chat with a notes block, work on the task, and get an answer plus a notes block; between sessions you paste the notes into the project's notes file; in session 2 you ask the model to continue from the notes, it reads the file and picks up at the right step, and you check the answer against the original ask.]\n\nFigure 1. The durable-notes habit across two chat sessions, with you doing the step a hook would do in a terminal harness. Diagram made with archify.\n\nThe five habits, side by side\nHabit\n\tIn a terminal harness\n\tIn a chat app\n\nDurable notes\tThe agent writes notes to a file; a hook can check they exist\tThe model writes a notes block; you save it to the project\nKeep the original ask\tA template carries the request verbatim into every brief\tYou paste the request at the top of each new chat\nCheck before relying\tTests and gates check the result\tYou check the result against a written checklist\nDecide what needs approval\tPermission rules ask before an action\tThe model cannot act; you decide what to do with its output\nOne task per session\tEach task gets its own session or sub-agent with its own context\tYou start a new chat for each task\n1. Durable notes\nWhy it matters\n\nA chat conversation ends, or grows too long, and the next one starts from nothing. Durable notes carry the state across:\n\nWhat was decided.\nWhat is still open.\nWhat comes next.\n \n\tTerminal harness\n\tChat app\n\nWhere the notes live\tMemory files; see the context window [link: /ai-harness-engineering/sections/11-context-window/]\tA notes file in the project\nWho writes them\tThe agent, often prompted by a workflow step\tThe model, prompted by the project instruction\nWho saves them\tThe agent\tYou\nWorked example\n\nThe project instruction:\n\nEnd every reply with a \"Notes\" block in this format:\nDecided: ...\nOpen: ...\nNext: ...\n\n\nA reply ends like this:\n\nNotes\nDecided: use the quarterly figures, not the monthly ones; drop the appendix.\nOpen: whether the second chart needs the 2025 baseline.\nNext: draft section 3 from the outline in the notes file.\n\n\nYou paste the block into a notes.md file in the project. The next chat starts with “Continue from the notes file,” and the model picks up at “Next”.\n\nWHAT YOU LOSE WITHOUT A HOOK\n\nNothing checks that the notes were written or saved. If a reply has no notes block, ask for one before you move on.\n\n2. Keep the original ask\nWhy it matters\n\nOver a long conversation, the request drifts. Each answer reshapes the next question, and the final result can move away from what you first asked for.\n\nA terminal harness carries the request word for word.\nA template copies it into every brief for a sub-agent.\nA final check compares the result with it before “done”.\nIn a chat app, you do both steps by hand.\nPaste the request at the top of each new chat.\nCompare the final answer with it yourself.\nWorked example\nOriginal request (verbatim, do not rephrase):\n\"A one-page summary of the Q3 survey for the leadership meeting: three findings,\none chart, and the decision we need from them.\"\n\nBefore you answer, list which parts of the original request your draft covers and which it does not.\n\n\nPaste the first block at the top of each new chat about the task. The second line makes the model check its own coverage, and you check the list.\n\n3. Check before relying\nWhy it matters\n\nA chat model’s answer sounds equally confident when it is right and when it is wrong.\n\n \n\tTerminal harness\n\tChat app\n\nWhat checks the result\tTests [link: /ai-harness-engineering/sections/12-testing/], validators and review [link: /ai-harness-engineering/sections/13-code-review/]\tA written checklist\nWho runs the check\tA program or a reviewer agent\tYou\nWhen it runs\tBefore the result lands, every time\tWhen you remember to\nWorked example\n[[expandable block, closed until clicked]]\nA checklist for a factual summary\nEvery number in the summary appears in the source file. Find each one.\nEvery claim names where it came from.\nNothing in the summary contradicts the source’s own conclusion.\nThe summary answers the original request, item by item.\n[[end of expandable block]]\n\nYou can ask the model to run the checklist on its own answer, which catches some problems.\n\nWarning: a model checking its own answer often repeats the mistake it made. For anything that matters, check in a fresh chat, with a different model, or by reading it yourself.\n\n4. Decide what needs your approval\nWhy it matters\n\nIn a terminal harness, human gates [link: /ai-harness-engineering/sections/14-human-gates/] stop the agent before outward or destructive actions.\n\nA chat model cannot act on your behalf, so the gate moves: it sits between the model’s output and what you do with it.\nDecide in advance which outputs you will send, publish or act on without a second look, and which you will always check.\nOutput\n\tUse directly?\n\nA first draft for your own editing\tYes\nA message to a colleague\tRead it first\nNumbers that go into a decision\tCheck each one against the source\nAnything published\tRead it and check the facts\n5. One task per chat\nWhy it matters\n\nInstructions are applied less consistently when a model juggles several things at once or switches between tasks, and when its context fills up.\n\nA coding harness avoids this by design: each task gets its own session or sub-agent.\nIn a chat app, the design choice is yours.\nSituation\n\tWhat to do\n\nA new, unrelated task\tStart a new chat in the same project, so the project instructions still load\nThe same task, but the chat has grown long\tAsk for a notes block, start a new chat, and continue from the notes\nA side question in the middle of a task\tAsk it in a separate chat, and bring back only the answer\nWorked example\nChat 1 (drafting the survey summary), after many turns:\n> Before we stop: write the Notes block.\n\nChat 2 (new chat, same project):\n> Continue the survey summary from the notes file. Original request:\n> \"A one-page summary of the Q3 survey for the leadership meeting: three findings,\n> one chart, and the decision we need from them.\"\n\n\nThe second chat starts with the project instructions, the notes and the original request, and none of the earlier back-and-forth.\n\nExamples from my own harness\n\nMy harness runs in the terminal clients, where each habit is built into the system:\n\nHabit\n\tHow the terminal harness enforces it\n\nDurable notes\tMemory files, written as a workflow step\nThe original request\tCarried verbatim in every brief by a template\nCheck before relying\tChecks that run before any claim of done\nApproval\tApproval rules for outward actions\nOne task per session\tA separate session or sub-agent for each task, each with its own brief\n\nThe chat versions on this page are the same habits with you doing the enforcement.\n\nTo start: add the notes-block instruction to one chat project and keep a notes file for one task.\n\nSources\nSurfaces and what they share: Claude Code docs: Platforms [link: https://code.claude.com/docs/en/platforms.md], verified 2026-12-02.\nProject instructions and files as the chat app’s context: Claude help: What are projects? [link: https://support.claude.com/en/articles/9517075-what-are-projects], read 2026-12-02.\n← Previous: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/talk/slides/#/61]\nNext: MCP Apps: interactive UI in chat clients → [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/mcp-apps.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

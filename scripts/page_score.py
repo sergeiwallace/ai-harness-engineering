@@ -211,6 +211,20 @@ def cmd_table(args) -> int:
                 f"| `{page['page']}` | {row['id']} {row['name']} | {row['verdict']}: {cell(row['reason'])} "
                 f"| {second['verdict']}: {cell(second['reason'])} | {'fail' if stands(row) else 'pass'} |"
             )
+    carried = [page for page in order if page.get("carried_from")]
+    if carried:
+        lines += [
+            "",
+            "## Verdicts carried from an earlier run",
+            "",
+            f"{len(carried)} of the {len(run)} pages have a capture that is byte for byte the one an earlier run",
+            "judged with this judge. Their verdicts are that run's and they were not judged again. Their",
+            "calls are in that run's cost and not in the cost below.",
+            "",
+            "| Page | Judged at |",
+            "|---|---|",
+        ]
+        lines += [f"| `{page['page']}` | `{page['carried_from']}` |" for page in carried]
     usage = meta.get("usage")
     if usage:
         cost = usage.get("cost_usd")

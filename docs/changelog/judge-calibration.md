@@ -163,7 +163,18 @@ page at 2/5. A page with unsupported numbers can reach the top band the judge gi
 
 Two pages did not change between `6f6795c` and `8bf75e7`, and the capture gave the same bytes
 for both, so 24 items were judged twice. All 24 pairs of verdicts agree, 19 of them from the
-model and 5 from code. That is the only test-retest reading so far, and it is small.
+model and 5 from code.
+
+Later runs add to this. The readings are still few.
+
+| What was read again | Readings | Outcome |
+|---|---|---|
+| Two pages with the same capture at `a884167` and `29808a3`, 24 items | 2 each | 23 pairs agree. Criterion 3 on the self-improving harness page failed, then passed |
+| A criterion that dropped and was judged once more by the keep rule, 3 items | 2 each | 1 pair agrees. Criterion 4 on controls and ablations and criterion 6 on the anatomy page failed, then passed. Criterion 6 on self-improving systems failed twice |
+| Criterion 6 on self-improving systems, where the section the judge names has the same text and height at `a884167`, `29808a3` and `bdd6113` | 6 | 4 fail, 2 pass. Recorded in [scores/keep-29808a3-to-bdd6113.md](scores/keep-29808a3-to-bdd6113.md) |
+
+Criterion 6 is the least steady. Where a section holds a chart, a table and a short list, the
+judge sometimes counts it as one point and sometimes as several.
 
 ## Judge misses on record
 
@@ -177,6 +188,7 @@ These are written down, not fixed by wording.
 | The first three pages judged at `6f6795c` included the anatomy page, which passed depth | First judge | Same under the second judge. See the section on depth above |
 | The capture counted a heading that only shows in present mode, so each talk stop's opening was measured as one tall section and failed criterion 6 | Second judge, first attempt at `a884167` | Fixed in the capture before any table was written. The verdicts from that attempt were thrown away |
 | On the controls and ablations page at `a884167` the first reading failed criterion 4 for an unevenly spaced bar chart and the second reading passed it. By eye the first reading was right | Second judge | The keep rule counted the drop as noise and kept. Recorded in [scores/keep-8bf75e7-to-a884167.md](scores/keep-8bf75e7-to-a884167.md) |
+| On self-improving systems the table at `29808a3` stored a pass on criterion 6 that later readings of the same section do not repeat. The next commit then dropped on that criterion twice and the keep rule said revert | Second judge | The rule takes a gain on one reading and asks two readings of a drop, so a pass that is noise raises the bar for the next change. Not changed here. Recorded in [scores/keep-29808a3-to-bdd6113.md](scores/keep-29808a3-to-bdd6113.md) |
 | Criterion 10 fails on 18 of 18 pages at `a884167` | Second judge | Not a miss by the evidence so far: each sentence names terms the page does not explain, and the reference fixture passes |
 
 ## How this was run
@@ -205,5 +217,19 @@ List prices from the AWS Pricing API, read 2026-12-11.
 | `a884167` | second | 18 | 178 | 5.23 |
 | `6f6795c` | second | 11 | 108 | 2.45 |
 | `8bf75e7` | second | 18 | 178 | 3.44 |
+| `29808a3` | second | 18 | 179 | 5.34 |
+| `bdd6113` | second | 18, of which 13 carried from `29808a3` | 50 | 1.64 |
+| `e494454` | second | 22, of which 17 carried from earlier runs | 50 | 1.87 |
+| `a884167-linked-pages` | second | 4 | 37 | 1.06 |
 | `846a23a` | first | 18 | 180 | 3.97 |
 | `fixtures-first-judge` | first | 6 | 60 | 0.74 |
+
+Calls made outside these runs, at the same prices:
+
+| What | Model calls | US dollars |
+|---|---|---|
+| Three second readings for the keep rule | 3 | 0.25 |
+| Two further readings of criterion 6 on self-improving systems at `29808a3` | 2 | 0.08 |
+| One page judged to show that a verdict from another judge id is not carried | 9 | 0.18 |
+| The first attempt at `a884167`, thrown away for the capture defect above | not counted | 2.17 |
+| The depth wording probes | not counted | about 1.2 |

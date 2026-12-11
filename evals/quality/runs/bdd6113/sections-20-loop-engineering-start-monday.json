@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/start-monday.html",
+ "title": "How to start on Monday | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "cffb2113db5ddb172514f696e4a6ad6fdc42cef854ad35dbdca33ca72b47a20c",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "3d779f15c96e9d5c1951c7aa25c8ff8cce816c2852ce6b3c0d36dc9028d015ab",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "bf78d491b669cdf7bd678944c11daff7461cf25c2ef42bc6d7221650da741d7b",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "78d5b2d18086cb8c5562ce7357f305e4d2e83e6d9177b3014491401d9337c080",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lead rather than a paragraph, four short key points, and the full labelled six-step diagram below them."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "628409d0eef6754804dd19994e8e1c10e63adf3f51259f0963eefd61d50e2ca1",
+   "verdict": "pass",
+   "reason": "Screen 1's six-step diagram has equal boxes and matching arrows with every step labelled, and screen 2's bar chart labels both parts and shows the 60% finding."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "305b21cacdaf0b162023605cbfc9c9906f24cf840fb7c4c82aa27431e36ceb6b",
+   "verdict": "pass",
+   "reason": "Across all five screens, text is short bullets, table rows, captions and source items, and none runs past two lines, such as the screen 2 caption."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "ef01503032eae2fb27d055be032de2787360e5e1b29cff9e5d7801025ba5b993",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section stacks a chart, a five-row advice table and two quote bullets, so it is more than a few seconds to take in."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "2ed082911156ec6ce196c1e270533d48da12e92b0ecf622eeb0ddbb5755a8663",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens straight onto a table, chart or list with no lead-in prose, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "cd79c99570b0e9022a1394b427940c8757c1e7e7197cafd2179643368c5e63b3",
+   "verdict": "pass",
+   "reason": "Each content section, from 'What you need' to 'What goes wrong', ends with a Read more line, and the worked example and GitHub Models note sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "e441b47c036c86695c5858fd11566f0676ba68ae1eddb89b6b7d49f5ed3e509b",
+   "verdict": "pass",
+   "reason": "The page has a worked example with numbers (6, 8, 8 of 10 reliable cases), a 'Which route fits you' comparison table, and a 'What goes wrong' mistakes table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "94e05f460af0f8c0e497c1c16426fa6bf6ec2ee35c61bd6214344f8a639d6862",
+   "verdict": "fail",
+   "reason": "The 'What you need' and 'Which route fits you' tables use 'coding agent', 'Inspect AI', 'LangSmith' and 'eval-ratchet', none of which the page or its word list explains."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "d1c8d6e02f05fc1f725193426b9b8ce052b02c389cef89490bce06f8a4b23595",
+   "verdict": "pass",
+   "reason": "Every external number and quote is tied to a source in the Sources list: Husain, Shankar, LangChain, GitHub's retirement quote and Anthropic's repeated trials."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "8f7289430545f8897049419201c86b57f66edaf7af28ca2f138b8d126556967b",
+   "verdict": "pass",
+   "reason": "Sections run in order: opening summary and 'What you need', 'Why it matters', 'How it works', routes, 'What goes wrong', 'Try it', then 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 3462,
+  "cache_read_tokens": 37355,
+  "cache_write_tokens": 23426,
+  "cost_usd": 0.265048
+ }
+}
