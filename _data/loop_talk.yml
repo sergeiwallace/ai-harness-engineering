@@ -32,9 +32,10 @@ stops:
     alt: "Three nested layers: the prompt inside the context inside the loop."
     caption: "Layers, not replacements. Diagram drawn for this site."
     points:
-      - "Prompt engineering tunes one message"
-      - "Context engineering tunes what the model sees at each step"
-      - "Loop engineering tunes what runs around the agent and how it learns"
+      - "Prompt: tune one message"
+      - "Context: tune what the model sees"
+      - "Loop: tune what checks and improves it"
+      - "Layers, not replacements"
   - url: "/sections/20-loop-engineering/"
     title: "Four loops, stacked"
     minutes: 5
