@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "page": "/sections/17-building-a-harness/self-improving-harnesses.html",
+ "title": "Self-improving harness research | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "d273b000209e3fec6a42ae87e03a1bb5c4982cce0d9881f83e30c09e50c544b1",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "ec93fa396387b29ce858a32585a64e4915e0f7279f0bce6a96b4e40cbffd40d7",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "d7e7e109be96d0f98b6dbb553e17833768b327310b9f7c64b81b20afa811c7de",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "634f0bfda75317a798607a52a96a1ca191085fd44049c755e1b1c01bda2d691c",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle, five one-line key points, and the full labelled pass-rate diagram below them, with no paragraph before the list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line subtitle, five short key points and a labelled pass-rate interval diagram, with no paragraph before the list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line subtitle, five one-line key points, then a labelled confidence-interval diagram, with no paragraph before the list."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "db0605812a6ddb6e5e66acbf58f410b9d024a2356505ea0d2be0599a220bccf7",
+   "verdict": "pass",
+   "reason": "Screen 1's interval chart and the outer-loop sequence diagram on screens 2–3 are undistorted, use consistent arrows, label every part and legend, and each explains one idea.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Screen 1's labelled pass-rate interval chart and screens 2–3's outer-loop sequence diagram are both undistorted, with consistent arrow sizes, labelled parts and a legend, and each explains one idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The screen 1 interval chart and the screens 2–3 loop diagram are undistorted, with consistent arrowheads, labelled parts and a legend, and each explains a clear idea."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "4015cdfe77e14c48fd3190b995fc87a85200a101f3091f24f0996b181515a7ed",
+   "verdict": "pass",
+   "reason": "Across all eight screens, the longest paragraphs, such as the intro on screen 2 and the Sources note on screen 7, wrap to two lines at most."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "34869cfda1d57c680d6f1bf5ab9e3a0a9b098c2dbb843371c0c4fda7a236e28c",
+   "verdict": "fail",
+   "reason": "In \"Evidence for enforcing over instructing\", the five-study table is packed with figures such as 57.5%, 0.604/0.433/0.201 and 33.0% vs 28.3%, which a viewer cannot take in within seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "9508fdccd407e7c0a56a7e503acc63bb850f0aa4abb31a3856314bfb64bc0de2",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, list or the labelled diagram, after at most one two-line sentence, with clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "31e9e25a8ad9f761a41808a7e7c871284dda07ca26a7eea353c159e3fb9cec7e",
+   "verdict": "pass",
+   "reason": "Every content section, from 'What this page covers' through 'What goes wrong', ends with a Read more line. Quotes, caveats and the computation sit in expandable blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from 'Words on this page' to 'What goes wrong', ends with a Read more line, and long detail such as paper quotes and calculations sits in expandable blocks."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from \"What this page covers\" through \"What goes wrong\", ends with a Read more line. Paper quotes, caveats and the computation sit in expandable blocks."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "8176163fe3fb9cfcc8de314ff3bceb6b118d7bc19f47936bfe16775ca27fe657",
+   "verdict": "pass",
+   "reason": "The sample-size section works the formula through with p = 0.8 and n = 20, 50, 100. The chat-app section has a comparison table, and \"What goes wrong\" has its own table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "960fb6110cc706c46a418aa7a5e0241d219562796b35edb0402cefb100fa7b4a",
+   "verdict": "fail",
+   "reason": "The word list covers harness, trace and evaluator, but hooks, skills, out-of-distribution, 95% half-width, Wilson interval and pull request appear unexplained in the evidence and sample-size sections."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "7e1ebfa9f24739bc723b493e53df66e74ad71df90d80398651f55134eafe87ea",
+   "verdict": "pass",
+   "reason": "Each outside figure, quotation and finding (TRACE, Instruction Stacking, AGENTS.md, probe-and-refine, autoresearch, OpenAI, counter-result) names a study that appears in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "c77a81923f2c54792a8ff0ffbcd890277448856dd77fe1abf4d76473ea0eb466",
+   "verdict": "pass",
+   "reason": "Order runs: key points and coverage (what and why), common shape and evidence (how), personal-harness rules, then 'What goes wrong', 'Try it', and Sources at the end.",
+   "readings": [
+    {
+     "verdict": "fail",
+     "reason": "After the 'What this page covers' intro, 'The common shape' (how it works) comes next; why it matters arrives later in the evidence and personal-harness sections, so the order is not followed."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The page opens with a definition and key points, then covers the loop's mechanics and evidence, then 'What goes wrong', then 'Try it', and ends with Sources."
+    },
+    {
+     "verdict": "fail",
+     "reason": "No section says why this matters before 'The common shape' explains how it works; the motivating evidence and personal-harness stakes come only after the mechanism."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The page runs in order: key points and coverage, the common loop and the evidence, then 'What goes wrong', then 'Try it', then Sources."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3695,
+  "cache_read_tokens": 60181,
+  "cache_write_tokens": 39786,
+  "cost_usd": 0.386877
+ },
+ "carried_from": "e494454"
+}

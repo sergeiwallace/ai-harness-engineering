@@ -77,9 +77,30 @@ never outrank a person's verdict.
    ```
 
    Exit 0 is keep, 4 is revert and 2 is refused (the two runs used different judges). Exit 3 is
-   hold: a page dropped, and `needed.json` lists the criteria to judge once more. Run
-   `scripts/page_judge.py confirm --captures "$CAPTURES" --run evals/quality/runs/<new commit> --needed needed.json`
-   and compare again. A drop stands only if the second reading also fails.
+   hold: some verdicts changed and need more readings, and `needed.json` lists them. Run
+   `scripts/page_judge.py reread --captures "$CAPTURES" --run evals/quality/runs/<new commit> --needed needed.json`
+   and compare again, until the comparison no longer holds.
+
+## How a changed verdict is settled
+
+One reading of a criterion is not steady enough to keep or revert on. The same section has been
+read as a pass and as a fail.
+
+| When | What happens |
+|---|---|
+| The first reading of a criterion differs from the verdict stored for the kept version, a gain or a drop | It is read twice more. The majority of three is the verdict |
+| Those three split two to one | It is read twice more. The majority of five is the verdict |
+| The criterion is decided by measurement | No further reading. A measurement gives the same answer each time |
+| The first reading agrees with the kept version | No further reading |
+
+The table of a run lists every verdict that was read more than once, with its readings in order.
+The comparison shows the number of readings beside each changed criterion. `reread` refuses a
+capture that is not the one the run judged, and its calls are counted apart from the run's.
+
+Runs made before this rule (`a884167`, `29808a3`, `bdd6113`, `e494454`) used an older one: a drop
+was read once more and stood only if both readings failed, and a gain was taken on one reading.
+Their keep records show that rule's output. Comparing them again with today's script holds
+until their changed verdicts are read again.
 
 ## What the capture takes
 
@@ -122,7 +143,7 @@ when they name the same judge id, and the keep rule refuses a pair that does not
 | Judge id | What changed | Runs |
 |---|---|---|
 | `judge-a68b56752fb2ef5f` | The first judge. Criteria 6, 7, 8 and 10 as first written, judged from whole-page screens | `846a23a`, `fixtures-first-judge` |
-| `judge-593e49d653fa75cd` | Criteria 6, 7, 8 and 10 reworded. Criteria 6 and 7 judged from one screenshot per section with its measured height | `a884167`, `a884167-linked-pages`, `29808a3`, `bdd6113`, `e494454`, `6f6795c`, `8bf75e7`, `fixtures` |
+| `judge-593e49d653fa75cd` | Criteria 6, 7, 8 and 10 reworded. Criteria 6 and 7 judged from one screenshot per section with its measured height | `a884167`, `a884167-linked-pages`, `29808a3`, `bdd6113`, `e494454`, `645cfc4`, `6f6795c`, `8bf75e7`, `fixtures` |
 
 How well the judge agrees with a person's labels is in
 [judge-calibration.md](../judge-calibration.md).
@@ -134,7 +155,7 @@ How well the judge agrees with a person's labels is in
 | `evals/quality/runs/<commit>/<page>.json` | The verdict and sentence per criterion, the judge id and the token counts. `carried_from` names the run that judged the page when the verdict was carried over |
 | `evals/quality/runs/<commit>/<page>.manifest.json` | The capture's findings and visible text that were judged |
 | `evals/quality/runs/<commit>/run.json` | Judge id, model, page count, token totals and the prices used |
-| `docs/changelog/scores/keep-<before>-to-<after>.md` | The keep rule run between two tables, with any second reading and its outcome |
+| `docs/changelog/scores/keep-<before>-to-<after>.md` | The keep rule run between two tables, with the further readings and its outcome |
 | `evals/quality/criteria.json` | The twelve criteria as the judge is asked them |
 | `evals/judges/page-quality.md` | The judge's instructions |
 

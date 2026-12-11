@@ -1,0 +1,214 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/the-ratchet.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "d78aa1fdd6c99b91be4c94daafe08b62cc10f74301fe82360611a18ec72afcaa",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "68fb7b730bba97b75667d83d83ef379add64255209c6188563c40fdcb1b11da5",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "007867e897583d06f44cfd867e3f5ca11dd406af7a8cdb2e7c1412cba1643424",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "a129a3cccb2bb07dd363fb8e0426ce942dfb9e5e54ef7cdf62c38e56cdb9f3f0",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "8d611b790370d65199e832ee0eb0e374defeaeb9f36079ac52b91be01c3b2d68",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "68e465053e5d730fcd8bda5fe19bd40649a420fb6937507d04a30e16e943e9c2",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "479a19d731829529527dc524c20b24e84f4462c70a1d6f5859d8f7e13675c5c9",
+    "scroll_y": 5465
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "4b472c1984255a504c35c093d02a75356584d106231410b6b5ebbeded1f3bfe4",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "6168da79ab854daba698fd0f09608b5145a02d97b64bc0f7a693ddddcf577218",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "6d258f992846116247a9311d819b6b96cf48d2c7dbef5fec9538c647e6f9caaf",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "dd56f0f6d91c4daaffb5ca211a341be391074fc5ec6f425a2e4042817e9d9b35",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "3dde8d89eeed6ea343d70bdfe12d6e27753984ca80d104d781c647fe2534c65e",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "49ef1bd40b115533270bf21c10c583232073dae0270c8dcd0c7b8b806a60ea16",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "4e9a4e90027542c8d74ae765846dc9d46f13ac01d59aa25aa2dbc40e41e936dd",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "4bb9fbfca1d7e57885347c617b673b674163972b5464044b7f75b0a45296d2d7",
+    "scroll_y": 7256
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "54d7c151058a53ac0d19e000a66899fd328a1fcb3aa8942d136ce7961687d30e",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "dab1d5a78d5fbf9673be3b54cea60def626492376e6c54a60be5d322690396ff",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "The ratchet | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 7,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1112,
+   "height_px": 426,
+   "file": "section-00.jpg",
+   "sha256": "7e79f6633e4513f75555f62dd1926b1056ecde2f1692c7537236b5cbb4a4e0f0",
+   "scroll_y": 1100
+  },
+  {
+   "heading": "Why it matters: a higher score can hide a broken case",
+   "top_px": 1538,
+   "height_px": 518,
+   "file": "section-01.jpg",
+   "sha256": "b1752a0c7a093110318e616b25964a8389fae07cd03ba519eddcdb658e3bf6a5",
+   "scroll_y": 1526
+  },
+  {
+   "heading": "The rule in three lines",
+   "top_px": 2056,
+   "height_px": 200,
+   "file": "section-02.jpg",
+   "sha256": "df5f6108598a21f5144f3f3e34b1cc8a72b02f83bc972b71f6a2f945c65d57cb",
+   "scroll_y": 2044
+  },
+  {
+   "heading": "Ten rounds, one at a time",
+   "top_px": 2256,
+   "height_px": 762,
+   "file": "section-03.jpg",
+   "sha256": "09c4a49cb2b8661b9cb2cd2455c180010cd3b323032fa3f41af10e1b07879dfb",
+   "scroll_y": 2244
+  },
+  {
+   "heading": "The same ten rounds as a table",
+   "top_px": 3018,
+   "height_px": 700,
+   "file": "section-04.jpg",
+   "sha256": "9b75ccfd9b2ed11ba906d4ae3d633dbfa6f66ccac776bf8700350645d03abb0c",
+   "scroll_y": 3006
+  },
+  {
+   "heading": "Keep, hold or revert",
+   "top_px": 3718,
+   "height_px": 344,
+   "file": "section-05.jpg",
+   "sha256": "386629f4573208e9a8c1370fe47d4f708521d4ae4d1d06ae559bc5bc5a150bdb",
+   "scroll_y": 3706
+  },
+  {
+   "heading": "How published loops write the rule",
+   "top_px": 4062,
+   "height_px": 527,
+   "file": "section-06.jpg",
+   "sha256": "1b3135ee56afdb0d53a12630390a632e8077537fba53aa8210b3a26a99e53b1c",
+   "scroll_y": 4050
+  },
+  {
+   "heading": "Compare like with like",
+   "top_px": 4588,
+   "height_px": 525,
+   "file": "section-07.jpg",
+   "sha256": "839f751df44cb25a9d0dc0dc41ab308c937321b83b2d8ba35033a1732bbc9297",
+   "scroll_y": 4576
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 5113,
+   "height_px": 516,
+   "file": "section-08.jpg",
+   "sha256": "dfd061fd28a71992855908306e248fc0efcacdf77aeb331898d0f802e08f9e5e",
+   "scroll_y": 5101
+  },
+  {
+   "heading": "Try it",
+   "top_px": 5629,
+   "height_px": 324,
+   "file": "section-09.jpg",
+   "sha256": "479a19d731829529527dc524c20b24e84f4462c70a1d6f5859d8f7e13675c5c9",
+   "scroll_y": 5465
+  },
+  {
+   "heading": "Sources",
+   "top_px": 5953,
+   "height_px": 544,
+   "file": "section-10.jpg",
+   "sha256": "479a19d731829529527dc524c20b24e84f4462c70a1d6f5859d8f7e13675c5c9",
+   "scroll_y": 5465
+  }
+ ],
+ "blocks_opened": 4,
+ "screen_count_open": 8,
+ "visible_text": "← Previous: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: The ratchet keeps only gains [link: /ai-harness-engineering/talk/loop-engineering/slides/#/the-ratchet]\nNext: Hill-climbing and its traps → [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nLast updated 2026-12-11 · Slide: The ratchet keeps only gains [link: /ai-harness-engineering/talk/slides/#/]\n\n← Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nTalk stop 9 of 15 · minute 21.5 to 25.5 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/the-ratchet] · Present (P) [link: #]\nWhere hill-climbing goes wrong → [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\nThe ratchet\n\nA ratchet is a rule that lets the score move only one way: a change is kept only when it beats the best version so far.\n\nKey points\n\nMost candidates are reverted, and that is normal.\nCompare case by case: a higher average that breaks a reliable case is reverted.\nEach round starts from the best kept version, never from the last attempt.\nWhen a reliable case fails, hold: run more trials before deciding.\n\n[figure, alt text: Score over ten rounds. Kept candidates step the best-so-far line up; reverted ones leave it flat, so the line never goes down. One reverted candidate had a higher average and broke a reliable case.]\n\nThe best score so far over ten rounds: it steps up or stays flat, and never goes down. Illustrative chart drawn for this site.\n\n[[expandable block, closed until clicked]]\nOn this page\nWords on this page [link: #words-on-this-page]\nWhy it matters: a higher score can hide a broken case [link: #why-it-matters-a-higher-score-can-hide-a-broken-case]\nThe rule in three lines [link: #the-rule-in-three-lines]\nTen rounds, one at a time [link: #ten-rounds-one-at-a-time]\nThe same ten rounds as a table [link: #the-same-ten-rounds-as-a-table]\nKeep, hold or revert [link: #keep-hold-or-revert]\nHow published loops write the rule [link: #how-published-loops-write-the-rule]\nCompare like with like [link: #compare-like-with-like]\nWhat goes wrong [link: #what-goes-wrong]\nTry it [link: #try-it]\nSources [link: #sources]\n[[end of expandable block]]\nWords on this page\nWord\tMeaning\n\nCandidate\tone proposed version: a changed prompt, setting or tool setup\nBest so far\tthe last version the ratchet kept\nSplit\tone part of the case set, scored on its own\nHeld-out split\tcases kept away from whoever proposes the changes\nReliable case\ta case that passed every run for the best version\nHold\tdo not decide yet; run more trials first\n\nRead more: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html], Evaluations [link: /ai-harness-engineering/sections/24-evaluations/].\n\nWhy it matters: a higher score can hide a broken case\n\nOne candidate from the ten-round example below, round 5, scored two cases higher than the best version and was still reverted.\n\nCases\n\tBest so far, round 3\tCandidate, round 5\nThe 39 other development cases\t27 pass\t30 pass\nCase 17, which passed every run so far\tpass, 3 of 3 runs\tfail, 0 of 3 runs\nDevelopment total\t28 of 40\t30 of 40\nHeld-out total\t6 of 10\t6 of 10\nThe total rose by two, and a reliable case broke.\nThe ratchet held the candidate and ran case 17 ten more times. It failed 9 of them, so the candidate was reverted.\nA user who depended on case 17 would have seen a product that got worse.\n[[expandable block, closed until clicked]]\nDerivation: why a broken reliable case is unlikely to be noise\n\nSuppose the change did nothing to case 17, and the case fails now and then by chance. The chance of failing 3 runs out of 3 by luck is the per-run failure chance raised to the power 3.\n\nIf the case truly passes\n\tChance of 0 passes in 3 runs\n\tIn words\n\n90 percent of runs\t0.1 to the power 3, which is 0.001\t1 time in 1,000\n80 percent of runs\t0.2 to the power 3, which is 0.008\t8 times in 1,000\n70 percent of runs\t0.3 to the power 3, which is 0.027\t27 times in 1,000\nBad luck is a poor explanation, so the candidate most likely broke the case.\nThe arithmetic assumes independent runs. Runs that share a cache or a flaky service fail together, so a hold with more trials is the careful choice.\nThe numbers were computed for this page.\n[[end of expandable block]]\n\nRead more: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html], A statistical approach to model evaluations [link: https://www.anthropic.com/research/statistical-approach-to-model-evals].\n\nThe rule in three lines\nScore the candidate on the same cases as the best version so far.\nKeep it if no split’s score fell, at least one rose, and no reliable case broke.\nOtherwise revert, and start the next round from the best version.\n\nRead more: Hill-climbing and quality ratchets [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html], Self-Harness: Harnesses That Improve Themselves [link: https://arxiv.org/abs/2606.09498].\n\nTen rounds, one at a time\n\n[figure, alt text: A chart of cases passed, out of 40, over a baseline and ten rounds: 20, 24, 22, 28, 25, 30, 33, 29, 31, 36 and 34. Rounds 1, 3, 6 and 9 were kept and step the best-so-far line up. The other six were reverted and leave it flat. Round 5 scored 30, above the best of 28, and was reverted because it broke a reliable case.]\n\nTen rounds on the 40 development cases. The highlighted point, round 5, beat the best score and was still reverted. Illustrative chart drawn for this page.\n\nRounds 1, 3, 6 and 9 were kept, so the best score went 20, 24, 28, 33, 36.\nThe other six rounds were reverted, and the line stayed flat.\nRounds 2 and 8 beat an earlier round. They did not beat the best, so they were reverted.\n\nRead more: Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html], Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html].\n\nThe same ten rounds as a table\nRound\tDevelopment, of 40\tHeld-out, of 10\tBest before\tReliable cases broken\tVerdict\n0\t20\t5\t \t \tbaseline\n1\t24\t5\t20 and 5\t0\tkeep\n2\t22\t5\t24 and 5\t0\trevert\n3\t28\t6\t24 and 5\t0\tkeep\n4\t25\t6\t28 and 6\t0\trevert\n5\t30\t6\t28 and 6\t1\thold, then revert\n6\t33\t7\t28 and 6\t0\tkeep\n7\t29\t7\t33 and 7\t0\trevert\n8\t31\t7\t33 and 7\t0\trevert\n9\t36\t7\t33 and 7\t0\tkeep\n10\t34\t8\t36 and 7\t0\trevert\n[[expandable block, closed until clicked]]\nWhy each round got its verdict\nRound\tArithmetic against the best\n\tWhy\n\n1\t24 minus 20 is +4; held-out 5 minus 5 is 0\tone split rose and none fell\n2\t22 minus 24 is -2\tthe development score fell; 22 beats the baseline of 20, and the baseline is no longer the bar\n3\t28 minus 24 is +4; held-out 6 minus 5 is +1\tboth splits rose\n4\t25 minus 28 is -3\tthe development score fell\n5\t30 minus 28 is +2; held-out 0; one reliable case failed\theld, then reverted; see “Why it matters” above\n6\t33 minus 28 is +5; held-out 7 minus 6 is +1\tcompared with round 3, the last kept round, not with round 5\n7\t29 minus 33 is -4\tthe development score fell\n8\t31 minus 33 is -2\tround 8 beat round 7, and round 7 was never the bar\n9\t36 minus 33 is +3; held-out 7 minus 7 is 0\tone split rose and none fell\n10\t34 minus 36 is -2; held-out 8 minus 7 is +1\ta gain on one split and a loss on the other is rejected\n4 of 10 candidates were kept and 6 were reverted.\nThe kept prompt went from 20 to 36 of 40 on the development cases, and from 5 to 7 of 10 on the held-out cases.\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nThe setup, and what ten rounds cost in runs\nPart\n\tIn this example\n\nDevelopment cases\t40; whoever proposes the changes sees which ones failed\nHeld-out cases\t10; whoever proposes the changes never sees them, and only the ratchet reads their score\nRuns per case\t3; a case passes when at least 2 of its 3 runs pass\nReliable case\tpassed 3 of 3 runs for the best version\nQuantity\n\tCalculation\n\tResult\nRuns in one round\t50 cases times 3 runs\t150 runs\nRuns in the baseline and ten rounds\t11 times 150\t1,650 runs\nConfirmation runs in round 5\t10 runs of one case\t10 runs\n\nAll numbers in this example are illustrative.\n\n[[end of expandable block]]\n\nRead more: Self-Harness: Harnesses That Improve Themselves [link: https://arxiv.org/abs/2606.09498], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html].\n\nKeep, hold or revert\nWhat the comparison shows\n\tVerdict\tWhat happens next\n\nno split fell, at least one rose, and no reliable case broke\tkeep\tthe candidate becomes the best version\nthe score rose and a reliable case failed\thold\trun that case more times; revert if it keeps failing\nany split fell, or nothing rose\trevert\tthe next round starts from the best version\nthe two runs differ in more than the candidate\trefuse to compare\trerun both on equal terms\n\nRead more: eval-ratchet [link: https://github.com/sergeiwallace/evalratchet], Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html].\n\nHow published loops write the rule\nLoop\n\tIts keep rule\n\nGoogle’s hill-climbing example\tkeep a change if the score rises, revert it if the score falls\nSelf-Harness, a research system that edits its own harness, the setup around its model\taccept an edit only if neither the held-in nor the held-out pass count drops, and at least one rises\nSelf-Harness, on mixed results\tan edit that gains on one split and loses on the other is rejected, even if the total rises\nautoresearch, a small open-source training loop\tkeep or discard each change on one metric, with every run lasting exactly five minutes\nAnthropic’s eval guide\ta capability eval, a test of something new, that passes reliably becomes a regression eval, which later changes must not break\nA held-in split is the set of cases the proposer of a change may see, called the development cases on this page. A held-out split is never shown to it.\nThe ten-round example above uses the Self-Harness rule, plus a hold for a broken reliable case.\n\nRead more: Self-improving harness research [link: /ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html], Self-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html].\n\nCompare like with like\n\nTwo runs are comparable only when the candidate is the one thing that changed.\n\nKeep this the same\n\tBecause a change in it\n\nthe model and its version\tmeasures the model upgrade, not your change\nthe reasoning effort or temperature\tmoves scores on its own\nthe case set’s version\tchanges what is being measured\nthe grader, the check that marks pass or fail, and its prompt\tchanges what counts as a pass\nthe tools and limits the agent had\tchanges what the agent could do\nthe time or cost allowed per run\tlets one side try harder than the other\n\nRecord these settings with every run, and refuse to compare two runs whose settings differ. autoresearch fixes every run at five minutes, which gives about 12 experiments an hour.\n\nRead more: Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html], Benchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html].\n\nWhat goes wrong\nPitfall\n\tWhat happens\n\tInstead\n\nComparing with the last attempt\ta reverted change’s damage carries into the next round\tcompare with the best kept version\nKeeping on the average\ta broken reliable case hides under gains elsewhere\tcompare case by case\nOne run per case\ta lucky pass or an unlucky fail decides\trun each case several times, and hold when unsure\nShowing the held-out cases to whoever proposes changes\tthe held-out score stops being a check\tkeep one split that is never shown\nA model upgrade in the middle of a climb\tthe comparison measures the upgrade\trecord the settings and start a new baseline\nLowering the bar when the loop is stuck\tthe ratchet stops meaning anything\tstop the loop and fix the cases between climbs\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html].\n\nTry it\n\nTRY THIS MONDAY\n\nIn your score sheet for a Claude Desktop, claude.ai or Copilot Chat prompt, add a “best so far” column and compare every new version with it, row by row.\nMark the rows that have passed every time as reliable. If one of them fails for a new version, run it three more times before you decide.\nIf the new version is not kept, paste the best prompt back before you make the next change.\n\nRead more: How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html].\n\nSources\nCapability evals that become regression evals, and repeated trials: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nAverages hiding per-example regressions: Divya Santhanam, LangChain, What Is Eval-Driven Development? How to Improve AI Agents [link: https://www.langchain.com/blog/what-is-eval-driven-development], 2026-11-09. Verified 2026-12-11.\nKeep when the score rises, revert when it falls: Pier Paolo Ippolito and Elia Secchi, Google Developers Blog, Hill-Climbing Agent Quality with Agents CLI Evaluation [link: https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/], 2026-10-28. Verified 2026-12-11.\nThe held-in and held-out acceptance rule, and the split the proposer never sees: Hangfan Zhang et al., Self-Harness: Harnesses That Improve Themselves [link: https://arxiv.org/abs/2606.09498], 2026. Verified 2026-12-11.\nOne metric, a fixed five-minute run and about 12 experiments an hour: Andrej Karpathy, autoresearch [link: https://github.com/karpathy/autoresearch]. Verified 2026-12-11.\nKeep, hold and revert as the three verdicts of a comparison: Sergei Wallace and contributors, eval-ratchet: eval-driven hill climbing for coding-agent harnesses [link: https://github.com/sergeiwallace/evalratchet]. Verified 2026-12-09.\nPaired comparisons and the statistics of eval results: Anthropic, A statistical approach to model evaluations [link: https://www.anthropic.com/research/statistical-approach-to-model-evals], 2024. Verified 2026-12-09.\nThe two charts, the ten-round example and the noise arithmetic are illustrative and were made for this page.\n← Previous: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: The ratchet keeps only gains [link: /ai-harness-engineering/talk/loop-engineering/slides/#/the-ratchet]\nNext: Hill-climbing and its traps → [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}
