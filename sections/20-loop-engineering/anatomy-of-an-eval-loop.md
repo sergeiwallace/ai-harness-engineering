@@ -44,6 +44,8 @@ An eval-driven loop has seven parts, and each part guards against one way the lo
 
 A candidate is one proposed version of the thing being improved: a prompt, a setting or a piece of the harness.
 
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}).
+
 ## One round, step by step
 
 1. The generator proposes one change.
@@ -53,7 +55,7 @@ A candidate is one proposed version of the thing being improved: a prompt, a set
 5. The candidate is kept or reverted, and the round is written to the record.
 6. The budget and the stop rule are checked. The next round starts from the best version, not the last attempt.
 
-[The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) follows ten rounds, with the score and the verdict of each one.
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}).
 
 ## Worked example: five rounds on one prompt
 
@@ -105,6 +107,8 @@ The numbers in this example are illustrative.
 
 </details>
 
+Read more: [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}), [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals).
+
 ## A published example: four cases, one bad change
 
 Google's post on hill-climbing agent quality scores an agent on four cases, then makes one bad prompt change and scores it again.
@@ -121,6 +125,8 @@ Google's post on hill-climbing agent quality scores an agent on four cases, then
 - The row that held, rome_weather, was already the weakest case.
 - A ratchet reverts this change. A person reads the three falling rows to see why.
 
+Read more: [Hill-Climbing Agent Quality with Agents CLI Evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}).
+
 ## The rule for each part
 
 | Part | The rule | Why |
@@ -133,8 +139,6 @@ Google's post on hill-climbing agent quality scores an agent on four cases, then
 | Stop rule | write it before the first round | otherwise the loop runs until something looks like a gain |
 | Human checkpoints | approve the cases and graders first, and read the failures at the stop | a grader can pass work a person would reject |
 | Record | append one line per round and never edit it | the record, not the agent's summary, is the evidence |
-
-Deeper pages: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}) for case sets and graders, [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) for the keep rule, and [Spend tracking and budget checks]({{ '/sections/16-logging-and-evaluation/spend-and-budgets.html' | relative_url }}) for the budget.
 
 <details markdown="1">
 <summary>Worked example: what one round costs</summary>
@@ -166,6 +170,8 @@ LangChain's article puts the last row in terms of links. A script can check that
 
 </details>
 
+Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), [Spend tracking and budget checks]({{ '/sections/16-logging-and-evaluation/spend-and-budgets.html' | relative_url }}), [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}).
+
 ## The same parts in the tools you use
 
 | Part | By hand in Claude Desktop, claude.ai or Copilot Chat | With a coding agent or an eval tool |
@@ -178,7 +184,9 @@ LangChain's article puts the last row in terms of links. A script can check that
 | Record | dated rows in the spreadsheet | an append-only log |
 | Human checkpoints | you are at every step | you approve the cases first and review at the stop |
 
-Tools that do the bookkeeping in the right column include Inspect AI, LangSmith and [evalratchet](https://github.com/sergeiwallace/evalratchet). [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}) maps evalratchet to these parts.
+Tools that do the bookkeeping in the right column include Inspect AI, LangSmith and [evalratchet](https://github.com/sergeiwallace/evalratchet).
+
+Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
 
 ## What goes wrong
 
@@ -191,6 +199,8 @@ Tools that do the bookkeeping in the right column include Inspect AI, LangSmith 
 | A stop rule written after the climb starts | the loop runs until something looks like a gain | write it first |
 | Scores that nobody acts on | more evals run and nothing changes | end every round in keep or revert |
 
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
+
 ## Try it
 
 {: .new-title }
@@ -199,6 +209,8 @@ Tools that do the bookkeeping in the right column include Inspect AI, LangSmith 
 > 1. Before you change a prompt in Claude Desktop, claude.ai or Copilot Chat, write your stop rule at the top of a spreadsheet: a target score, a round limit and "stop after 2 rounds with no gain".
 > 2. Split ten real inputs: eight to tune on, and two held back that you do not look at while you change the prompt.
 > 3. When the stop rule fires, run the kept prompt on the two held-back inputs. If it fails them, the prompt learned the eight and not the task.
+
+Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}).
 
 ## Sources
 
