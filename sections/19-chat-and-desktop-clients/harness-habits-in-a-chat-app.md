@@ -162,7 +162,7 @@ You can ask the model to run the checklist on its own answer, which catches some
 
 </details>
 
-Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}), [Cross-family review]({{ '/sections/13-code-review/cross-family-review.html' | relative_url }}).
+Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Code review]({{ '/sections/13-code-review/' | relative_url }}), [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
 
 ## Habit 3, worked: one checklist run with counts
 
@@ -217,7 +217,7 @@ A coding harness avoids this by design: each task gets its own session or sub-ag
 | Instruction Stacking Collapse | follow rate as the number of instructions grows | about 0.96 at one instruction; 0.604, 0.433 and 0.201 at twenty, by model |
 | Instruction adherence in configuration files | 1,650 Claude Code sessions | about 5.6% lower odds of compliance per step |
 
-- Both studied coding agents. A chat app has the same model behind it, and no study here measured a chat app.
+- Both studied coding agents, not chat apps. Read them as a direction, not as a measurement of your chat.
 - The figures are the ones on [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}#evidence-for-enforcing-over-instructing), taken from my research survey and not re-read for this page.
 
 </details>
