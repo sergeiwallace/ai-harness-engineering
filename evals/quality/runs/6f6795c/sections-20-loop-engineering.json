@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/",
+ "title": "Loop engineering and eval-driven loops | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "6b2fac15d848d1f015557c3b200a7a0a134941820d3ce6b30f19ef6fb1547117",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "3f9baff43470238c21d34ac900628b10990222ff393c313b6a22443f35e76930",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "811eaf894b45fa85cc8c410b40ade57f9cc86926e9956ea2296ba886bdb962a2",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 392 px of sideways scrolling; overflow was measured at 200, 250 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "51dd5ff366f13468fc0ab361f633b5616407c8f1134fb5e203e03db1e099535e",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, then two paragraphs and a diagram, but there is no list of 3 to 5 short key points."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "bc9656ea17af7e13492baa61a0ff67af16543ca64cd2d79b979db1e3b145f65b",
+   "verdict": "pass",
+   "reason": "Screen 1's nested four-loop diagram is undistorted, has matching arrowheads, labels every loop, trigger, check and human checkpoint, and clearly explains stacked loops."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "ac4f2363a4ac1674cd6a601d3b34dd97a4f5677443868162337297fd95384eb7",
+   "verdict": "pass",
+   "reason": "The longest paragraph is the three-line opening definition on screen 1; every other paragraph, caption and list item on screens 1–4 runs two lines or fewer."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "c22ec57e927ad903b1353bc91d2fa3ebed2b8b4c5b8df447eae845f172dad998",
+   "verdict": "fail",
+   "reason": "The \"At a glance\" section stacks a table and a separate nine-item page list, and \"The four loops\" adds a long worked-example list below its table, so neither is one quick element."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "d070b9add56da9f0337e892ff66bb2fd20504ba95561b00f7ec5843cafe5f0c8",
+   "verdict": "fail",
+   "reason": "Section \"The four loops\" has two sentences before its table, and \"What the article leaves to you\" has three sentences before its list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "ce152e0bd80e2c8e6f3e5b88a6e99228865ccde188bd66400af827793c232c84",
+   "verdict": "fail",
+   "reason": "\"The four loops\" ends on \"Without them... no number\" and \"Pitfalls and lessons\" ends on its table; neither closes with a \"Read more\" line linking deeper."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "60a3e254434e8817ce489d733a1b96a4db7111199c38b76eeba421204c9d387b",
+   "verdict": "fail",
+   "reason": "The comparison table and pitfalls table are present, but the documentation-agent example gives no scores, so its keep-or-revert decision is never worked through with numbers."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "3674a7b994fafba0f5755174c1b13164beab754a6a087f8fa9264ee8593001ac",
+   "verdict": "fail",
+   "reason": "The opening defines loop engineering, agent and eval-driven loop, but the figure and four-loops table use harness, traces, webhook, grader, rubric and eval gate unexplained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "7103189d50e862f7d9d37080f90d9e750dead3d24a4ad1b6f067ca4b18aab996",
+   "verdict": "pass",
+   "reason": "The four-loop frame, checkpoints and agent definition all trace to the named Runkle and Anthropic sources; the 'twelve failures' figure is marked illustrative in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "d9ab131f5383a1ea2ef75c2b7bcc7a0e43aeed2608bda8f3d98779bc803ace17",
+   "verdict": "fail",
+   "reason": "The page runs definition, four loops, example and pitfalls, then goes straight to Sources; no try-it step for the reader appears anywhere before Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2480,
+  "cache_read_tokens": 33373,
+  "cache_write_tokens": 19624,
+  "cost_usd": 0.216232
+ }
+}

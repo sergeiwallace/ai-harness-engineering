@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/wall-of-text.html",
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "5ebb9deb88087540dab02d077b8c6f2b944d05faeaab73fbb77a31e5d1974673",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "b38720cc8a9a18905e9299bc430aaf6c59e1296588b37b97e7069262ed2ad7a2",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "0fa576f048ed65309ac0efa1f446bb28af9dae1d48279f7513600d49607d7cfd",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "6d7744139e393a66d14f365d2103cfc16480889fb602853dfb00c06f7ab50422",
+   "verdict": "fail",
+   "reason": "On screen 1, the \"Key points\" heading sits over one long paragraph, not a list of short points, though the title and the diagram are visible."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "451045e15ebef4170ab9ae861b26b70fc0d57b29a21569ba35c0f43588471772",
+   "verdict": "pass",
+   "reason": "The single diagram on screen 1 has three equal labelled boxes, two matching arrows, consistent type, no distortion at 200%, and shows cheapest-first grader order."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "8a76ff270838cd32080d2f31a79f87df541eea512c68dd41f41280facd462e73",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the Key points paragraph running seven lines, and screen 2 has paragraphs of five to six lines under \"What a grader is\" and \"What goes wrong\"."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "56fc4a701486707a3ada5456ea705d182ac6a887fe823f628ccbb305d4d03934",
+   "verdict": "fail",
+   "reason": "Screen 1's 'Key points' is one long paragraph, and screen 2 packs four sections of dense prose with no figure, table or short list except the Try it box."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "eea9c5cc18c05119ade833b40b286abaa285e375a86694033e150320b0d5bb3c",
+   "verdict": "fail",
+   "reason": "Sections such as \"What a grader is\", \"Why the order matters\" and \"What goes wrong\" on screen 2 open with dense paragraphs, not a figure, table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "23da19522c077d858fa9b97ae98d06573ddfce8ba4ff55cd7c113df672760b7d",
+   "verdict": "fail",
+   "reason": "The Key points section ends with a figure, not a Read more line, and its long four-part paragraph sits in the page body, not behind a link or expandable block."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "bc0894a5e88d67e58cbf3fb250d20f262ef92332e582456a56f60dc752761956",
+   "verdict": "fail",
+   "reason": "The \"Why the order matters\" section has a worked example with numbers, but \"What a grader is\" and \"What goes wrong\" are paragraphs, not tables."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "865711a59e3912478b189e65f5865bc7a63b878ce386bb1577c971b7badfb370",
+   "verdict": "pass",
+   "reason": "Grader, code check, model judge and drift are explained in plain words where they appear, and the Try it box needs only a chat app and a spreadsheet formula."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "9736b14f46330fbe0a151b8b5d35b8cf6ebf793c81bdf2f4e8d04b6f64c2dd80",
+   "verdict": "fail",
+   "reason": "In \"What goes wrong\", model-judge drift and checks that pass everything have no matching Sources entry, which ties Hamel Husain only to pass or fail labels."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "356ba93a06bdbf95662ac76b44796c4bee98a92936aad6df8ff873bc4ef51086",
+   "verdict": "fail",
+   "reason": "No separate 'how it works' step: 'What a grader is' already covers when each grader runs, and 'Why the order matters' merges why with the pipeline walkthrough."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 9044,
+  "output_tokens": 2454,
+  "cache_read_tokens": 23434,
+  "cache_write_tokens": 6996,
+  "cost_usd": 0.137415
+ }
+}

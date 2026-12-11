@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/from-prompts-to-loops.html",
+ "title": "From prompts to context to loops | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "df26200be16b3b6e4729c07232a069f111ecf124ed6dd0eaacbd766d759deb40",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "151cb553516ee9d459e964503c9672dec5968a312ea31c23b443e9d798eafb76",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "0dea0cd584fcdc6f508708cf28ed8824430407d9ec6018d0b88724836e8130fd",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 263 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "5be5d492960e19ae05d0b38e34601a2c14b73bb4c9c1e415bad808aaefc95a0f",
+   "verdict": "fail",
+   "reason": "Screen 1 shows a paragraph right after the title, a contents list instead of key points, and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "c46daa16829e86bc3f12b6d3bd92a2369711fa6b02ebdafaa6b46421aae606f0",
+   "verdict": "fail",
+   "reason": "None of the four screens has a diagram, only tables and lists, so there is no labelled figure that explains an idea such as the inner and outer loops."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "c7238d58cd8c7ce6f54873f357d5253ebc8c596df5f2d379ef348d5ae6b7d5f9",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the opening paragraph under the title, beginning \"An agent already runs one loop\", wrapping to four lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "711210314ca80c883e7c8fc729844410a216f125e492a6b38801aa70919a1475",
+   "verdict": "pass",
+   "reason": "Every counted section fits on one screen. Each carries one idea readable from its heading and a single table or short list: inner loop steps, outer-loop table, three-phase table, pitfalls bullets."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "550437546c3f871f7f98192ba848f83e2287d27e92b8c9a1d466dce6e7b245b8",
+   "verdict": "fail",
+   "reason": "In \"The outer loops\" three sentences sit before the table, and \"The inner loop\" opens with two sentences before its list, exceeding one sentence."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "55fe927130c18a620310d34dbe53be0d6a9c526b712f1f8248af1347aef9aec3",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line; the inner loop, outer loops, three shifts, why this matters now and pitfalls sections all end without one."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "b9a7a7aa98bfb7582d419ddc0d55e235b72947880a24f26baecb1346a8ef99b6",
+   "verdict": "fail",
+   "reason": "The Three shifts section has a comparison table, but the Pitfalls section is a bulleted list rather than a table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "bf94ebbd55b478a51a968c408379bd921f00530d3434059a9adb78cbcd30ba9a",
+   "verdict": "fail",
+   "reason": "The inner-loop section uses \"harness\", and later sections use \"grader\", \"hook\", \"token limit\", \"schema validator\" and \"observability\", all without explanation or an early word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "f0651bd61f16c51c68ea85b4c74519da75453caecac7fe56f6cf4522084a5041",
+   "verdict": "pass",
+   "reason": "Each outside claim (LangChain's four loops, Anthropic's context engineering and progress files, OpenAI's logs and traces) matches a Sources entry, and the example numbers are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "4a91ad40395de0bbb75f408a67156b6ea22e9820080ac59032bb092755a62523",
+   "verdict": "fail",
+   "reason": "\"Why this matters now\" comes after the inner loop, outer loops and shifts sections, not before them, and no try-it section appears before Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2526,
+  "cache_read_tokens": 30004,
+  "cache_write_tokens": 19756,
+  "cost_usd": 0.217229
+ }
+}

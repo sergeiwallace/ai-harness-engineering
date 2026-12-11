@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+ "title": "Hill-climbing and its traps | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "af78e31b5943307325eda2cb7519fa05a11a058f150acd149c847bd58640f7a7",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "e36bca3219d302c41b8ff9450170cd3304df86334eb84d4ec565a15542b91953",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "d8a6ff6e7ada4775e2e674118742dbe64908ae48cb816c8383165089de7a26e2",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "12c358ba13c02becf4480112a37b44e31fa5567364db2e21aff1b50dd5d068ba",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lede rather than a paragraph, five short key points, and the full labelled grader-score versus real-quality diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "cb04fd9fc19b60917b7a576e51156918d3d1cb5799799991fa9b6219b9264368",
+   "verdict": "pass",
+   "reason": "The three diagrams (score-versus-quality curves on screen 1, the METR bar chart on screen 2, the two-peak landscape on screens 4–5) are undistorted, labelled, one-arrow, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "ac3ec950c973b2a68fc6113aeec16a74ad140ad1022e074021666a87156ad613",
+   "verdict": "pass",
+   "reason": "Across all seven screens the longest prose runs are two-line figure captions (screens 1, 2 and 5) and two-line source entries; no paragraph exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "4e88aa5f0075202a951a4207ad74d1d85fdb45fca426895d5a0a860aecbfbcc9",
+   "verdict": "fail",
+   "reason": "\"Five traps at a glance\" stacks a dense five-row, four-column table and a second glossary table, and \"Why it matters\" pairs its chart with a six-row table."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "9079340832ce160adfe19f026c4342612a3b0c50190d045c767a6b41f8dbf0e6",
+   "verdict": "fail",
+   "reason": "In \"Overfitting the case set\" and \"Agents overstate their own gains\", two sentences come before the table, more than the one sentence allowed."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "3ba923598a94ae4596cf0619e3c700ed49efb6a23f218596aca97244029d4e84",
+   "verdict": "pass",
+   "reason": "Every content section from \"Five traps at a glance\" to \"What goes wrong\" ends with a Read more line, and the worked examples and caveats sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "5bfce5c3d87e84eae9a1c9a665537128dacef2fc7226ccd992d285b45cbf6243",
+   "verdict": "pass",
+   "reason": "The page has worked examples with numbers (summary grader rounds, binomial luck table), comparison tables (five traps, candidate A versus B), and a 'What goes wrong' pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "766b459efea2d194047eb3c7ac239eafd001e7b23573b65c2ac704fc9b2c080d",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as \"diff\" and \"checkpoint\" in the first screens and \"RE-Bench\" and \"HCAST\" in the METR chart, are never explained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "1b330463b59c2bbe4012353b73577a22e150148aaa516dd93b975a87556489a1",
+   "verdict": "pass",
+   "reason": "Every outside number and quotation on the page traces to a named entry in the Sources list, including METR, ImpossibleBench, Truthgate, Sakana, Anthropic, Weng, Strathern and Manheim–Garrabrant."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "558546e48be8ab36953ebd2485f63aa3fa3d1a3c0c2083e93d3367d1d6fb722c",
+   "verdict": "pass",
+   "reason": "The page runs in order: intro, key points and trap table, then 'Why it matters', the trap sections and controls, then 'What goes wrong', 'Try it' and 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3499,
+  "cache_read_tokens": 58828,
+  "cache_write_tokens": 33463,
+  "cost_usd": 0.347491
+ }
+}

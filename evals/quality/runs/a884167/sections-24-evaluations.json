@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/",
+ "title": "Evaluations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "2913485aec4c18e3b659dc6611b0a881f7798edf1444a0ffb075fb20af0472a8",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "d627ab4b5171107aad030866f4335b74ac7592531f8fe8a9467abbe1c973c242",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "e89899475b3fdfdd9ff6fc1f47d72fecdf2eb069ee54d0c93b0b04e9f3b09a19",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "88fa7197b71d0f84f276ae982f670a3dace32e9c060e62117e628a26f1af58ce",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a single-line definition rather than a paragraph, five short key points, and the full labelled case-set diagram below them."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "d087466e0966a677e5cf6269b142aeea4d550b664c59e124d932593316b7ccc1",
+   "verdict": "pass",
+   "reason": "The case-set grid (screen 1), the six-box flow with even arrows (screen 2) and the proportional bar chart (screens 3–4) are all labelled, undistorted and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "ebaee41c5e899adcae2e284e06a7041e7ed2fe243cabe752a2d17e79bc7c4134",
+   "verdict": "pass",
+   "reason": "Every paragraph on all six screens runs one or two lines, such as the screen 3 agent paragraph and the screen 5 runs paragraph; nothing exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "3932c25f7ffe26509aa0b0629fc0cb17e044206eb1d07ca432da5a667cc88610",
+   "verdict": "pass",
+   "reason": "Every section fits one screen; the tallest are 'How it works' at 1015 px and 'What an eval is' at 955 px. Each heading pairs with a chart or table carrying one point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "a32be7e352c5b442113148a977ec335ff7a198bf25bdc26af68604dcceb41a83",
+   "verdict": "pass",
+   "reason": "Every section opens directly with a figure, table or list: the diagram in \"What an eval is\", the tables in \"Why it matters\" and later sections, and lists in \"Try it\", \"Related pages\" and \"Sources\", with clear spacing."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "e80188ed1cdc4b43681e612052794b8049aed85a7a4ee047f37e35ee1ffb98fc",
+   "verdict": "pass",
+   "reason": "Every content section from \"What an eval is\" to \"What goes wrong\" ends with a Read more line to deeper pages or named sources, and longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "bf8b6fb07ab8910a76b3be949cd758f7984aa67db2fb3c89c313c7c7dfbe931d",
+   "verdict": "pass",
+   "reason": "The \"How it works\" section has a worked example counting 120 runs and 21/26/29 scores, \"Why it matters\" has a with/without comparison table, and \"What goes wrong\" has a failure table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "4c085c1528cf0bd2d31f8c241706033d7763f8b817b5d1f1d96f5a07416edd87",
+   "verdict": "fail",
+   "reason": "The key points on the first screen say \"model judge\", and \"agent loop\" appears under Why it matters; neither is explained at first use or in a word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "d58c4426d15500f87b2d10ec006bb2ffc23a88f8a797d519223b0d4ca9c29816",
+   "verdict": "pass",
+   "reason": "The Sources list ties suites, graders, repeated trials and held-out sets to Anthropic and averages and overfitting to LangChain. The climb numbers and ticket example are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "b041362b9f84f9ab08f8eff6c69d1a961f2b0b0ef101cf6c82a33b360cd7d80e",
+   "verdict": "pass",
+   "reason": "The headings run What an eval is, Why it matters, How it works with its subsections, What goes wrong, Try it, then Sources, in that order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 2971,
+  "cache_read_tokens": 43574,
+  "cache_write_tokens": 27818,
+  "cost_usd": 0.290621
+ }
+}
