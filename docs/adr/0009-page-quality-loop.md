@@ -26,7 +26,7 @@ Option A. The loop has three parts.
 
 | Part | What it is | Blocks a change |
 |---|---|---|
-| Browser cases | One case per page in the `browser` suite. Headless Chromium loads the built page at 1920x1080 and 1280x720, scrolls it one screen at a time, opens every expandable block, follows the next-page link and takes a screenshot of each state. Code graders fail on a console error, a failed request, a broken image, horizontal overflow, or a next link that does not reach the next page | Yes, through `evalratchet compare` |
+| Browser cases | One case per page in the `browser` suite. Headless Chromium loads the built page at 1920x1080 and 1280x720, scrolls it one screen at a time, opens every expandable block, follows the next-page link, zooms from 100% to 250% and takes a screenshot of each state. Code graders fail on a console error, a failed request, a broken image, horizontal overflow, or a next link that does not reach the next page | Yes, through `evalratchet compare` |
 | Rubric judge | One case per page in the advisory `quality` suite. Each rubric criterion is one `llm` grader that asks one yes or no question about the page's screenshots or its visible text | Through the keep rule below |
 | Keep rule | `scripts/page_score.py` reads the baseline and candidate run records and compares each page's score | Yes |
 
@@ -35,15 +35,15 @@ engine the repo already runs before writing a new one. Confidence: high.
 
 ### The score
 
-A page gets a band from 1 to 5 and, inside the band, the number of criteria it passes out of ten.
-A score is always written with its scale, for example "2/5 (6 of 10)". A reply that is not a clear
-yes or no counts as not passed.
+A page gets a band from 1 to 5 and, inside the band, the number of criteria it passes out of
+twelve. A score is always written with its scale, for example "2/5 (8 of 12)". A reply that is not
+a clear yes or no counts as not passed.
 
 | Band | Meaning | How a page gets it |
 |---|---|---|
-| 1/5 | Not presentable | Criterion 1 or 2 fails. Rendering and legibility are gates, not points |
-| 2/5 | Light | The gates pass and criterion 4, 5 or 7 fails: visual quality, block text or depth |
-| 3/5 | Presentable, not yet reviewed | The gates and the three teaching criteria pass |
+| 1/5 | Not presentable | Criterion 1 or 2 fails. Rendering and reflow under zoom are gates, not points |
+| 2/5 | Light | The gates pass and criterion 4, 5, 6 or 9 fails: visual quality, block text, skimmable or depth |
+| 3/5 | Presentable, not yet reviewed | The gates and the four teaching criteria pass |
 | 4/5 | Good | Only with Sergei's verdict of good on that version |
 | 5/5 | He would present it as is | Only with that verdict from him |
 
@@ -67,20 +67,30 @@ criterion 3 asks whether the title slide states the talk's promise.
 | # | Criterion (one yes or no question each) | Judged from |
 |---|---|---|
 | 1 | Renders: every screenshot shows a finished page, with no raw markup, missing image, clipped or overlapping text or figure | Screenshots |
-| 2 | Legible: no diagram or table holds text visibly smaller than the page's body text, at either viewport | Screenshots |
+| 2 | Reflows under zoom: with the browser zoomed to 150%, 200% and 250%, nothing is clipped or overlapping and nothing needs sideways scrolling | Zoomed screenshots, and the browser case's overflow check at each zoom |
 | 3 | First screen: the first 1920x1080 screenshot shows the title, a list of 3 to 5 short key points and at least the top of a diagram, with no paragraph before the list | Screenshots |
 | 4 | Visual quality: each diagram is uniform and undistorted, its arrows are one size, its parts are labelled, and it explains an idea | Screenshots |
-| 5 | Block text: with expandable blocks closed, no screenshot shows a paragraph longer than five lines | Screenshots |
-| 6 | Structure: each section opens with a figure, table or list, and the page has at least two expandable blocks | Screenshots |
-| 7 | Depth: the page holds a worked example with concrete numbers, a comparison table and a table of what goes wrong | Visible text |
-| 8 | Audience fit: a person who uses only a chat app or an editor assistant can follow it, each term is defined at first use, and a "Try this Monday" box needs no custom tooling | Visible text |
-| 9 | Source support: every number, quotation and named finding from outside the site is tied to a named source in the Sources list | Visible text |
-| 10 | Story order: the page runs what it is, why it matters, how it works, what goes wrong, try it, sources | Visible text |
+| 5 | Block text: with expandable blocks closed, no screenshot shows a paragraph longer than three lines | Screenshots |
+| 6 | Skimmable: each screen, taken alone as a slide, makes one point that a person gets in a few seconds from its heading and a figure, table or short list | Screenshots |
+| 7 | Structure: each section opens with a figure, table or list, and blocks have clear space between them | Screenshots |
+| 8 | Detail behind links: each section ends with a "Read more" line that links a deeper page or a named outside source, and long detail sits behind those links or in an expandable block, never in the page body | Visible text |
+| 9 | Depth: the page holds a worked example with concrete numbers, a comparison table and a table of what goes wrong | Visible text |
+| 10 | Audience fit: a person who uses only a chat app or an editor assistant can follow it, each term is defined at first use, and a "Try this Monday" box needs no custom tooling | Visible text |
+| 11 | Source support: every number, quotation and named finding from outside the site is tied to a named source in the Sources list | Visible text |
+| 12 | Story order: the page runs what it is, why it matters, how it works, what goes wrong, try it, sources | Visible text |
+
+No criterion scores text size. Sergei ruled on 2026-12-11 that font size matters little because he
+zooms the browser to suit the room, and that what matters is a page that reads as a slide when
+skimmed, with detail moved to linked pages. That ruling replaced a legibility criterion with the
+reflow gate, tightened the block-text line from five lines to three, and added criteria 6 and 8.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: the owner's
+ruling on what a presentable page is. Confidence: high.
 
 Yes or no answers were chosen over asking the judge for a 1 to 5 number. The band is computed
 from the answers, never asked for. Each answer can be checked against
 a person's label, which a scale point cannot, and the site's own page on model judges teaches the
-same rule. The cost is ten calls a page instead of one. It is bounded by sending text-only
+same rule. The cost is twelve calls a page instead of one. It is bounded by sending text-only
 criteria no screenshots and by a spend limit in `[budget]`.
 
 ✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: a verdict
@@ -140,7 +150,7 @@ labels each one as written.
 
 | Label source | Kind | What it gives |
 |---|---|---|
-| Sergei's verdict on a page version | `human-outcome` | The reference. His first verdict, that the pages before this loop were too light on detail, labels criterion 7 as fail for every talk-path page at that commit |
+| Sergei's verdict on a page version | `human-outcome` | The reference. His first verdict, that the pages before this loop were too light on detail, labels criterion 9, depth, as fail for every talk-path page at that commit |
 | The first scored review pass (six columns, 1 to 5) | `anchor`, labeller `review-pass-1` | A column at 3 or below is a fail for the matching criterion, at 4 or above a pass. It is a model's review, so it seeds the set and never outranks a person |
 | The rubric fixtures | `anchor` | Known pass and known fail pages |
 
@@ -196,7 +206,7 @@ scripts/page_score.py <baseline run id> <candidate run id>
 | The loop tunes pages to the judge | Authors never see the instructions or the fixtures, only failed criteria. The browser cases and a person's review are separate signals | A rubric gap stays open until a verdict exposes it |
 | Same model family as the authors | A second model, a blind prompt, protected files | Shared blind spots. A judge from another family is the follow-up |
 | Cost | Text-only criteria send no images, the baseline arm is the last kept run, and `[budget]` holds a hard limit | A full round is still hundreds of calls |
-| A screenshot judge reads size poorly | Criterion 2 compares text sizes within one screenshot and asks for no absolute size | Fine legibility calls stay with a person |
+| A screenshot judge reads size poorly | No criterion asks about text size. Criterion 2 asks only whether a zoomed page clips, overlaps or scrolls sideways, and the browser case measures the overflow | Whether a room can read it stays with the presenter, who sets the zoom |
 
 ## Rejected
 
