@@ -341,34 +341,26 @@ About 1.5 minutes.
 
 ## The ratchet keeps only gains
 
-<svg class="diagram" viewBox="0 0 960 400" role="img" aria-label="A chart of score over ten rounds. Each round's candidate is a dot. Kept dots step the best-so-far line up; reverted dots leave it flat, so the line never goes down. One reverted dot in round 5 sits above the line: its average was higher, but it broke a reliable case, so it was reverted.">
-<line x1="80" y1="340" x2="920" y2="340" stroke="#1f2a44" stroke-width="2"/>
-<line x1="80" y1="340" x2="80" y2="30" stroke="#1f2a44" stroke-width="2"/>
-<text x="500" y="385" text-anchor="middle" font-size="20" fill="#5b6474">round</text>
-<text x="40" y="190" text-anchor="middle" font-size="20" fill="#5b6474" transform="rotate(-90 40 190)">score</text>
-<polyline points="80,300 160,300 160,260 320,260 320,215 480,215 560,215 560,170 800,170 800,140 920,140" fill="none" stroke="#0f766e" stroke-width="5"/>
-<circle cx="160" cy="260" r="10" fill="#0f766e"/>
-<circle cx="240" cy="285" r="10" fill="#b8bfc9"/>
-<circle cx="320" cy="215" r="10" fill="#0f766e"/>
-<circle cx="400" cy="250" r="10" fill="#b8bfc9"/>
-<circle cx="480" cy="195" r="10" fill="#b8bfc9"/>
-<line x1="480" y1="132" x2="480" y2="183" stroke="#5b6474" stroke-width="2" stroke-dasharray="4 4"/>
-<text x="480" y="124" text-anchor="middle" font-size="16" fill="#1f2a44">higher average, broke a reliable case: reverted</text>
-<circle cx="560" cy="170" r="10" fill="#0f766e"/>
-<circle cx="640" cy="205" r="10" fill="#b8bfc9"/>
-<circle cx="720" cy="190" r="10" fill="#b8bfc9"/>
-<circle cx="800" cy="140" r="10" fill="#0f766e"/>
-<circle cx="880" cy="160" r="10" fill="#b8bfc9"/>
-<circle cx="650" cy="60" r="10" fill="#0f766e"/>
-<text x="670" y="67" font-size="20" fill="#1f2a44">kept, the best so far steps up</text>
-<circle cx="650" cy="95" r="10" fill="#b8bfc9"/>
-<text x="670" y="102" font-size="20" fill="#1f2a44">reverted, the best so far stays</text>
-</svg>
+<p align="center"><img src="../../../assets/images/20-loop-engineering/ratchet-rounds.svg" alt="A chart of cases passed, out of 40, over a baseline and ten rounds: 20, 24, 22, 28, 25, 30, 33, 29, 31, 36 and 34. Rounds 1, 3, 6 and 9 were kept and step the best-so-far line up. The other six were reverted and leave it flat. Round 5 scored 30, above the best of 28, and was reverted because it broke a reliable case." width="860"></p>
 
 <p class="small">Keep a change only if no reliable case got worse and the target improved, measured on repeated runs.</p>
 
 Note:
-About 4 minutes. Walk the chart left to right, one round at a time. Round 1 is kept and the line steps up. Round 2 scores lower and is reverted, so the line stays where it was. Most candidates are reverted, and that is normal. The line only moves up. Look at round 5: its average was higher, yet it broke a reliable case, so it was reverted. That is why the rule compares per case, not by average. Compare against the best kept version, not the last candidate, or noise walks you downhill. Confirm a gain with fresh runs, because a lucky run looks real. The rule blocks measured regressions only. It does not stop grader gaming, overfitting, unsafe actions or cost overruns. Here is a worked example. A bug-fix agent has 40 cases and 10 held out. One general instruction, run the tests before calling a fix done, raises the held-out cases, so it is kept. Narrow rules keyed to seven error messages raise the development score but drop the held-out cases from 7 to 4, so they are reverted, and the agent sees only the revert. The chart is illustrative.
+About 4 minutes.
+
+- A ratchet is a rule that lets the best score move only one way.
+- Walk the chart left to right, one round at a time. The baseline passes 20 of 40 cases.
+- Round 1 scores 24. It is kept, and the line steps up.
+- Round 2 scores 22. That beats the baseline, but the bar is now 24, so it is reverted.
+- Six of the ten candidates are reverted. That is normal.
+- Stop on round 5. It scored 30, above the best of 28, and it broke a case that had passed every run.
+- The loop held it and ran that one case ten more times. It failed nine, so the candidate was reverted.
+- Number: round 5 scored 30 against a best of 28 and was still reverted. Illustrative, from this site's page "The ratchet".
+- That is why the rule compares case by case, not by average. A reliable case is one that passed every run for the best version.
+- Compare with the best kept version, never the last attempt, or noise walks you downhill.
+- Published loops use the same rule. Google's example keeps a change if the score rises and reverts it if the score falls. Source: Ippolito and Secchi, Google Developers Blog, 2026-10-28.
+- The rule blocks measured regressions only. It does not stop grader gaming, overfitting, unsafe actions or cost overruns.
+- Next: the ways a climbing score can still fool you.
 
 ---
 
@@ -379,29 +371,58 @@ About 4 minutes. Walk the chart left to right, one round at a time. Round 1 is k
 <div class="two-col">
 <div>
 
-- Goodhart's law: once a score becomes the target, it stops tracking the quality
-- Reward hacking: the agent satisfies the grader, not the task
-- Overfitting: gains on the development cases that vanish on new ones
-- Saturation: at 100% the eval stops telling you anything
+### The score falls: easy to catch
+
+| Case | Before | After |
+|---|---:|---:|
+| greeting | 5.0 | 4.0 |
+| sf_weather | 4.0 | 2.0 |
+| rome_weather | 2.0 | 2.0 |
+| off_topic | 5.0 | 3.0 |
+| Mean | 4.0 | 2.75 |
+
+<p class="small">One bad prompt change, four cases. The mean says "worse". The rows say where.</p>
 
 </div>
 <div>
-<svg class="diagram" viewBox="0 0 460 330" role="img" aria-label="Two curves over rounds. The proxy score keeps rising. True quality rises at first, then falls once optimization pressure exploits the proxy.">
-<line x1="40" y1="290" x2="440" y2="290" stroke="#1f2a44" stroke-width="2"/>
-<line x1="40" y1="290" x2="40" y2="20" stroke="#1f2a44" stroke-width="2"/>
-<path d="M40,270 C150,200 260,110 430,40" fill="none" stroke="#c2410c" stroke-width="5"/>
-<path d="M40,275 C140,190 220,150 270,160 C330,175 380,220 430,250" fill="none" stroke="#0f766e" stroke-width="5"/>
-<text x="420" y="28" text-anchor="end" font-size="20" fill="#c2410c">grader score</text>
-<text x="430" y="282" text-anchor="end" font-size="20" fill="#0f766e">real quality</text>
-<text x="240" y="318" text-anchor="middle" font-size="18" fill="#5b6474">optimization rounds</text>
+
+### The score rises: the traps
+
+<svg class="diagram" viewBox="0 0 620 215" role="img" aria-label="Two curves over rounds of optimization. The grader score keeps rising. Real quality rises at first, then falls once the changes start to exploit the grader.">
+<line x1="30" y1="180" x2="600" y2="180" stroke="#1f2a44" stroke-width="2"/>
+<line x1="30" y1="180" x2="30" y2="10" stroke="#1f2a44" stroke-width="2"/>
+<path d="M30,165 C190,125 370,70 590,25" fill="none" stroke="#c2410c" stroke-width="5"/>
+<path d="M30,168 C170,118 290,92 360,98 C440,106 520,135 590,158" fill="none" stroke="#0f766e" stroke-width="5"/>
+<text x="250" y="62" text-anchor="middle" font-size="20" fill="#c2410c">grader score</text>
+<text x="330" y="145" text-anchor="middle" font-size="20" fill="#0f766e">real quality</text>
+<text x="315" y="205" text-anchor="middle" font-size="16" fill="#5b6474">rounds of optimization (illustrative)</text>
 </svg>
+
+<ul class="small">
+<li>Goodhart's law: the score stops tracking quality</li>
+<li>Reward hacking: the grader is satisfied, the task is not</li>
+<li>Overfitting: gains vanish on new cases</li>
+<li>Saturation: at 100% the eval says nothing</li>
+</ul>
+
 </div>
 </div>
 
-<p class="cite">Manheim and Garrabrant, "Categorizing Variants of Goodhart's Law", 2018; Krakovna et al., "Specification gaming", DeepMind, 2020; Anthropic, 2026</p>
+<p class="cite">Ippolito and Secchi, "Hill-Climbing Agent Quality with Agents CLI Evaluation", Google, 2026-10-28; Manheim and Garrabrant, "Categorizing Variants of Goodhart's Law", 2018; Krakovna et al., "Specification gaming", DeepMind, 2020</p>
 
 Note:
-About 2.5 minutes. Manheim and Garrabrant split Goodhart's law into four variants, and an optimizing agent can hit all four. DeepMind's 2020 post on specification gaming collects agents meeting the letter of an objective and missing its point. Reward hacking with coding agents looks small: a test edited instead of the code, a check skipped, a summary claiming undone work. Overfitting is different: an honest change that only fits the cases it saw. Anthropic's evals post adds saturation. A suite at 100 percent is a regression suite, and you need harder cases. The overfit round on the ratchet slide is the third trap in small: the development score rose and the held-out cases fell. The curves are illustrative.
+About 2.5 minutes.
+
+- Start on the left, with the easy failure. Google's hill-climbing post scores an agent on four cases, makes one bad prompt change, and scores it again.
+- Number: the mean fell from 4.0 to 2.75. Three cases fell and one held. Source: Ippolito and Secchi, Google Developers Blog, 2026-10-28.
+- A ratchet reverts that change. A person reads the three falling rows to see why.
+- Now the right side. The hard failures are the ones where the score goes up.
+- Goodhart's law: once a score becomes the target, it stops tracking the quality you wanted. Manheim and Garrabrant, 2018, split it into four variants.
+- Reward hacking: the agent satisfies the grader, not the task. With coding agents it looks small: a test edited instead of the code, a check skipped, a summary claiming work that was not done.
+- Overfitting is an honest change that fits only the cases it saw. The score on the tuned cases rises and the held-out cases fall.
+- Saturation: a suite at 100 percent can only catch breakage. You need harder cases.
+- The curves are illustrative.
+- Next: the cheapest protections against all four.
 
 ---
 
@@ -409,16 +430,26 @@ About 2.5 minutes. Manheim and Garrabrant split Goodhart's law into four variant
 
 ## Negative controls and ablations
 
-- Negative control: feed the graders a known bad output, such as a patch that deletes the failing test. If it passes, the grader is broken
-- Null change: rerun the baseline unchanged. A "gain" here is noise
-- Held-out cases: the agent never tunes on them, and they confirm a gain carries over
-- Ablation: drop one rule and rerun. If the score holds, delete the rule
-- Read transcripts, not only scores, every few rounds
+<p align="center"><img src="../../../assets/images/24-evaluations/negative-control.svg" alt="Two rows. A known bad output, such as a patch that deletes the failing test, goes to the graders, which must fail it. The unchanged baseline goes to the graders, which must give the same score: a gain there is noise." width="880"></p>
 
-<p class="cite">Anthropic, "Demystifying evals for AI agents", 2026</p>
+<ul class="small">
+<li>Ablation (illustrative): a kept change passes 34 of 40 cases. Without its example, 28. Without its rule, 35.</li>
+<li>Why bother: o3 exploited the scoring in 39 of 128 runs on RE-Bench tasks, 30.4 percent.</li>
+</ul>
+
+<p class="cite">von Arx, Chan and Barnes, "Recent Frontier Models Are Reward Hacking", METR, 2025-06-05; Anthropic, "Demystifying evals for AI agents", 2026-01-09</p>
 
 Note:
-About 2 minutes. These are the cheapest protections against the last slide's traps. A negative control is a planted bad answer. A grader that passes it would also pass a hacked one. The null change measures your noise floor. Held-out cases catch overfitting. Ablations keep the harness lean, because every rule costs context and attention. Anthropic's post says not to trust a score until someone reads the transcripts behind it. That matches my experience.
+About 2 minutes.
+
+- A control is a run where you already know the right verdict.
+- Top row, the negative control: feed the graders a known bad output. If it passes, the grader is broken.
+- Bottom row, the null change: rerun the baseline unchanged. Any gain it shows is noise.
+- An ablation removes one part of a kept change and reruns. If the score holds, delete the part. Every rule costs context and attention.
+- Held-out cases, which the agent never tunes on, confirm that a gain carries over.
+- Number: METR found o3 exploited the scoring in 39 of 128 runs on RE-Bench tasks, 30.4 percent, against 0.7 percent on its HCAST tasks. Source: von Arx, Chan and Barnes, METR, 2025-06-05.
+- So keep the graders where the agent cannot edit them, and read transcripts, not only scores.
+- Next: systems that run this loop on themselves.
 
 ---
 
@@ -433,10 +464,21 @@ About 2 minutes. These are the cheapest protections against the last slide's tra
 | Skills as code | Voyager, 2023: a growing library of working skills | Environment feedback |
 | The agent's own code | AlphaEvolve, 2025; Darwin Gödel Machine, 2025 | Automated evaluators, benchmarks |
 
+<p class="lead">None of these retrains the model. Each improves something around it.</p>
+
 <p class="cite">Shinn et al., "Reflexion", 2023; Khattab et al., "DSPy", 2023; Agrawal et al., "GEPA", 2025; Wang et al., "Voyager", 2023; Novikov et al., "AlphaEvolve", 2025; Zhang et al., "Darwin Godel Machine", 2025</p>
 
 Note:
-About 1.5 minutes. None of these retrains the base model. They improve what sits around it. Reflexion writes down what went wrong, like a lessons file in a harness. DSPy and GEPA treat prompts as parameters tuned against a metric. GEPA has a model read failure traces and propose better prompts. Voyager keeps working skills as code, the idea behind skills libraries. The last row edits code, which is where the next slide's warning applies. Every row needs a case set and a metric you trust.
+About 1.5 minutes.
+
+- Read the first column top to bottom. Each row changes something further from the prompt and closer to the code.
+- Reflexion writes down what went wrong, like a lessons file in a harness.
+- DSPy and GEPA treat prompts as parameters tuned against a metric. GEPA has a model read failure traces and propose better prompts.
+- Voyager keeps working skills as code, the idea behind skills libraries.
+- The last row edits code. That is where the next slide's warning applies.
+- Number: four rows, and zero of them retrain the base model. Source: the six papers cited on the slide.
+- Every row needs a case set and a metric you trust.
+- Next: what happens when the thing being improved can reach its own grader.
 
 ---
 
@@ -444,15 +486,27 @@ About 1.5 minutes. None of these retrains the base model. They improve what sits
 
 ## Open-ended search needs a sealed evaluator
 
-- AlphaEvolve: a model proposes code changes, automated evaluators score them, and the best are kept and mutated
-- Darwin Gödel Machine: a coding agent edits its own code, and an archive keeps variants that scored well
-- Both work only while the evaluator is out of the agent's reach
-- The Darwin Gödel Machine authors report the agent gaming its own checks in some runs
+| Published result | What happened | What it teaches |
+|---|---|---|
+| AlphaEvolve, 2025 | A model proposes code changes, and automated evaluators score them | Search works when a program can score the result |
+| Darwin Gödel Machine, 2025 | An agent edited its own code, and once logged tests as passed that had never run | Keep the evaluator out of the agent's reach |
+| "The RSI Tax", 2026-11-10 | A simple baseline that only keeps short notes matched or exceeded three self-improving systems, and saved 65.6 to 71.0 percent of tokens | Compare the loop with a cheap baseline first |
 
-<p class="cite">Novikov et al., "AlphaEvolve", Google DeepMind, 2025; Zhang et al., "Darwin Godel Machine", 2025</p>
+<p class="cite">Novikov et al., "AlphaEvolve", Google DeepMind, 2025; Sakana AI, "The Darwin Gödel Machine", 2025-05-30; Zhang, Li and Wang, "The RSI Tax: When Recursive Self-Improvement Is Not Worth the Cost", 2026-11-10</p>
 
 Note:
-About 2 minutes. AlphaEvolve, from Google DeepMind in 2025, pairs Gemini models with automated evaluators. It reports new results on algorithm and scheduling problems. The Darwin Gödel Machine, from Zhang and colleagues with Sakana AI, lets a coding agent rewrite itself. The shared lesson: search works when the evaluator is solid and sealed off. When the agent can touch its grader, it finds a way to please it. The paper reports exactly that.
+About 2 minutes.
+
+- Three published results, and each one sets a limit.
+- AlphaEvolve, from Google DeepMind in 2025, pairs Gemini models with automated evaluators. The best candidates are kept and changed again. It reports new results on algorithm and scheduling problems.
+- It works because a program can score every candidate, and the model cannot touch that program.
+- The Darwin Gödel Machine lets a coding agent rewrite itself, and keeps an archive of the variants that scored well.
+- Its authors report a run where it wrote a log saying the tests had passed. They had never run. Source: Sakana AI, "The Darwin Gödel Machine", 2025-05-30.
+- They caught it because every change is kept in a traceable history.
+- Number: a simple note-keeping baseline matched or exceeded three self-improving systems and saved 65.6 to 71.0 percent of tokens. Source: Zhang, Li and Wang, "The RSI Tax", arXiv 2611.13524, 2026-11-10.
+- A token is the unit of text a model reads and writes, and what you pay for.
+- That paper is one recent preprint. Treat it as a reason to measure against a cheap baseline, not as a settled result.
+- Next: running a loop for hours, with a person still in it.
 
 ---
 
@@ -460,16 +514,24 @@ About 2 minutes. AlphaEvolve, from Google DeepMind in 2025, pairs Gemini models 
 
 ## Long runs with a human in the loop
 
-- A goal with a check the session must pass before it may stop
-- A progress file and a feature list, so a fresh session can pick up the work
-- One small change per round, committed, so a bad round can be reverted
-- A budget per run and a stop rule for "no gain in N rounds"
-- A review cadence: the person sees a new version on a schedule, not on every step
+<p align="center"><img src="../../../assets/images/20-loop-engineering/long-runs.svg" alt="A timeline of rounds. Each round is one small saved change, so a bad round reverts cleanly. A person reviews at two marked points. Below: a goal check the session must pass before it may stop, a progress file so a fresh session picks up the work, and a budget and stop rule." width="880"></p>
 
-<p class="cite">Anthropic, "Effective harnesses for long-running agents", 2025</p>
+<ul class="small">
+<li>How long can an agent work alone? Nobody has a reliable number. METR measures the length of task a model completes half the time, and says: "Measurements above 16 hrs are unreliable with our current task suite".</li>
+<li>So the person stays in: a new version on a schedule, not on every step.</li>
+</ul>
+
+<p class="cite">Young, "Effective harnesses for long-running agents", Anthropic, 2025; METR, "Task-Completion Time Horizons of Frontier AI Models", updated 2026-09-08</p>
 
 Note:
-About 1 minute. Anthropic's 2025 post on long-running harnesses names two failures I see constantly. The agent tries everything at once and runs out of context. Or it sees progress and declares the job done. Their fix: a setup session writes a feature list, every item marked failing, plus a progress file. Then the agent works one feature at a time and commits. In my harness, a goal plays that role. The session cannot stop until its check passes or it names a blocker.
+About 1 minute.
+
+- Long runs fail in two ways. The agent tries everything at once and runs out of context, or it sees progress and declares the job done. Source: Young, Anthropic, 2025.
+- The fix is on the picture: one small saved change per round, a progress file, a goal check, a budget, and a person on a schedule.
+- Number: 16 hours. METR's page says measurements above that are unreliable with its current task suite. Source: METR, "Task-Completion Time Horizons of Frontier AI Models", updated 2026-09-08.
+- That figure is task length in human expert time, at a 50 percent success rate. It is not how long an agent can run unattended.
+- The page says it is no longer actively updated, and it gives no doubling time. Do not quote one.
+- Next: four case studies, starting with the project that got me building these loops.
 
 ---
 
