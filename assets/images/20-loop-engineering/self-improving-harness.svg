@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="432" viewBox="0 0 960 432" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Two loops and an evaluator outside both</title>
+<desc>A dashed frame holds three boxes. The harness (instructions, tools, memory, workflow) is what the inner loop runs on. The inner loop is the agent doing the task again and again. Its traces go to the outer loop, where an editor reads the failures and proposes one small edit. The candidate edit leaves the frame and goes to the evaluator, which is emphasised and sits outside both loops: it holds the held-out cases, the keep rule, the permissions and a person's review. Only accepted edits return to the harness.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="432" fill="#ffffff"/>
+<rect x="20" y="16" width="590" height="400" rx="14" fill="none" stroke="#5b6474" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="40" y="400" font-size="18" fill="#5b6474">Inside the frame: what the loops run and may edit</text>
+<rect x="40" y="40" width="240" height="120" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="160" y="84" text-anchor="middle" font-size="26" fill="#1f2a44">The harness</text>
+<text x="160" y="114" text-anchor="middle" font-size="19" fill="#5b6474">instructions, tools,</text>
+<text x="160" y="138" text-anchor="middle" font-size="19" fill="#5b6474">memory, workflow</text>
+<rect x="40" y="250" width="240" height="120" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="160" y="294" text-anchor="middle" font-size="26" fill="#1f2a44">Inner loop</text>
+<text x="160" y="324" text-anchor="middle" font-size="19" fill="#5b6474">the agent does the task,</text>
+<text x="160" y="348" text-anchor="middle" font-size="19" fill="#5b6474">again and again</text>
+<rect x="350" y="250" width="240" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="470" y="294" text-anchor="middle" font-size="26" fill="#1f2a44">Outer loop</text>
+<text x="470" y="324" text-anchor="middle" font-size="19" fill="#5b6474">an editor reads failures,</text>
+<text x="470" y="348" text-anchor="middle" font-size="19" fill="#5b6474">proposes one small edit</text>
+<rect x="716" y="40" width="224" height="330" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="828" y="86" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2a44">The evaluator</text>
+<text x="828" y="116" text-anchor="middle" font-size="19" fill="#c2410c">outside both loops</text>
+<text x="744" y="166" font-size="20" fill="#1f2a44">Holds:</text>
+<text x="744" y="200" font-size="20" fill="#1f2a44">held-out cases</text>
+<text x="744" y="234" font-size="20" fill="#1f2a44">the keep rule</text>
+<text x="744" y="268" font-size="20" fill="#1f2a44">permissions</text>
+<text x="744" y="302" font-size="20" fill="#1f2a44">a person's review</text>
+<text x="828" y="346" text-anchor="middle" font-size="18" fill="#5b6474">no edit reaches this box</text>
+<line x1="160" y1="160" x2="160" y2="244" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="174" y="210" font-size="18" fill="#1f2a44">runs on</text>
+<line x1="280" y1="310" x2="344" y2="310" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="315" y="296" text-anchor="middle" font-size="18" fill="#1f2a44">traces</text>
+<line x1="590" y1="310" x2="710" y2="310" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="663" y="296" text-anchor="middle" font-size="18" fill="#1f2a44">candidate</text>
+<line x1="716" y1="100" x2="286" y2="100" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="500" y="86" text-anchor="middle" font-size="18" fill="#1f2a44">accepted edits only</text>
+</svg>
