@@ -18,9 +18,22 @@ A loop can run for hours or days only if its goal, its budget, its memory and it
 - More harness buys quality and costs more. One build went from $9 to $200.
 - The check decides what gets built, so a person still reads outputs on a schedule.
 
-![A row of rounds over time. Each round is one small change, kept or reverted. A person reviews on a schedule, not every step. The run stops on its budget or after a set number of rounds without a gain.]({{ '/assets/images/20-loop-engineering/long-runs.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
+![A row of twelve rounds over time. Each round is one small change. A legend shows a teal dot for a round that was kept and a grey dot for a round that was reverted. Two dashed lines mark where a person reviews, on a schedule and not every step. Three notes name what holds the run together: a goal check, a progress file, and a budget with a stop rule.]({{ '/assets/images/20-loop-engineering/long-runs.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
 
-*A long run: small saved rounds, with a person reviewing at the dashed lines. Diagram drawn for this site.*
+*A long run: small saved rounds, teal when kept and grey when reverted, with a person reviewing at the dashed lines. Diagram drawn for this site.*
+
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Harness | everything around the model: instructions, tools, checks and settings |
+| Session | one continuous conversation with an agent |
+| Context window | the text a model can see at one time |
+| Planner, generator, evaluator | three agents: one plans, one builds, one judges the result |
+| Grader | a check that turns an output into pass or fail |
+| Held-out score | the score on cases the loop never tunes on |
+
+Read more: [Sessions and state]({{ '/sections/01-agentic-ai-fundamentals/sessions-and-state.html' | relative_url }}) · [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }})
 
 ## What a long run is
 

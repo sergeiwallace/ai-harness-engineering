@@ -9,7 +9,7 @@ last_updated: "2026-12-11"
 
 # The self-improving harness
 
-A self-improving harness is a setup where one loop does the task and a second loop edits the instructions, tools and memory the first loop runs on.
+A self-improving harness has two loops: one does the task, and one edits the instructions, tools and memory it runs on.
 
 **Key points**
 
@@ -25,9 +25,22 @@ A self-improving harness is a setup where one loop does the task and a second lo
 
 This is the depth page behind [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}).
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Baseline | the plain version you compare a change against |
+| Benchmark | a shared set of test tasks with fixed graders |
+| Trace | the record of what the agent did in one run |
+| Token | a piece of a word; models count text in tokens |
+| Verifier | the program that checks whether a task was done |
+| Reinforcement learning | training a model by rewarding the results you want |
+
+Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+
 ## What a harness is
 
-Lilian Weng's survey defines it: "A harness is the system surrounding a base model that orchestrates execution". Each part below is something a loop can rewrite.
+Lilian Weng's survey calls a harness "the system surrounding a base model that orchestrates execution", and a loop can rewrite each part below.
 
 | Part of the harness | Plain meaning | Where you meet it in a chat app | What a loop does to it |
 |---|---|---|---|
@@ -49,7 +62,7 @@ Read more: [AI harnesses]({{ '/sections/02-what-is-a-harness/' | relative_url }}
 
 ## Why it matters
 
-The model stays the same and the score still moves. A benchmark is a shared set of test tasks with fixed graders.
+The model stays the same and the score still moves.
 
 | Study | What stayed fixed | What the loop edited | Score before | Score after |
 |---|---|---|---|---|
@@ -75,7 +88,7 @@ Each family answers two questions: what does the outer loop edit, and how does i
 | Harness search: Meta-Harness, 2026 | Edits the code that decides what the model sees. A coding agent reads the code, scores and traces of every earlier attempt | 7.7 points over a leading context-management system on text classification, with 4 times fewer context tokens |
 | Harness search: Agentic Harness Engineering, 2026 | Edits seven harness parts, each a file. Every edit carries a prediction that the next round checks | Terminal-Bench 2 from 69.7 to 77.0 percent in ten rounds |
 
-A trace is the record of what the agent did in one run. Few-shot prompting means showing the model a handful of worked examples.
+Few-shot prompting means showing the model a handful of worked examples.
 
 <details markdown="1">
 <summary>The dates and versions behind each result</summary>
@@ -95,7 +108,7 @@ Read more: [Self-improving systems]({{ '/sections/20-loop-engineering/self-impro
 
 ## One round, step by step
 
-The Self-Harness paper runs the outer loop in three stages. The same model does the task and proposes the edits.
+The Self-Harness paper runs the outer loop in three stages, with one model doing the task and proposing the edits.
 
 1. **Find the weakness.** Run the tasks, collect the traces, and group the failures by cause.
 2. **Propose small edits.** The editor writes several different candidate edits. Each one targets one cause and changes one part.
@@ -116,7 +129,7 @@ Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/an
 
 ## The accept rule
 
-Section 3.4 of the Self-Harness paper states it: "A candidate is accepted only if it improves at least one split without degrading the other". A split is one of the two groups of tasks.
+Section 3.4 of the Self-Harness paper states it: "A candidate is accepted only if it improves at least one split without degrading the other", where a split is one of the two groups of tasks.
 
 | Held-in tasks passed | Held-out tasks passed | Verdict |
 |---|---|---|
@@ -157,7 +170,7 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 
 ## The evaluator sits outside the loop
 
-Weng's survey: "The evaluator and permission control should likely sit outside the loop that evolves harness". She adds held-out tests, trace audits and human review at the decision points that matter.
+Weng's survey: "The evaluator and permission control should likely sit outside the loop that evolves harness".
 
 | Keep this outside | Why | How one system does it |
 |---|---|---|
@@ -166,13 +179,14 @@ Weng's survey: "The evaluator and permission control should likely sit outside t
 | The permissions | a loop that edits its own limits has no limits | Weng: the permission and security layers "need to live outside this loop" |
 | The decision to ship | a wrong edit reaches every later run | GitHub Copilot Automations: each proposed change waits for the owner's review |
 
-This site does the same on a small scale with eval-ratchet, the tool that runs its checks. Its check script and its cases are listed as protected paths, and one case fails if the check script changes.
+- Weng adds held-out tests, trace audits and human review at the decision points that matter.
+- This site does the same on a small scale with eval-ratchet, the tool that runs its checks. Its check script and its cases are listed as protected paths, and one case fails if the check script changes.
 
 Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}), [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}), [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Lilian Weng, 2026).
 
 ## Honest limits
 
-The gains above are real measurements. So are these, and they point the other way.
+The gains above are real measurements, and so are these, which point the other way.
 
 | Study and date | What it compared | What it found |
 |---|---|---|
