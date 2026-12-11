@@ -219,7 +219,7 @@ scripts/page_judge.py --model <id> --reasons=<file>
 
 scripts/page_score.py <baseline run id> <candidate run id>
     prints one row per page: score before, score after, criteria that changed
-    exit 0 keep, 3 hold (a drop awaiting its confirming call), 4 revert
+    exit 0 keep, 3 hold (a changed verdict awaiting its further readings), 4 revert
 ```
 
 ## Risks
@@ -253,7 +253,7 @@ above.
 | Capture for the judge | `evals/quality/capture.py` | Runs. Takes the screens, one screenshot per section, section heights, zoom overflow and visible text |
 | Rubric judge | `scripts/page_judge.py run` | Runs. One model call per judged criterion per page |
 | Score table and keep rule | `scripts/page_score.py` | Runs. Exit codes as in Interfaces, plus 2 when the two runs name different judges |
-| Second reading of a drop | `scripts/page_judge.py confirm` | Runs |
+| Further readings of a changed verdict | `scripts/page_judge.py reread` | Runs. Reads each changed verdict twice more and stores the majority of three, or of five after a two-to-one split. It replaces the earlier `confirm`, which read a drop once more |
 | Fixtures and labels | `evals/quality/fixtures/`, `evals/quality/labels/` | In place. Calibration is in `docs/changelog/judge-calibration.md` |
 | Engine-native `quality` suite | `eval-ratchet.toml` | Not wired. See the fallback below |
 
@@ -295,7 +295,7 @@ Post-build review: the judge runs beside the engine and not as an engine suite, 
 - Criterion 6 fails in code, with no model call, when a counted section is taller than one 1080
   pixel screen. A heading that is not shown, such as the present-mode card's, starts no section.
 - Part 1 of the keep rule, the `browser` suite, belongs to a separate change. `scripts/page_score.py`
-  applies parts 2 and 3 and the second reading.
+  applies parts 2 and 3 and holds until every changed verdict has its further readings.
 - `eval-ratchet calibrate` was run with a fresh records directory. The records directory on the
   build host holds a comparison written by an older engine version, and the engine refuses to
   load it. The repository's configuration was not changed.
@@ -347,6 +347,64 @@ new judge id.
 keep rule compares against the majority of repeated readings and not one lucky reading. The
 counts of three and five are the orchestrator's. Criterion that moved it: a score table must not
 overstate or understate a step because of one judge call. Confidence: medium.
-Post-build review: this record was written before `scripts/page_score.py` applied the rule. Until
-a keep record states its reading counts, it was made under the older rule, and a gain in it rests
-on one reading.
+Post-build review: this record was written before `scripts/page_score.py` applied the rule. The
+scripts apply it from the step that ends at `645cfc4`. A keep record that states no reading counts
+was made under the older rule, and a gain in it rests on one reading.
+
+### The word list limit: ten rows, not six
+
+Criterion 10 failed on 17 of 18 talk pages at `e494454` for one reason: the page used terms its
+word list left out. The page format allowed at most six rows, and many pages use more than six
+terms a chat-app user would not know, so the format and the criterion could not both be met.
+
+| Option | For | Against |
+|---|---|---|
+| Keep six rows and explain every other term where it is first used | The word list stays short | More words inside sentences, on pages already marked down for block text |
+| Ten rows, and first-use explanations beyond ten | Most pages fit all their terms in one table that a viewer can skip | A longer table on the second screen |
+| No limit | Every term in one place | The section grows past one screen and fails criterion 6 |
+
+Decision: ten rows. The cost is a taller second screen, and it is bounded by measurement: the
+word list section must stay under 950 px at 1920 wide. The longest list after round 2 is ten rows
+and 592 px. `docs/procedures/page-format.md` now says ten.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: a page must be
+able to meet the format and the audience criterion at once. Confidence: medium.
+
+### The second measured step said revert, and what was decided
+
+The keep rule from `645cfc4` to `d4eef2e`, after round 2 of the page fixes, came out as revert.
+Two pages decide it. The verdicts were settled by the majority of readings.
+
+| Page | Before | After | What decides it | Readings, in order |
+|---|---|---|---|---|
+| Self-improving harness research | 2/5 (10 of 12) | 2/5 (9 of 12) | Criterion 4 now fails: one label in a diagram is smaller than the rest | fail, fail, fail |
+| | | | Criterion 12 now fails: no why-it-matters section before how it works | fail, pass, fail, pass, fail |
+| From prompts to context to loops | 3/5 (11 of 12) | 2/5 (10 of 12) | Criterion 6 now fails: one section makes two points | fail, fail, pass, fail, fail |
+
+Round 2 did what it aimed at on the first page: criterion 6, its target, now passes three of
+three. Round 2 did not edit the second page at all.
+
+| Option | For | Against |
+|---|---|---|
+| Revert both pages to their content at `645cfc4` | It is what the rule says | The second page has nothing to revert: its text is the same in both versions. Reverting the first brings back the packed table that criterion 6 failed |
+| Fix forward, then score again, with a deadline for the page round 2 changed | Keeps the gain and removes the two new fails, which are small. The rule is met at the next version or the page goes back | For about two hours main carries a page the rule would not keep |
+| Keep both as they are and note it | No work | A drop the judge names would stay on the site for the talk |
+
+Decision: fix forward.
+
+- Self-improving harness research: round 3 fixes the label and the section order. If the page
+  read after round 3 does not reach at least 10 of 12, it goes back to its content at `645cfc4`
+  before the talk.
+- From prompts to context to loops: no revert, because there is no worse version to remove. Its
+  stored pass was one reading, and four of five readings of the same section fail, so the
+  section never met the criterion. Round 3 splits that section.
+
+Round 2 also showed why one fix per page is not enough. On four pages it fixed the section the
+judge had named, and the judge then named another stacked section on the same page. Round 3
+therefore checks every section of a page against the rule of one element per section, with a
+count made by a script before the judge sees the page.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: keep a
+measured gain, and never leave a named drop on the site for the talk. Confidence: medium.
+Post-build review: between the round 2 landing and the round 3 score, main held one page that the
+keep rule said to revert. The keep record for this step states the rule's own outcome unchanged.
