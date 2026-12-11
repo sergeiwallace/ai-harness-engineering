@@ -15,6 +15,21 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.12] - 2026-12-11T13:38:25Z
+
+[Pull request #60](https://github.com/sergeiwallace/ai-harness-engineering/pull/60): Round 2 of the page quality climb: eight talk pages get one point a section, sourced claims and fuller word lists.
+
+### Changed
+
+- Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
+- Harness habits in a chat app (`sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.md`)
+- Case studies (`sections/20-loop-engineering/case-studies.md`)
+- Long-running autonomy with a person in the loop (`sections/20-loop-engineering/long-running-autonomy.md`)
+- Loop Engineering (`sections/20-loop-engineering/overview.md`)
+- The self-improving harness (`sections/20-loop-engineering/self-improving-harness.md`)
+- Self-improving systems (`sections/20-loop-engineering/self-improving-systems.md`)
+- How to start on Monday (`sections/20-loop-engineering/start-monday.md`)
+
 ## [0.10.11] - 2026-12-11T13:06:54Z
 
 [Pull request #51](https://github.com/sergeiwallace/ai-harness-engineering/pull/51): Carries pull request #31: present mode shows each stop's content once and reflows at 100 to 250 percent zoom, the top bar names the slide's deck and the last-updated line drops its slide link. The talk page opens with its path as a numbered strip and three one-line definitions, and folds its slide tables and sources; the title slide's diagram is larger; the posts and guides sources take two slides; the slide screenshots are retaken.
