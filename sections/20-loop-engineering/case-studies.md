@@ -99,12 +99,16 @@ What happened:
 4. 2026-12-11: a round of the site's quality loop ran. All four suites returned "keep".
 5. The same day I opened the visualization to present from it. My recorded verdict: "The demo did not work: arrows were distorted and the steps ran out of order".
 
+Read more: [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }})
+
+## This site: why the checks missed it
+
 | Why the checks missed it | In the repository's own words |
 |---|---|
 | They read files | "The checks from 0007 read files. A broken visualization and thin pages passed all of them" |
 | Nothing used the page | "no check used the site the way a presenter does and nothing scored whether a page teaches" |
 
-Read more: [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}) · [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [decision record 0009](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md)
+Read more: [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [decision record 0009](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md)
 
 ## This site: what changed
 
@@ -131,10 +135,14 @@ Every number was true. None of them was about the thing the audience would look 
 
 </details>
 
+Read more: [the page format](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md)
+
+## This site: the lesson
+
 - The lesson is the one on [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}): a passing check is evidence only about what it reads.
 - A model judge of the same family as the page's writer stays advisory, so a person's look remains part of the gate.
 
-Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}) · [the page format](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md)
+Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }})
 
 ## eval-ratchet: an engine that is mostly refusals
 
@@ -164,6 +172,8 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 
 ## eval-ratchet: one real round on this site
 
+With one trial per case, a pass supports only a weak claim: a failure rate of at most 0.95 at 95 percent confidence.
+
 | Suite | Baseline | Candidate | Verdict |
 |---|---|---|---|
 | site | 4 of 5 cases pass | 5 of 5 cases pass | keep |
@@ -172,8 +182,6 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 | measures | 1 of 1 | 1 of 1 | keep |
 
 *One real round on this site, 2026-12-11. The full report is `docs/evalratchet/2026-12-11-round.md` in this site's repository.*
-
-- With one trial per case, a pass supports only a weak claim: a failure rate of at most 0.95 at 95 percent confidence.
 
 Read more: [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) · [Evaluations]({{ '/sections/24-evaluations/' | relative_url }})
 
@@ -190,10 +198,14 @@ The table describes the loop's design and reports no results.
 | Keep rule | no section type gets worse on the graders, and the judge's win-or-tie rate does not fall |
 | Human checkpoints | experts label a sample of judge verdicts and review drafts before any use |
 
+Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }})
+
+## Regulated documents: what carries over
+
 - A corpus written by experts is a case set that already exists.
 - Traceability is the strongest grader: a number with no source fails, whatever a judge thinks of the prose.
 
-Read more: [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }})
+Read more: [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }})
 
 ## What goes wrong
 

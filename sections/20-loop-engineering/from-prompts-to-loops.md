@@ -51,10 +51,6 @@ Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_
 | Context | what should the model see at each step? | which files, tool results, memories and instructions enter a limited context window | the model had the wrong information, or too much of it |
 | Loop | what checks the work, and what changes between runs? | graders, triggers, keep-or-revert rules, budgets, human checkpoints | the model finished confidently with wrong work, and nothing caught it |
 
-- Each phase includes the one before it.
-- A loop adds a way to measure whether the prompt and the context are good, and to change them on evidence.
-- Lilian Weng's survey of self-improving harnesses orders what a loop can tune the same way, from prompts outward to harness code.
-
 <details markdown="1">
 <summary>Worked example: one problem at each of the three stages</summary>
 
@@ -71,6 +67,14 @@ The team also keeps the twenty past releases as a case set. Any later change to 
 </details>
 
 Read more: [Context window and memory]({{ '/sections/11-context-window/' | relative_url }}), [Context files]({{ '/sections/04-context-files/' | relative_url }}), [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).
+
+## Each phase keeps the one before it
+
+- Each phase includes the one before it.
+- A loop adds a way to measure whether the prompt and the context are good, and to change them on evidence.
+- Lilian Weng's survey of self-improving harnesses orders what a loop can tune the same way, from prompts outward to harness code.
+
+Read more: [The self-improving harness]({{ '/sections/20-loop-engineering/self-improving-harness.html' | relative_url }}).
 
 ## Why it matters: same model, better harness
 
@@ -118,6 +122,10 @@ The inner loop runs inside a single task, and the model decides when it is finis
 3. The harness runs the tool and adds the result to the context.
 4. The model reads again and decides the next step.
 
+Read more: [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-loop.html' | relative_url }}).
+
+## When the inner loop ends
+
 | The loop ends when | Who decided |
 |---|---|
 | the model stops asking for tools | the model |
@@ -141,7 +149,7 @@ The inner loop runs inside a single task, and the model decides when it is finis
 
 </details>
 
-Read more: [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-loop.html' | relative_url }}), [How an agent run ends]({{ '/sections/01-agentic-ai-fundamentals/how-a-run-ends.html' | relative_url }}).
+Read more: [How an agent run ends]({{ '/sections/01-agentic-ai-fundamentals/how-a-run-ends.html' | relative_url }}).
 
 ## The outer loops: what they add
 
@@ -149,7 +157,13 @@ Read more: [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-l
 
 *One agent run inside its outer loops. The highlighted part, the grader, is what turns "the agent stopped" into "the work passed". Diagram drawn for this page.*
 
-An outer loop treats a whole agent run as one step. For the test fix above:
+An outer loop treats a whole agent run as one step.
+
+Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
+
+## Three outer loops on the same test fix
+
+Each outer loop adds something to the test fix above.
 
 | Outer loop | What it adds to the test fix |
 |---|---|
@@ -157,7 +171,7 @@ An outer loop treats a whole agent run as one step. For the test fix above:
 | Event-driven | a failing build on the main branch starts the agent, with nobody typing a prompt |
 | Hill-climbing | after a month, an analysis finds that a third of the retries came from not running the full suite, and proposes an instruction that makes the agent run it before stopping |
 
-Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}), [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}), [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}).
+Read more: [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}), [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}).
 
 ## Where each layer lives in your tools
 
