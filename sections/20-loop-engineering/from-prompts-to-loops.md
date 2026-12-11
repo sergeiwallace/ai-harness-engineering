@@ -9,7 +9,7 @@ last_updated: "2026-12-11"
 
 # From prompts to context to loops
 
-The effort in working with models moved outward in three steps: from the wording of one prompt, to what the model sees, to the loops that check its work.
+The effort moved outward in three steps: the wording of a prompt, what the model sees, and the loops that check its work.
 
 **Key points**
 
@@ -29,6 +29,19 @@ The effort in working with models moved outward in three steps: from the wording
 {:toc}
 
 </details>
+
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Harness | everything around the model: instructions, tools, checks and settings |
+| Grader | a check that turns an output into pass or fail |
+| Trigger | what starts a run: a schedule, an event or a person |
+| Budget | a limit on rounds, time or money, set before the run |
+| Keep-or-revert rule | keep a change if the score rose; otherwise undo it |
+| Hill-climbing | improving in small steps, keeping only changes that raise a score |
+
+Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}).
 
 ## Three shifts in where the effort goes
 
@@ -58,6 +71,39 @@ The team also keeps the twenty past releases as a case set. Any later change to 
 </details>
 
 Read more: [Context window and memory]({{ '/sections/11-context-window/' | relative_url }}), [Context files]({{ '/sections/04-context-files/' | relative_url }}), [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).
+
+## Why it matters: same model, better harness
+
+A LangChain team raised a coding agent's score on the Terminal Bench 2.0 benchmark by changing only the harness, with the model unchanged.
+
+| Run | Score on Terminal Bench 2.0 |
+|---|---|
+| Before the harness changes | 52.8 percent |
+| After the harness changes | 66.5 percent |
+| Gain with the model unchanged | 13.7 points |
+
+| The change they made | The layer it belongs to |
+|---|---|
+| a build-and-verify prompt | prompt |
+| a context map | context |
+| a checklist that blocks the agent from stopping before it has verified | loop |
+| loop detection | loop |
+
+The layer labels in the second table are this site's reading of the changes, not the authors' own.
+
+<details markdown="1">
+<summary>Caveats, and two reasons loops became practical</summary>
+
+| Point | Detail |
+|---|---|
+| One benchmark, one team | the numbers are the authors' own report on one benchmark, not a general law |
+| Overfitting | the author warns against changes that fit single tasks instead of the whole set |
+| Agents run for hours | a person cannot watch every step, so checks must run without them; Anthropic's posts describe a progress file and a fixed feature list across sessions |
+| A grader can be any program | coding agents run commands, so a test suite, a link checker or a schema validator can grade; OpenAI's account describes giving the agent its own logs, metrics and traces to query |
+
+</details>
+
+Read more: [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}).
 
 ## The inner loop: one task
 
@@ -108,39 +154,6 @@ An outer loop treats a whole agent run as one step. For the test fix above:
 | Hill-climbing | after a month, an analysis finds that a third of the retries came from not running the full suite, and proposes an instruction that makes the agent run it before stopping |
 
 Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}), [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}), [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}).
-
-## Why it matters: same model, better harness
-
-A LangChain team raised a coding agent's score on the Terminal Bench 2.0 benchmark by changing only the harness. The model stayed the same.
-
-| Run | Score on Terminal Bench 2.0 |
-|---|---|
-| Before the harness changes | 52.8 percent |
-| After the harness changes | 66.5 percent |
-| Gain with the model unchanged | 13.7 points |
-
-| The change they made | The layer it belongs to |
-|---|---|
-| a build-and-verify prompt | prompt |
-| a context map | context |
-| a checklist that blocks the agent from stopping before it has verified | loop |
-| loop detection | loop |
-
-The layer labels in the second table are this site's reading of the changes, not the authors' own.
-
-<details markdown="1">
-<summary>Caveats, and two reasons loops became practical</summary>
-
-| Point | Detail |
-|---|---|
-| One benchmark, one team | the numbers are the authors' own report on one benchmark, not a general law |
-| Overfitting | the author warns against changes that fit single tasks instead of the whole set |
-| Agents run for hours | a person cannot watch every step, so checks must run without them; Anthropic's posts describe a progress file and a fixed feature list across sessions |
-| A grader can be any program | coding agents run commands, so a test suite, a link checker or a schema validator can grade; OpenAI's account describes giving the agent its own logs, metrics and traces to query |
-
-</details>
-
-Read more: [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}).
 
 ## Where each layer lives in your tools
 

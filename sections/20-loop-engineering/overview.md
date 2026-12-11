@@ -24,6 +24,19 @@ Loop engineering is the design of the loops that run around a model: what starts
 
 *Four stacked loops, after the frame in LangChain's "The Art of Loop Engineering". Each loop has its own trigger, its own check and its own human checkpoint. Diagram drawn for this page.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Grader | a check that turns an output into pass or fail |
+| Rubric | the written list of what a good output must have |
+| Eval | a repeatable test that scores an output |
+| Harness | everything around the model: instructions, tools, checks and settings |
+| Trace | the recorded steps of one run |
+| Webhook | a message one app sends another when something happens |
+
+Read more: [Agentic AI fundamentals]({{ '/sections/01-agentic-ai-fundamentals/' | relative_url }}), [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+
 ## The four loops, one row each
 
 Each outer loop treats the loop inside it as one step. Read the table from the inside out.
@@ -34,13 +47,6 @@ Each outer loop treats the loop inside it as one step. Read the table from the i
 | 2. Verification | the agent's finished output | a grader against a rubric | the failure, with feedback, for another attempt |
 | 3. Event-driven | a schedule, a webhook or a message | whatever the run's own loops check | a new run |
 | 4. Hill-climbing | traces and scores from many runs | an analysis of what failed, then an eval | a proposed change to prompts, tools or the harness |
-
-| Word | Meaning |
-|---|---|
-| Grader | a check that turns an output into pass or fail |
-| Eval | a repeatable test that scores an output |
-| Harness | everything around the model: instructions, tools, checks and settings |
-| Trace | the recorded steps of one run |
 
 <details markdown="1">
 <summary>Worked example: one documentation agent, four loops</summary>
@@ -124,7 +130,7 @@ Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-en
 
 ## How an eval-driven loop decides
 
-![A hill with a path of steps climbing it. Each kept change is a step up marked with a dot. Each reverted change is a dashed arrow that went down and was undone. Every step is scored before it is kept.]({{ '/assets/images/20-loop-engineering/hill-climb.svg' | relative_url }}){: style="width:100%;max-width:71rem"}
+![A chart with rounds of change along the bottom and the score up the side. A shaded hill shows the score each setup would get. A stepped line, the best version so far, climbs it. Each kept change is a step up marked with a dot. Each reverted change is a dashed arrow that went down and was undone. Every step is scored before it is kept.]({{ '/assets/images/20-loop-engineering/hill-climb.svg' | relative_url }}){: style="width:100%;max-width:71rem"}
 
 *Hill-climbing with evals: kept changes step up, reverted changes are undone. Illustrative diagram drawn for this site.*
 
@@ -204,6 +210,8 @@ Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-mond
 | [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}) | delegation, verification and flow, borrowed from management science |
 
 </details>
+
+Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 
 ## Sources
 
