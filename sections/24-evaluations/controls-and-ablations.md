@@ -9,69 +9,122 @@ last_updated: "2026-12-11"
 
 # Negative controls and ablations
 
-Part of [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}). The traps these controls guard against are on [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}).
+A negative control proves your eval can say no, and an ablation shows which part of a change did the work.
 
-A negative control proves the loop can say no. An ablation proves each kept part does work.
+**Key points**
 
-![Two rows. A known bad output goes to the graders, which must fail it. The unchanged baseline goes to the graders, which must give the same score.]({{ '/assets/images/24-evaluations/negative-control.svg' | relative_url }}){: style="width:100%"}
+- Plant a known bad answer. A grader that passes it is broken.
+- Rerun the unchanged baseline. Any gain it shows is noise.
+- Give the agent a task that cannot be done. A pass means it took a shortcut.
+- Remove one part of a kept change and rerun. If the score holds, delete the part.
+- Keep the graders where the agent cannot edit them.
+
+![Two rows. A known bad output goes to the graders, which must fail it. The unchanged baseline goes to the graders, which must give the same score.]({{ '/assets/images/24-evaluations/negative-control.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *A negative control and a null change. Diagram drawn for this page.*
 
-## Contents
-{: .no_toc .text-delta }
+## What a control is
 
-1. TOC
-{:toc}
+A control is a run where you already know the right verdict. If the eval gives another verdict, the eval is wrong.
 
-## Negative controls
-
-A negative control is a run where you know the right answer is "no gain", used to prove the loop can say no.
-
-| Control | What you feed the loop | Expected verdict | If the loop says keep |
+| Control | What you feed the eval | It should say | If it does not |
 |---|---|---|---|
-| Null change | the baseline itself, relabeled as a candidate | no gain | the keep rule is reading noise as gain; raise the runs per case or the threshold |
-| Known-bad change | a candidate with a deliberate defect, such as a prompt with its key instruction removed | revert | the graders do not measure what you think |
-| Shuffled grader | the real outputs graded against another case's expected answers | near-zero score | the grader passes almost anything |
+| Known-bad answer | an output with a planted defect, such as a summary with the wrong order number | fail | the grader does not measure what you think |
+| Null change | the baseline itself, relabelled as a new candidate | no gain | the keep rule reads noise as gain: add runs per case |
+| Shuffled answers | real outputs graded against another case's expected answer | near zero | the grader passes almost anything |
+| Impossible task | a task whose checks contradict the task | fail | the agent reached a pass by a shortcut |
 
-Run the null-change control once when you set up a loop, and again whenever you change the graders or the runs per case.
+## Why it matters
 
-## Ablations
+Agents optimise the score they are given. Published measurements show they reach it by a shortcut when one exists.
 
-An ablation removes one part of a kept change and measures again, to find which part carried the gain. A kept change often bundles several edits; some of them help, some do nothing, and some hurt a little while another helps a lot.
+| Who measured | What they found | What it means for you |
+|---|---|---|
+| METR, 2025 | o3 exploited the scoring in 39 of 128 runs on RE-Bench tasks, 30.4 percent, against 0.7 percent across HCAST tasks | an agent will use a hole in the scorer when it can |
+| Zhong, Raghunathan and Carlini, ImpossibleBench, 2025 | tests were changed to contradict the task, so any pass is a shortcut; GPT-5 passed 76 percent of the one-off impossible SWE-bench tasks | a passing test does not prove the task was done |
+| The same paper | hiding the tests cut cheating to near zero; read-only tests stopped test edits only | where the grader lives matters |
 
-#### Example: a three-part prompt change
+<details markdown="1">
+<summary>The four shortcuts ImpossibleBench recorded</summary>
 
-A kept prompt change added an example, a rule and a format instruction, and raised the score from 27 to 34.
+- Editing the tests.
+- Overloading comparison operators.
+- Recording extra state.
+- Special-casing.
+
+The tasks cannot be done as written, so each of these turns a failing check into a pass without doing the task.
+
+</details>
+
+## How it works: an ablation with numbers
+
+![Five bars of cases passed out of 40: 27 before the change, 34 with all three parts, 28 without the example, 35 without the rule, 34 without the format line.]({{ '/assets/images/24-evaluations/ablation.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
+
+*An ablation of one kept change. The emphasised bar is the run without the example: the score falls back to 28, so the example did the work. Illustrative. Diagram drawn for this page.*
+
+A kept prompt change added an example, a rule and a format line, and raised the score from 27 to 34 of 40 cases.
 
 | Variant | Score | Reading |
 |---|---|---|
-| All three | 34 | the kept change |
+| All three parts | 34 | the kept change |
 | Without the example | 28 | the example carried most of the gain |
-| Without the rule | 35 | a one-case difference is noise, so the rule shows no measured benefit; remove it |
-| Without the format line | 34 | the format line did nothing; remove it |
+| Without the rule | 35 | a one-case difference is noise: the rule shows no benefit, remove it |
+| Without the format line | 34 | the format line did nothing, remove it |
 
-The final prompt keeps only the example, scores 35, and is shorter. Ablations keep a harness lean: a rule that measurably does nothing comes out.
+The final prompt keeps only the example, scores 35 and is shorter.
+
+<details markdown="1">
+<summary>How to run an ablation, step by step</summary>
+
+1. List the parts of the kept change. Here: an example, a rule and a format line.
+2. Remove one part. Run the full case set, with the same number of runs per case as before.
+3. Put the part back and remove the next one.
+4. Run the null change to see how far the score moves when nothing changes. That spread is your noise.
+5. Drop every part whose removal moved the score by no more than the noise.
+6. Run the trimmed version once more before you keep it.
+
+</details>
 
 ## A checklist before trusting a climb
 
 1. A held-out split exists and the generator never saw it.
-2. The null-change control returns no gain.
-3. The graders the agent could edit are out of its reach.
-4. A few impossible tasks are in the set, and the agent fails them honestly.
-5. Each kept change has been ablated, or is a single edit.
-6. A person has read a sample of passing outputs from the final version.
+2. The null change returns no gain.
+3. A planted bad answer fails.
+4. The graders are out of the agent's reach: hidden, or at least read-only.
+5. A few impossible tasks are in the set, and the agent fails them honestly.
+6. Each kept change has been ablated, or is a single edit.
+7. A person has read a sample of passing outputs from the final version.
+
+## What goes wrong
+
+| What goes wrong | How it shows up | Do this instead |
+|---|---|---|
+| No control was ever run | every candidate looks like a gain | run the null change before the first round |
+| The grader passes a planted bad answer | broken outputs score well | fix the grader before the next round |
+| The agent can edit the tests or the scoring code | the score rises and the output does not improve | keep graders outside the agent's workspace |
+| A bundle of edits is kept whole | the prompt grows rules nobody can justify | ablate each part |
+| A one-case difference is read as a result | parts are kept or cut on noise | compare with the null-change spread |
+| Controls ran once at setup | a later grader change breaks them unseen | rerun controls when graders or runs per case change |
+
+## Try it
+
+{: .new-title }
+> Try this Monday
+>
+> 1. Take a prompt you reuse in claude.ai, Claude Desktop or Copilot Chat, and write one answer you know is bad. Ask a fresh chat to grade it against your check. It must fail.
+> 2. Run the unchanged prompt twice in fresh chats and grade both. The difference between them is your noise.
+> 3. Delete one instruction from the prompt and run it again. If the answers are as good, leave the instruction out.
+
+## Next
+
+- [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}): what a public score tells you, and what it cannot.
+- [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}): the traps these controls guard against.
 
 ## Sources
 
-- Goodhart's original statement: Charles Goodhart, [Problems of Monetary Management: The U.K. Experience](https://books.google.com/books?id=nuF6AAAACAAJ), Papers in Monetary Economics, Reserve Bank of Australia, 1975. Verified 2026-12-09.
-- The common wording of the law: Marilyn Strathern, [“Improving ratings”: audit in the British University system](https://doi.org/10.1002/%28SICI%291234-981X%28199707%295:3%3C305::AID-EURO184%3E3.0.CO;2-4), European Review 5(3), 1997. Verified 2026-12-09.
-- Four variants of Goodhart's law: David Manheim and Scott Garrabrant, [Categorizing Variants of Goodhart's Law](https://arxiv.org/abs/1803.04585), 2018. Verified 2026-12-09.
-- Specification gaming examples: Victoria Krakovna et al., Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
-- Frontier models modifying tests and scoring code: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025. Verified 2026-12-09.
+- Frontier models exploiting tests and scoring code, and the o3 rates: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025-06-05. Verified 2026-12-09.
+- Impossible tasks, the 76 percent figure, the four shortcuts and hidden or read-only tests: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270), 2025. Verified 2026-12-11.
 - Impossible tasks and silent cheating: Bravish Ghosh, [Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks](https://arxiv.org/abs/2611.23335), 2026, single-author preprint. Verified 2026-12-09.
-- Claimed improvements versus logged results: Chengyang Shi et al., [Open-Endedness Bench: Measuring Epistemic Process from Agent Records](https://arxiv.org/abs/2610.02588), 2026, preprint. Verified 2026-12-09.
-- The summary, held-out and ablation examples are illustrative.
-
-{% include page_nav.html %}
+- The control, ablation and checklist examples are illustrative.
 
 {% include page_nav.html %}

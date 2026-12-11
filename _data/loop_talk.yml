@@ -136,9 +136,9 @@ stops:
     alt: "A planted bad answer sent to the graders: a grader that passes it is broken."
     caption: "Diagram drawn for this site."
     points:
-      - "Plant a known bad answer: a grader that passes it is broken"
-      - "Rerun the baseline unchanged to measure your noise floor"
-      - "Drop one rule and rerun: if the score holds, delete the rule"
+      - "Plant a bad answer: it must fail"
+      - "Rerun the baseline: any gain is noise"
+      - "Drop one rule: if the score holds, delete it"
   - url: "/sections/20-loop-engineering/self-improving-systems.html"
     title: "Self-improving systems"
     minutes: 3.5
