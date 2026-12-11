@@ -68,10 +68,9 @@ stops:
     alt: "A ladder of graders: code checks at the bottom, then model judges, then human review, from cheapest to most expensive."
     caption: "Diagram drawn for this site, after Anthropic's \"Demystifying evals for AI agents\", 2026."
     points:
-      - "Code checks first: cheap, same answer every run"
-      - "A model judge only where code cannot check"
-      - "Grade the result, not the agent's report"
-      - "A check must use the product like a person"
+      - "Code checks first"
+      - "Grade results, not reports"
+      - "Use the product like a person"
   - url: "/sections/24-evaluations/model-judges.html"
     title: "Model judges, and how to trust them"
     minutes: 2
