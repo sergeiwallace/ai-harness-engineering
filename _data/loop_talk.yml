@@ -95,7 +95,7 @@ stops:
       - "pass^k: all k tries succeed, the number for unattended work"
   - url: "/sections/20-loop-engineering/the-ratchet.html"
     title: "The ratchet keeps only gains"
-    minutes: 2.5
+    minutes: 4
     slides: [the-ratchet]
     image: "/assets/images/20-loop-engineering/ratchet.svg"
     alt: "Score over ten rounds: kept candidates step the best-so-far line up, reverted ones leave it flat."
@@ -105,21 +105,9 @@ stops:
       - "Compare case by case"
       - "Start from the best kept version"
       - "Hold when unsure"
-  - url: "/loop-visualization/"
-    title: "Live demo: one loop, round by round"
-    minutes: 2.5
-    slides: [live-demo]
-    demo: "/loop-visualization/app/"
-    image: "/assets/images/talk-fallback/demo-round-2-ratchet.png"
-    alt: "The loop visualization at Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the ratchet reverted it, so the best kept score stays at 0.675."
-    caption: "Screenshot of the loop visualization at Round 2, the fallback if the live demo fails. The demo opens in a new tab."
-    points:
-      - "Round 1: a general instruction, kept when held-out cases rise"
-      - "Round 2: narrow rules overfit, held-out falls from 7 to 4, reverted"
-      - "The kept line never drops; the run ends on its budget"
   - url: "/sections/20-loop-engineering/hill-climbing-traps.html"
     title: "Where hill-climbing goes wrong"
-    minutes: 1.5
+    minutes: 2.5
     slides: [hill-climbing-traps]
     image: "/assets/images/20-loop-engineering/goodhart-curves.svg"
     alt: "Two curves over rounds: the grader score keeps rising while real quality rises and then falls."
