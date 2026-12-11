@@ -102,6 +102,15 @@
   margin: 0.15em 0;
 }
 
+.reveal ul.sources {
+  font-size: 0.6em;
+  margin-left: 1em;
+}
+
+.reveal ul.sources li {
+  margin: 0.3em 0;
+}
+
 .reveal .two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
