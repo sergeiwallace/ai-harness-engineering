@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/16-logging-and-evaluation/evaluating-changes.html",
+ "title": "Evaluating a harness change | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "acce3eaeea7cf710a2b15c0db55d0d5957233f8443fd3c3f292c0ba57af6e4c7",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "365d022ca9f5ee0bc5c7a7dace773d35b6758ab200195682d8a3adb700ebb985",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "ca484529b99f6e7746aa023870be22168c21c62514fb2bb3e0d54d0c800fe566",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "08bd61c464b3819bb34c8bbafd2e3021a2e9dc5f0f23445adaf7a97666e57695",
+   "verdict": "fail",
+   "reason": "Screen 1 opens with a full paragraph under the title, then an 11-item contents list and a 6-step list, not 3 to 5 key points."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "2637e34547723f5fc43552ac418fd4a4c57d9160a2a17ec21878354a14e6badb",
+   "verdict": "fail",
+   "reason": "The sequence diagram on screens 2–3 has a generic legend that mislabels its parts, calling the Grader a 'Gateway or security control' and the Person a 'Front end or client'."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "408151379f30454252e12a9921e40664d024a5661c2a95c325c2219c58d9b3c0",
+   "verdict": "pass",
+   "reason": "The longest text blocks are the three-line intro paragraph on screen 1 and the three-line LangChain source entry on screen 9; nothing on any screen runs longer."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "71c2087f13678129c6edbd0bff485baf28153e9a9a252b834d847266a8357e22",
+   "verdict": "fail",
+   "reason": "By measurement the section \"The loop\" is 2367 px tall, more than one 1080 px screen, and 1 more section(s) are also taller than a screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "60204839a84938ec04660bf8d489d17de322e5552b243ed7af9754f193ed19b2",
+   "verdict": "fail",
+   "reason": "In \"A worked evaluation\", two sentences under the labels THE CHANGE and THE SET come before the first table, which is more than the one sentence allowed."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "96c5da31890618698660b043dfa0f6ee92d2a6ea86271e32ef075acba27b244d",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line; \"The loop\" ends on a figure caption and \"Building the task set\" ends on a YAML example."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "1b58987b05e294f084453468d3ed246c37e6a93beaf324753ee6a99457159dab",
+   "verdict": "fail",
+   "reason": "The worked evaluation has numbers and comparison tables exist, but the Pitfalls section is a bulleted list, not a table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "a61ab8ff4fcedbf146f9c476a8f2f555d6e99b5b6ede00d366e5b477ab579c14",
+   "verdict": "fail",
+   "reason": "Terms such as worktree, ledger, friction log, Terminal Bench 2.0, reasoning effort xhigh and regression set are used without explanation, and no word list appears on the first two screens."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "383e5f954a91eaa3df4701d5b4027181e1dac1f811632562116b1de2b037d507",
+   "verdict": "fail",
+   "reason": "In Pitfalls, the 30 percent broken-benchmark figure names no benchmark, and Sources says that OpenAI page returned 403 and the figure is unverified."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "83cb38ceedfa99f671f3fe152cf21d2b21ac4987f167d8a2de534bbc3f74a171",
+   "verdict": "fail",
+   "reason": "The try-it prompt (\"To start: ten tasks…\") sits in Examples from my own harness, before the Pitfalls section, so what goes wrong comes after try it."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 16591,
+  "output_tokens": 2896,
+  "cache_read_tokens": 34517,
+  "cache_write_tokens": 35193,
+  "cost_usd": 0.337868
+ }
+}

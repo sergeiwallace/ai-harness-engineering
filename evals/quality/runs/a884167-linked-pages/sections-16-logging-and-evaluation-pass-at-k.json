@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/16-logging-and-evaluation/pass-at-k.html",
+ "title": "pass@k and pass^k | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "c0cd38682dbb59b84d003d78167ed7efd01d7044f2880d9ac034540c434de044",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "a576edd79da4cdf4f01c134895733afcc07cf42b796111e1afc7d33a7242c72f",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "2a5a3cfa5d746b0d6fdc853e0f73444b5f48dbe6ac233177d61e1bd7c881a0e6",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "9603ec0805788d60be98b61596b3fed3faef91c2766023f68eb3290ae17b48d5",
+   "verdict": "fail",
+   "reason": "Screen 1 opens with a paragraph before a two-item bullet list, and no diagram appears, only a Definitions table."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "a6a17bba69a0560db3bd79fb49bbb8e6a55c10d93933e213901e6c0112f040f3",
+   "verdict": "pass",
+   "reason": "Screen 2's bar chart is the only diagram: bars are uniform and in proportion, each is labelled with its value and k, a colour legend is given, and it shows pass@k diverging from pass^k."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "0594514cc48bb1a71627b74e4ae56cbccaab527c9097ee821bf6c02d2a6fca1e",
+   "verdict": "pass",
+   "reason": "Across all five screens, prose runs at most two lines and the longest list item, the second Sources bullet on screen 5, is three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "992ada96bcb9cf256c1f7f007b5ae60d0b38f48be92eb32e29e0b5fecb5b293c",
+   "verdict": "fail",
+   "reason": "By measurement the section \"Estimating from runs\" is 1478 px tall, more than one 1080 px screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "674df8ed114f4c97b03cff0c8fac48cafca9ea9f8ee0b3ebc465eccaae69f4a6",
+   "verdict": "pass",
+   "reason": "Every section opens on its first screen with a table, list or formula block after at most one short line, as in Definitions, Arithmetic and Estimating from runs, with clear spacing."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "f9776cdf84287f82c27b2953e562296893eb2ed44c4b73b50484a627880f2fb3",
+   "verdict": "fail",
+   "reason": "No content section, from Definitions through Pitfalls, ends with a \"Read more\" line linking a deeper page or named source; only the Sources section has links."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "b57bbfc7e22683ddef6161e792b9a96481f8481da857c3700a4547e9fdb9f2a4",
+   "verdict": "fail",
+   "reason": "Worked examples and comparison tables have concrete numbers, but the Pitfalls section is a bulleted list, not a table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "5e4484a78ddd5b0d2af85e66bcd28793d8f36378e2e8d45c062670810c508fe6",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as harness, patch, test suite, dirty working tree, cache and unbiased estimator, are used without explanation and the page has no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "cd74a2295c4890cb16e320cec85c4c40450ea080185e8d4e18cafbb531553690",
+   "verdict": "pass",
+   "reason": "The Sources list ties pass@k and pass^k to Anthropic's eval guide and the per-task estimator to Chen et al.; all other numbers are the page's own arithmetic."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "2fd69de75d16724edcaee5b69c7a9fb1100ea094e8edb1502791190f34b8cdc8",
+   "verdict": "fail",
+   "reason": "The page puts the arithmetic before 'Which one to use', and 'Worked examples' before 'Pitfalls'. No section asks the reader to try it before 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 11659,
+  "output_tokens": 2366,
+  "cache_read_tokens": 23213,
+  "cache_write_tokens": 22349,
+  "cost_usd": 0.231378
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "af933eb40388edb18eb0d5ff560c5f32a20db004621b1f0c09a298043f5830f3",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "daa34b7e4cf97def1edda2bcf4f006f58dc4c67f9dcee506d3e62ee3a4a8b3b5",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "7a43d16ec66240ac08116686268f523c603e38b06d1dde23d02148fb21dc4cd6",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "bd22cf5ec138e62d35a6a1e02ea672eff1f4535e5b0244e012cfa318c2224a13",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a single one-line summary rather than a paragraph, five short key points, and the full labelled diagram of what improves around a fixed model."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "7ae1d7056ef4221938d48dd74e96c45c590086940f5056b3535955eb02a591c3",
+   "verdict": "pass",
+   "reason": "The four figures on screens 1–4 have even, labelled boxes and bars, one arrow of a single size on screen 2, no distortion, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "e29a9cda4102af352e4ade7a57e0cafc6b291b3e3ea75d29fa9c19c8fbb1a460",
+   "verdict": "pass",
+   "reason": "Across all seven screens the longest text runs are two-line captions, two-line list items and three-line table cells; no paragraph exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "ac8f89db0d70bc509332f4d640ba8adaf70c2da8f8d420dd81416c59b721d436",
+   "verdict": "pass",
+   "reason": "Every counted section is 232 to 922 px, so it fits one screen, and each heading pairs with a labelled diagram, chart or table carrying one clear point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "6239d0e4bfe83c687ea06a04b6c2610bc842f99ced4c5a86eda4c6693bfb9bca",
+   "verdict": "fail",
+   "reason": "In \"How it works: propose, evaluate, accept\", two sentences come before the numbered list, which is more than the one sentence allowed."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "573c4e937fe7c45cb0f25c2b20deaf2c5b0015f14e17b100382b28bd6b9c066e",
+   "verdict": "pass",
+   "reason": "Every content section, from 'What the loop edits' through 'What goes wrong', ends with a Read more line, and the deeper detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "6cacbaccd9d8231fe9c67b61c0f3cb4f0ec10752458b8d11bb516b4c79e3e9ad",
+   "verdict": "pass",
+   "reason": "The page has a worked example of the accept rule on three candidates with concrete pass counts, a comparison table of studies, and a table under 'What goes wrong'."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "57b0684b7529bf7a9ed926027dce0b0680f6d30a6bc44c9b06533978679513b8",
+   "verdict": "fail",
+   "reason": "Terms like traces, SWE-bench, tokens and reinforcement learning go unexplained, and harness appears in the key points but is defined only later."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "68c0f94cddf7181a68355843df9a5e21f55c6ba6e6af1aa096cc70778b1aaeb3",
+   "verdict": "pass",
+   "reason": "Every outside figure and quotation on the page traces to an entry in the Sources list, from the GEPA, AlphaEvolve, DGM, RSI Tax and Rethinking results to the Weng and GitHub quotes."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "4e3c6d94a8ed5deabef21938464d310b134c64b0ee0b5b4fa9b60788ec41ed9c",
+   "verdict": "pass",
+   "reason": "Sections run in order: opening definition and 'What the loop edits', 'Why it matters', 'How it works', then 'What goes wrong', 'Try it', 'Sources'; inserted sections keep that sequence."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3495,
+  "cache_read_tokens": 58836,
+  "cache_write_tokens": 27661,
+  "cost_usd": 0.310068
+ }
+}

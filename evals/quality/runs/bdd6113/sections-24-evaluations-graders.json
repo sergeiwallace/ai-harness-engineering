@@ -1,0 +1,118 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/graders.html",
+ "title": "Graders: deterministic first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "2bf4d30846bf3c2e3f29d54a8974a06adf63c3294e5757cf80709977fafc157f",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "383e02743e4e18f82ff7e167ef1debc267bee686d85cd860f54559d0da133235",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "293ca97de312e199858859a03f0344712b474ba8dcab6c153f58a764dd3c9530",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "eff816b96e44d492db3c0f3c9fdd15e4a220b329ff3c98d0ffdbcd01d683cc08",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line definition, four short key points and the full three-step grader diagram, with no multi-sentence paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "524992b7786a7b8a11933971d113504d8f26b56e197eb539fc563a8a982d10d4",
+   "verdict": "pass",
+   "reason": "The three diagrams on screens 1, 3 and 4 have even boxes, matching arrows, no distortion, labels on every part, and each shows a clear idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "c9d29559c6e1355dc15f5919e1593edb9f3cc05f4414c41fff6d49f58fff10a9",
+   "verdict": "pass",
+   "reason": "Every paragraph on all seven screens, including the figure captions on screens 1, 3 and 4 and the gaming-row note on screens 5–6, is at most two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "d37b8dad19e9595fbddb125a5d1d4996a9120d4cc46e20d88a5c04d122f44391",
+   "verdict": "pass",
+   "reason": "Every counted section, from glossary to Try it, measures under 1080 px and centres on one table, figure or short list under a heading that states its point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "fabca9cd12b4326cae015a40c6c799a0759aea30841a4d1db731e6ad549bfa12",
+   "verdict": "pass",
+   "reason": "Every section opens with a table, figure or list on its first screen; only \"A check has to use the product\" has one two-line sentence first, and blocks are well spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "aefecb2d0399aa032718c4ffd6e0b7a1576bf5cd7b741bd7c75170ac152ee81b",
+   "verdict": "pass",
+   "reason": "Every content section, from \"What a grader is\" through \"What goes wrong\", ends with a Read more line, and the worked example and caveat sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "6c80b74529d596cf8b2792eae444e80d7bd9108e4a2d4b8609cd9875510deb97",
+   "verdict": "pass",
+   "reason": "The Worked example block gives counts (1+5+2+1=9, 40-9=31, 27 pass), \"What a grader is\" compares graders, and \"What goes wrong\" tables failures with defences."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "ec3c2a48bd0422abd0c0928646b64bfaef0598b480506abefabc57358db3acda",
+   "verdict": "fail",
+   "reason": "The word list covers six terms, but 'schema check', 'sandbox', 'browser test' and 'the build' in later tables are never explained for chat-app-only readers."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "5f7719661cc639bf33ad509a16f1920c6d44aa501e79cc5d9255f5f319cbb741",
+   "verdict": "pass",
+   "reason": "Outside findings each name a listed source: three grader types and the booking example (Anthropic), the agreement row (GAUGE), reward hacking (METR), and the tools; the forty-page counts are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "cce3c94498f2679818c3c6a58ae8f2dcb8f6598632bf8b354e1f8d44c3b4f5ad",
+   "verdict": "pass",
+   "reason": "The opening defines graders and why they matter; tables and examples explain how they work, then come What goes wrong, Try it and Sources, in that order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 3340,
+  "cache_read_tokens": 50517,
+  "cache_write_tokens": 28775,
+  "cost_usd": 0.30553
+ },
+ "carried_from": "29808a3"
+}
