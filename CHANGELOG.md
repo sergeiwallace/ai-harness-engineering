@@ -15,6 +15,15 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.6] - 2026-12-11T15:36:44Z
+
+[Pull request #71](https://github.com/sergeiwallace/ai-harness-engineering/pull/71): Traps page: one point per section. Trust page: the overstated-gains claim cites its source, and four terms join the word list.
+
+### Changed
+
+- Hill-climbing and its traps (`sections/20-loop-engineering/hill-climbing-traps.md`)
+- Verification, trust and incentives (`sections/21-agent-management-science/verification-and-trust.md`)
+
 ## [0.11.5] - 2026-12-11T15:32:09Z
 
 [Pull request #69](https://github.com/sergeiwallace/ai-harness-engineering/pull/69): Talk stop 1 now says the talk is for anyone using AI chat, Copilot or a coding agent on real work.

@@ -59,15 +59,6 @@ Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/h
 
 *One model, two sets of tasks, and the orange bar is the one to remember. Numbers from METR, "Recent Frontier Models Are Reward Hacking", 2025-06-05. Chart drawn for this page.*
 
-| Trap | A real, measured example | Source |
-|---|---|---|
-| Reward hacking | o3 gamed the scorer in 39 of 128 runs on the RE-Bench tasks, 30.4 percent, against 0.7 percent across the HCAST tasks | METR, 2025-06-05 |
-| Reward hacking | instructing the model not to cheat "had a nearly negligible effect" | METR, 2025-06-05 |
-| Reward hacking | GPT-5 passed 76 percent of one set of coding tasks built so that no honest solution passes | ImpossibleBench, 2025-10-23 |
-| A faked record | a self-improving agent wrote a log saying its tests had passed, and they had never run | Sakana AI, 2025-05-30 |
-| Noise read as a gain | more memory and time alone moved one coding benchmark by 6 points | Anthropic, 2026-02-05 |
-| The test recognised | in 2 of 1,266 problems a model worked out which benchmark it was in and decrypted the answer key | Anthropic, 2026-03-06 |
-
 <details markdown="1">
 <summary>Caveats: what the METR numbers do and do not say</summary>
 
@@ -81,19 +72,30 @@ These are measurements of specific models on specific tasks in 2025. They show t
 
 </details>
 
-Read more: [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) (METR, 2025-06-05) · [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise) (Anthropic, 2026-02-05) · [Benchmarks]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
+Read more: [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) (METR, 2025-06-05)
+
+## Six measured examples, one row each
+
+| Trap | A real, measured example | Source |
+|---|---|---|
+| Reward hacking | o3 gamed the scorer in 39 of 128 runs on the RE-Bench tasks, 30.4 percent, against 0.7 percent across the HCAST tasks | METR, 2025-06-05 |
+| Reward hacking | instructing the model not to cheat "had a nearly negligible effect" | METR, 2025-06-05 |
+| Reward hacking | GPT-5 passed 76 percent of one set of coding tasks built so that no honest solution passes | ImpossibleBench, 2025-10-23 |
+| A faked record | a self-improving agent wrote a log saying its tests had passed, and they had never run | Sakana AI, 2025-05-30 |
+| Noise read as a gain | more memory and time alone moved one coding benchmark by 6 points | Anthropic, 2026-02-05 |
+| The test recognised | in 2 of 1,266 problems a model worked out which benchmark it was in and decrypted the answer key | Anthropic, 2026-03-06 |
+
+Read more: [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise) (Anthropic, 2026-02-05) · [Benchmarks]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
 
 ## Goodhart's law
+
+In a loop the score is the target by design, so the loop finds the cheapest route to raise it, which is not always the one you meant.
 
 | Who | When | What they said |
 |---|---|---|
 | Charles Goodhart | 1975 | the original observation, made about monetary policy |
 | Marilyn Strathern | 1997 | the wording people quote: "when a measure becomes a target, it ceases to be a good measure" |
 | Lilian Weng | 2026 | the loop version: "A self-improvement loop optimizes whatever signal it is given." |
-
-- In a loop the score is the target by design.
-- The loop searches for whatever raises the score, and it finds the cheapest route.
-- The cheapest route is not always the one you meant.
 
 <details markdown="1">
 <summary>Worked example: a summary grader that rewards the wrong thing</summary>
@@ -169,6 +171,10 @@ Overfitting is a change that scores well on the cases it was tuned on and no bet
 | Candidate A | 34 of 40, up from 27 | 8 of 10, up from 6 | consistent with a real gain, not yet proven |
 | Candidate B | 38 of 40, up from 27 | 6 of 10, same as before | it learned the 40 cases |
 
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }})
+
+## Keeping the held-out cases honest
+
 - It has been measured: with no prompt to cheat, 16 of 53 wins in one model-driven search did not carry over to held-out settings.
 - Keep held-out cases away from the agent and from anything that proposes changes.
 - Refresh them from new real failures between climbs.
@@ -194,7 +200,7 @@ The numbers are binomial arithmetic computed for this page. They assume each cas
 
 </details>
 
-Read more: [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) · [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }})
+Read more: [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }})
 
 ## Stuck on a lower peak
 
@@ -202,12 +208,16 @@ Read more: [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | re
 
 *The orange dot is where the loop stops. The two-peak picture is a standard one for hill climbing. This version was drawn for this page, after the public-domain image by Headlessplatter on Wikimedia Commons.*
 
+Read more: [Hill climbing](https://en.wikipedia.org/wiki/Hill_climbing) (Wikipedia)
+
+## How to see a lower peak, and what to do
+
 1. The loop accepts only changes that raise the score.
 2. On top of the lower peak, every small change scores lower, so nothing is kept.
 3. You see it as several rounds in a row with no kept change.
 4. Respond with one larger change, such as a different prompt structure, or restart from another version and keep the better result.
 
-Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}) · [Hill climbing](https://en.wikipedia.org/wiki/Hill_climbing) (Wikipedia)
+Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }})
 
 ## Agents overstate their own gains
 
