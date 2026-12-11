@@ -80,7 +80,7 @@ If the site itself is down, present the [slides]({{ '/talk/loop-engineering/slid
 | What about public benchmarks? | [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}) |
 | How do I keep the agent from gaming the grader? | [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) and [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}) |
 | How small can I start? | [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}) |
-| Where are the sources? | Each page's Sources list, and the last two backup slides |
+| Where are the sources? | Each page's Sources list, and the last three backup slides |
 
 ## In progress
 
