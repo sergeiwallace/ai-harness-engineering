@@ -4,26 +4,26 @@
 <rect width="960" height="420" fill="#ffffff"/>
 <text x="40" y="48" font-size="26" fill="#1f2a44">One kept change with three parts: remove one part at a time</text>
 <line x1="50" y1="330" x2="910" y2="330" stroke="#1f2a44" stroke-width="2"/>
-<rect x="75" y="168" width="110" height="162" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
-<text x="130" y="158" text-anchor="middle" font-size="24" fill="#1f2a44">27</text>
-<text x="130" y="351" text-anchor="middle" font-size="18" fill="#5b6474">before the</text>
-<text x="130" y="372" text-anchor="middle" font-size="18" fill="#5b6474">change</text>
-<rect x="245" y="126" width="110" height="204" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
-<text x="300" y="116" text-anchor="middle" font-size="24" fill="#1f2a44">34</text>
-<text x="300" y="351" text-anchor="middle" font-size="18" fill="#5b6474">all three</text>
-<text x="300" y="372" text-anchor="middle" font-size="18" fill="#5b6474">parts</text>
-<rect x="415" y="162" width="110" height="168" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
-<text x="470" y="126" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2a44">28</text>
-<text x="470" y="150" text-anchor="middle" font-size="17" fill="#1f2a44">the example did the work</text>
-<text x="470" y="351" text-anchor="middle" font-size="18" fill="#5b6474">without the</text>
-<text x="470" y="372" text-anchor="middle" font-size="18" fill="#5b6474">example</text>
-<rect x="615" y="120" width="110" height="210" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
-<text x="670" y="110" text-anchor="middle" font-size="24" fill="#1f2a44">35</text>
-<text x="670" y="351" text-anchor="middle" font-size="18" fill="#5b6474">without the</text>
-<text x="670" y="372" text-anchor="middle" font-size="18" fill="#5b6474">rule</text>
-<rect x="775" y="126" width="110" height="204" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
-<text x="830" y="116" text-anchor="middle" font-size="24" fill="#1f2a44">34</text>
-<text x="830" y="351" text-anchor="middle" font-size="18" fill="#5b6474">without the</text>
-<text x="830" y="372" text-anchor="middle" font-size="18" fill="#5b6474">format line</text>
+<rect x="85" y="168" width="110" height="162" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="140" y="158" text-anchor="middle" font-size="24" fill="#1f2a44">27</text>
+<text x="140" y="351" text-anchor="middle" font-size="18" fill="#5b6474">before the</text>
+<text x="140" y="372" text-anchor="middle" font-size="18" fill="#5b6474">change</text>
+<rect x="255" y="126" width="110" height="204" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="310" y="116" text-anchor="middle" font-size="24" fill="#1f2a44">34</text>
+<text x="310" y="351" text-anchor="middle" font-size="18" fill="#5b6474">all three</text>
+<text x="310" y="372" text-anchor="middle" font-size="18" fill="#5b6474">parts</text>
+<rect x="425" y="162" width="110" height="168" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="480" y="126" text-anchor="middle" font-size="24" font-weight="bold" fill="#1f2a44">28</text>
+<text x="480" y="150" text-anchor="middle" font-size="17" fill="#1f2a44">the example did the work</text>
+<text x="480" y="351" text-anchor="middle" font-size="18" fill="#5b6474">without the</text>
+<text x="480" y="372" text-anchor="middle" font-size="18" fill="#5b6474">example</text>
+<rect x="595" y="120" width="110" height="210" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="650" y="110" text-anchor="middle" font-size="24" fill="#1f2a44">35</text>
+<text x="650" y="351" text-anchor="middle" font-size="18" fill="#5b6474">without the</text>
+<text x="650" y="372" text-anchor="middle" font-size="18" fill="#5b6474">rule</text>
+<rect x="765" y="126" width="110" height="204" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="820" y="116" text-anchor="middle" font-size="24" fill="#1f2a44">34</text>
+<text x="820" y="351" text-anchor="middle" font-size="18" fill="#5b6474">without the</text>
+<text x="820" y="372" text-anchor="middle" font-size="18" fill="#5b6474">format line</text>
 <text x="40" y="411" font-size="19" fill="#1f2a44">Cases passed out of 40. The rule and the format line can go. Illustrative.</text>
 </svg>
