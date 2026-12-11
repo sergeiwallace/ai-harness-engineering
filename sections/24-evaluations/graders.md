@@ -28,11 +28,17 @@ A grader is the check that turns one output into pass or fail, and it decides wh
 
 Deterministic means the same input always gets the same verdict. This page is part of [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 
-| Kind of grader | What it is | Good at | Weak at | Runs |
-|---|---|---|---|---|
-| Code check, deterministic | a program: a test, a schema check, a link checker, a comparison with a known answer | same verdict every time, costs almost nothing | sees only what someone wrote a check for | every round |
-| Model judge | a model given the output and one question | meaning, tone, fit for a reader | varies between runs, has known biases | only on outputs that passed the code checks |
-| Person | someone who knows the work | catching what no check was written for | slow, and tires | at checkpoints, on a sample |
+| Grader | What it is | Good at | Weak at |
+|---|---|---|---|
+| Code check | a deterministic program: a test, a schema check, a link checker, a comparison with a known answer | same verdict every time, costs almost nothing | sees only what someone wrote a check for |
+| Model judge | a model given the output and one question | meaning, tone, fit for a reader | varies between runs, has known biases |
+| Person | someone who knows the work | catching what no check was written for | slow, and tires |
+
+| Grader | When it runs |
+|---|---|
+| Code check | every round |
+| Model judge | only on outputs that passed the code checks |
+| Person | at checkpoints, on a sample |
 
 Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
@@ -160,7 +166,7 @@ In GitHub Copilot, ask for a failing test before the fix. A test that fails firs
 - Separating the worker from the judge: Prithvi Rajasekaran, Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps), 2026. Verified 2026-12-09.
 - A human-validated judge measuring the wrong thing: Umesh Bodhwani, Thanh Tran and Kai Wei, [GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents](https://arxiv.org/abs/2609.12191), 2026, preprint. Verified 2026-12-09.
 - Models changing tests and scoring code: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025. Verified 2026-12-09.
-- Tools: [lychee](https://lychee.cli.rs/), [Vale](https://vale.sh/), [Inspect](https://inspect.aisi.org.uk/) and [evalratchet](https://github.com/sergeiwallace/evalratchet). Verified 2026-12-09.
+- Tools: [lychee](https://lychee.cli.rs/), [Vale](https://vale.sh/), [Inspect](https://inspect.aisi.org.uk/) and [eval-ratchet](https://github.com/sergeiwallace/evalratchet). Verified 2026-12-09.
 - The broken visualization is this site's own experience. The forty-page example and its counts are illustrative.
 
 {% include page_nav.html %}

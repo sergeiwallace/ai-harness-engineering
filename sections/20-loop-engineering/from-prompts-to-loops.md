@@ -34,9 +34,9 @@ The effort in working with models moved outward in three steps: from the wording
 
 | Phase | The question people asked | Where the effort went | The failure it addressed |
 |---|---|---|---|
-| Prompt engineering | how do I word the instruction? | examples, role, format, step-by-step requests | the model misunderstood one request |
-| Context engineering | what should the model see at each step? | which files, tool results, memories and instructions enter a limited context window | the model had the wrong information, or too much of it |
-| Loop engineering | what checks the work, and what changes between runs? | graders, triggers, keep-or-revert rules, budgets, human checkpoints | the model finished confidently with wrong work, and nothing caught it |
+| Prompt | how do I word the instruction? | examples, role, format, step-by-step requests | the model misunderstood one request |
+| Context | what should the model see at each step? | which files, tool results, memories and instructions enter a limited context window | the model had the wrong information, or too much of it |
+| Loop | what checks the work, and what changes between runs? | graders, triggers, keep-or-revert rules, budgets, human checkpoints | the model finished confidently with wrong work, and nothing caught it |
 
 - Each phase includes the one before it.
 - A loop adds a way to measure whether the prompt and the context are good, and to change them on evidence.
