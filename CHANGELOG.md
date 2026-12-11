@@ -15,6 +15,17 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.8] - 2026-12-11T11:57:14Z
+
+[Pull request #31](https://github.com/sergeiwallace/ai-harness-engineering/pull/31): Present mode shows each stop's content once and reflows at 100 to 250 percent zoom; the top bar names the slide's deck and the last-updated line drops its slide link; the title slide fits; two slides drop the hidden loop visualization.
+
+### Changed
+
+- `_includes/head_custom.html`
+- `_includes/page_meta.html`
+- `_includes/page_nav.html`
+- `talk/loop-engineering/slides/slides.md`
+
 ## [0.10.7] - 2026-12-11T11:33:24Z
 
 [Pull request #49](https://github.com/sergeiwallace/ai-harness-engineering/pull/49): Four linked pages reworked into the skim format: evaluating a change, chat-app habits, self-improving research, pass@k.
