@@ -15,13 +15,22 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.11.5] - 2026-12-11T15:32:55Z
+## [0.11.6] - 2026-12-11T15:36:44Z
 
-[Pull request #70](https://github.com/sergeiwallace/ai-harness-engineering/pull/70): On the building-a-harness overview, the four-layer table and one code block no longer need a sideways scroll at 200 and 250 percent zoom.
+[Pull request #71](https://github.com/sergeiwallace/ai-harness-engineering/pull/71): Traps page: one point per section. Trust page: the overstated-gains claim cites its source, and four terms join the word list.
 
 ### Changed
 
-- Building your own harness (`sections/17-building-a-harness/overview.md`)
+- Hill-climbing and its traps (`sections/20-loop-engineering/hill-climbing-traps.md`)
+- Verification, trust and incentives (`sections/21-agent-management-science/verification-and-trust.md`)
+
+## [0.11.5] - 2026-12-11T15:32:09Z
+
+[Pull request #69](https://github.com/sergeiwallace/ai-harness-engineering/pull/69): Talk stop 1 now says the talk is for anyone using AI chat, Copilot or a coding agent on real work.
+
+### Changed
+
+- `_data/loop_talk.yml`
 
 ## [0.11.4] - 2026-12-11T15:19:44Z
 

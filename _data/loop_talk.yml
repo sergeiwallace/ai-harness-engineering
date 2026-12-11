@@ -10,7 +10,7 @@ stops:
     alt: "The eval-driven loop: a goal and case set feed the agent, graders score its candidate, and a ratchet keeps it only if it beats the best so far."
     caption: "The loop this talk builds. Diagram drawn for this site."
     points:
-      - "For people who already run a coding agent on real work"
+      - "For anyone using AI chat, Copilot or a coding agent on real work"
       - "You leave with a case set, graders and a keep rule"
       - "Every point has a long version on this site, with sources"
   - url: "/sections/20-loop-engineering/beginner-on-ramp.html"
