@@ -369,3 +369,42 @@ and 592 px. `docs/procedures/page-format.md` now says ten.
 
 ✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: a page must be
 able to meet the format and the audience criterion at once. Confidence: medium.
+
+### The second measured step said revert, and what was decided
+
+The keep rule from `645cfc4` to `d4eef2e`, after round 2 of the page fixes, came out as revert.
+Two pages decide it. The verdicts were settled by the majority of readings.
+
+| Page | Before | After | What decides it | Readings, in order |
+|---|---|---|---|---|
+| Self-improving harness research | 2/5 (10 of 12) | 2/5 (9 of 12) | Criterion 4 now fails: one label in a diagram is smaller than the rest | fail, fail, fail |
+| | | | Criterion 12 now fails: no why-it-matters section before how it works | fail, pass, fail, pass, fail |
+| From prompts to context to loops | 3/5 (11 of 12) | 2/5 (10 of 12) | Criterion 6 now fails: one section makes two points | fail, fail, pass, fail, fail |
+
+Round 2 did what it aimed at on the first page: criterion 6, its target, now passes three of
+three. Round 2 did not edit the second page at all.
+
+| Option | For | Against |
+|---|---|---|
+| Revert both pages to their content at `645cfc4` | It is what the rule says | The second page has nothing to revert: its text is the same in both versions. Reverting the first brings back the packed table that criterion 6 failed |
+| Fix forward, then score again, with a deadline for the page round 2 changed | Keeps the gain and removes the two new fails, which are small. The rule is met at the next version or the page goes back | For about two hours main carries a page the rule would not keep |
+| Keep both as they are and note it | No work | A drop the judge names would stay on the site for the talk |
+
+Decision: fix forward.
+
+- Self-improving harness research: round 3 fixes the label and the section order. If the page
+  read after round 3 does not reach at least 10 of 12, it goes back to its content at `645cfc4`
+  before the talk.
+- From prompts to context to loops: no revert, because there is no worse version to remove. Its
+  stored pass was one reading, and four of five readings of the same section fail, so the
+  section never met the criterion. Round 3 splits that section.
+
+Round 2 also showed why one fix per page is not enough. On four pages it fixed the section the
+judge had named, and the judge then named another stacked section on the same page. Round 3
+therefore checks every section of a page against the rule of one element per section, with a
+count made by a script before the judge sees the page.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: keep a
+measured gain, and never leave a named drop on the site for the talk. Confidence: medium.
+Post-build review: between the round 2 landing and the round 3 score, main held one page that the
+keep rule said to revert. The keep record for this step states the rule's own outcome unchanged.
