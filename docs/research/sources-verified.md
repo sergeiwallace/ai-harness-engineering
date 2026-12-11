@@ -171,6 +171,15 @@ a colon where the source uses a dash.
 | KernelBench: Can LLMs Write Efficient GPU Kernels? | Anne Ouyang et al. | 2025 | https://arxiv.org/abs/2502.10517 |
 | Recursive Self-Improvement | Eliezer Yudkowsky | 2008 | https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement |
 | GitHub Models (retired 2026-07-30) | GitHub | not stated | https://docs.github.com/en/github-models/use-github-models/evaluating-ai-models |
+| How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats | Ian Arawjo | 2026 | https://arxiv.org/abs/2609.35815 |
+| LLM Judges as Raters: A Pre-Registered Audit of Severity, Halo, Reliability, and Version Instability in LLM Essay Scoring on Public Corpora | Veerendra Kumar Sunkavalli | 2026 | https://arxiv.org/abs/2608.29517 |
+| Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges | Chanwoo Kim et al. | 2026 | https://arxiv.org/abs/2611.25588 |
+| Demystifying the Autoresearch Harness: How Context and Skills Shape Self-Evolving Agents | Kelvin Kiu-Wai Tam et al. | 2026 | https://arxiv.org/abs/2611.28244 |
+| SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark | Soham Dan et al. | 2026 | https://arxiv.org/abs/2610.24206 |
+| Natural Emergent Misalignment from Reward Hacking in Production RL | Monte MacDiarmid et al. | 2025 | https://arxiv.org/abs/2511.18397 |
+| From tasks to goals | Harrison Chase, LangChain | 2026 | https://www.langchain.com/blog/from-tasks-to-goals |
+| File:Hill climb.png (public domain) | Headlessplatter, Wikimedia Commons | 2007 | https://commons.wikimedia.org/wiki/File:Hill_climb.png |
+| File:Ridge.png (CC0 1.0) | Headlessplatter, Wikimedia Commons | 2011 | https://commons.wikimedia.org/wiki/File:Ridge.png |
 
 The anchor article is organized as four loop levels: the agent's own tool loop, a verification
 loop that grades and revises, an event-driven loop that triggers work, and a hill-climbing loop
