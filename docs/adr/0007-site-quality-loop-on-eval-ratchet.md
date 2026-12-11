@@ -1,20 +1,20 @@
-# 0007. Site quality loop on evalratchet
+# 0007. Site quality loop on eval-ratchet
 
-Governs `evalratchet.toml`, the `evals/` case directory and the check script the cases run.
+Governs `eval-ratchet.toml`, the `evals/` case directory and the check script the cases run.
 
 ## Decision
 
 The site's pages, the loop talk's slide deck and the loop visualization are checked by a quality loop
-that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), the open-source
-eval-loop engine, pinned to its `v0.2.2` tag (commit `c32890f753814ad9507252a84eab7b27c150b0c1`) and installed with uv
-from git (`uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.2"`),
+that runs on [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet), the open-source
+eval-loop engine, pinned to its `v0.3.0` tag (commit `e0ea5cc899606224a9c4cf4514baaa875c14a0ca`) and installed with uv
+from git (`uv tool install "eval-ratchet @ git+https://github.com/sergeiwallace/eval-ratchet@v0.3.0"`),
 since no package index carries it yet. The site does not carry an engine of its own.
 
 The loop has these parts:
 
-- `evalratchet.toml` at the repository root, contract version 1. `cases_dir` is `evals` and
+- `eval-ratchet.toml` at the repository root, contract version 1. `cases_dir` is `evals` and
   `records_dir` resolves outside the repository. `seal.exclude_paths` removes `evals` from every
-  trial clone. `[integrity] protected_paths` lists `evals`, `evalratchet.toml` and
+  trial clone. `[integrity] protected_paths` lists `evals`, `eval-ratchet.toml` and
   `scripts/site_check.py`, the files a change under review may not alter, and the checks only
   read the clone, so `[runners.command]` declares no extra read-write paths.
 - Suites under `evals/<suite>/<case_id>/case.toml`, each case with `workspace = { repo = "@self",
@@ -35,7 +35,7 @@ The loop has these parts:
   directories `w-<8 hex>` itself.
 
 A change to the site is kept when its candidate round has no regression against the baseline
-round of the same suite, by `evalratchet compare`.
+round of the same suite, by `eval-ratchet compare`.
 
 Each case's summary states every rule its check enforces, and each case blocks on its exit code
 and summary line. The measures case is advisory: its quality graders never block, and its
@@ -44,7 +44,7 @@ case blocks, because no citation on the loop pages is unverified. It covers sect
 and the loop engineering talk, and a URL counts as verified only in a table row of the verified
 source list, outside HTML comments.
 
-A case is admitted only by `evalratchet admit` with a task-validity review from a model family
+A case is admitted only by `eval-ratchet admit` with a task-validity review from a model family
 other than the one that wrote it, and `run` refuses a case that is not admitted. All eight cases
 are admitted. A workspace overlay in a null or adversarial tree changes only the defect it
 names, rebuilt from the current file when the site content it overlays changes.
@@ -90,7 +90,7 @@ adds record integrity:
 
 - The engine signs every record with an Ed25519 key. Records written by the earlier pin are
   unsigned and no longer verify, so every suite's baseline was rebuilt after the move.
-- `evalratchet verify <run id>` refuses an unsigned record. `evalratchet verify --rerun
+- `eval-ratchet verify <run id>` refuses an unsigned record. `eval-ratchet verify --rerun
   <comparison id>` re-runs both arms of a comparison from their pinned commits, which is how a
   kept change is re-checked later.
 - The command runner runs each trial under bubblewrap, so a machine that runs the loop needs
@@ -137,3 +137,13 @@ The move needed no change to a case or a baseline:
   Only the `validated_at` stamps changed.
 - All four suites pass, and each run's record chain verifies.
 - Records written under `v0.2.1` still verify.
+
+## The v0.3.0 rename
+
+The engine was renamed to eval-ratchet in `v0.3.0`, and the pin moved from the `v0.2.2` tag to the
+`v0.3.0` tag. The repository is `sergeiwallace/eval-ratchet`, the CLI and the package are
+`eval-ratchet`, and the config file is `eval-ratchet.toml`. Records go to
+`~/.local/state/eval-ratchet/ai-harness-engineering`. Cases and their fixtures changed only where
+they name the engine or this record's path, and no check changed. A round's
+comparability key names the engine version, so the baseline arm runs again under `v0.3.0`.
+Records written under `v0.2.2` still verify.
