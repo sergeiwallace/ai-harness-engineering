@@ -35,8 +35,34 @@ engine the repo already runs before writing a new one. Confidence: high.
 
 ### The score
 
-A page's score is the number of rubric criteria it passes out of the number asked. A reply that
-is not a clear yes or no counts as not passed. The site score is the mean over judged pages.
+A page gets a band from 1 to 5 and, inside the band, the number of criteria it passes out of ten.
+A score is always written with its scale, for example "2/5 (6 of 10)". A reply that is not a clear
+yes or no counts as not passed.
+
+| Band | Meaning | How a page gets it |
+|---|---|---|
+| 1/5 | Not presentable | Criterion 1 or 2 fails. Rendering and legibility are gates, not points |
+| 2/5 | Light | The gates pass and criterion 4, 5 or 7 fails: visual quality, block text or depth |
+| 3/5 | Presentable, not yet reviewed | The gates and the three teaching criteria pass |
+| 4/5 | Good | Only with Sergei's verdict of good on that version |
+| 5/5 | He would present it as is | Only with that verdict from him |
+
+The band is set by the worst failing line and never by a mean, so a strong diagram cannot buy
+back a thin page. The judge alone never awards more than 3/5. The count inside the band is what a
+round climbs on.
+
+The scale is anchored to Sergei's verdicts in `evals/quality/labels/verdicts.md`. A page in the
+state he called too light must score at most 2/5. Before any score is trusted, the judge is run
+on those labelled states and on the two scored review passes. If it gives a labelled-light page
+or the deck as it stood before the rework more than 2/5, the rubric is fixed first and the
+calibration result is recorded in the changelog.
+
+This anchoring replaced a plain count on 2026-12-11, after Sergei said the first review passes,
+scored 3.7 and 3.8 out of 5 by a model, read too generous beside his own verdicts.
+
+The deck is judged with the same bands from its slide screenshots and speaker notes. For the
+deck, criterion 4 asks whether every timed slide carries a teaching visual or a table, and
+criterion 3 asks whether the title slide states the talk's promise.
 
 | # | Criterion (one yes or no question each) | Judged from |
 |---|---|---|
@@ -51,7 +77,8 @@ is not a clear yes or no counts as not passed. The site score is the mean over j
 | 9 | Source support: every number, quotation and named finding from outside the site is tied to a named source in the Sources list | Visible text |
 | 10 | Story order: the page runs what it is, why it matters, how it works, what goes wrong, try it, sources | Visible text |
 
-A count of yes or no answers was chosen over a 1 to 5 scale. Each answer can be checked against
+Yes or no answers were chosen over asking the judge for a 1 to 5 number. The band is computed
+from the answers, never asked for. Each answer can be checked against
 a person's label, which a scale point cannot, and the site's own page on model judges teaches the
 same rule. The cost is ten calls a page instead of one. It is bounded by sending text-only
 criteria no screenshots and by a spend limit in `[budget]`.
@@ -87,7 +114,8 @@ by protected files, a blind prompt and a second model. Confidence: medium.
 A page version is kept only when all three hold.
 
 1. `evalratchet compare` on the `browser` suite says keep.
-2. No judged page's score is lower than in the last kept version.
+2. No judged page's band is lower than in the last kept version, and inside the same band its
+   count of criteria passed is not lower.
 3. No criterion that a person labelled pass on that page now fails.
 
 A drop is confirmed before it counts: the dropped criteria are judged once more, and the drop
@@ -172,7 +200,9 @@ scripts/page_score.py <baseline run id> <candidate run id>
 
 ## Rejected
 
-- A 1 to 5 score per page. No label can confirm a scale point.
+- Asking the judge for a 1 to 5 number. No label can confirm a scale point, and the first two
+  review passes scored that way read too generous.
+- A mean over criteria. It let a good diagram hide a thin page.
 - Letting the judge block alone. With one model family and few labels, a wrong verdict would
   hold good pages back.
 - Judging the Markdown source. The failure this loop answers was invisible in the source.
