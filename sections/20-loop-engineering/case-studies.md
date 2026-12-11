@@ -21,7 +21,7 @@ Real eval-driven loops, published and my own, including one where every check pa
 
 ![Three boxes side by side, one per case. Regulated documents: past expert documents as the case set, every number traced to a source. This site and talk: file checks passed a broken page, a person found it, and pages are now opened in a browser and the screenshots reviewed. eval-ratchet: an open-source engine for the keep-or-revert gate.]({{ '/assets/images/20-loop-engineering/case-studies.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
 
-*Three of my own cases. The middle box is the failure told in the two "This wiki" sections below. Diagram drawn for this site.*
+*Three of my own cases. The middle box is the failure told in the two "This site" sections below. Diagram drawn for this site.*
 
 ## Words on this page
 
@@ -42,7 +42,7 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 |---|---|---|---|
 | autoresearch | one training file | one metric, after a run of exactly 5 minutes | the loop keeps or discards; a person edits the instructions |
 | Tax agents | an agent that prepares tax returns | the agent's fields against the filed return | engineers review each proposed fix |
-| This wiki | pages, slides and a visualization | file checks, and now the page in a browser | the author, reading the rendered site |
+| This site | pages, slides and a visualization | file checks, and now the page in a browser | the author, reading the rendered site |
 | Regulated docs | a drafting pipeline | traceable numbers, required sections, a comparison with expert documents | subject experts |
 | eval-ratchet | a coding-agent harness | recorded tasks, compared case by case | a keep, hold or revert verdict, then a person |
 | My harness | its own rules and skills | an eval on fixed cases | a person promotes each change |
@@ -69,7 +69,7 @@ Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/an
 
 Read more: [Building self-improving tax agents with Codex](https://openai.com/index/building-self-improving-tax-agents-with-codex/) (OpenAI, 2026-05-27) · [autoresearch](https://github.com/karpathy/autoresearch) (Karpathy) · [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }})
 
-## This wiki: every check passed and the page was broken
+## This site: every check passed and the page was broken
 
 What happened:
 
@@ -86,7 +86,7 @@ What happened:
 
 Read more: [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}) · [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [decision record 0009](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md)
 
-## This wiki: what changed
+## This site: what changed
 
 | Change | Status on 2026-12-11 |
 |---|---|
@@ -169,7 +169,7 @@ Read more: [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }
 
 | Break | Seen in | Instead |
 |---|---|---|
-| Checks that read files while people look at screens | this wiki's visualization | one check that uses the product the way its user does |
+| Checks that read files while people look at screens | this site's visualization | one check that uses the product the way its user does |
 | A green gate taken as a review | pull request 5, merged with no review | a person or a second agent looks before the merge |
 | A case set built from easy examples | a risk in every case here | cases from real documents, real reader tasks, real failures |
 | A model judge made a gate before it was calibrated | a risk my cases guard against by design | keep it advisory until it agrees with a person's labels |
@@ -193,7 +193,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 - Deep Agents: Vivek Trivedy, LangChain, [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), 2026-02-17. Verified 2026-12-11.
 - Error analysis and the date-handling example: Hamel Husain, [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/), 2025-03-24. Verified 2026-12-11.
 - The engine's design and status: Sergei Wallace and contributors, [eval-ratchet](https://github.com/sergeiwallace/evalratchet), its README. Verified 2026-12-09.
-- This wiki's case: this repository's history, pull request 5, decision records 0007 and 0009, the recorded review verdicts and the 2026-12-11 round report.
+- This site's case: this repository's history, pull request 5, decision records 0007 and 0009, the recorded review verdicts and the 2026-12-11 round report.
 - The regulated-documents case describes my own project in general terms.
 
 {% include page_nav.html %}
