@@ -219,7 +219,7 @@ scripts/page_judge.py --model <id> --reasons=<file>
 
 scripts/page_score.py <baseline run id> <candidate run id>
     prints one row per page: score before, score after, criteria that changed
-    exit 0 keep, 3 hold (a drop awaiting its confirming call), 4 revert
+    exit 0 keep, 3 hold (a changed verdict awaiting its further readings), 4 revert
 ```
 
 ## Risks
@@ -253,7 +253,7 @@ above.
 | Capture for the judge | `evals/quality/capture.py` | Runs. Takes the screens, one screenshot per section, section heights, zoom overflow and visible text |
 | Rubric judge | `scripts/page_judge.py run` | Runs. One model call per judged criterion per page |
 | Score table and keep rule | `scripts/page_score.py` | Runs. Exit codes as in Interfaces, plus 2 when the two runs name different judges |
-| Second reading of a drop | `scripts/page_judge.py confirm` | Runs |
+| Further readings of a changed verdict | `scripts/page_judge.py reread` | Runs. Reads each changed verdict twice more and stores the majority of three, or of five after a two-to-one split. It replaces the earlier `confirm`, which read a drop once more |
 | Fixtures and labels | `evals/quality/fixtures/`, `evals/quality/labels/` | In place. Calibration is in `docs/changelog/judge-calibration.md` |
 | Engine-native `quality` suite | `eval-ratchet.toml` | Not wired. See the fallback below |
 
@@ -295,7 +295,7 @@ Post-build review: the judge runs beside the engine and not as an engine suite, 
 - Criterion 6 fails in code, with no model call, when a counted section is taller than one 1080
   pixel screen. A heading that is not shown, such as the present-mode card's, starts no section.
 - Part 1 of the keep rule, the `browser` suite, belongs to a separate change. `scripts/page_score.py`
-  applies parts 2 and 3 and the second reading.
+  applies parts 2 and 3 and holds until every changed verdict has its further readings.
 - `eval-ratchet calibrate` was run with a fresh records directory. The records directory on the
   build host holds a comparison written by an older engine version, and the engine refuses to
   load it. The repository's configuration was not changed.
@@ -347,6 +347,6 @@ new judge id.
 keep rule compares against the majority of repeated readings and not one lucky reading. The
 counts of three and five are the orchestrator's. Criterion that moved it: a score table must not
 overstate or understate a step because of one judge call. Confidence: medium.
-Post-build review: this record was written before `scripts/page_score.py` applied the rule. Until
-a keep record states its reading counts, it was made under the older rule, and a gain in it rests
-on one reading.
+Post-build review: this record was written before `scripts/page_score.py` applied the rule. The
+scripts apply it from the step that ends at `645cfc4`. A keep record that states no reading counts
+was made under the older rule, and a gain in it rests on one reading.
