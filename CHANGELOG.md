@@ -15,17 +15,24 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.10.8] - 2026-12-11T12:04:00Z
+## [0.10.8] - 2026-12-11T12:03:50Z
 
-[Pull request #51](https://github.com/sergeiwallace/ai-harness-engineering/pull/51): The talk page opens with its path as a numbered strip and three one-line definitions, and folds its slide tables and sources; the engine case study points at eval-ratchet.
+[Pull request #54](https://github.com/sergeiwallace/ai-harness-engineering/pull/54): Four more linked pages reworked into the skim format: goals and loops, verification and trust, test tampering, hill-climbing. The case studies page says This site throughout.
+
+### Added
+
+- `assets/images/10-orchestration/climb-rounds.svg`
+- `assets/images/10-orchestration/goal-loop.svg`
+- `assets/images/12-testing/tamper-rates.svg`
+- `assets/images/21-agent-management-science/trust-by-measurement.svg`
 
 ### Changed
 
-- `_includes/head_custom.html`
-- `_includes/page_meta.html`
-- `_includes/page_nav.html`
-- Self-Improving AI Loops: Hill-Climbing with Evals (`talk/loop-engineering/index.md`)
-- `talk/loop-engineering/slides/slides.md`
+- Goals and loops (`sections/10-orchestration/goals-and-loops.md`)
+- Hill-climbing and quality ratchets (`sections/10-orchestration/hill-climbing.md`)
+- Test tampering and oracle integrity (`sections/12-testing/oracle-integrity.md`)
+- Case studies (`sections/20-loop-engineering/case-studies.md`)
+- Verification, trust and incentives (`sections/21-agent-management-science/verification-and-trust.md`)
 
 ## [0.10.7] - 2026-12-11T11:33:24Z
 
