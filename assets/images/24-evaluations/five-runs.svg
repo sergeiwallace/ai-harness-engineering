@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Three cases, each run five times</title>
+<desc>A grid of three cases by five runs. Case A passes all five runs and is reliable. Case B, the emphasised row, passes runs one, three and four and fails runs two and five, so a single run of it can say either pass or fail. Case C fails all five runs and is broken. Illustrative.</desc>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="40" y="48" font-size="26" fill="#1f2a44">Three cases, the same input each time, five runs each</text>
+<text x="242" y="96" text-anchor="middle" font-size="18" fill="#5b6474">run 1</text>
+<text x="342" y="96" text-anchor="middle" font-size="18" fill="#5b6474">run 2</text>
+<text x="442" y="96" text-anchor="middle" font-size="18" fill="#5b6474">run 3</text>
+<text x="542" y="96" text-anchor="middle" font-size="18" fill="#5b6474">run 4</text>
+<text x="642" y="96" text-anchor="middle" font-size="18" fill="#5b6474">run 5</text>
+<rect x="24" y="186" width="912" height="76" rx="14" fill="#ffffff" stroke="#c2410c" stroke-width="5"/>
+<text x="48" y="145" font-size="22" fill="#1f2a44">Case A</text>
+<rect x="200" y="112" width="84" height="52" rx="10" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="242" y="145" text-anchor="middle" font-size="19" fill="#1f2a44">pass</text>
+<rect x="300" y="112" width="84" height="52" rx="10" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="342" y="145" text-anchor="middle" font-size="19" fill="#1f2a44">pass</text>
+<rect x="400" y="112" width="84" height="52" rx="10" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="442" y="145" text-anchor="middle" font-size="19" fill="#1f2a44">pass</text>
+<rect x="500" y="112" width="84" height="52" rx="10" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="542" y="145" text-anchor="middle" font-size="19" fill="#1f2a44">pass</text>
+<rect x="600" y="112" width="84" height="52" rx="10" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="642" y="145" text-anchor="middle" font-size="19" fill="#1f2a44">pass</text>
+<text x="720" y="136" font-size="20" fill="#1f2a44">5 of 5 pass</text>
+<text x="720" y="159" font-size="17" fill="#5b6474">reliable</text>
+<text x="48" y="231" font-size="22" fill="#1f2a44">Case B</text>
+<rect x="200" y="198" width="84" height="52" rx="10" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="242" y="231" text-anchor="middle" font-size="19" fill="#1f2a44">pass</text>
+<rect x="300" y="198" width="84" height="52" rx="10" fill="#fff7f2" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="342" y="231" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2a44">FAIL</text>
+<rect x="400" y="198" width="84" height="52" rx="10" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="442" y="231" text-anchor="middle" font-size="19" fill="#1f2a44">pass</text>
+<rect x="500" y="198" width="84" height="52" rx="10" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="542" y="231" text-anchor="middle" font-size="19" fill="#1f2a44">pass</text>
+<rect x="600" y="198" width="84" height="52" rx="10" fill="#fff7f2" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="642" y="231" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2a44">FAIL</text>
+<text x="720" y="222" font-size="20" fill="#1f2a44">3 of 5 pass</text>
+<text x="720" y="245" font-size="17" fill="#5b6474">flaky: one run misleads</text>
+<text x="48" y="317" font-size="22" fill="#1f2a44">Case C</text>
+<rect x="200" y="284" width="84" height="52" rx="10" fill="#fff7f2" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="242" y="317" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2a44">FAIL</text>
+<rect x="300" y="284" width="84" height="52" rx="10" fill="#fff7f2" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="342" y="317" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2a44">FAIL</text>
+<rect x="400" y="284" width="84" height="52" rx="10" fill="#fff7f2" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="442" y="317" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2a44">FAIL</text>
+<rect x="500" y="284" width="84" height="52" rx="10" fill="#fff7f2" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="542" y="317" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2a44">FAIL</text>
+<rect x="600" y="284" width="84" height="52" rx="10" fill="#fff7f2" stroke="#c2410c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="642" y="317" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2a44">FAIL</text>
+<text x="720" y="308" font-size="20" fill="#1f2a44">0 of 5 pass</text>
+<text x="720" y="331" font-size="17" fill="#5b6474">broken</text>
+<text x="40" y="388" font-size="21" fill="#1f2a44">Run case B once and it says pass or fail by luck. Illustrative.</text>
+</svg>

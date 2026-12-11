@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Three versions of a prompt scored on development and held-out cases</title>
+<desc>Paired bars for three versions. Version A passes 21 of 30 development cases and 7 of 10 held-out cases. Version B passes 26 of 30 and 8 of 10, so both rise. Version C passes 29 of 30 development cases and only 6 of 10 held-out cases: the emphasised bar, which falls while the development bar rises. Illustrative numbers.</desc>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="40" y="44" font-size="24" fill="#1f2a44">Share of cases passed: the cases you tuned on, and the cases you held back</text>
+<line x1="60" y1="330" x2="900" y2="330" stroke="#1f2a44" stroke-width="2"/>
+<rect x="90" y="162.0" width="95" height="168.0" fill="#0f766e"/>
+<text x="137" y="152.0" text-anchor="middle" font-size="19" fill="#1f2a44">21 of 30</text>
+<rect x="195" y="162.0" width="95" height="168.0" fill="#c2410c"/>
+<text x="242" y="152.0" text-anchor="middle" font-size="19" fill="#1f2a44">7 of 10</text>
+<text x="190" y="356" text-anchor="middle" font-size="20" fill="#1f2a44">Version A: the start</text>
+<text x="190" y="380" text-anchor="middle" font-size="18" fill="#5b6474">verdict: baseline</text>
+<rect x="370" y="122.0" width="95" height="208.0" fill="#0f766e"/>
+<text x="417" y="112.0" text-anchor="middle" font-size="19" fill="#1f2a44">26 of 30</text>
+<rect x="475" y="138.0" width="95" height="192.0" fill="#c2410c"/>
+<text x="522" y="128.0" text-anchor="middle" font-size="19" fill="#1f2a44">8 of 10</text>
+<text x="470" y="356" text-anchor="middle" font-size="20" fill="#1f2a44">Version B: one new rule</text>
+<text x="470" y="380" text-anchor="middle" font-size="18" fill="#5b6474">verdict: keep</text>
+<rect x="650" y="98.0" width="95" height="232.0" fill="#0f766e"/>
+<text x="697" y="88.0" text-anchor="middle" font-size="19" fill="#1f2a44">29 of 30</text>
+<rect x="755" y="186.0" width="95" height="144.0" fill="#c2410c" stroke="#1f2a44" stroke-width="5"/>
+<text x="802" y="176.0" text-anchor="middle" font-size="19" fill="#1f2a44">6 of 10</text>
+<text x="750" y="356" text-anchor="middle" font-size="20" fill="#1f2a44">Version C: copied examples</text>
+<text x="750" y="380" text-anchor="middle" font-size="18" fill="#5b6474">verdict: revert</text>
+<rect x="90" y="396" width="22" height="18" fill="#0f766e"/><text x="120" y="411" font-size="19" fill="#1f2a44">development cases (tuned on)</text>
+<rect x="470" y="396" width="22" height="18" fill="#c2410c"/><text x="500" y="411" font-size="19" fill="#1f2a44">held-out cases (never tuned on)</text>
+</svg>

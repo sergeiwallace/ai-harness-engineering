@@ -21,10 +21,9 @@ stops:
     alt: "The agent loop: the model reads its context, calls a tool, and the result goes back into its context until it answers."
     caption: "The ReAct pattern (Yao et al., 2022). Diagram drawn for this site."
     points:
-      - "An agent is a model calling tools in a loop"
-      - "The harness is everything around it: context files, tools, hooks, tests"
-      - "Tests and checks turn \"the agent says it is done\" into a measurement"
-      - "By hand: 10 tickets, you as grader, keep a change that scores higher"
+      - "Agent: a model calling tools in a loop"
+      - "Harness: instructions, tools and checks"
+      - "By hand: 10 tickets, you grade, keep gains"
   - url: "/sections/20-loop-engineering/from-prompts-to-loops.html"
     title: "Prompt, context, loop"
     minutes: 2
@@ -33,9 +32,10 @@ stops:
     alt: "Three nested layers: the prompt inside the context inside the loop."
     caption: "Layers, not replacements. Diagram drawn for this site."
     points:
-      - "Prompt engineering tunes one message"
-      - "Context engineering tunes what the model sees at each step"
-      - "Loop engineering tunes what runs around the agent and how it learns"
+      - "Prompt: tune one message"
+      - "Context: tune what the model sees"
+      - "Loop: tune what checks and improves it"
+      - "Layers, not replacements"
   - url: "/sections/20-loop-engineering/"
     title: "Four loops, stacked"
     minutes: 5
@@ -44,10 +44,10 @@ stops:
     alt: "Four nested loops: agent, verification, event-driven and hill-climbing, with a person approving at each."
     caption: "After the four-loop frame in Sydney Runkle's \"The Art of Loop Engineering\", LangChain, 2026. Redrawn for this site; the idea is theirs."
     points:
-      - "Agent loop does the work; verification loop checks it and retries"
-      - "Event-driven loop starts runs with nobody invoking them"
-      - "Hill-climbing loop reads past traces and changes the harness"
-      - "A person approves at a checkpoint in every loop"
+      - "Agent: a model calling tools in a loop"
+      - "Outer loops check, trigger and improve"
+      - "A measured score decides what is kept"
+      - "A person checks every loop"
   - url: "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html"
     title: "Anatomy of an eval-driven loop"
     minutes: 2
@@ -56,10 +56,10 @@ stops:
     alt: "Goal and case set, generator, graders, ratchet and best so far, under a budget and human checkpoints."
     caption: "Diagram drawn for this site."
     points:
-      - "A case set: fixed inputs with a known way to judge each output"
-      - "Graders score each candidate, code checks first"
-      - "The ratchet keeps a candidate only if it beats the best so far"
-      - "A budget and stop rule, and a person at each checkpoint"
+      - "Cases: fixed inputs"
+      - "Graders: code first"
+      - "Ratchet: keep gains"
+      - "Budget, stop, person"
   - url: "/sections/24-evaluations/graders.html"
     title: "Evaluations: graders, deterministic first"
     minutes: 1.5
@@ -68,9 +68,9 @@ stops:
     alt: "A ladder of graders: code checks at the bottom, then model judges, then human review, from cheapest to most expensive."
     caption: "Diagram drawn for this site, after Anthropic's \"Demystifying evals for AI agents\", 2026."
     points:
-      - "Tests, schema checks, link checks: same answer every run"
-      - "Grade the outcome, not what the agent says it did"
-      - "A reference solution proves each task is solvable"
+      - "Code checks first"
+      - "Grade results, not reports"
+      - "Use the product like a person"
   - url: "/sections/24-evaluations/model-judges.html"
     title: "Model judges, and how to trust them"
     minutes: 2
@@ -79,9 +79,9 @@ stops:
     alt: "Judge calibration on 60 labeled outputs: 12 failures caught, 3 missed, 4 good outputs failed, 41 passed."
     caption: "The worked example from this page. Diagram drawn for this site."
     points:
-      - "Use a judge where quality is real but not codeable"
-      - "Measure it like a classifier against human labels"
-      - "Watch position, length and self-preference bias"
+      - "Use a judge only where code cannot check"
+      - "Ask one yes-or-no question; scales drift"
+      - "Count misses against a person's labels"
   - url: "/sections/24-evaluations/repeated-runs.html"
     title: "Repeated runs: pass@k and pass^k"
     minutes: 1.5
@@ -90,35 +90,24 @@ stops:
     alt: "At 75 percent per try, pass@k rises toward 100 percent while pass^k falls to 24 percent at five tries."
     caption: "Computed for this page at 75 percent per try. Diagram drawn for this site."
     points:
-      - "Agents are not deterministic: run each case several times"
-      - "pass@k: at least one of k tries succeeds"
-      - "pass^k: all k tries succeed, the number for unattended work"
+      - "One run is one sample: repeat each case"
+      - "pass@k: at least one try succeeds"
+      - "pass^k: every try succeeds"
   - url: "/sections/20-loop-engineering/the-ratchet.html"
     title: "The ratchet keeps only gains"
-    minutes: 2.5
+    minutes: 4
     slides: [the-ratchet]
     image: "/assets/images/20-loop-engineering/ratchet.svg"
     alt: "Score over ten rounds: kept candidates step the best-so-far line up, reverted ones leave it flat."
     caption: "Illustrative. Diagram drawn for this site."
     points:
-      - "Most candidates are reverted, and that is normal"
-      - "Compare per case: a higher average that breaks a reliable case is reverted"
-      - "Compare against the best kept version, confirmed on fresh runs"
-  - url: "/loop-visualization/"
-    title: "Live demo: one loop, round by round"
-    minutes: 2.5
-    slides: [live-demo]
-    demo: "/loop-visualization/app/"
-    image: "/assets/images/talk-fallback/demo-round-2-ratchet.png"
-    alt: "The loop visualization at Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the ratchet reverted it, so the best kept score stays at 0.675."
-    caption: "Screenshot of the loop visualization at Round 2, the fallback if the live demo fails. The demo opens in a new tab."
-    points:
-      - "Round 1: a general instruction, kept when held-out cases rise"
-      - "Round 2: narrow rules overfit, held-out falls from 7 to 4, reverted"
-      - "The kept line never drops; the run ends on its budget"
+      - "Most candidates are reverted"
+      - "Compare case by case"
+      - "Start from the best kept version"
+      - "Hold when unsure"
   - url: "/sections/20-loop-engineering/hill-climbing-traps.html"
     title: "Where hill-climbing goes wrong"
-    minutes: 1.5
+    minutes: 2.5
     slides: [hill-climbing-traps]
     image: "/assets/images/20-loop-engineering/goodhart-curves.svg"
     alt: "Two curves over rounds: the grader score keeps rising while real quality rises and then falls."
@@ -135,9 +124,9 @@ stops:
     alt: "A planted bad answer sent to the graders: a grader that passes it is broken."
     caption: "Diagram drawn for this site."
     points:
-      - "Plant a known bad answer: a grader that passes it is broken"
-      - "Rerun the baseline unchanged to measure your noise floor"
-      - "Drop one rule and rerun: if the score holds, delete the rule"
+      - "Plant a bad answer: it must fail"
+      - "Rerun the baseline: any gain is noise"
+      - "Drop one rule: if the score holds, delete it"
   - url: "/sections/20-loop-engineering/self-improving-systems.html"
     title: "Self-improving systems"
     minutes: 3.5

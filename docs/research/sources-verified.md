@@ -68,7 +68,7 @@ a colon where the source uses a dash.
 | How we built our multi-agent research system | Anthropic | 2025 | https://www.anthropic.com/research/multi-agent-research-system |
 | Building Strong Safety Evaluations | Anthropic | 2026 | https://www.anthropic.com/research/building-strong-safety-evaluations |
 | A statistical approach to model evaluations | Anthropic | 2024 | https://www.anthropic.com/research/statistical-approach-to-model-evals |
-| What Is Eval-Driven Development? How to Improve AI Agents | Dhruv Santhanam, LangChain | 2026 | https://www.langchain.com/blog/what-is-eval-driven-development |
+| What Is Eval-Driven Development? How to Improve AI Agents | Divya Santhanam, LangChain | 2026 | https://www.langchain.com/blog/what-is-eval-driven-development |
 | Hexagonal architecture | Alistair Cockburn | 2005 | https://alistair.cockburn.us/hexagonal-architecture/ |
 | uv | Astral | not stated | https://docs.astral.sh/uv/ |
 | About self-hosted runners | GitHub | not stated | https://docs.github.com/en/actions/concepts/runners/self-hosted-runners |
