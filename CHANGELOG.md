@@ -15,6 +15,14 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.12] - 2026-12-11T13:16:49Z
+
+[Pull request #59](https://github.com/sergeiwallace/ai-harness-engineering/pull/59): Loop visualization page: the body states the ratchet rule, a change is kept only when it beats the best version kept so far.
+
+### Changed
+
+- Loop visualization (`loop-visualization/index.md`)
+
 ## [0.10.11] - 2026-12-11T13:06:54Z
 
 [Pull request #51](https://github.com/sergeiwallace/ai-harness-engineering/pull/51): Carries pull request #31: present mode shows each stop's content once and reflows at 100 to 250 percent zoom, the top bar names the slide's deck and the last-updated line drops its slide link. The talk page opens with its path as a numbered strip and three one-line definitions, and folds its slide tables and sources; the title slide's diagram is larger; the posts and guides sources take two slides; the slide screenshots are retaken.
