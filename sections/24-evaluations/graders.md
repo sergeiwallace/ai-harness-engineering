@@ -103,7 +103,7 @@ It happened here. Every check on this site passed while its loop visualization p
 | tested that the built page file exists | the build wrote a file | whether the page works when opened |
 | resolved every link | no link is dead | uneven arrows in a diagram |
 
-A check that only parses a file, counts items or tests that a file exists is a check of the files. Add one that opens the product, clicks through it and looks at the result, as on [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}) and [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }}).
+A check that only parses a file, counts items or tests that a file exists is a check of the files. Add one that opens the product, clicks through it and looks at the result.
 
 Read more: [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}), [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }})
 
