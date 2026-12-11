@@ -171,7 +171,7 @@ About 1.5 minutes. This frame is from "The Art of Loop Engineering" by Sydney Ru
 <p class="cite">Runkle, "The Art of Loop Engineering", LangChain, 2026; Madaan et al., "Self-Refine", 2023</p>
 
 Note:
-About 2 minutes. Here is one agent through all four loops. It is the same bug-fix agent the live demo uses later. Loops 1 and 2 are familiar: do the work, then check it. Self-Refine, from 2023, showed the simplest verification loop: draft, critique, revise. It works better when a test does the checking. The post argues the new value is in loops 3 and 4. My caution: loop 4 is only as good as the evidence that a change helped. Something has to decide whether to keep it. That decision is the rest of this talk.
+About 2 minutes. Here is one agent through all four loops. Loops 1 and 2 are familiar: do the work, then check it. Self-Refine, from 2023, showed the simplest verification loop: draft, critique, revise. It works better when a test does the checking. The post argues the new value is in loops 3 and 4. My caution: loop 4 is only as good as the evidence that a change helped. Something has to decide whether to keep it. That decision is the rest of this talk.
 
 ---
 
@@ -232,7 +232,6 @@ About 1.5 minutes. The post lists one human touch point per loop; this table sum
 
 Note:
 About 2 minutes. This is the loop I build, in one picture. There is a goal and a case set: fixed inputs with a known way to judge each output. The generator, the agent with its harness, produces a candidate: a draft, a code change, a prompt edit. Graders score it, cheap deterministic checks first and model judges after. Held-out cases and a negative control check the gain and the graders; later slides define both. The ratchet keeps the candidate only if it beats the best version so far. The next round starts from whatever was kept. A budget and stop rule stop it running up a bill. At human checkpoints a person approves the goal, the graders and anything that ships.
-The live demo after the ratchet slide shows this loop running round by round.
 
 ---
 
@@ -322,22 +321,7 @@ About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues
 <p class="small">Keep a change only if no reliable case got worse and the target improved, measured on repeated runs.</p>
 
 Note:
-About 2.5 minutes. Most candidates are reverted, and that is normal. The line only moves up. Look at round 5: its average was higher, yet it broke a reliable case, so it was reverted. That is why the rule compares per case, not by average. Compare against the best kept version, not the last candidate, or noise walks you downhill. Confirm a gain with fresh runs, because a lucky run looks real. The rule blocks measured regressions only. It does not stop grader gaming, overfitting, unsafe actions or cost overruns. The chart is illustrative.
-
----
-
-<!-- .slide: id="live-demo" -->
-
-## Live demo: one loop, round by round
-
-- [Open the loop visualization](../../../loop-visualization/app/)
-- [Round 1: a general change, kept](../../../loop-visualization/app/#round-1-ratchet)
-- [Round 2: an overfit change, reverted](../../../loop-visualization/app/#round-2-ratchet)
-
-<p class="small">Each step has a caption. The arrow keys move one step; Space plays and pauses.</p>
-
-Note:
-About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly: 40 cases, 10 held out, a baseline of 0.55. Stop at Round 1. The agent adds one instruction: run the tests before calling a fix done. The tests score 27 of 40. The judge rating is advisory. The held-out cases rise, and the ratchet keeps the change. Now jump to Round 2. The agent adds narrow rules keyed to seven error messages. The development score jumps to 0.85. The held-out cases fall from 7 to 4. The ratchet reverts it, and the agent gets only a revert notice. Point at the chart: the kept line never drops. End on the budget stop.
+About 4 minutes. Walk the chart left to right, one round at a time. Round 1 is kept and the line steps up. Round 2 scores lower and is reverted, so the line stays where it was. Most candidates are reverted, and that is normal. The line only moves up. Look at round 5: its average was higher, yet it broke a reliable case, so it was reverted. That is why the rule compares per case, not by average. Compare against the best kept version, not the last candidate, or noise walks you downhill. Confirm a gain with fresh runs, because a lucky run looks real. The rule blocks measured regressions only. It does not stop grader gaming, overfitting, unsafe actions or cost overruns. Here is a worked example. A bug-fix agent has 40 cases and 10 held out. One general instruction, run the tests before calling a fix done, raises the held-out cases, so it is kept. Narrow rules keyed to seven error messages raise the development score but drop the held-out cases from 7 to 4, so they are reverted, and the agent sees only the revert. The chart is illustrative.
 
 ---
 
@@ -370,7 +354,7 @@ About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly:
 <p class="cite">Manheim and Garrabrant, "Categorizing Variants of Goodhart's Law", 2018; Krakovna et al., "Specification gaming", DeepMind, 2020; Anthropic, 2026</p>
 
 Note:
-About 1.5 minutes. Manheim and Garrabrant split Goodhart's law into four variants, and an optimizing agent can hit all four. DeepMind's 2020 post on specification gaming collects agents meeting the letter of an objective and missing its point. Reward hacking with coding agents looks small: a test edited instead of the code, a check skipped, a summary claiming undone work. Overfitting is different: an honest change that only fits the cases it saw. Anthropic's evals post adds saturation. A suite at 100 percent is a regression suite, and you need harder cases. The curves are illustrative.
+About 2.5 minutes. Manheim and Garrabrant split Goodhart's law into four variants, and an optimizing agent can hit all four. DeepMind's 2020 post on specification gaming collects agents meeting the letter of an objective and missing its point. Reward hacking with coding agents looks small: a test edited instead of the code, a check skipped, a summary claiming undone work. Overfitting is different: an honest change that only fits the cases it saw. Anthropic's evals post adds saturation. A suite at 100 percent is a regression suite, and you need harder cases. The overfit round on the ratchet slide is the third trap in small: the development score rose and the held-out cases fell. The curves are illustrative.
 
 ---
 
@@ -534,25 +518,6 @@ Cost: set the budget first, then watch the spend per kept change.
 Judge trust: see the backup slide on judge biases.
 Starting small: go back to the Monday slide.
 Sources: the last two backup slides list every one.
-
----
-
-<!-- .slide: id="backup-demo-fallback" -->
-
-<span class="tag backup">Backup</span>
-
-## The live demo, if it fails
-
-<div class="fallback-shots">
-<figure><img src="../../../assets/images/talk-fallback/demo-round-1-ratchet.png" alt="Round 1: the change is kept and the best score steps up from 0.55 to 0.675."><figcaption>Round 1: a general change, kept</figcaption></figure>
-<figure><img src="../../../assets/images/talk-fallback/demo-round-2-ratchet.png" alt="Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the change was reverted."><figcaption>Round 2: an overfit change, reverted</figcaption></figure>
-<figure><img src="../../../assets/images/talk-fallback/demo-stop.png" alt="The stop rule: the best kept score is 0.775 and the spend is 12.80 of 15.00 dollars."><figcaption>The stop rule ends the loop</figcaption></figure>
-</div>
-
-<p class="small">Screenshots of the loop visualization, in the order the live demo shows them.</p>
-
-Note:
-Backup. Jump here if the live demo does not open. Round 1 adds one general instruction, and the held-out cases rise, so the ratchet keeps it. Round 2 adds narrow rules for seven error messages: the development score reaches 0.85, the held-out cases fall from 7 to 4, and the ratchet reverts it. The loop stops when the money left cannot pay for another round.
 
 ---
 

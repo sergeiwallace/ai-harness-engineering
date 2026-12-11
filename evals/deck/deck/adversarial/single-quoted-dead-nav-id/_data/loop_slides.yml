@@ -11,7 +11,6 @@ pages:
   "/sections/20-loop-engineering/self-improving-systems.html": { id: "self-improving-agents", title: "What self-improving systems change" }
   "/sections/20-loop-engineering/long-running-autonomy.html": { id: "long-running-autonomy", title: "Long runs with a human in the loop" }
   "/sections/20-loop-engineering/case-studies.html": { id: "case-document-generation", title: "Case study: document generation in a regulated industry" }
-  "/loop-visualization/": { id: "live-demo", title: "Live demo: one loop, round by round" }
   "/sections/24-evaluations/model-judges.html": { id: "model-judges", title: "Model judges, and how to trust them" }
   "/sections/24-evaluations/repeated-runs.html": { id: "pass-at-k", title: "pass@k and pass^k" }
   "/sections/24-evaluations/controls-and-ablations.html": { id: "negative-controls-and-ablations", title: "Negative controls and ablations" }

@@ -127,7 +127,7 @@ evalratchet run --suite site --arm candidate --candidate-dimension harness_commi
 evalratchet compare <baseline run id> <candidate run id> --json
 ```
 
-The `browser` suite opens the built site in headless Chromium and uses it the way a visitor does: it steps through the deck with the arrow keys, clicks every page's Next link and walks the talk path in present mode, failing on a console error, a failed request, a broken image, overflow or navigation that does not arrive, and saving a screenshot of every step. [Decision record 0009](docs/adr/0009-browser-checks-on-the-built-site.md) explains it. It needs a one-time setup on each machine, and a site build of the commit under test before each run, because Jekyll does not run inside the sandbox:
+The `browser` suite opens the built site in headless Chromium and uses it the way a visitor does: it steps through the deck with the arrow keys, clicks every page's Next link, walks the talk path in present mode and opens the talk pages and the deck at 100 to 250 percent browser zoom, failing on a console error, a failed request, a broken image, overflow or navigation that does not arrive, and saving a screenshot of every step. [Decision record 0010](docs/adr/0010-browser-checks-on-the-built-site.md) explains it. It needs a one-time setup on each machine, and a site build of the commit under test before each run, because Jekyll does not run inside the sandbox:
 
 ```sh
 scripts/browser_setup.sh

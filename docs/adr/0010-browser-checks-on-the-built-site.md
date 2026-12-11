@@ -1,4 +1,4 @@
-# 0009. Browser checks on the built site
+# 0010. Browser checks on the built site
 
 Governs `scripts/browser_check.py`, `scripts/browser_setup.sh`, the `browser` suite in
 `evalratchet.toml` and its cases under `evals/browser/`.
@@ -10,7 +10,7 @@ the tree under test, moves through it by key presses and clicks, and fails on wh
 would see go wrong. The text checks of ADR 0007 read the source files; these checks read the
 rendered pages.
 
-There are three cases, each one subcommand of `scripts/browser_check.py`:
+There are four cases, each one subcommand of `scripts/browser_check.py`:
 
 - `browser-deck` steps through every slide and fragment of the loop talk deck with the Right
   arrow at 1920x1080 and 1280x720. It fails when a press does not move forward, when the slides
@@ -27,6 +27,17 @@ There are three cases, each one subcommand of `scripts/browser_check.py`:
   hidden, a heading of at least 40 px, one to four key points and a loaded visual at least 30
   percent of the window wide, all inside the window above the talk bar. The Left arrow and the P
   key are checked once at the end.
+- `browser-zoom` stands for browser zoom on a 1920x1080 screen. The talk is given by screen
+  share, and the presenter zooms the browser to suit the room, so the site must reflow at any
+  zoom. Zooming a 1920 px screen to 150, 200 and 250 percent gives the page a window of 1280,
+  960 and 768 CSS pixels, so the check opens the landing page, two talk stops with wide tables
+  (normally and in present mode) and the deck at 1920x1080, 1280x720, 960x540 and 768x432. Each
+  view fails when the page scrolls sideways, when text is clipped (an ellipsis counts) or lies
+  outside the window, when a word is split across two lines, when a table is wider than a box
+  that does not scroll, when an image leaves the window or is stretched, when the sidebar stays
+  beside content narrower than 600 px instead of collapsing, or, in present mode, when the
+  card's visual is under 30 percent of the window. Each deck slide, with its fragments shown,
+  must fit the slide and the window.
 
 Every check saves a screenshot of every step under the cache directory and prints that
 directory, so a person or a model judge can look at what the check saw.

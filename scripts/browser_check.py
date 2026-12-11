@@ -4,6 +4,7 @@ Checks (each prints one summary line and exits 1 on any finding):
   deck   every slide and fragment of the loop talk deck, reached by the arrow key
   pages  every page in _data/pages.yml, reached by clicking each page's Next link
   talk   every stop of _data/loop_talk.yml in present mode, reached by the arrow key
+  zoom   the landing, two talk stops and the deck at 100, 150, 200 and 250 percent browser zoom
 
 Host commands (they need Docker, so they never run inside a trial):
   digest <src>   the digest of the files Jekyll reads in <src>
@@ -249,6 +250,18 @@ def settle(page) -> None:
     page.evaluate("() => document.fonts ? document.fonts.ready : null")
 
 
+def navigate(page, act) -> bool:
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
+    try:
+        with page.expect_navigation(timeout=10000):
+            act()
+    except PlaywrightTimeout:
+        return False
+    settle(page)
+    return True
+
+
 DECK_STATE = """() => {
   const cur = Reveal.getCurrentSlide();
   const idx = Reveal.getIndices();
@@ -422,17 +435,23 @@ def check_pages(src: Path) -> int:
                 if not st["next"]:
                     s.find(state["where"], "no Next link")
                     break
-                with page.expect_navigation():
-                    page.locator(".page-nav a[rel=next]").first.click()
-                settle(page)
+                if not navigate(
+                    page,
+                    lambda pg=page: pg.locator(".page-nav a[rel=next]").first.click(),
+                ):
+                    s.find(state["where"], "clicking Next did not open a page")
+                    break
             if w == SIZES[0][0]:
                 state["where"] = f"{w}x{h} table of contents"
                 page.goto(s.base + urls[-1])
                 settle(page)
-                with page.expect_navigation():
-                    page.locator(".page-nav-toc a").first.click()
-                settle(page)
-                if not page.evaluate("() => !!document.getElementById('contents')"):
+                if not navigate(
+                    page, lambda pg=page: pg.locator(".page-nav-toc a").first.click()
+                ):
+                    s.find(
+                        state["where"], "the Table of contents link did not open a page"
+                    )
+                elif not page.evaluate("() => !!document.getElementById('contents')"):
                     s.find(
                         state["where"],
                         f"the Table of contents link arrived at {page.url[len(s.origin) :]} with no #contents",
@@ -528,15 +547,14 @@ def check_talk(src: Path) -> int:
             )
             if i == len(stops) - 1:
                 break
-            with page.expect_navigation():
-                page.keyboard.press("ArrowRight")
-            settle(page)
+            if not navigate(page, lambda: page.keyboard.press("ArrowRight")):
+                s.find(state["where"], "the Right arrow did not open the next stop")
+                break
         if reached == len(stops) and len(stops) > 1:
             state["where"] = "back"
-            with page.expect_navigation():
-                page.keyboard.press("ArrowLeft")
-            settle(page)
-            if norm(page.url[len(s.base) :]) != norm(stops[-2]):
+            if not navigate(page, lambda: page.keyboard.press("ArrowLeft")):
+                s.find("back", "the Left arrow did not open the stop before")
+            elif norm(page.url[len(s.base) :]) != norm(stops[-2]):
                 s.find("back", f"the Left arrow arrived at {page.url[len(s.origin) :]}")
             page.keyboard.press("p")
             page.wait_for_timeout(150)
@@ -548,6 +566,177 @@ def check_talk(src: Path) -> int:
     if reached < MIN_STOPS:
         s.find("talk", f"only {reached} stops reached, expected at least {MIN_STOPS}")
     return s.close(f"browser talk: {reached} of {len(stops)} stops")
+
+
+ZOOMS = ((100, 1920, 1080), (150, 1280, 720), (200, 960, 540), (250, 768, 432))
+ZOOM_PAGES = (
+    "/",
+    "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
+    "/sections/24-evaluations/graders.html",
+)
+MIN_COLUMN_PX = 600
+MAX_STRETCH = 0.03
+
+ZOOM_STATE = """([stretch, minColumn]) => {
+  const W = window.innerWidth, out = [];
+  const say = (e, what) => { if (out.length < 8) out.push(what + ': ' + e.tagName.toLowerCase() + ' "' + (e.textContent || e.getAttribute('src') || '').trim().replace(/\\s+/g, ' ').slice(0, 40) + '"'); };
+  const shown = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  const scroller = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll') return a; } return null; };
+  const ownText = e => Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim());
+  const doc = document.documentElement;
+  if (doc.scrollWidth > W + 1) out.push('the page scrolls sideways: ' + doc.scrollWidth + 'px wide in a ' + W + 'px window');
+  const scope = Array.from(document.querySelectorAll('.main-content, .talk-bar'));
+  scope.forEach(root => root.querySelectorAll('*').forEach(e => {
+    if (!shown(e)) return;
+    const cs = getComputedStyle(e);
+    if (ownText(e) && (cs.overflowX === 'hidden' || cs.overflowX === 'clip') && cs.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 1) say(e, 'text clipped by its box');
+    if (ownText(e) && !scroller(e)) { const r = e.getBoundingClientRect(); if (r.right > W + 1 || r.left < -1) say(e, 'text outside the window'); }
+    if (ownText(e) && !e.closest('code, pre, .table-wrapper')) Array.from(e.childNodes).forEach(n => {
+      if (n.nodeType !== 3) return;
+      const re = /[A-Za-z]{4,}/g; let m;
+      while ((m = re.exec(n.textContent))) {
+        const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
+        const tops = new Set(Array.from(rg.getClientRects()).filter(r => r.width > 0).map(r => Math.round(r.top)));
+        if (tops.size > 1) { say(e, 'word "' + m[0] + '" broken across lines in'); break; }
+      }
+    });
+  }));
+  document.querySelectorAll('.main-content table').forEach(t => {
+    if (!shown(t)) return;
+    const box = scroller(t) || t.parentElement, o = getComputedStyle(box).overflowX;
+    if (t.scrollWidth > box.clientWidth + 1 && o !== 'auto' && o !== 'scroll') say(t, 'table wider than its box, which does not scroll');
+    if (box.getBoundingClientRect().right > W + 1) say(t, 'table box outside the window');
+  });
+  document.querySelectorAll('.main-content img').forEach(i => {
+    if (!shown(i) || !i.naturalWidth || !i.naturalHeight) return;
+    const r = i.getBoundingClientRect(), box = scroller(i);
+    if (!box && (r.right > W + 1 || r.left < -1)) say(i, 'image outside the window');
+    if (getComputedStyle(i).objectFit === 'contain') return;
+    const want = i.naturalWidth / i.naturalHeight, got = r.width / r.height;
+    if (Math.abs(got / want - 1) > stretch) say(i, 'image stretched ' + (got / want).toFixed(2) + 'x');
+  });
+  const main = document.querySelector('.main-content'), side = document.querySelector('.side-bar');
+  const mw = main ? main.getBoundingClientRect().width : 0;
+  let column = null;
+  if (side && shown(side) && main) {
+    const sr = side.getBoundingClientRect(), mr = main.getBoundingClientRect();
+    if (sr.right <= mr.left + 1 && sr.height > window.innerHeight / 2 && mr.width < Math.min(minColumn, 0.9 * W)) column = Math.round(mr.width);
+  }
+  const ci = document.documentElement.classList.contains('present') && document.querySelector('.talk-card-figure img');
+  const bar = document.querySelector('.talk-bar');
+  if (document.documentElement.classList.contains('present') && bar && getComputedStyle(bar).position === 'fixed' && window.scrollY === 0) {
+    const top = bar.getBoundingClientRect().top;
+    document.querySelectorAll('.talk-card-title, .talk-card-points li, .talk-card-figure img').forEach(e => { if (e.getBoundingClientRect().bottom > top + 1) say(e, 'card content under the talk bar'); });
+  }
+  const visual = ci ? ci.getBoundingClientRect().width / W : null;
+  return {issues: out, column: column, main: Math.round(mw), visual: visual};
+}"""
+
+DECK_ZOOM_STATE = """i => {
+  Reveal.slide(i, 0, 0);
+  while (Reveal.nextFragment()) {}
+  const cur = Reveal.getCurrentSlide(), box = cur.getBoundingClientRect(), out = [];
+  if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push('the deck scrolls sideways');
+  cur.querySelectorAll('*').forEach(e => {
+    if (e.closest('aside.notes')) return;
+    const r = e.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+    if ((r.bottom > box.bottom + 2 || r.right > box.right + 2 || r.left < box.left - 2 || r.top < box.top - 2) && out.length < 3)
+      out.push('content outside the slide: ' + (e.tagName + ' ' + (e.textContent || '').trim().slice(0, 40)).trim());
+  });
+  if (box.right > window.innerWidth + 2 || box.left < -2) out.push('the slide is wider than the window');
+  return {id: cur.id, issues: out};
+}"""
+
+
+def check_zoom(src: Path) -> int:
+    from playwright.sync_api import sync_playwright
+
+    s = Session("zoom", src)
+    talk = load_yaml(src / "_data/loop_talk.yml") or {}
+    stops = {
+        norm(st["url"])
+        for st in (talk.get("stops") or [])
+        if isinstance(st, dict) and st.get("url")
+    }
+    slides = len(
+        re.findall(
+            r'<!--\s*\.slide:\s*id="',
+            (src / "talk/loop-engineering/slides/slides.md").read_text(
+                encoding="utf-8"
+            ),
+        )
+    )
+    views = 0
+    with sync_playwright() as p:
+        browser = launch(p)
+        for zoom, w, h in ZOOMS:
+            page = browser.new_page(viewport={"width": w, "height": h})
+            state = {"where": f"{zoom}%"}
+            s.watch(page, lambda st=state: st["where"])
+            for url in ZOOM_PAGES:
+                modes = ["page"] + (["present"] if norm(url) in stops else [])
+                for mode in modes:
+                    q = "?present" if mode == "present" else "?present=0"
+                    state["where"] = f"{zoom}% {mode} {url}"
+                    page.goto(s.base + url + q)
+                    settle(page)
+                    page.wait_for_timeout(150)
+                    if mode == "present" and not page.evaluate(
+                        "() => document.documentElement.classList.contains('present')"
+                    ):
+                        s.find(state["where"], "present mode did not turn on")
+                        continue
+                    st = page.evaluate(ZOOM_STATE, [MAX_STRETCH, MIN_COLUMN_PX])
+                    for item in st["issues"]:
+                        s.find(state["where"], item)
+                    if st["visual"] is not None and st["visual"] < MIN_VISUAL_SHARE:
+                        s.find(
+                            state["where"],
+                            f"the stop's visual is {st['visual']:.0%} of the window width, under {MIN_VISUAL_SHARE:.0%}",
+                        )
+                    if st["column"] is not None:
+                        s.find(
+                            state["where"],
+                            f"the sidebar squeezes the page to {st['column']}px instead of collapsing",
+                        )
+                    s.broken_images(page, state["where"], ".main-content")
+                    name = url.strip("/").replace("/", "_") or "index"
+                    page.screenshot(
+                        path=str(s.shots / f"{zoom:03d}-{mode}-{name}.png"),
+                        full_page=True,
+                    )
+                    views += 1
+            state["where"] = f"{zoom}% deck"
+            page.goto(f"{s.base}/talk/loop-engineering/slides/")
+            settle(page)
+            page.wait_for_function("() => window.Reveal && Reveal.isReady()")
+            page.wait_for_timeout(300)
+            total = page.evaluate("() => Reveal.getTotalSlides()")
+            if total < MIN_SLIDES:
+                s.find(
+                    state["where"],
+                    f"the deck shows {total} slides, expected at least {MIN_SLIDES}",
+                )
+            elif total != slides:
+                s.find(
+                    state["where"],
+                    f"the deck shows {total} slides, slides.md has {slides}",
+                )
+            for i in range(total):
+                st = page.evaluate(DECK_ZOOM_STATE, i)
+                state["where"] = f"{zoom}% deck slide {i + 1} #{st['id']}"
+                for item in st["issues"]:
+                    s.find(state["where"], item)
+                page.screenshot(
+                    path=str(s.shots / f"{zoom:03d}-deck-{i + 1:02d}-{st['id']}.png")
+                )
+            views += 1
+            page.close()
+        browser.close()
+    if views < len(ZOOMS) * (len(ZOOM_PAGES) + 1):
+        s.find("zoom", f"only {views} views checked")
+    return s.close(f"browser zoom: {views} views at {len(ZOOMS)} zoom levels")
 
 
 def enter_venv() -> None:
@@ -564,7 +753,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    ap.add_argument("command", choices=["deck", "pages", "talk", "digest", "build"])
+    ap.add_argument(
+        "command", choices=["deck", "pages", "talk", "zoom", "digest", "build"]
+    )
     ap.add_argument("src", nargs="?", default=".")
     args = ap.parse_args()
     src = Path(args.src).resolve()
@@ -579,9 +770,12 @@ def main() -> int:
     os.environ.setdefault(
         "PLAYWRIGHT_BROWSERS_PATH", str(Path(sys.prefix) / "browsers")
     )
-    return {"deck": check_deck, "pages": check_pages, "talk": check_talk}[args.command](
-        src
-    )
+    return {
+        "deck": check_deck,
+        "pages": check_pages,
+        "talk": check_talk,
+        "zoom": check_zoom,
+    }[args.command](src)
 
 
 if __name__ == "__main__":

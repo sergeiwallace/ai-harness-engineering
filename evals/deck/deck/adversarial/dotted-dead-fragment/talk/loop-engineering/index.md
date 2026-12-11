@@ -2,25 +2,21 @@
 title: "Self-Improving AI Loops: Hill-Climbing with Evals"
 parent: "Talk slides"
 nav_order: 1
-last_updated: "2026-12-10"
+last_updated: "2026-12-11"
 ---
 
 {% include page_nav.html %}
 
 # Self-Improving AI Loops: Hill-Climbing with Evals
 
-This deck is a 45-minute talk on loop engineering: the loops we build around a coding or writing agent. Its focus is the eval-driven loop, which scores each change and keeps only those that raise the measured score. It is for an intermediate technical audience. A four-slide on-ramp serves people who use Claude Desktop or the Claude Code CLI as installed. The talk runs about 42 minutes, including a live demo of about 2.5 minutes, then 3 minutes of questions. The backup slides answer likely questions and list every source.
+This deck is a talk on loop engineering: the loops we build around a coding or writing agent. Its focus is the eval-driven loop, which scores each change and keeps only those that raise the measured score. It is for an intermediate technical audience. A four-slide on-ramp serves people who use Claude Desktop or the Claude Code CLI as installed. The talk runs about 42 minutes, then 3 minutes of questions, 45 minutes in all. The backup slides answer likely questions and list every source.
 
 The talk can also be given from this site. Press P, or start with the button below, and each page on the talk path opens as one screen with a large heading, a diagram and its key points. The arrow keys and Page Up and Page Down move between stops, and P again returns to the normal page. The bar at the bottom shows the stop, the minute mark and a link to the matching slides. The [presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | relative_url }}) lists every stop with what to say.
 
 {% assign deck_url = "/talk/loop-engineering/slides/" | relative_url %}
-{% assign viz_url = "/loop-visualization/app/" | relative_url %}
 
 [Present from this site]({{ '/talk/loop-engineering/?present' | relative_url }}){: .btn .btn-primary }
 [Present the slides]({{ deck_url }}){: .btn target="_blank" rel="noopener" }
-[Open the loop visualization]({{ viz_url }}){: .btn target="_blank" rel="noopener" }
-
-The live demo slide, after the ratchet slide, steps through the [loop visualization]({{ viz_url }}){:target="_blank" rel="noopener"}. It opens at the [Round 1 keep]({{ viz_url }}#round-1-ratchet){:target="_blank" rel="noopener"} and the [Round 2 revert]({{ viz_url }}#round-2-ratchet){:target="_blank" rel="noopener"}.
 
 ## Presenting from this site
 
@@ -46,40 +42,39 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 | 4 | [What a harness is]({{ deck_url }}#/what-a-harness-is){:target="_blank" rel="noopener"} | 1.5 |
 | 5 | [From chat to a customized harness]({{ deck_url }}#/chat-to-harness){:target="_blank" rel="noopener"} | 1.5 |
 | 6 | [A loop you can run by hand]({{ deck_url }}#/manual-loop){:target="_blank" rel="noopener"} | 1 |
-| 7 | [Prompt, context, loop]({{ deck_url }}#/prompt-context-loop){:target="_blank" rel="noopener"} | 1.5 |
+| 7 | [Prompt, context, loop]({{ deck_url }}#/prompt-context-loop){:target="_blank" rel="noopener"} | 2 |
 | 8 | [Four loops, stacked]({{ deck_url }}#/four-loops){:target="_blank" rel="noopener"} | 1.5 |
 | 9 | [One bug-fix agent, four loops]({{ deck_url }}#/four-loops-example){:target="_blank" rel="noopener"} | 2 |
-| 10 | [A human belongs in every loop]({{ deck_url }}#/humans-in-every-loop){:target="_blank" rel="noopener"} | 1 |
+| 10 | [A human belongs in every loop]({{ deck_url }}#/humans-in-every-loop){:target="_blank" rel="noopener"} | 1.5 |
 | 11 | [Anatomy of an eval-driven loop]({{ deck_url }}#/eval-loop-anatomy){:target="_blank" rel="noopener"} | 2 |
 | 12 | [Graders: deterministic first]({{ deck_url }}#/graders-deterministic-first){:target="_blank" rel="noopener"} | 1.5 |
-| 13 | [Model judges, and how to trust them]({{ deck_url }}#/model-judges){:target="_blank" rel="noopener"} | 1.5 |
+| 13 | [Model judges, and how to trust them]({{ deck_url }}#/model-judges){:target="_blank" rel="noopener"} | 2 |
 | 14 | [pass@k and pass^k]({{ deck_url }}#/pass-at-k){:target="_blank" rel="noopener"} | 1.5 |
-| 15 | [The ratchet keeps only gains]({{ deck_url }}#/the-ratchet){:target="_blank" rel="noopener"} | 2 |
-| 16 | [Live demo: one loop, round by round]({{ deck_url }}#/live-demo){:target="_blank" rel="noopener"} | 2.5 |
-| 17 | [Where hill-climbing goes wrong]({{ deck_url }}#/hill-climbing-traps){:target="_blank" rel="noopener"} | 1.5 |
-| 18 | [Negative controls and ablations]({{ deck_url }}#/negative-controls-and-ablations){:target="_blank" rel="noopener"} | 1.5 |
-| 19 | [What self-improving systems change]({{ deck_url }}#/self-improving-agents){:target="_blank" rel="noopener"} | 1.5 |
-| 20 | [Open-ended search needs a sealed evaluator]({{ deck_url }}#/evolutionary-search){:target="_blank" rel="noopener"} | 1.5 |
-| 21 | [Long runs with a human in the loop]({{ deck_url }}#/long-running-autonomy){:target="_blank" rel="noopener"} | 1 |
-| 22 | [Case study: document generation in a regulated industry]({{ deck_url }}#/case-document-generation){:target="_blank" rel="noopener"} | 1.5 |
-| 23 | [Case study: this talk]({{ deck_url }}#/case-this-talk){:target="_blank" rel="noopener"} | 1 |
-| 24 | [Case study: an open-source eval-loop engine]({{ deck_url }}#/case-evalratchet){:target="_blank" rel="noopener"} | 1 |
-| 25 | [Case study: the harness behind all of this]({{ deck_url }}#/case-my-harness){:target="_blank" rel="noopener"} | 1.5 |
-| 26 | [How to start on Monday]({{ deck_url }}#/start-monday){:target="_blank" rel="noopener"} | 1.5 |
-| 27 | [Questions]({{ deck_url }}#/questions){:target="_blank" rel="noopener"} | 7 |
+| 15 | [The ratchet keeps only gains]({{ deck_url }}#/the-ratchet){:target="_blank" rel="noopener"} | 4 |
+| 16 | [Where hill-climbing goes wrong]({{ deck_url }}#/hill-climbing-traps){:target="_blank" rel="noopener"} | 2.5 |
+| 17 | [Negative controls and ablations]({{ deck_url }}#/negative-controls-and-ablations){:target="_blank" rel="noopener"} | 2 |
+| 18 | [What self-improving systems change]({{ deck_url }}#/self-improving-agents){:target="_blank" rel="noopener"} | 1.5 |
+| 19 | [Open-ended search needs a sealed evaluator]({{ deck_url }}#/evolutionary-search){:target="_blank" rel="noopener"} | 2 |
+| 20 | [Long runs with a human in the loop]({{ deck_url }}#/long-running-autonomy){:target="_blank" rel="noopener"} | 1 |
+| 21 | [Case study: document generation in a regulated industry]({{ deck_url }}#/case-document-generation){:target="_blank" rel="noopener"} | 1.5 |
+| 22 | [Case study: this talk]({{ deck_url }}#/case-this-talk){:target="_blank" rel="noopener"} | 1.5 |
+| 23 | [Case study: an open-source eval-loop engine]({{ deck_url }}#/case-evalratchet){:target="_blank" rel="noopener"} | 1 |
+| 24 | [Case study: the harness behind all of this]({{ deck_url }}#/case-my-harness){:target="_blank" rel="noopener"} | 1.5 |
+| 25 | [How to start on Monday]({{ deck_url }}#/start-monday){:target="_blank" rel="noopener"} | 2 |
+| 26 | [Questions]({{ deck_url }}#/questions){:target="_blank" rel="noopener"} | 3 |
 | | Total | 45 |
 
 ## Backup slides
 
 | # | Slide |
 |---:|---|
-| 28 | [Glossary]({{ deck_url }}#/backup-glossary){:target="_blank" rel="noopener"} |
-| 29 | [A sample eval config]({{ deck_url }}#/backup-eval-config){:target="_blank" rel="noopener"} |
-| 30 | [Workflows versus agents]({{ deck_url }}#/backup-workflows-vs-agents){:target="_blank" rel="noopener"} |
-| 31 | [Benchmarks and saturation]({{ deck_url }}#/backup-benchmarks){:target="_blank" rel="noopener"} |
-| 32 | [Judge biases and fixes]({{ deck_url }}#/backup-judge-biases){:target="_blank" rel="noopener"} |
-| 33 | [Sources: posts and guides]({{ deck_url }}#/backup-sources){:target="_blank" rel="noopener"} |
-| 34 | [Sources: research papers]({{ deck_url }}#/backup-sources-research){:target="_blank" rel="noopener"} |
+| 27 | [Glossary]({{ deck_url }}#/backup-glossary){:target="_blank" rel="noopener"} |
+| 28 | [A sample eval config]({{ deck_url }}#/backup-eval-config){:target="_blank" rel="noopener"} |
+| 29 | [Workflows versus agents]({{ deck_url }}#/backup-workflows-vs-agents){:target="_blank" rel="noopener"} |
+| 30 | [Benchmarks and saturation]({{ deck_url }}#/backup-benchmarks){:target="_blank" rel="noopener"} |
+| 31 | [Judge biases and fixes]({{ deck_url }}#/backup-judge-biases){:target="_blank" rel="noopener"} |
+| 32 | [Sources: posts and guides]({{ deck_url }}#/backup-sources){:target="_blank" rel="noopener"} |
+| 33 | [Sources: research papers]({{ deck_url }}#/backup-sources-research){:target="_blank" rel="noopener"} |
 
 ## Sources
 

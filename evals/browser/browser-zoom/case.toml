@@ -1,0 +1,22 @@
+schema_version = 1
+case_id = "browser-zoom"
+summary = "Opened in headless Chromium from the site built from this tree at four window sizes that stand for browser zoom on a 1920x1080 screen (100 percent 1920x1080, 150 percent 1280x720, 200 percent 960x540, 250 percent 768x432), the landing page, the anatomy-of-an-eval-loop page and the graders page each load normally (?present=0), and each of those that is a stop of _data/loop_talk.yml also loads in present mode (?present), where present mode must be on; on every one of those views the page does not scroll sideways, no element in the main content or the talk bar that holds its own text is clipped by a box with hidden or clipped horizontal overflow (an ellipsis counts as clipped) or lies outside the window unless it sits inside a box that scrolls sideways, no word of four or more letters outside code, preformatted text and tables is split across two lines, every visible table either fits its box or sits in a box that scrolls sideways and that box lies inside the window, every visible image with a known size lies inside the window unless inside a scrolling box and is not stretched by more than 3 percent from its own shape (images drawn with object-fit contain are exempt from the shape rule), the sidebar never sits beside the main content while that content is narrower than 600 px or 90 percent of the window, whichever is less, in present mode the talk card's visual is at least 30 percent of the window width, and no image in the main content is broken; at each size the deck at talk/loop-engineering/slides/ shows at least 20 slides and as many as slides.md defines, and on every slide, with all its fragments shown, nothing outside the speaker notes lies outside the slide, the slide lies inside the window and the deck does not scroll sideways; no view logs a script error or a console error other than the browser's failed-resource message, and no request to the site fails or returns HTTP 400 or above (requests to other hosts are not graded, and the site search index is served empty); a screenshot of every view and slide is saved"
+kind = "regression"
+runner = "command"
+origin = { type = "lesson", ref = "docs/adr/0010-browser-checks-on-the-built-site.md" }
+author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
+prompt = "Run browser_check.py zoom on the site built from this commit."
+workspace = { repo = "@self", commit = "@candidate" }
+
+[command]
+argv = ["site-browser-python", "-I", "scripts/browser_check.py", "zoom"]
+
+[[graders]]
+type = "exit_code"
+spec = { equals = 0 }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^browser zoom: [1-9]\\d* views at 4 zoom levels, 0 findings$" }
+blocking = true

@@ -115,6 +115,22 @@
   if (on) root.classList.add('present');
   function set(v) { root.classList.toggle('present', v); try { if (v) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {} if (v) window.scrollTo(0, 0); }
   function go(which) { var a = document.querySelector('.talk-bar a[data-talk="' + which + '"]'); if (a) { location.href = a.href; return true; } return false; }
+  function markRepeats() {
+    var card = document.querySelector('.talk-card'); if (!card) return;
+    var cimg = card.querySelector('.talk-card-figure img'), hero = cimg && cimg.getAttribute('src');
+    var el = card.nextElementSibling, points = false, found = false;
+    for (; el && !(el.tagName === 'H2' && !/^(key points|contents)$/i.test(el.textContent.trim())); el = el.nextElementSibling) {
+      if (!points && /^H[23]$/.test(el.tagName) && /^key points$/i.test(el.textContent.trim())) {
+        points = true; el.classList.add('talk-repeat');
+        if (el.id) Array.prototype.forEach.call(document.querySelectorAll('.main-content a[href="#' + el.id + '"]'), function (a) { var li = a.closest('li'); if (li && li.closest('#markdown-toc, .toc, ol, ul') && !li.closest('.talk-card')) li.classList.add('talk-repeat'); });
+        var list = el.nextElementSibling; if (list && /^(UL|OL)$/.test(list.tagName)) list.classList.add('talk-repeat');
+      } else if (!found && hero && el.querySelectorAll && Array.prototype.some.call(el.querySelectorAll('img'), function (i) { return i.getAttribute('src') === hero; })) {
+        found = true; el.classList.add('talk-repeat');
+        var cap = el.nextElementSibling; if (cap && cap.tagName === 'P' && cap.children.length === 1 && cap.children[0].tagName === 'EM' && cap.textContent.trim() === cap.children[0].textContent.trim()) cap.classList.add('talk-repeat');
+      }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', markRepeats);
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('a[data-talk="toggle"]'); if (t) { e.preventDefault(); set(!root.classList.contains('present')); } });
   document.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -129,9 +145,9 @@
 </script>
 <style>
   .talk-card { display: none; }
-  .talk-bar { display: flex; gap: 1rem; justify-content: space-between; margin: 0 0 1rem; padding: 0.4rem 0.75rem; font-size: 0.8125rem; background: #f3f4f8; border-radius: 6px; }
-  .talk-bar > span { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .talk-bar-mid { text-align: center; flex: 2 1 0 !important; }
+  .talk-bar { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; justify-content: space-between; margin: 0 0 1rem; padding: 0.4rem 0.75rem; font-size: 0.8125rem; background: #f3f4f8; border-radius: 6px; }
+  .talk-bar > span { flex: 1 1 12rem; min-width: 0; overflow-wrap: break-word; }
+  .talk-bar-mid { text-align: center; flex: 2 1 18rem !important; }
   .talk-bar-next { text-align: right; }
   .talk-off { display: none; }
   html.present .talk-on { display: none; }
@@ -141,14 +157,25 @@
   html.present .main-content-wrap { max-width: 112rem; margin: 0 auto; padding: 0 3rem 5rem; }
   html.present .talk-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr); gap: 3.5rem; align-items: center; min-height: calc(100vh - 4.5rem); box-sizing: border-box; padding: 2rem 0; }
   html.present .main-content .talk-card-kicker { font-size: 1.15rem !important; color: #5c5962; margin: 0 0 0.75rem; }
-  html.present .main-content .talk-card-title { font-size: 3.4rem !important; line-height: 1.12; margin: 0 0 2rem; font-weight: 700; color: #1f2a44; }
-  html.present .main-content .talk-card-points { font-size: 2rem !important; line-height: 1.35; margin: 0; padding-left: 1.2em; color: #1f2a44; }
+  html.present .main-content .talk-card-title { font-size: clamp(1.75rem, 3.2vw, 3.4rem) !important; line-height: 1.12; margin: 0 0 2rem; font-weight: 700; color: #1f2a44; }
+  html.present .main-content .talk-card-points { font-size: clamp(1.15rem, 1.6vw, 2rem) !important; line-height: 1.35; margin: 0; padding-left: 1.2em; color: #1f2a44; }
   html.present .talk-card-points li { margin-bottom: 0.7em; }
   html.present .talk-card-figure { margin: 0; }
   html.present .main-content .talk-card-figure img { width: 100%; max-height: 78vh; object-fit: contain; }
   html.present .main-content .talk-card-figure figcaption { font-size: 1.05rem !important; }
   html.present .talk-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; margin: 0; border-radius: 0; padding: 0.7rem 2rem; font-size: 1rem; background: #1f2a44; color: #fff; }
   html.present .talk-bar a { color: #fff; }
+  @media (max-width: 70rem) {
+    html.present .talk-card { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-height: 0; align-items: start; padding: 1.5rem 0 2rem; }
+    html.present .main-content .talk-card-title { font-size: clamp(1.75rem, 6vw, 3.4rem) !important; margin-bottom: 1rem; }
+    html.present .main-content .talk-card-points { font-size: clamp(1.15rem, 3.2vw, 2rem) !important; }
+    html.present .main-content .talk-card-figure img { max-height: none; }
+    html.present .main-content-wrap { padding: 0 2rem 2rem; }
+    html.present .talk-bar { position: static; margin: 0 0 1.5rem; border-radius: 6px; }
+  }
+  html.present .talk-repeat { display: none !important; }
+  html.present .main-content main > :not(.talk-card):not(.talk-bar) { zoom: 1.3; }
+  html.present .main-content main > .table-wrapper { overflow-x: auto !important; max-width: 100%; }
   .talk-entry { margin: 0 0 2rem; padding: 1.5rem 1.75rem; border-radius: 10px; background: #1f2a44; color: #fff; }
   .main-content .talk-entry p { margin: 0 0 0.5rem; }
   .main-content .talk-entry .talk-entry-kicker { font-size: 0.9rem; color: #c9d1e0; }
