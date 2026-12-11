@@ -660,7 +660,7 @@ About 1.5 minutes.
 
 ---
 
-<!-- .slide: id="case-evalratchet" -->
+<!-- .slide: id="case-eval-ratchet" -->
 
 ## Case study: an open-source eval-loop engine
 

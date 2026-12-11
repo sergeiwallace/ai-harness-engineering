@@ -142,7 +142,7 @@ Read more: [Testing at the real entry point]({{ '/sections/12-testing/entry-poin
 | prose follows style rules | [Vale](https://vale.sh/) | you have a list of banned or required phrases |
 | a page works when used | a browser test with screenshots | the output is something a person clicks |
 | agent tasks, in a sandbox | [Inspect](https://inspect.aisi.org.uk/) | you grade whole agent runs |
-| keep or revert across a whole suite | [eval-ratchet](https://github.com/sergeiwallace/evalratchet) | you compare a change with the last kept version |
+| keep or revert across a whole suite | [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet) | you compare a change with the last kept version |
 
 Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Logging and observability]({{ '/sections/16-logging-and-evaluation/logging-and-observability.html' | relative_url }})
 
@@ -187,7 +187,7 @@ In GitHub Copilot, ask for a failing test before the fix. A test that fails firs
 - Separating the worker from the judge: Prithvi Rajasekaran, Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps), 2026. Verified 2026-12-09.
 - A human-validated judge measuring the wrong thing: Umesh Bodhwani, Thanh Tran and Kai Wei, [GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents](https://arxiv.org/abs/2609.12191), 2026, preprint. Verified 2026-12-09.
 - Models changing tests and scoring code: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025. Verified 2026-12-09.
-- Tools: [lychee](https://lychee.cli.rs/), [Vale](https://vale.sh/), [Inspect](https://inspect.aisi.org.uk/) and [eval-ratchet](https://github.com/sergeiwallace/evalratchet). Verified 2026-12-09.
+- Tools: [lychee](https://lychee.cli.rs/), [Vale](https://vale.sh/), [Inspect](https://inspect.aisi.org.uk/) and [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet). Verified 2026-12-09.
 - The broken visualization is this site's own experience. The forty-page example and its counts are illustrative.
 
 {% include page_nav.html %}
