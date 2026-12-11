@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 787" width="932" height="787" role="img"><style>svg{}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 56 932 692" width="932" height="692" role="img"><style>svg{}
 text{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .c-grid {stroke: transparent; fill: none;}
 .c-mask {fill: #ffffff; stroke: none;}
@@ -80,96 +80,96 @@ svg .s-external {color: #64748b;}
         <g data-edge-from="prop" data-edge-to="traces" data-edge-label="mine one bounded weakness" data-edge-key="0" data-edge-id="m0">
           <path data-composition-edge-from="prop" data-composition-edge-to="traces" data-composition-edge-id="m0" data-composition-points="254.3,195;124.5,195" d="M 254.3 195 L 124.5 195" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="100.9" y="175" width="177" height="18" rx="3" class="c-mask"/>
-          <text x="189.4" y="185" class="t-muted" font-size="11" text-anchor="middle">mine one bounded weakness</text>
+          <rect x="93.4" y="175" width="192.0" height="18" rx="3" class="c-mask"/>
+          <text x="189.4" y="185" class="t-muted" font-size="12" text-anchor="middle">mine one bounded weakness</text>
         </g>
         </g>
 
         <g data-edge-from="traces" data-edge-to="prop" data-edge-label="failure cluster with examples" data-edge-key="1" data-edge-id="m1">
           <path data-composition-edge-from="traces" data-composition-edge-to="prop" data-composition-edge-id="m1" data-composition-points="124.5,233;254.3,233" d="M 124.5 233 L 254.3 233" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="87.70000000000002" y="213" width="203.39999999999998" height="18" rx="3" class="c-mask"/>
-          <text x="189.4" y="223" class="t-muted" font-size="11" text-anchor="middle">failure cluster with examples</text>
+          <rect x="79.0" y="213" width="220.8" height="18" rx="3" class="c-mask"/>
+          <text x="189.4" y="223" class="t-muted" font-size="12" text-anchor="middle">failure cluster with examples</text>
         </g>
         </g>
 
         <g data-edge-from="prop" data-edge-to="cand" data-edge-label="one small edit to a prompt, skill or tool" data-edge-key="2" data-edge-id="m2">
           <path data-composition-edge-from="prop" data-composition-edge-to="cand" data-composition-edge-id="m2" data-composition-points="268.3,271;398.1,271" d="M 268.3 271 L 398.1 271" class="a-dashed" data-animate="edge" style="--step:2" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
         <g data-detail="context">
-          <rect x="191.90000000000006" y="251" width="282.59999999999997" height="18" rx="3" class="c-mask"/>
-          <text x="333.20000000000005" y="261" class="t-edge-dashed" font-size="11" text-anchor="middle">one small edit to a prompt, skill or tool</text>
+          <rect x="179.6" y="251" width="307.2" height="18" rx="3" class="c-mask"/>
+          <text x="333.20000000000005" y="261" class="t-edge-dashed" font-size="12" text-anchor="middle">one small edit to a prompt, skill or tool</text>
         </g>
         </g>
 
         <g data-edge-from="cand" data-edge-to="eval" data-edge-label="run protected tasks and regressions" data-edge-key="3" data-edge-id="m3">
           <path data-composition-edge-from="cand" data-composition-edge-to="eval" data-composition-edge-id="m3" data-composition-points="412.1,361;541.9000000000001,361" d="M 412.1 361 L 541.9000000000001 361" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <g data-detail="context">
-          <rect x="355.50000000000006" y="341" width="243" height="18" rx="3" class="c-mask"/>
-          <text x="477.00000000000006" y="351" class="t-edge-emphasis" font-size="11" text-anchor="middle">run protected tasks and regressions</text>
+          <rect x="345.0" y="341" width="264.0" height="18" rx="3" class="c-mask"/>
+          <text x="477.00000000000006" y="351" class="t-edge-emphasis" font-size="12" text-anchor="middle">run protected tasks and regressions</text>
         </g>
         </g>
 
         <g data-edge-from="eval" data-edge-to="prop" data-edge-label="regression found: discard, keep the record" data-edge-key="4" data-edge-id="m4">
           <path data-composition-edge-from="eval" data-composition-edge-to="prop" data-composition-edge-id="m4" data-composition-points="541.9000000000001,399;268.3,399" d="M 541.9000000000001 399 L 268.3 399" class="a-security" data-animate="edge" style="--step:4" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <g data-detail="context">
-          <rect x="260.5" y="379" width="289.2" height="18" rx="3" class="c-mask"/>
-          <text x="405.1" y="389" class="t-edge-security" font-size="11" text-anchor="middle">regression found: discard, keep the record</text>
+          <rect x="247.9" y="379" width="314.4" height="18" rx="3" class="c-mask"/>
+          <text x="405.1" y="389" class="t-edge-security" font-size="12" text-anchor="middle">regression found: discard, keep the record</text>
         </g>
-        <text data-detail="context" x="280.3" y="416" class="t-muted" font-size="11"><tspan x="280.3" dy="0">the evaluator is</tspan><tspan x="280.3" dy="14">outside the loop</tspan></text>
+        <text data-detail="context" x="280.3" y="416" class="t-muted" font-size="12"><tspan x="280.3" dy="0">the evaluator is</tspan><tspan x="280.3" dy="15">outside the loop</tspan></text>
         </g>
 
         <g data-edge-from="prop" data-edge-to="cand" data-edge-label="next candidate" data-edge-key="5" data-edge-id="m5">
           <path data-composition-edge-from="prop" data-composition-edge-to="cand" data-composition-edge-id="m5" data-composition-points="268.3,465;398.1,465" d="M 268.3 465 L 398.1 465" class="a-dashed" data-animate="edge" style="--step:5" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
         <g data-detail="context">
-          <rect x="281.00000000000006" y="445" width="104.39999999999999" height="18" rx="3" class="c-mask"/>
-          <text x="333.20000000000005" y="455" class="t-edge-dashed" font-size="11" text-anchor="middle">next candidate</text>
+          <rect x="276.8" y="445" width="112.8" height="18" rx="3" class="c-mask"/>
+          <text x="333.20000000000005" y="455" class="t-edge-dashed" font-size="12" text-anchor="middle">next candidate</text>
         </g>
         </g>
 
         <g data-edge-from="cand" data-edge-to="eval" data-edge-label="run again" data-edge-key="6" data-edge-id="m6">
           <path data-composition-edge-from="cand" data-composition-edge-to="eval" data-composition-edge-id="m6" data-composition-points="412.1,503;541.9000000000001,503" d="M 412.1 503 L 541.9000000000001 503" class="a-emphasis" data-animate="edge" style="--step:6" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <g data-detail="context">
-          <rect x="441.30000000000007" y="483" width="71.4" height="18" rx="3" class="c-mask"/>
-          <text x="477.00000000000006" y="493" class="t-edge-emphasis" font-size="11" text-anchor="middle">run again</text>
+          <rect x="438.6" y="483" width="76.8" height="18" rx="3" class="c-mask"/>
+          <text x="477.00000000000006" y="493" class="t-edge-emphasis" font-size="12" text-anchor="middle">run again</text>
         </g>
         </g>
 
         <g data-edge-from="eval" data-edge-to="person" data-edge-label="no regression: score and diff" data-edge-key="7" data-edge-id="m7">
           <path data-composition-edge-from="eval" data-composition-edge-to="person" data-composition-edge-id="m7" data-composition-points="555.9000000000001,541;685.7,541" d="M 555.9000000000001 541 L 685.7 541" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="519.1000000000001" y="521" width="203.39999999999998" height="18" rx="3" class="c-mask"/>
-          <text x="620.8000000000002" y="531" class="t-muted" font-size="11" text-anchor="middle">no regression: score and diff</text>
+          <rect x="510.4" y="521" width="220.8" height="18" rx="3" class="c-mask"/>
+          <text x="620.8000000000002" y="531" class="t-muted" font-size="12" text-anchor="middle">no regression: score and diff</text>
         </g>
         </g>
 
         <g data-edge-from="person" data-edge-to="lineage" data-edge-label="approve, record the lineage" data-edge-key="8" data-edge-id="m8">
           <path data-composition-edge-from="person" data-composition-edge-to="lineage" data-composition-edge-id="m8" data-composition-points="699.7,631;829.5,631" d="M 699.7 631 L 829.5 631" class="a-security" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
         <g data-detail="context">
-          <rect x="669.5" y="611" width="190.2" height="18" rx="3" class="c-mask"/>
-          <text x="764.6" y="621" class="t-edge-security" font-size="11" text-anchor="middle">approve, record the lineage</text>
+          <rect x="661.4" y="611" width="206.4" height="18" rx="3" class="c-mask"/>
+          <text x="764.6" y="621" class="t-edge-security" font-size="12" text-anchor="middle">approve, record the lineage</text>
         </g>
         </g>
 
         <g data-edge-from="lineage" data-edge-to="traces" data-edge-label="new baseline for the next round" data-edge-key="9" data-edge-id="m9">
           <path data-composition-edge-from="lineage" data-composition-edge-to="traces" data-composition-edge-id="m9" data-composition-points="829.5,669;124.5,669" d="M 829.5 669 L 124.5 669" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="368.7" y="649" width="216.6" height="18" rx="3" class="c-mask"/>
-          <text x="477" y="659" class="t-muted" font-size="11" text-anchor="middle">new baseline for the next round</text>
+          <rect x="359.4" y="649" width="235.2" height="18" rx="3" class="c-mask"/>
+          <text x="477" y="659" class="t-muted" font-size="12" text-anchor="middle">new baseline for the next round</text>
         </g>
         </g>
 
         <!-- Segment Labels -->
         <g data-graph-role="segment-label" data-segment-id="0">
-          <rect x="56" y="135" width="97.2" height="18" rx="3" class="c-mask"/>
-          <text x="62" y="148" class="t-muted" font-size="9" font-weight="600">Mine and propose</text>
+          <rect x="56" y="135" width="108" height="18" rx="3" class="c-mask"/>
+          <text x="62" y="148" class="t-muted" font-size="10" font-weight="600">Mine and propose</text>
         </g>
         <g data-graph-role="segment-label" data-segment-id="1">
-          <rect x="56" y="301" width="55.6" height="18" rx="3" class="c-mask"/>
-          <text x="62" y="314" class="t-muted" font-size="9" font-weight="600">Evaluate</text>
+          <rect x="56" y="301" width="60" height="18" rx="3" class="c-mask"/>
+          <text x="62" y="314" class="t-muted" font-size="10" font-weight="600">Evaluate</text>
         </g>
         <g data-graph-role="segment-label" data-segment-id="2">
-          <rect x="56" y="571" width="50.4" height="18" rx="3" class="c-mask"/>
-          <text x="62" y="584" class="t-muted" font-size="9" font-weight="600">Promote</text>
+          <rect x="56" y="571" width="54" height="18" rx="3" class="c-mask"/>
+          <text x="62" y="584" class="t-muted" font-size="10" font-weight="600">Promote</text>
         </g>
 
         <!-- Participants -->
@@ -181,8 +181,8 @@ svg .s-external {color: #64748b;}
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="117.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Traces</text>
-          <text data-detail="context" x="117.5" y="122" class="t-muted" font-size="7" text-anchor="middle">past runs</text>
+          <text data-node-label="" data-detail-anchor="" x="117.5" y="108" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Traces</text>
+          <text data-detail="context" x="117.5" y="122" class="t-muted" font-size="10" text-anchor="middle">past runs</text>
         </g>
 
         <g id="node-prop" data-node-id="prop" data-node-label="Proposer" tabindex="0" role="button" aria-label="Focus Proposer, an agent, Sequence participant" aria-pressed="false" data-node-kind="backend" data-node-sublabel="an agent" data-node-context="Sequence participant">
@@ -192,8 +192,8 @@ svg .s-external {color: #64748b;}
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(211.8 78) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="261.3" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Proposer</text>
-          <text data-detail="context" x="261.3" y="122" class="t-muted" font-size="7" text-anchor="middle">an agent</text>
+          <text data-node-label="" data-detail-anchor="" x="261.3" y="108" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Proposer</text>
+          <text data-detail="context" x="261.3" y="122" class="t-muted" font-size="10" text-anchor="middle">an agent</text>
         </g>
 
         <g id="node-cand" data-node-id="cand" data-node-label="Candidate harness" tabindex="0" role="button" aria-label="Focus Candidate harness, a copy with one edit, Sequence participant" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="a copy with one edit" data-node-context="Sequence participant">
@@ -206,8 +206,8 @@ svg .s-external {color: #64748b;}
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="405.1" y="108" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Candidate harness</text>
-          <text data-detail="context" x="405.1" y="122" class="t-muted" font-size="7" text-anchor="middle">a copy with one edit</text>
+          <text data-node-label="" data-detail-anchor="" x="405.1" y="108" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Candidate</text>
+          <text data-detail="context" x="405.1" y="122" class="t-muted" font-size="10" text-anchor="middle">one-edit harness</text>
         </g>
 
         <g id="node-eval" data-node-id="eval" data-node-label="Evaluator" tabindex="0" role="button" aria-label="Focus Evaluator, protected, not editable, Sequence participant" aria-pressed="false" data-node-kind="security" data-node-sublabel="protected, not editable" data-node-context="Sequence participant">
@@ -218,8 +218,8 @@ svg .s-external {color: #64748b;}
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="548.9000000000001" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Evaluator</text>
-          <text data-detail="context" x="548.9000000000001" y="122" class="t-muted" font-size="7" text-anchor="middle">protected, not editable</text>
+          <text data-node-label="" data-detail-anchor="" x="548.9000000000001" y="108" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Evaluator</text>
+          <text data-detail="context" x="548.9000000000001" y="122" class="t-muted" font-size="10" text-anchor="middle">not editable</text>
         </g>
 
         <g id="node-person" data-node-id="person" data-node-label="Approver" tabindex="0" role="button" aria-label="Focus Approver, a person, Sequence participant" aria-pressed="false" data-node-kind="external" data-node-sublabel="a person" data-node-context="Sequence participant">
@@ -230,8 +230,8 @@ svg .s-external {color: #64748b;}
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="692.7" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Approver</text>
-          <text data-detail="context" x="692.7" y="122" class="t-muted" font-size="7" text-anchor="middle">a person</text>
+          <text data-node-label="" data-detail-anchor="" x="692.7" y="108" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Approver</text>
+          <text data-detail="context" x="692.7" y="122" class="t-muted" font-size="10" text-anchor="middle">a person</text>
         </g>
 
         <g id="node-lineage" data-node-id="lineage" data-node-label="Lineage" tabindex="0" role="button" aria-label="Focus Lineage, history and rollback, Sequence participant" aria-pressed="false" data-node-kind="database" data-node-sublabel="history and rollback" data-node-context="Sequence participant">
@@ -242,8 +242,8 @@ svg .s-external {color: #64748b;}
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="836.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Lineage</text>
-          <text data-detail="context" x="836.5" y="122" class="t-muted" font-size="7" text-anchor="middle">history and rollback</text>
+          <text data-node-label="" data-detail-anchor="" x="836.5" y="108" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Lineage</text>
+          <text data-detail="context" x="836.5" y="122" class="t-muted" font-size="10" text-anchor="middle">history, rollback</text>
         </g>
 
         <!-- Legend -->
