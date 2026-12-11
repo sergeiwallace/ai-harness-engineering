@@ -19,8 +19,6 @@ A model on its own answers one prompt. An agent is a model that calls tools in a
 
 *Four stacked loops, after the frame in LangChain's "The Art of Loop Engineering". Each loop has its own trigger, its own check and its own human checkpoint. Diagram drawn for this page.*
 
-The [loop visualization]({{ '/loop-visualization/' | relative_url }}) animates one eval-driven loop round by round, with a caption for each step.
-
 ## At a glance
 
 | Idea | In one line | Go deeper |
