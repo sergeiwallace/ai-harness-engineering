@@ -29,6 +29,19 @@ You can run an eval-driven loop today in a chat app, with ten examples, a check 
 
 </details>
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Model | the language model that writes the text |
+| Tool | an action the model can request: search, read files, run code |
+| Context | everything the model can see at this step |
+| Agent | a model calling tools in a loop, stopping when it chooses |
+| Case set | the fixed list of real inputs you test on |
+| Grader | a check that turns an output into pass or fail |
+
+Read more: [Agentic AI fundamentals]({{ '/sections/01-agentic-ai-fundamentals/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+
 ## The agent loop in four steps
 
 1. You give a task.
@@ -36,27 +49,20 @@ You can run an eval-driven loop today in a chat app, with ten examples, a check 
 3. The app runs the tool and puts the result back into the context.
 4. The model reads again. It asks for another tool, or it answers and the loop ends.
 
-| Word | Meaning |
-|---|---|
-| Model | the language model that writes the text |
-| Tool | something the model can ask the app to do: search, read a file, run code |
-| Context | everything the model can see at this step |
-| Agent | a model calling tools in a loop until it decides the task is done |
-
 A chat app runs this same loop when it searches or reads a file before it answers. The model decides when to stop, and nothing in the loop checks that it was right.
 
 Read more: [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-loop.html' | relative_url }}), [Tools and tool calling]({{ '/sections/01-agentic-ai-fundamentals/tools.html' | relative_url }}).
 
 ## The harness: everything around the model
 
-A harness is the set of parts around the model that shape what it does. You pick the model, and you can configure and improve the harness.
+A harness is the set of parts around the model that shape what it does: you pick the model, and you can configure and improve the harness.
 
 | Part of a harness | What it does | In a coding agent | In a chat app |
 |---|---|---|---|
 | Standing instructions | tell the model how to work every time | a context file such as `CLAUDE.md` or `AGENTS.md` | project instructions |
-| Tools | let the model act and look things up | file edits, commands, MCP servers | connectors, file uploads, search |
-| Repeated procedures | package a task you do often | skills and commands | skills, or a saved prompt |
-| Checks in code | block or flag a bad action | hooks and scripts | none: you are the check |
+| Tools | let the model act and look things up | file edits, commands, MCP servers (links to other apps) | connectors, file uploads, search |
+| Repeated procedures | package a task you do often | skills: saved instructions for one task | skills, or a saved prompt |
+| Checks in code | block or flag a bad action | hooks: scripts that run on each action | none: you are the check |
 | Tests | decide whether the work is done | a test suite the agent must pass | a checklist you read against |
 
 Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}).
@@ -82,6 +88,10 @@ Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/
 ![One round of a loop run by hand. Collect ten cases once. Then four steps repeat in a circle: run the same prompt on all ten cases, mark each answer pass or fail, keep the new prompt only if the score rose and no pass turned to fail, and change one line of the prompt before the next run. The keep-or-undo step is highlighted.]({{ '/assets/images/20-loop-engineering/manual-loop.svg' | relative_url }}){: style="width:100%;max-width:60rem"}
 
 *One round of a hand-run loop. The highlighted step, keep or undo, is what makes it a loop and not a guess. Diagram drawn for this page.*
+
+Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}), [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}).
+
+## The hand-run loop, step by step
 
 The example improves a prompt that summarizes support tickets.
 
@@ -129,7 +139,7 @@ The tickets, prompts and scores are illustrative.
 
 </details>
 
-Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
 
 ## What made it a loop and not a guess
 
@@ -141,6 +151,10 @@ Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clie
 | no record | a dated list of changes and scores |
 | keeping the newest prompt | keeping the best prompt |
 
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}).
+
+## What you built, by its usual name
+
 | What you built | Its name on the rest of this site |
 |---|---|
 | the ten tickets with their two facts | a case set |
@@ -148,11 +162,11 @@ Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clie
 | "higher score, and no pass turned to fail" | a keep rule, or ratchet |
 | "stop after 5 rounds, or 2 with no gain" | a stop rule |
 
-Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}).
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 
 ## Move the check out of your head
 
-You are the grader in the hand-run loop. That works for ten cases and gets tiring at fifty, so the next step is a check that runs without you.
+You are the grader in the hand-run loop, which works for ten cases and gets tiring at fifty, so the next step is a check that runs without you.
 
 | Kind of check | Example | What runs it | Use when |
 |---|---|---|---|

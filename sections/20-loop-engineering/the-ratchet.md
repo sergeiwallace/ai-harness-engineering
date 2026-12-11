@@ -30,22 +30,60 @@ A ratchet is a rule that lets the score move only one way: a change is kept only
 
 </details>
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Candidate | one proposed version: a changed prompt, setting or tool setup |
+| Best so far | the last version the ratchet kept |
+| Split | one part of the case set, scored on its own |
+| Held-out split | cases kept away from whoever proposes the changes |
+| Reliable case | a case that passed every run for the best version |
+| Hold | do not decide yet; run more trials first |
+
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+
+## Why it matters: a higher score can hide a broken case
+
+One candidate from the ten-round example below, round 5, scored two cases higher than the best version and was still reverted.
+
+| Cases | Best so far, round 3 | Candidate, round 5 |
+|---|---|---|
+| The 39 other development cases | 27 pass | 30 pass |
+| Case 17, which passed every run so far | pass, 3 of 3 runs | fail, 0 of 3 runs |
+| Development total | 28 of 40 | 30 of 40 |
+| Held-out total | 6 of 10 | 6 of 10 |
+
+- The total rose by two, and a reliable case broke.
+- The ratchet held the candidate and ran case 17 ten more times. It failed 9 of them, so the candidate was reverted.
+- A user who depended on case 17 would have seen a product that got worse.
+
+<details markdown="1">
+<summary>Derivation: why a broken reliable case is unlikely to be noise</summary>
+
+Suppose the change did nothing to case 17, and the case fails now and then by chance. The chance of failing 3 runs out of 3 by luck is the per-run failure chance raised to the power 3.
+
+| If the case truly passes | Chance of 0 passes in 3 runs | In words |
+|---|---|---|
+| 90 percent of runs | 0.1 to the power 3, which is 0.001 | 1 time in 1,000 |
+| 80 percent of runs | 0.2 to the power 3, which is 0.008 | 8 times in 1,000 |
+| 70 percent of runs | 0.3 to the power 3, which is 0.027 | 27 times in 1,000 |
+
+- Bad luck is a poor explanation, so the candidate most likely broke the case.
+- The arithmetic assumes independent runs. Runs that share a cache or a flaky service fail together, so a hold with more trials is the careful choice.
+- The numbers were computed for this page.
+
+</details>
+
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals).
+
 ## The rule in three lines
 
 1. Score the candidate on the same cases as the best version so far.
 2. Keep it if no split's score fell, at least one rose, and no reliable case broke.
 3. Otherwise revert, and start the next round from the best version.
 
-| Word | Meaning |
-|---|---|
-| Candidate | one proposed version: a changed prompt, setting or piece of the harness |
-| Best so far | the last version the ratchet kept |
-| Split | one part of the case set, scored on its own |
-| Held-out split | cases the proposer of the changes never sees |
-| Reliable case | a case that passed every run for the best version |
-| Hold | do not decide yet; run more trials first |
-
-Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}), [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498).
 
 ## Ten rounds, one at a time
 
@@ -84,7 +122,7 @@ Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' |
 | 2 | 22 minus 24 is -2 | the development score fell; 22 beats the baseline of 20, and the baseline is no longer the bar |
 | 3 | 28 minus 24 is +4; held-out 6 minus 5 is +1 | both splits rose |
 | 4 | 25 minus 28 is -3 | the development score fell |
-| 5 | 30 minus 28 is +2; held-out 0; one reliable case failed | held, then reverted; see the next section |
+| 5 | 30 minus 28 is +2; held-out 0; one reliable case failed | held, then reverted; see "Why it matters" above |
 | 6 | 33 minus 28 is +5; held-out 7 minus 6 is +1 | compared with round 3, the last kept round, not with round 5 |
 | 7 | 29 minus 33 is -4 | the development score fell |
 | 8 | 31 minus 33 is -2 | round 8 beat round 7, and round 7 was never the bar |
@@ -101,8 +139,8 @@ Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' |
 
 | Part | In this example |
 |---|---|
-| Development cases | 40; the proposer sees which ones failed |
-| Held-out cases | 10; the proposer never sees them, and only the ratchet reads their score |
+| Development cases | 40; whoever proposes the changes sees which ones failed |
+| Held-out cases | 10; whoever proposes the changes never sees them, and only the ratchet reads their score |
 | Runs per case | 3; a case passes when at least 2 of its 3 runs pass |
 | Reliable case | passed 3 of 3 runs for the best version |
 
@@ -117,38 +155,6 @@ All numbers in this example are illustrative.
 </details>
 
 Read more: [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
-
-## Round 5: a higher score, reverted
-
-| Cases | Best so far, round 3 | Candidate, round 5 |
-|---|---|---|
-| The 39 other development cases | 27 pass | 30 pass |
-| Case 17, which passed every run so far | pass, 3 of 3 runs | fail, 0 of 3 runs |
-| Development total | 28 of 40 | 30 of 40 |
-| Held-out total | 6 of 10 | 6 of 10 |
-
-- The total rose by two, and a reliable case broke.
-- The ratchet held the candidate and ran case 17 ten more times. It failed 9 of them, so the candidate was reverted.
-- A user who depended on case 17 would have seen a product that got worse.
-
-<details markdown="1">
-<summary>Derivation: why a broken reliable case is unlikely to be noise</summary>
-
-Suppose the change did nothing to case 17, and the case fails now and then by chance. The chance of failing 3 runs out of 3 by luck is the per-run failure chance raised to the power 3.
-
-| If the case truly passes | Chance of 0 passes in 3 runs | In words |
-|---|---|---|
-| 90 percent of runs | 0.1 to the power 3, which is 0.001 | 1 time in 1,000 |
-| 80 percent of runs | 0.2 to the power 3, which is 0.008 | 8 times in 1,000 |
-| 70 percent of runs | 0.3 to the power 3, which is 0.027 | 27 times in 1,000 |
-
-- Bad luck is a poor explanation, so the candidate most likely broke the case.
-- The arithmetic assumes independent runs. Runs that share a cache or a flaky service fail together, so a hold with more trials is the careful choice.
-- The numbers were computed for this page.
-
-</details>
-
-Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals).
 
 ## Keep, hold or revert
 
@@ -166,12 +172,12 @@ Read more: [eval-ratchet](https://github.com/sergeiwallace/evalratchet), [Case s
 | Loop | Its keep rule |
 |---|---|
 | Google's hill-climbing example | keep a change if the score rises, revert it if the score falls |
-| Self-Harness, a research system that edits its own harness | accept an edit only if neither the held-in nor the held-out pass count drops, and at least one rises |
+| Self-Harness, a research system that edits its own harness, the setup around its model | accept an edit only if neither the held-in nor the held-out pass count drops, and at least one rises |
 | Self-Harness, on mixed results | an edit that gains on one split and loses on the other is rejected, even if the total rises |
 | autoresearch, a small open-source training loop | keep or discard each change on one metric, with every run lasting exactly five minutes |
-| Anthropic's eval guide | a capability eval that passes reliably becomes a regression eval, which later changes must not break |
+| Anthropic's eval guide | a capability eval, a test of something new, that passes reliably becomes a regression eval, which later changes must not break |
 
-- A held-in split is the set of cases the proposer may see, called the development cases on this page. A held-out split is never shown to it.
+- A held-in split is the set of cases the proposer of a change may see, called the development cases on this page. A held-out split is never shown to it.
 - The ten-round example above uses the Self-Harness rule, plus a hold for a broken reliable case.
 
 Read more: [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}), [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}).
@@ -185,7 +191,7 @@ Two runs are comparable only when the candidate is the one thing that changed.
 | the model and its version | measures the model upgrade, not your change |
 | the reasoning effort or temperature | moves scores on its own |
 | the case set's version | changes what is being measured |
-| the grader and its prompt | changes what counts as a pass |
+| the grader, the check that marks pass or fail, and its prompt | changes what counts as a pass |
 | the tools and limits the agent had | changes what the agent could do |
 | the time or cost allowed per run | lets one side try harder than the other |
 
@@ -200,7 +206,7 @@ Read more: [Negative controls and ablations]({{ '/sections/24-evaluations/contro
 | Comparing with the last attempt | a reverted change's damage carries into the next round | compare with the best kept version |
 | Keeping on the average | a broken reliable case hides under gains elsewhere | compare case by case |
 | One run per case | a lucky pass or an unlucky fail decides | run each case several times, and hold when unsure |
-| Showing the proposer the held-out cases | the held-out score stops being a check | keep one split the proposer never sees |
+| Showing the held-out cases to whoever proposes changes | the held-out score stops being a check | keep one split that is never shown |
 | A model upgrade in the middle of a climb | the comparison measures the upgrade | record the settings and start a new baseline |
 | Lowering the bar when the loop is stuck | the ratchet stops meaning anything | stop the loop and fix the cases between climbs |
 
