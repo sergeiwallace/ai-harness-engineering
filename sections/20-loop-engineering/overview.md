@@ -34,8 +34,45 @@ Loop engineering is the design of the loops that run around a model: what starts
 | Harness | everything around the model: instructions, tools, checks and settings |
 | Trace | the recorded steps of one run |
 | Webhook | a message one app sends another when something happens |
+| Hill-climbing | one small change at a time, keeping what scores better |
+| Case set | the saved inputs a change is tested on, kept fixed |
 
 Read more: [Agentic AI fundamentals]({{ '/sections/01-agentic-ai-fundamentals/' | relative_url }}), [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+
+## Why it matters: small errors compound
+
+A task with many steps is right only when every step is right, and the table shows that chance when each step succeeds independently.
+
+| Chance each step is right | 5 steps | 10 steps | 20 steps |
+|---|---|---|---|
+| 99 percent | 95 percent | 90 percent | 82 percent |
+| 95 percent | 77 percent | 60 percent | 36 percent |
+| 90 percent | 59 percent | 35 percent | 12 percent |
+
+- An agent that is right 95 percent of the time per step finishes a 20-step task correctly about once in three tries.
+- The agent's own "done" does not tell you which try that was.
+- A check outside the agent does, and a loop sends the failures back.
+
+<details markdown="1">
+<summary>Derivation: where the numbers come from</summary>
+
+The chance that n independent steps all succeed is the per-step chance raised to the power n.
+
+| Per step | Calculation | Result |
+|---|---|---|
+| 0.95 | 0.95 to the power 10 | 0.599, or 60 percent |
+| 0.95 | 0.95 to the power 20 | 0.358, or 36 percent |
+| 0.90 | 0.90 to the power 20 | 0.122, or 12 percent |
+
+Caveats:
+
+- Real steps are not independent. An agent that reads a test failure can repair an earlier mistake, so real results are often better than this table.
+- Some mistakes are silent and nothing inside the run exposes them. Those are the ones a grader has to catch.
+- The numbers were computed for this page. They are arithmetic, not a measurement of any model.
+
+</details>
+
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}).
 
 ## The four loops, one row each
 
@@ -77,41 +114,6 @@ Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/
 
 Read more: [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}), [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}).
 
-## Why it matters: small errors compound
-
-A task with many steps is right only when every step is right, and the table shows that chance when each step succeeds independently.
-
-| Chance each step is right | 5 steps | 10 steps | 20 steps |
-|---|---|---|---|
-| 99 percent | 95 percent | 90 percent | 82 percent |
-| 95 percent | 77 percent | 60 percent | 36 percent |
-| 90 percent | 59 percent | 35 percent | 12 percent |
-
-- An agent that is right 95 percent of the time per step finishes a 20-step task correctly about once in three tries.
-- The agent's own "done" does not tell you which try that was.
-- A check outside the agent does, and a loop sends the failures back.
-
-<details markdown="1">
-<summary>Derivation: where the numbers come from</summary>
-
-The chance that n independent steps all succeed is the per-step chance raised to the power n.
-
-| Per step | Calculation | Result |
-|---|---|---|
-| 0.95 | 0.95 to the power 10 | 0.599, or 60 percent |
-| 0.95 | 0.95 to the power 20 | 0.358, or 36 percent |
-| 0.90 | 0.90 to the power 20 | 0.122, or 12 percent |
-
-Caveats:
-
-- Real steps are not independent. An agent that reads a test failure can repair an earlier mistake, so real results are often better than this table.
-- Some mistakes are silent and nothing inside the run exposes them. Those are the ones a grader has to catch.
-- The numbers were computed for this page. They are arithmetic, not a measurement of any model.
-
-</details>
-
-Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}).
-
 ## What each loop adds to a chat
 
 Most people start with one prompt and one answer, and each row adds one loop to that.
@@ -151,7 +153,7 @@ The article names the loops and the human checkpoints. It does not say how to de
 | A grader whose own accuracy has been measured | a wrong grader keeps wrong changes | [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) |
 | A keep-or-revert rule that refuses a change when a reliable case got worse | an average can hide a broken case | [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) |
 
-Without them, the person approving a change sees a diff and an argument, and no number.
+Without them, the person approving a change sees a diff (the lines changed) and an argument, and no number.
 
 </details>
 

@@ -33,6 +33,10 @@ A self-improving system is a loop that changes its own setup, and its gains can 
 | Trace | the recorded steps of one run |
 | Token | a piece of a word; models count text in tokens |
 | Benchmark | a shared public test set; SWE-bench uses real GitHub coding issues |
+| RSI | recursive self-improvement: a system improving what improves it |
+| Reinforcement learning | training a model by rewarding the results you want |
+| Hook | a program the harness runs by itself at a set moment |
+| Overfit | tuned to the examples seen, and worse on new ones |
 
 Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}) · [Benchmarks]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
 
@@ -119,15 +123,20 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 
 *The teal bar is the cheap baseline. Numbers from Zhang, Li and Wang, "The RSI Tax", 2026-11-10. Chart drawn for this page.*
 
+The practical rule: before you build a self-improving loop, try the cheap baseline at the same cost.
+
+Read more: [The RSI Tax](https://arxiv.org/abs/2611.13524) (2026-11-10) · [The self-improving harness]({{ '/sections/20-loop-engineering/self-improving-harness.html' | relative_url }})
+
+## Honest limits: three studies, two sides each
+
 | Study | What it found | The other side |
 |---|---|---|
-| The RSI Tax (2026-11-10) | a simple bounded-note baseline matched or exceeded three costlier self-improvement methods while saving 65.6 to 71.0 percent of total tokens | verification made up 74.8 to 93.6 percent of the self-improvement cost, so most of the price is checking |
-| Rethinking the Evaluation of Harness Evolution (2026-07-14, v4 2026-10-05) | on Terminal-Bench 2.1, automatic harness evolution did not beat simple test-time scaling and generalized poorly to held-out tasks | on long-horizon games it did beat the search baseline |
+| The RSI Tax (2026-11-10) | a simple bounded-note baseline matched or exceeded three costlier methods, saving 65.6 to 71.0 percent of total tokens | checking was 74.8 to 93.6 percent of the self-improvement cost |
+| Rethinking the Evaluation of Harness Evolution (2026-07-14, v4 2026-10-05) | on Terminal-Bench 2.1, harness evolution did not beat simple test-time scaling and carried over poorly to held-out tasks | on long-horizon games it did beat the search baseline |
 | Waiting for Gödel (2026-12-03) | self-modifying harnesses improved task performance | evolved editors did not consistently make better edits than their starting versions |
 
 - Test-time scaling means spending the same budget on more attempts by the unchanged agent.
 - All three are recent preprints with no replication yet. Treat them as early evidence, in both directions.
-- The practical rule: before you build a self-improving loop, try the cheap baseline at the same cost.
 
 <details markdown="1">
 <summary>Caveats and one more study</summary>
@@ -143,7 +152,7 @@ None of these says self-improvement fails. They say the gain depends on the task
 
 </details>
 
-Read more: [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}) · [The RSI Tax](https://arxiv.org/abs/2611.13524) (2026-11-10) · [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227) (2026-07-14)
+Read more: [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}) · [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227) (2026-07-14) · [Waiting for Gödel](https://arxiv.org/abs/2612.06167) (2026-12-03)
 
 ## Where the evaluator sits
 
@@ -179,7 +188,7 @@ Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clie
 ## A safe shape for a personal harness
 
 1. The proposer reads traces and failures and writes a proposal. It never edits the harness directly.
-2. A fix agent turns the proposal into one small diff.
+2. A fix agent turns the proposal into one small diff: the lines a change adds and removes.
 3. A reviewer that did not write the diff reads it.
 4. The eval runs the cases, with a held-out set, from a place the fix agent cannot write to.
 5. A person promotes the change, and the record keeps the lineage so it can be reverted.
@@ -191,9 +200,9 @@ Read more: [The improvement loop]({{ '/sections/17-building-a-harness/reflexivit
 | Break | What happens, and where it was seen | Instead |
 |---|---|---|
 | An evaluator within reach | the system changes the test, the scorer or the signal the scorer reads. Seen in the faked log and removed markers above, and in [reward hacking]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#reward-hacking' | relative_url }}) | keep cases, graders and permissions outside the loop |
-| No held-out set | gains on seen cases do not carry over. Seen in harness evolution that generalized poorly on Terminal-Bench 2.1 | hold cases back from the proposer |
+| No held-out set | gains on seen cases do not carry over. Seen in harness evolution that carried over poorly to held-out tasks on Terminal-Bench 2.1 | hold cases back from the proposer |
 | No cheap baseline | the loop looks good because nothing was compared. Seen in a note-taking baseline matching three methods at about a third of the tokens | run the baseline at equal cost first |
-| Large rewrites | many changes at once, so a failure has no single cause. A 2026 framework paper found gated, modular edits generalized while full rewrites overfit or broke | one small edit per round |
+| Large rewrites | many changes at once, so a failure has no single cause. A 2026 framework paper found gated, modular edits carried over to new tasks while full rewrites overfit or broke | one small edit per round |
 | Nobody approves | a wrong change reaches every future run. Shipping products keep a review step | a person promotes each change |
 | Starting with the optimizer | with no trusted grader and fixed cases, it optimizes noise. Every method above needs an evaluator first | build the eval before the loop |
 
