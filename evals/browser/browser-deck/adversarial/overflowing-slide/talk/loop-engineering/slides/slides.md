@@ -4,7 +4,7 @@
 
 ## Eval-driven agent loops that keep only measured gains
 
-<p align="center"><img src="../../../assets/images/20-loop-engineering/hill-climb.svg" alt="A hill with a path of steps climbing it. Each kept change is a step up marked with a dot. Each reverted change is a dashed arrow that went down and was undone. Every step is scored before it is kept." width="560"></p>
+<p align="center"><img src="../../../assets/images/20-loop-engineering/hill-climb.svg" alt="A hill with a path of steps climbing it. Each kept change is a step up marked with a dot. Each reverted change is a dashed arrow that went down and was undone. Every step is scored before it is kept." width="500"></p>
 
 <p class="small">Hill-climbing: keep only the changes that raise a score, with a human in the loop<br>December 2026 · slides and the full write-up: sergeiwallace.github.io/ai-harness-engineering</p>
 
