@@ -1,0 +1,173 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/start-monday.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "679075c01863b27ed74e5e89380ec5c297aa489469a701feb41cc93b17b1c0c4",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "69e5682874ef3ce1e3260383e3aaf93a8ac50699befdee5b311279f0e8514cb4",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "7641edfd9dc54724f1e85f9ee07a3f37e11ce1ae2748b5b5095b5c4500495407",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "8667b698caa452dec629d471ce2aec26cf1229d4ea6ade3b9ccd98bac438b746",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "4ad68fe2226f3fafaeb420169f2af1ec8c33e10544244ffad2a922772defdfa1",
+    "scroll_y": 3814
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "679075c01863b27ed74e5e89380ec5c297aa489469a701feb41cc93b17b1c0c4",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "69e5682874ef3ce1e3260383e3aaf93a8ac50699befdee5b311279f0e8514cb4",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "00a477e9878c965f057f3391230e71d52f773dd367115abed393194d79124d1a",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "99308b19b59e91586e335048c0317fb5419fff190af353396ad706b725dbfd5f",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "bed1d92f1ef5bf22be41d1ca5f66b78ec2e3b26402c0f9e583c9596ee92e92d9",
+    "scroll_y": 4283
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "b921a815b6fdcecb258121e60f3523a67616c69927ce2f15586b45e47cb3fa76",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "90f84e9db5a49a53c5af8187d9edc01a396504761cca45843b5af93ba1cc1429",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "How to start on Monday | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 5,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 991,
+   "height_px": 468,
+   "file": "section-00.jpg",
+   "sha256": "f7289f8e9ca9b1412aabd241c397b3befa6a7ab965210c1bdb27b6096c1bb009",
+   "scroll_y": 979
+  },
+  {
+   "heading": "What you need",
+   "top_px": 1459,
+   "height_px": 385,
+   "file": "section-01.jpg",
+   "sha256": "3f7820028034e6a5f9f25021b14d9ac07992834f03f4686bb1a79252cd3ef7b8",
+   "scroll_y": 1447
+  },
+  {
+   "heading": "Why it matters: your own outputs show you what to fix",
+   "top_px": 1844,
+   "height_px": 386,
+   "file": "section-02.jpg",
+   "sha256": "87e44ad38e8adcc362e32695cf23619396c871dfb0cacaf106a21f05b684cedd",
+   "scroll_y": 1832
+  },
+  {
+   "heading": "What practitioners advise, with the numbers",
+   "top_px": 2230,
+   "height_px": 435,
+   "file": "section-03.jpg",
+   "sha256": "14a785637530a6ce15e4bdfb6cee306b57990315984c60a991cab129373f9199",
+   "scroll_y": 2218
+  },
+  {
+   "heading": "How it works: six steps",
+   "top_px": 2664,
+   "height_px": 547,
+   "file": "section-04.jpg",
+   "sha256": "06850c70682db54df7f2fe50eb714973ba3fcf5f7189d71ecde14052c6c77a73",
+   "scroll_y": 2652
+  },
+  {
+   "heading": "Which route fits you",
+   "top_px": 3211,
+   "height_px": 438,
+   "file": "section-05.jpg",
+   "sha256": "baa92f6142b5851e5716698bda525a5209a2f493b4cd4fb86fdf907da97bf9f6",
+   "scroll_y": 3199
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 3649,
+   "height_px": 426,
+   "file": "section-06.jpg",
+   "sha256": "086d25ea4b1eb2274425408e5b284ea7de1ea9ce12d171c5f61ca9adee0a236a",
+   "scroll_y": 3637
+  },
+  {
+   "heading": "Try it",
+   "top_px": 4076,
+   "height_px": 232,
+   "file": "section-07.jpg",
+   "sha256": "4ad68fe2226f3fafaeb420169f2af1ec8c33e10544244ffad2a922772defdfa1",
+   "scroll_y": 3814
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4307,
+   "height_px": 539,
+   "file": "section-08.jpg",
+   "sha256": "4ad68fe2226f3fafaeb420169f2af1ec8c33e10544244ffad2a922772defdfa1",
+   "scroll_y": 3814
+  }
+ ],
+ "blocks_opened": 3,
+ "screen_count_open": 5,
+ "visible_text": "← Previous: Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Loop talk slide: How to start on Monday [link: /ai-harness-engineering/talk/loop-engineering/slides/#/start-monday]\nNext: Evaluations → [link: /ai-harness-engineering/sections/24-evaluations/]\n\nLast updated 2026-12-11\n\n← Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\nTalk stop 15 of 15 · minute 40 to 42 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/start-monday] · Present (P) [link: #]\nQuestions: 3 minutes\nHow to start on Monday\n\nYou can start an eval-driven loop this week with a chat app, about 30 real outputs and a spreadsheet.\n\nKey points\n\nStart by reading real outputs and marking each one pass or fail.\nSort the failures into a few named groups. A few groups cause most of the problems.\nWrite a check only for a failure you have seen, and the cheapest kind first.\nKeep a change only if nothing that worked got worse.\n\n[figure, alt text: Six numbered steps: collect real tasks, write code checks first, plant one bad answer, run each task three or more times, keep a change only if nothing got worse, set a budget and a review time.]\n\nSix steps to a first eval-driven loop. Diagram drawn for this page.\n\nWords on this page\nWord\tMeaning\n\nEval-driven loop\ta loop where a measured score decides which changes are kept\nCase\tone saved input, with what a good answer must contain\nCheck\tthe test that marks an answer pass or fail\nModel judge\ta second model asked one question about an answer\nKeep rule\tthe rule that decides whether a change stays\nReliable case\ta case that passes on every run\nCoding agent\ta model that edits files and runs commands, such as Claude Code\n\nRead more: Loop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/] · Evaluations [link: /ai-harness-engineering/sections/24-evaluations/]\n\nWhat you need\nYou need\tIn Claude Desktop, claude.ai or Copilot Chat\n\tIn a coding agent\n\nCases\t10 to 20 saved inputs, each with what a good answer must contain\tthe same, as files in a folder\nA check\tyou, marking pass or fail against that list\ta script, then a model judge only where code cannot check\nA record\ta spreadsheet: one row per case, one column per round\ta results table the script writes\nA keep rule\t“nothing that passed before fails now”\tthe same rule, applied by the script\nA review time\tfifteen minutes, on a set day\tthe same, with real outputs open\n\nRead more: Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html] · Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html]\n\nWhy it matters: your own outputs show you what to fix\n\n[figure, alt text: One horizontal bar that stands for all of one team's problems. The first part, over 60 percent of the bar, is three named failure groups. The rest is every other issue.]\n\nThe orange part is three failure groups. From Hamel Husain, “A Field Guide to Rapidly Improving AI Products”, 2025-03-24. Chart drawn for this page.\n\nRead more: A Field Guide to Rapidly Improving AI Products [link: https://hamel.dev/blog/posts/field-guide/] (Husain, 2025-03-24) · Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\n\nWhat practitioners advise, with the numbers\nAdvice\n\tWho says it\n\tThe number\n\nRead outputs yourself before asking a model to\tHusain and Shankar, 2026-09-18\tat least 30, from a pool of about 100\nMark pass or fail, not a 1 to 5 score\tHusain and Shankar\tscales gave inconsistent labels\nSort failures into named groups\tHusain, 2025-03-24\tthree issues caused over 60 percent of problems in one case\nThen fix the biggest group\tHusain, 2025-03-24\tone team’s date handling went from 33 to 95 percent\nLet a subject expert own “good”\tLangChain, 2026-12-04\tthe expert need not be an engineer\n[[expandable block, closed until clicked]]\nTwo more points from Husain and Shankar\nOn where the time goes: “we’ve spent 60-80% of our development time on error analysis and evaluation”.\nThey also advise against writing a check for a failure nobody has seen yet.\n[[end of expandable block]]\n\nRead more: AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/] (Husain and Shankar, 2026-09-18) · The Citizen Evaluator [link: https://www.langchain.com/blog/citizen-evaluator-developer] (LangChain, 2026-12-04)\n\nHow it works: six steps\nStep\tWhat you do\n\tDone when\n\n1. Collect\tgather 10 to 20 real tasks with known good outcomes\teach has a short list of what a good answer contains\n2. Check\twrite code checks first; add a model judge only where code cannot check\tevery case gets a pass or a fail\n3. Plant\tgive the check one answer you know is bad\tthe check fails it\n4. Repeat\trun each task three or more times, before and after a change\tyou know which cases pass every time\n5. Keep or revert\tkeep a change only if nothing reliable got worse\tthe record shows the verdict\n6. Budget and review\tset a spending limit and a review time\tboth are written down before the run\nPeople skip step 3. It is the step that tells you whether the check can be trusted.\nIn a chat app, “run” means a new chat with the saved input, and “check” means you.\n[[expandable block, closed until clicked]]\nWorked example: one round by hand, with numbers\n\nTen saved tickets, each run three times in new chats. A case counts as reliable when all three runs pass.\n\n \n\tReliable cases\tWhat changed\n\nBefore\t6 of 10\tthe starting instructions\nAfter change A: “name the product and the error code”\t8 of 10\ttwo cases started passing; none stopped\nAfter change B: “keep it under 50 words”\t8 of 10\tone case started passing; one that passed before now fails\nKeep A. Nothing that worked got worse.\nRevert B. The total is the same as A, and it broke a case that worked.\nThe numbers are illustrative. The ticket task is the one on the beginner page.\n[[end of expandable block]]\n\nRead more: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html] · Repeated runs [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html] · The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\n\nWhich route fits you\nYou use\n\tStart with\n\tUse when\n\nClaude Desktop or claude.ai\ta Project, your saved inputs and a spreadsheet\tyou want to improve instructions you reuse\nGitHub Copilot Chat\tthe same saved inputs, each in a new chat\tyour work is already in the editor\nA coding agent\ta script that runs the cases and prints a table\tyou can run commands\nA team with a working loop\tInspect AI, LangSmith or eval-ratchet, three tools that run cases and record scores\tthe loop already works by hand\n[[expandable block, closed until clicked]]\nOne route that is closed: GitHub Models\nGitHub’s documentation says GitHub Models “has been retired” as of July 30, 2026.\nOlder guides send Copilot users to its in-browser prompt evaluation. That feature is gone.\nUse Copilot Chat with saved inputs and a spreadsheet instead.\n[[end of expandable block]]\n\nRead more: Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html] · Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html] · Inspect [link: https://inspect.aisi.org.uk/] (UK AI Security Institute and Meridian Labs)\n\nWhat goes wrong\nMistake\n\tWhat happens\n\tInstead\n\nStarting with a tool\tweeks of setup, and no case that came from real work\tthirty outputs and a spreadsheet first\nMade-up cases\tthe loop improves answers nobody asked for\tcases from tasks you really did\nA check for a failure nobody has seen\teffort spent guarding against nothing\tcheck only what you have watched fail\nSkipping the planted bad answer\ta check that passes everything looks like success\tplant one bad answer before trusting the check\nOne run per case\tluck looks like progress\tthree or more runs, before and after\nKeeping on the average\ta gain hides a case that broke\tcompare case by case\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html] · Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n\nTry it\n\nTRY THIS MONDAY\n\nOpen your last 30 answers from Claude or Copilot for one task you repeat. Mark each pass or fail.\nFor each fail, write a few words on why. Sort those notes into three or four named groups.\nPick the biggest group. Change one instruction to fix it, then rerun the failed inputs and five that passed.\nSources\nReading 30 outputs, pass or fail labels, and checks only for seen failures: Hamel Husain, with contributions from Shreya Shankar, AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], 2026-09-18. Verified 2026-12-11.\nSorting failures into groups, and the date-handling example: Hamel Husain, A Field Guide to Rapidly Improving AI Products [link: https://hamel.dev/blog/posts/field-guide/], 2025-03-24. Verified 2026-12-11.\nStarting small, cheapest checks first: Hamel Husain, Your AI Product Needs Evals [link: https://hamel.dev/blog/posts/evals/index.html], 2024-03-29. Verified 2026-12-11.\nA subject expert owning the definition of good: Joel Johnson, LangChain, The Citizen Evaluator: the missing half of the Citizen Developer [link: https://www.langchain.com/blog/citizen-evaluator-developer], 2026-12-04. Verified 2026-12-11.\nDeterministic graders first, repeated trials and reference solutions: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nThe retired route: GitHub, GitHub Models [link: https://docs.github.com/en/github-models/use-github-models/evaluating-ai-models], documentation with no date shown. Verified 2026-12-11.\nInspect: UK AI Security Institute and Meridian Labs, Inspect [link: https://inspect.aisi.org.uk/]. Verified 2026-12-09.\nThe six steps, the tables and the worked example are this site’s own.\n← Previous: Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Loop talk slide: How to start on Monday [link: /ai-harness-engineering/talk/loop-engineering/slides/#/start-monday]\nNext: Evaluations → [link: /ai-harness-engineering/sections/24-evaluations/]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

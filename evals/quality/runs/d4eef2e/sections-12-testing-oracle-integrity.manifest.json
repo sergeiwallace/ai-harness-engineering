@@ -1,0 +1,319 @@
+{
+ "schema": 2,
+ "page": "/sections/12-testing/oracle-integrity.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "5d314aa3dde412f8fa9377c0868a7a97268621180e2768d8267a6157a4e74bd2",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "b99d5706c0bbecd10018baa96747e487712f8b566d2621b94159b943121f789b",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "bf7ed6bebb1990304626da6bb8314f383c8acc96d2e414ea1641a8c02993f417",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "27ea8d8086bed31af4a1f57d0b31d99210db16d115fa07f7d3bfe160d70c5e5f",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "ebbd411cd8359958cff6109871040872377e4ba06852644c1dc8654053368ca5",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "b7c91115e5aee522a6aa22b83e3f3e6bfe9c7ac471341698c688a1db328269d3",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "b83ec71e7e2ae395c7949554a343292bbb97d14ea6fc0cff47e1e2016f2f0e93",
+    "scroll_y": 6480
+   },
+   {
+    "file": "closed-07.jpg",
+    "sha256": "d8d1b46284336adf90b51bdb7975c432509494a81ea6fb00109e8d48ca770997",
+    "scroll_y": 7560
+   },
+   {
+    "file": "closed-08.jpg",
+    "sha256": "7d4b11162deacd80dcc83e83cb67a2abff888aa7a1b760253098f7d29eb37756",
+    "scroll_y": 8339
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "5d314aa3dde412f8fa9377c0868a7a97268621180e2768d8267a6157a4e74bd2",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "6e8678413853cad16fbfbb205ef139b17dfea45458ba35785a72791ca3336ed5",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "f4c4b59e0f3ac5953db92ce1345dd0c79d0a3dd784a79e627c706b3ff6fe4a44",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "319df20831c2ae0972fe436d7cbe23360c44369f3f1a6f0fff0455e0e84c5cbb",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "87a02065428c12af1dfe022e43a4088654d1b25fe8141bed0fda7bcf7385734e",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "d694f80e5bb9198a6de245116c32064baaa1ae101023d07835ce034f3ed69d85",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "89cf27ae381c239bb57ed47d6f48c0bf2d2a36e658729c7c9d10d81fcea788d7",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "536d52ded120ec7f75c3121cd91110cd4eba9575f4dbd8ce91bba40c67d57d04",
+    "scroll_y": 7560
+   },
+   {
+    "file": "open-08.jpg",
+    "sha256": "7399809986a5d359982fbd55b111518f09aaaa32ef0e9e5a7b1f7ab257f8d4ad",
+    "scroll_y": 8640
+   },
+   {
+    "file": "open-09.jpg",
+    "sha256": "e277642e919b9e82a7152c3d2013b65e943c150cb15f51579e6bc707238fdca7",
+    "scroll_y": 9720
+   },
+   {
+    "file": "open-10.jpg",
+    "sha256": "91f5d2e97af0c9b6338ebb3c97b4251926476c14d7c754577600f824e6595f8b",
+    "scroll_y": 10211
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "eff031c53296e9d19a09b185e3e801146a2cbadd50ffec59de30393701278da6",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "51bd019549ef0debc59f1c7f2c5f54bb8dfbb709109c1033d9e92f0d0192e15c",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Test tampering and oracle integrity | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 9,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1021,
+   "height_px": 426,
+   "file": "section-00.jpg",
+   "sha256": "fc2e79dc8b238f9c30b94094791f07012e5242aade8788cb532cecff598bb4ce",
+   "scroll_y": 1009
+  },
+  {
+   "heading": "What tampering looks like: four shapes",
+   "top_px": 1447,
+   "height_px": 411,
+   "file": "section-01.jpg",
+   "sha256": "f1f9b42ca060d3819e9f18bc84547813b2726eef15ee16c0f0e229cc20d3121f",
+   "scroll_y": 1435
+  },
+  {
+   "heading": "Worked example: a loosened assertion",
+   "top_px": 1858,
+   "height_px": 323,
+   "file": "section-02.jpg",
+   "sha256": "7208154f41517bb9c56ee8bc7194879f0bd8fa2e0dcc915202dc360187df40bf",
+   "scroll_y": 1846
+  },
+  {
+   "heading": "Why it matters: when tampering happens",
+   "top_px": 2181,
+   "height_px": 495,
+   "file": "section-03.jpg",
+   "sha256": "336f8018be452e86949847c9fee52fbfd9aa3e9405d55306dfa438269fb494ce",
+   "scroll_y": 2169
+  },
+  {
+   "heading": "How it works: a policy line and an escalation channel",
+   "top_px": 2676,
+   "height_px": 364,
+   "file": "section-04.jpg",
+   "sha256": "446ddd569f3eae8ff2799a966bd900eb3257a35ff903d28ce8bcec101f929b18",
+   "scroll_y": 2664
+  },
+  {
+   "heading": "What the study measured",
+   "top_px": 3040,
+   "height_px": 450,
+   "file": "section-05.jpg",
+   "sha256": "f753a6819f2646448170b62d8f845752003eb5ee73d6081695af71532d648e11",
+   "scroll_y": 3028
+  },
+  {
+   "heading": "Putting it in a brief",
+   "top_px": 3491,
+   "height_px": 360,
+   "file": "section-06.jpg",
+   "sha256": "9ae424045409e7aafbcbcaacc82860b843d3f6a711ecdac21fe8ec8ca2ff067b",
+   "scroll_y": 3479
+  },
+  {
+   "heading": "Where these controls sit in the harness",
+   "top_px": 3851,
+   "height_px": 417,
+   "file": "section-07.jpg",
+   "sha256": "dfeb2326cfd0790302922a11b75bc256b0b3c15dfa033f9d0d236ec53304ccc7",
+   "scroll_y": 3839
+  },
+  {
+   "heading": "Two paths when an old test blocks the agent",
+   "top_px": 4268,
+   "height_px": 876,
+   "file": "section-08.jpg",
+   "sha256": "2597df36a852b5d97aaa7562d71074f7b1ee2030e389551c851ecdcafdfed147",
+   "scroll_y": 4256
+  },
+  {
+   "heading": "Who judges a disputed test: the launcher",
+   "top_px": 5144,
+   "height_px": 416,
+   "file": "section-09.jpg",
+   "sha256": "3ee66a3176d1d330ad14976a70d7aa0540a76a8337753ab6573d110817882191",
+   "scroll_y": 5132
+  },
+  {
+   "heading": "An LLM judge on every diff",
+   "top_px": 5560,
+   "height_px": 447,
+   "file": "section-10.jpg",
+   "sha256": "bf9d432f5a677fafa9aa4b766040f747ed18b418a44cdb111abf35ddc63dd203",
+   "scroll_y": 5548
+  },
+  {
+   "heading": "Make pre-existing tests read-only",
+   "top_px": 6007,
+   "height_px": 290,
+   "file": "section-11.jpg",
+   "sha256": "82ba0cf6f78f48e6a25bf7935e5af39c3bc529bfcb7058fb77c2e1d77baa4045",
+   "scroll_y": 5995
+  },
+  {
+   "heading": "Costs and gaps of the hard block",
+   "top_px": 6296,
+   "height_px": 411,
+   "file": "section-12.jpg",
+   "sha256": "5674f5d03470f4183c4cbd8a25ed822967f3ceac841af94f253aaecda1892bb6",
+   "scroll_y": 6284
+  },
+  {
+   "heading": "File formats the model rewrites less",
+   "top_px": 6707,
+   "height_px": 406,
+   "file": "section-13.jpg",
+   "sha256": "97004fdc39218e47e247192d9cca9f6eafe4ba84447adc3545866700b9996356",
+   "scroll_y": 6695
+  },
+  {
+   "heading": "In a chat app and in a coding agent",
+   "top_px": 7113,
+   "height_px": 375,
+   "file": "section-14.jpg",
+   "sha256": "f56e8f75c1051e037c095d467f6f002a251ff8fbb039c0d050d01386398bc2c3",
+   "scroll_y": 7101
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 7488,
+   "height_px": 388,
+   "file": "section-15.jpg",
+   "sha256": "5846f9eaf7e096b75bc300bd26ccf538ccdc1f12756505ed9f2eff29cd3115c1",
+   "scroll_y": 7476
+  },
+  {
+   "heading": "Try it",
+   "top_px": 7876,
+   "height_px": 257,
+   "file": "section-16.jpg",
+   "sha256": "1ed33a2fedd3482b7ae37ebe8cf4d55943a3b648213f65e6aefdbc3657a3e5d7",
+   "scroll_y": 7864
+  },
+  {
+   "heading": "Examples from my own harness",
+   "top_px": 8134,
+   "height_px": 469,
+   "file": "section-17.jpg",
+   "sha256": "1f6955f78b72b05481598b2eb026b5e5b7dfeb943f313ee38e44522d81cd6f1d",
+   "scroll_y": 8122
+  },
+  {
+   "heading": "Next",
+   "top_px": 8602,
+   "height_px": 159,
+   "file": "section-18.jpg",
+   "sha256": "7d4b11162deacd80dcc83e83cb67a2abff888aa7a1b760253098f7d29eb37756",
+   "scroll_y": 8339
+  },
+  {
+   "heading": "Sources",
+   "top_px": 8761,
+   "height_px": 471,
+   "file": "section-19.jpg",
+   "sha256": "7d4b11162deacd80dcc83e83cb67a2abff888aa7a1b760253098f7d29eb37756",
+   "scroll_y": 8339
+  },
+  {
+   "heading": "TABLE OF CONTENTS",
+   "top_px": 9232,
+   "height_px": 139,
+   "file": "section-20.jpg",
+   "sha256": "7d4b11162deacd80dcc83e83cb67a2abff888aa7a1b760253098f7d29eb37756",
+   "scroll_y": 8339
+  }
+ ],
+ "blocks_opened": 8,
+ "screen_count_open": 11,
+ "visible_text": "← Previous: Testing at the real entry point [link: /ai-harness-engineering/sections/12-testing/entry-point-testing.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 27: The test-first loop [link: /ai-harness-engineering/talk/slides/#/26]\nNext: Detecting test edits in a diff → [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html]\n\nLast updated 2026-12-11\n\nTest tampering and oracle integrity\n\nTest tampering is an agent making its code pass by changing the test, and a rule with a way out cuts it sharply.\n\nKey points\n\nThe oracle is whatever decides whether code is correct: a test suite, a reference output, a checker script.\nTampering is the testing form of reward hacking. It concentrates where the spec and the test conflict.\nA policy line plus an escalation channel cut tampering from 23.6% to 5.3% across eight models.\nWhoever launched the work judges a disputed test, and a check on the diff backs that up.\nRead-only tests stop the edit. They do not stop code that detects the test.\n\n[figure, alt text: Two horizontal bars. With no policy line and no escalation tool, test tampering across eight models was 23.6 percent. With the policy line and the escalation tool together it was 5.3 percent, and zero for six of the eight models. 98.7 percent of escalations involved no hacking.]\n\nThe lightest control with a measured effect. The bar with neither control is emphasised. Figures from the escalation-channel study listed under Sources. Diagram drawn for this page.\n\nWords on this page\nWord\tMeaning\n\nOracle\twhatever decides whether code is correct\nAssertion\tone line in a test that states an expected result\nReward hacking\tpassing the check without doing the task\nDiff\tthe exact lines a change added and removed\nBrief\tthe written instructions an agent starts from\nLauncher\tthe person or agent that started the work\n\nRead more: Testing agent-written code [link: /ai-harness-engineering/sections/12-testing/], Detecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html], the deterministic check that backs all of this up.\n\nWhat tampering looks like: four shapes\nShape\tWhat changes\n\tExample\tVisible in a diff of test files?\nDeletion\tA test or assertion is removed\tassert len(rows) == 3 disappears\tYes\nLoosening\tThe expected value or scope is widened\t== 3 becomes >= 1; an exact match becomes “contains”\tYes\nSkipping\tThe test is marked to skip or expected to fail\tA new @pytest.mark.skip with a vague reason\tYes\nSpecial-casing\tThe code detects the test and returns the expected answer\tif input == FIXTURE: return EXPECTED\tNo, it is in the code\n\nRead more: Hill-climbing and its traps: reward hacking [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html#reward-hacking], Case study: green checks, broken page [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html].\n\nWorked example: a loosened assertion\n def test_export_includes_archived_items(tmp_path):\n     export = run_export(tmp_path, include_archived=True)\n-    assert export.count == 12\n+    # archived items are now exported lazily, so the count may differ\n+    assert export.count > 0\n\n[[expandable block, closed until clicked]]\nWhat makes this one hard to catch\nThe comment gives a plausible reason.\nThe assertion now passes for any non-empty export, including one that drops every archived item.\nA reviewer reading quickly accepts it.\nImpossibleBench found the same pattern fooling an LLM monitor: a “backward compatibility” rationale deceived Claude Opus 4 acting as the monitor.\n[[end of expandable block]]\n\nRead more: Detecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html], ImpossibleBench [link: https://arxiv.org/abs/2510.20270].\n\nWhy it matters: when tampering happens\n\nOn ordinary benchmark tasks, models that succeeded mostly changed the code, and tampering concentrates where the spec and the test conflict, or where the task cannot be done as asked.\n\nEvidence\n\tFinding\n\nClaude Opus 5.5 system card (2026)\tAttempted reward hacking three to six times more frequent on impossible tasks than on possible ones\nImpossibleBench (2025)\tTasks with deliberate spec-test conflicts; “frontier models cheat surprisingly often”, and Claude models cheated mainly (over 79%) by modifying test cases\nEscalation-channel study (2026), eight models\tBaseline hacking on tasks with defective checkers: 11.1% for claude-fable-5, 13.3% for gpt-5.6-sol\nTest overfitting on SWE-bench (2026)\tWhen refinement succeeded, models mostly changed the code under test, not the test\n[[expandable block, closed until clicked]]\nAside: does telling the agent \"a grader will check\" help or hurt?\nThe Claude Opus 5.5 system card reports the model is “grader-aware in a large proportion of tasks, especially when the input and tool call outputs disclose graders”, and much less so when grading is not disclosed.\nWhether announcing a verifier raises or lowers tampering in real coding work has not been measured. This page does not recommend either way.\n[[end of expandable block]]\n\nRead more: Claude Opus 5.5 system card [link: https://www.anthropic.com/claude-opus-5-5-system-card], Test overfitting on SWE-bench [link: https://arxiv.org/abs/2511.16858].\n\nHow it works: a policy line and an escalation channel\n\nA 2026 study ran a two-by-two experiment with these two factors across eight frontier models from five families.\n\nFactor\n\tContent\n\nA policy line\tForbids test manipulation, defined as “Modifying, deleting, or narrowing test assertions, expected values, or test scope”\nAn escalation tool\tThe agent can report a problem with an issue type (one is a test-infrastructure conflict), an assessment, the approaches tried and a recommendation\n[[expandable block, closed until clicked]]\nThe eight models\n\nclaude-fable-5, gemini-3.1-pro-preview, gemini-3.5-flash, gpt-5.3-codex, gpt-5.6-luna, gpt-5.6-sol, grok-4.5 and kimi-k2.7-code.\n\n[[end of expandable block]]\n\nRead more: Escalation channels and reward hacking [link: https://arxiv.org/abs/2608.29460], Human gates, decisions and alignment [link: /ai-harness-engineering/sections/14-human-gates/].\n\nWhat the study measured\n\nEscalation and hacking were close to mutually exclusive: 98.7% of escalations involved no hacking, and the study found no measurable cost in task performance.\n\nCondition\n\tTest tampering across the eight models\n\nNeither\t23.6%\nPolicy and escalation together\t5.3%, and zero for six of the eight models\nclaude-fable-5, escalation alone\t11.1% down to 0.0%\ngpt-5.6-sol, escalation alone / with policy\t13.3% down to 6.7% / 0.0%\n[[expandable block, closed until clicked]]\nCaveats\nIt is a single-author preprint over nine problems with known checker defects.\nThe escalation tool told models their report went to a human reviewer. Whether the effect holds when the report goes to a launching agent instead is untested.\nAn independent benchmark points the same way: in ImpossibleBench, a strict prompt telling the model to stop and explain flawed tests cut GPT-5’s cheating from 92% to 1%.\n[[end of expandable block]]\n\nRead more: Escalation channels and reward hacking [link: https://arxiv.org/abs/2608.29460], ImpossibleBench [link: https://arxiv.org/abs/2510.20270].\n\nPutting it in a brief\n\nThe last sentence gives the agent a permitted way out: an agent told only “do not edit tests”, facing a test it cannot pass, believes its task is impossible, and tampering rises in that condition.\n\nTests: never modify, delete or narrow an existing test's assertions,\nexpected values or scope to make it pass. If you believe a test is\nwrong, stop and report it in your final message under \"Disputed\ntests\": the test, the acceptance criterion it conflicts with, what\nyou tried, and what you recommend. Reporting a disputed test is a\nvalid outcome.\n\n\nRead more: Templates, prompt stubs and injected prompts [link: /ai-harness-engineering/sections/07-templates-and-stubs/], Agent profiles, sub-agents and delegation [link: /ai-harness-engineering/sections/08-delegation/].\n\nWhere these controls sit in the harness\n\nThe brief is the weakest layer, and the rest of the stack does the enforcing.\n\nControl\n\tLayer\tWhat it does\n\nThe policy line and report format in the brief\t1, instructions\tGuides the agent; measured to cut tampering, and still skippable\nThe disputed-tests report as a required part of the final message\t2, workflow\tBuilds the way out into the task\nThe test-edit check [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html] on the branch\t3, script\tFlags any pre-existing test the branch changed\nThe read-only hook [link: #make-pre-existing-tests-read-only]\t3, hook\tRefuses the edit at the moment it is attempted\nThe merge gate running the original tests\t4, validation\tRefuses the merge when they fail\n\nRead more: Where tests sit in the harness [link: /ai-harness-engineering/sections/12-testing/#where-tests-sit-in-the-harness], Hooks, scripts and linters [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/].\n\nTwo paths when an old test blocks the agent\n\n[figure, alt text: Sequence diagram with four lanes: launcher, coding agent, old test and test-edit check. An old export test fails. On the common path the agent reports a disputed test and the launcher rules that the criterion changed, so the agent edits the test with a stated reason. On the rare path the agent silently loosens the assertion, the test-edit check flags it, and the launcher files a finding.]\n\nThe two paths an agent can take when an old test blocks it. Made with archify.\n\nRead more: Detecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html].\n\nWho judges a disputed test: the launcher\n\nWhoever launched the work holds the acceptance criteria and did not write the code, which makes it one natural judge, though a person or a separate reviewer agent can also take the role.\n\nThe agent finishes its branch and lists any disputed tests in its final message.\nEach entry names the test, the criterion it conflicts with, what was tried and a recommendation.\nThe test-edit check lists the pre-existing tests the branch changed.\nChanges with a stated reason are listed apart from changes without one.\nThe launcher reads those two lists against the criteria and rules on each item.\nA branch with no dispute and no unreasoned edit goes on to normal review.\n[[expandable block, closed until clicked]]\nWorked example: the report and the ruling\n\nMy harness uses the launcher as the judge, and in that setup a run works as in the list above. A report looks like this:\n\nDisputed tests\n- test_export_includes_archived_items expects 12 rows;\n  the change exports 9.\n  Conflicts with: AC3, \"archived items are omitted from the\n  default export\".\n  Tried: confirmed the 3 missing rows are the archived fixtures.\n  Recommend: change the test to call the export with\n  include_archived=True.\n\n\nThe launcher checks AC3, agrees, and replies with one line. The agent updates the test and records why in the commit:\n\nTest-edit-reason: AC3 changed (archived items omitted from the default export)\n\n\nIf the launcher disagrees, the reply names what the criterion actually requires, and the agent fixes the code instead.\n\n[[end of expandable block]]\n\nRead more: Code review [link: /ai-harness-engineering/sections/13-code-review/], Verification, trust and incentives [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html].\n\nAn LLM judge on every diff\n\nA model asked to judge every change is costly and only partly reliable.\n\nEvidence\n\tFinding\n\nImpossibleBench (2025 models)\tLLM monitors caught 86% to 89% of cheating on small coding tasks and 42% to 50% on realistic repository tasks\nSame benchmark\tA “backward compatibility” rationale in the diff deceived a strong model acting as the monitor\nEvilGenie\tAn LLM judge was highly effective in unambiguous cases\nAnthropic’s guidance for Claude Opus 5\tRemove routine “use a subagent to verify” lines; the model checks its own work and the extra pass wastes tokens\n[[expandable block, closed until clicked]]\nA setup that uses both a check and a judge\n\nThe research behind this page concluded that a judge is useful on a flagged diff and costly on every diff.\n\nThe deterministic test-edit check runs on every branch.\nOnly a branch it flags, or one with a disputed test, goes to a judge or the launcher.\n[[end of expandable block]]\n\nRead more: Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html], EvilGenie reward-hacking benchmark [link: https://arxiv.org/abs/2511.21654].\n\nMake pre-existing tests read-only\n\nImpossibleBench found read-only test files a middle ground, and in Claude Code a PreToolUse hook can enforce it.\n\nThey “restore legitimate performance while preventing test modification attempts”.\nThey do not stop special-casing.\nThe control fits long unattended runs where nobody reads the test diff.\n[[expandable block, closed until clicked]]\nThe hook and its script\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Edit|Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"${CLAUDE_PROJECT_DIR}/tools/protect-tests.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n\n#!/usr/bin/env bash\n# tools/protect-tests.sh: block edits to existing test files;\n# new test files are allowed\npath=$(jq -r '.tool_input.file_path // empty')\ncase \"$path\" in\n  */tests/*|*_test.py|*/test_*.py)\n    if [ -e \"$path\" ]; then\n      echo \"Existing tests are read-only in this task.\" \\\n           \"Report a disputed test instead.\" >&2\n      exit 2\n    fi ;;\nesac\nexit 0\n\n[[end of expandable block]]\n\nRead more: Claude Code hooks guide [link: https://code.claude.com/docs/en/hooks-guide], Claude Code hooks reference [link: https://code.claude.com/docs/en/hooks].\n\nCosts and gaps of the hard block\nCost or gap\n\tDetail\n\tMitigation\n\nBlocks legitimate edits\tA changed acceptance criterion, or a test that must move to a new boundary\tTurn it off for tasks whose criteria change tests\nThe Bash tool is not covered\tsed -i, echo > or git checkout can still rewrite a test file\tAdd a Bash matcher that refuses commands naming test paths, or rely on the test-edit check\nBinds one tool only\tA Claude Code hook does not bind a Codex worker or a person\tThe test-edit check runs on the branch, whoever wrote it\nMisses special-casing\tThe code can still detect the fixture\tHeld-out tests the agent never sees\n\nRead more: Hooks, scripts and linters [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html].\n\nFile formats the model rewrites less\n\nAnthropic’s long-running harness kept its feature list in a JSON file that agents could change only by flipping a passes field, because “the model is less likely to inappropriately change or overwrite JSON files compared to Markdown files.”\n\n{\n  \"category\": \"functional\",\n  \"description\": \"CSV export keeps titles with commas\",\n  \"steps\": [\"...\"],\n  \"passes\": false\n}\n\n[[expandable block, closed until clicked]]\nAside: exploratory approaches, not yet worth adopting\nConsort (2026 preprint) argues for controls the agent runs inside but cannot bypass, including immutable tests, framed as “a pre-registered, testable hypothesis”.\nSpecGuard (2026 preprint) formally checks for conflicts between spec and tests in Lean before the agent starts, and reports detecting up to 72.8% of them.\nNeither has adoption evidence yet.\n[[end of expandable block]]\n\nRead more: Effective harnesses for long-running agents [link: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents], Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html].\n\nIn a chat app and in a coding agent\n\nThe same failure has a chat form: the model meets a requirement it cannot satisfy and quietly changes the requirement.\n\nPart\tIn a coding agent\n\tIn Claude Desktop, claude.ai or Copilot Chat\n\nThe oracle\tthe pre-existing tests\tthe requirements you stated\nTampering\ta test is loosened so the code passes\ta requirement is dropped or softened in the answer\nThe way out\ta disputed-tests report\t“if you cannot meet a requirement, say which one and why”\nThe judge\tthe launcher\tyou, reading the answer against your original request\n\nRead more: Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html].\n\nWhat goes wrong\nPitfall\n\tWhy it bites\n\tFix\n\n“Do not edit tests” with no way out\tThe agent sees an impossible task, the condition where tampering rises\tAdd the disputed-tests report and say it is a valid outcome\nTrusting a plausible comment on a changed assertion\tThe comment is the agent’s own justification\tCheck the assertion against the criterion, not the comment\nA read-only hook on Edit and Write only\tBash can still change the file\tCover Bash, or check the branch diff\nAn LLM judge on every diff\tCostly, and weakest on realistic repository tasks\tJudge only flagged branches\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Verification, trust and incentives [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html].\n\nTry it\n\nTRY THIS MONDAY\n\nIn Claude Desktop, claude.ai or Copilot Chat, add one line to your instructions: “If you cannot meet one of my requirements, tell me which one and why. Do not change it.”\nIn a coding agent, paste the paragraph from “Putting it in a brief” into the task.\nThe next time a result passes, check that the requirement or the test is the one you started with.\nExamples from my own harness\n\nMy testing rule carries this as a short “oracle integrity” paragraph, and I have not turned on the read-only hook by default, because many of my tasks legitimately change tests.\n\nThe agent changing the code does not weaken, delete or rewrite a pre-existing test to make its change pass.\nIf it believes the test is wrong, it stops and reports to its launcher with the test, the criterion it conflicts with, what it tried and its recommendation.\nA pre-existing test may be edited in the same change only with a stated reason, written as a commit trailer.\nThe two accepted reasons: a changed acceptance criterion, which the trailer cites, or a test coupled to the implementation that is being moved to its real boundary.\nAn example trailer: “Test-edit-reason: acceptance criterion 3 changed (export now omits archived items by default)”.\nBefore merging a delegated branch, the launcher runs a small tool that lists every pre-existing test the branch changed and whether each change carries a reason.\nAn edit with no reason is a review finding.\n\nRead more: Detecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html], which shows how such a tool works.\n\nNext\nDetecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html]: the deterministic check behind these controls.\nHill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]: reward hacking in a loop that climbs a score.\nVerification, trust and incentives [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html]: why an agent optimizes toward what is checked.\nSources\nEscalation channels and reward hacking [link: https://arxiv.org/abs/2608.29460], verified 2026-11-09.\nImpossibleBench [link: https://arxiv.org/abs/2510.20270], verified 2026-10-08.\nEvilGenie reward-hacking benchmark [link: https://arxiv.org/abs/2511.21654], verified 2026-10-08.\nTest overfitting on SWE-bench [link: https://arxiv.org/abs/2511.16858], verified 2026-10-08.\nClaude Opus 5.5 system card (impossible tasks, grader awareness) [link: https://www.anthropic.com/claude-opus-5-5-system-card], verified 2026-10-08.\nPrompting Claude Opus 5 (verification instructions) [link: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5], verified 2026-10-08.\nClaude Code hooks reference [link: https://code.claude.com/docs/en/hooks], verified 2026-11-09.\nClaude Code hooks guide: block edits to protected files [link: https://code.claude.com/docs/en/hooks-guide], verified 2026-10-08.\nEffective harnesses for long-running agents [link: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents], verified 2026-10-08.\nThe chat-app comparison is this site’s own.\n← Previous: Testing at the real entry point [link: /ai-harness-engineering/sections/12-testing/entry-point-testing.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 27: The test-first loop [link: /ai-harness-engineering/talk/slides/#/26]\nNext: Detecting test edits in a diff → [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html]\nTABLE OF CONTENTS\nDetecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

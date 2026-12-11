@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/repeated-runs.html",
+ "title": "Repeated runs: pass@k and pass^k | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "eebcf2db2cb2b72ae30b02c4e5000e71ce0385a2f26777796fad9bbfa31809cc",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "42d3946ff305703a4ed2449873275b0acb075ac88f895e6ae430dc16c3c181d1",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "4fee887dac5e9f3d299ab2cc250ba5787f84684469e24f32898e0c2e0bf913d9",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "736a42ab5def6240529673e7202931ed0cbf879f72c630d2a9d7849d613bf6f5",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lead rather than a paragraph, five short key points and a fully labelled pass@k versus pass^k bar chart."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "50a0c1cafbcdfa4daee1d0b237fc88a056f414b5bd5d2a10997e988d34bc66ed",
+   "verdict": "pass",
+   "reason": "Both diagrams are uniform, undistorted and labelled: the bar chart on screen 1 has values, k labels and a legend, and the run grid on screen 2 labels cases and runs."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "c0987d74626c7bb72622fffd16806a3597e3d888ca28215ab41b517e24171238",
+   "verdict": "pass",
+   "reason": "Across all six screens, prose runs one or two lines; the longest are the two-line figure caption on screen 3 and two-line source bullets on screen 6."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "c98760516523b2110a0f75b6a7c83148d9b7d78082b357cba00e80fd61ae6b71",
+   "verdict": "pass",
+   "reason": "Every counted section, from Words on this page through Try it, is under 1080 px and carries one table, the run diagram or a short list making one point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "ffd246b8321255aedb49e50bf8ae4e0e87339ceb84ba34245170e8bbfea1eb9b",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, diagram or list on its first screen, with at most one short sentence before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "b2935fd29e219d2a0b4d9618a3ca8f21528b573780e5dfb4fad6a8aa2c2cc966",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Why one run is not enough' to 'What goes wrong', ends with a Read more line, and the long arithmetic sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "5373642af6bfc8a99e9c807a60243592ead1b21140da3b0b20841a929d1f9bd8",
+   "verdict": "pass",
+   "reason": "The 'How it works' section has a worked example with per-try rates and percentages, 'Which number to read' compares pass@k and pass^k, and 'What goes wrong' is a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "4e25e65f4efb71746a1855036681df12e74ad848d63ca2305d6890bcf5ca59fa",
+   "verdict": "fail",
+   "reason": "The word list covers several terms, but \"regression\", \"revert\", \"grader\" and \"95 percent confidence\" in later sections are never explained for a chat-app user."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "8af7cfdac52ece6cdef2a90d9f94b39286ccef7d65fc34beb4514bb65f0a782f",
+   "verdict": "pass",
+   "reason": "Each outside figure in 'What published results show' (HumanEval, τ-bench, the 75/42 example, Segato's 6 and 3 points) matches a named Sources entry; the rest is labelled as the page's own."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "64a387d8b1b2eed13355055b47f1c5407949fcab62c3604bd732cd243a9f1967",
+   "verdict": "pass",
+   "reason": "The opening defines pass@k and pass^k, then come 'Why one run is not enough', 'How it works: the arithmetic', 'What goes wrong', 'Try it' and 'Sources', in that order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 2923,
+  "cache_read_tokens": 43567,
+  "cache_write_tokens": 30021,
+  "cost_usd": 0.30168
+ }
+}
