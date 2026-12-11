@@ -17,7 +17,7 @@ last_updated: "2026-12-11"
 <p class="talk-entry-kicker">Talk, 11 December 2026, 42 minutes plus questions</p>
 <p class="talk-entry-title">Self-Improving AI Loops: Hill-Climbing with Evals</p>
 <p class="talk-entry-sub">Eval-driven agent loops that keep only measured gains</p>
-<p><a class="btn btn-primary" href="{{ '/talk/loop-engineering/?present' | relative_url }}">Start the talk path</a> <a class="btn" href="{{ '/talk/loop-engineering/slides/' | relative_url }}" target="_blank" rel="noopener">Slides</a> <a class="btn" href="{{ '/loop-visualization/app/' | relative_url }}" target="_blank" rel="noopener">Live demo</a></p>
+<p><a class="btn btn-primary" href="{{ '/talk/loop-engineering/?present' | relative_url }}">Start the talk path</a> <a class="btn" href="{{ '/talk/loop-engineering/slides/' | relative_url }}" target="_blank" rel="noopener">Slides</a></p>
 </div>
 
 # Agentic AI Workflows & Harness Engineering

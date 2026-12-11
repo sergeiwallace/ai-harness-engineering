@@ -10,9 +10,6 @@
 - url: "/talk/loop-engineering/run-sheet.html"
   title: "Presenter run sheet"
   level: 1
-- url: "/loop-visualization/"
-  title: "Loop visualization"
-  level: 0
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
@@ -468,4 +465,10 @@
   level: 1
 - url: "/sections/23-harness-subsystems-as-packages/the-packages.html"
   title: "The packages"
+  level: 1
+- url: "/appendix/"
+  title: "Appendix: work in progress"
+  level: 0
+- url: "/loop-visualization/"
+  title: "Loop visualization"
   level: 1
