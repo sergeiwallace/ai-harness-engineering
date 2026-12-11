@@ -57,6 +57,8 @@ The team also keeps the twenty past releases as a case set. Any later change to 
 
 </details>
 
+Read more: [Context window and memory]({{ '/sections/11-context-window/' | relative_url }}), [Context files]({{ '/sections/04-context-files/' | relative_url }}), [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents).
+
 ## The inner loop: one task
 
 The inner loop runs inside a single task. The model decides when it is finished.
@@ -89,6 +91,8 @@ The inner loop runs inside a single task. The model decides when it is finished.
 
 </details>
 
+Read more: [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-loop.html' | relative_url }}), [How an agent run ends]({{ '/sections/01-agentic-ai-fundamentals/how-a-run-ends.html' | relative_url }}).
+
 ## The outer loops: what they add
 
 ![A trigger starts one agent run, which is the inner loop. The finished work goes to a grader. The grader sends failures back to the agent and passes accepted work on. Run records feed an improvement step, which changes the setup the agent runs with. The grader is highlighted.]({{ '/assets/images/20-loop-engineering/inner-outer-loops.svg' | relative_url }}){: style="width:100%;max-width:60rem"}
@@ -103,7 +107,7 @@ An outer loop treats a whole agent run as one step. For the test fix above:
 | Event-driven | a failing build on the main branch starts the agent, with nobody typing a prompt |
 | Hill-climbing | after a month, an analysis finds that a third of the retries came from not running the full suite, and proposes an instruction that makes the agent run it before stopping |
 
-The [section overview]({{ '/sections/20-loop-engineering/' | relative_url }}) covers the four loops and the person's checkpoint in each.
+Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}), [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}), [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}).
 
 ## Why it matters: same model, better harness
 
@@ -136,6 +140,8 @@ The layer labels in the second table are this site's reading of the changes, not
 
 </details>
 
+Read more: [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}).
+
 ## Where each layer lives in your tools
 
 | Layer | In a chat app such as Claude Desktop or claude.ai | In a coding agent such as Claude Code or Codex |
@@ -146,7 +152,9 @@ The layer labels in the second table are this site's reading of the changes, not
 | Loop: starting runs | you, typing | a schedule or an event |
 | Loop: improving | you, keeping a score sheet between prompt versions | an eval suite that scores each change, and a ratchet that keeps or reverts it |
 
-The right column automates what the left column does by hand. [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}) runs the left column end to end.
+The right column automates what the left column does by hand.
+
+Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}), [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}), [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}).
 
 ## What goes wrong
 
@@ -157,6 +165,8 @@ The right column automates what the left column does by hand. [Start here: loops
 | Skipping context because a loop exists | the loop spends its rounds rediscovering the right files | fix what the agent can see first |
 | Rewording the prompt for a context problem | the wording improves and the model still lacks the fact it needs | ask which layer failed before changing anything |
 
+Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}).
+
 ## Try it
 
 {: .new-title }
@@ -165,6 +175,8 @@ The right column automates what the left column does by hand. [Start here: loops
 > 1. Take a prompt that keeps disappointing you in Claude Desktop, claude.ai or Copilot Chat, and write down its last bad answer.
 > 2. Name the layer that failed: the wording (prompt), missing or excess information (context), or nothing checked the answer (loop).
 > 3. Fix that layer only. Reword one line, or attach the missing file, or write a three-line checklist and read every answer against it.
+
+Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
 
 ## Sources
 
