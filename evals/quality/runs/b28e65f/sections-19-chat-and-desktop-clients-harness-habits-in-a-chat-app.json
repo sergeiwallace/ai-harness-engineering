@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "page": "/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html",
+ "title": "Harness habits in a chat app | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "4f300cc1c3854e669669174645f03cbe1d2b5a231d245a62d739ce732552592a",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "d5bdaf200c07b9aa3b2489bab0cb6c3349980d556911fddc5b3293309c1db55b",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "aa967b78a75324f5e3528bc81a145bbdc83ea936f4e086262fb88d2142dd7873",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "54534454b720e25517bbef4ab1cfb0507db88c9257fccb72c92a1ded1153ca65",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle rather than a paragraph, four short key points, and the full labelled terminal-versus-chat diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "0382aaa0156adcec33002e6b47b4e70468ab0413a6ac7e2e2b6ef34f3a1774bd",
+   "verdict": "pass",
+   "reason": "The screen 1 enforcement diagram and the screen 3 two-chat sequence diagram are undistorted, with even arrows, labelled boxes and a legend, and each explains who enforces a habit."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "dd6861cfb9399141fb477a5c64526444f8a6955fd01d5aa59e258526f09a4037",
+   "verdict": "pass",
+   "reason": "Across all seven screens the longest paragraphs, such as the Habit 4 and Habit 5 intros on screen 5 and the diagram caption on screens 3–4, run two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "7f9cf2da61849a2d92a23e8255e99a521807ca28d15a074a704adc9aed721105",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', is under 1080 px and carries one point through its heading and a single table, list or diagram."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "c2ba387a64f6bd1541b969dc16d9af97f3e5f555e86d245cd45ba6dd8617d582",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, list or labelled diagram after at most one sentence of two lines or fewer, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "5b388c3660838b8c78d87d6c3d034e7b2e0158f93a843310552399edf18d6b07",
+   "verdict": "pass",
+   "reason": "Every content section, from 'What a chat app gives you' to 'What goes wrong', ends with a Read more line, and the worked examples and study figures sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "b3435c121d573c0215d5bd3f1afa4f06eec83e1c519cdc3d1a8fffd5ea266216",
+   "verdict": "pass",
+   "reason": "Section 'Habit 3, worked' counts 22 of 26 checks passing, 'The five habits, side by side' compares terminal and chat, and 'What goes wrong' is a table.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Section \"Habit 3, worked\" has a checklist run with counts (22 of 26, 85 percent), \"The five habits, side by side\" compares harness and chat, and \"What goes wrong\" is a table."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The 'Habit 3, worked' section has a checklist run with counts (22 of 26 pass), 'The five habits, side by side' is a comparison table, and 'What goes wrong' is a table."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "856943201f4d1c77b3ad9c76092a51dbf21b70a52227cf2444859cdaa6cbe832",
+   "verdict": "pass",
+   "reason": "A word list near the top defines harness, hook, gate, sub-agent, brief and memory file, later terms like validators are glossed, and Try this Monday uses only Claude Desktop, claude.ai or Copilot Chat.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "A word list near the top defines harness, hook, gate, sub-agent and brief; later terms like validators are glossed inline; Try this Monday uses only Claude Desktop, claude.ai or Copilot Chat."
+    },
+    {
+     "verdict": "pass",
+     "reason": "An opening word list defines harness, hook, gate, sub-agent, brief and memory file, validators is glossed inline, and the Try-this-Monday steps use only Claude projects or Copilot Chat."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "1e6ea4365155762b5f7e7fe5ef25d8584719fb6859a7e5f6ce401e82afdb9afe",
+   "verdict": "pass",
+   "reason": "Every outside figure and finding is listed in Sources: the instruction-stacking rates, the 1,650-session 5.6% figure and self-preference bias; the checklist counts are labelled the site's own.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The Habit 5 study figures (0.96, 0.604, 1,650 sessions, 5.6%) and the self-preference finding in Habit 3 each match a named entry in Sources; other counts are marked as the site's own."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The Habit 5 study figures, the self-preference finding and the instruction-decay claims each match a named entry in Sources, and the page labels its checklist counts as its own."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "a3fb7098141aeeda1b366d2ea9b4e729c05da0eb16b6d2bd4e12eee5a7bda95f",
+   "verdict": "pass",
+   "reason": "The page opens with what it is and why it matters (no checker but you), then explains how habits 1–5 work, followed by What goes wrong, Try it and Sources.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The intro and key points say what it is and why it matters, the habit sections show how, then What goes wrong, Try it and Sources follow in order."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The page runs intro and key points (what and why: nothing else checks the model), the five habits (how), then What goes wrong, Try it, and Sources, in order."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3818,
+  "cache_read_tokens": 54281,
+  "cache_write_tokens": 36478,
+  "cost_usd": 0.370091
+ },
+ "carried_from": "d4eef2e"
+}

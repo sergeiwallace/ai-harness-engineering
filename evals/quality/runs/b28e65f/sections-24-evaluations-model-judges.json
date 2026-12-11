@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/model-judges.html",
+ "title": "Model judges and how to trust them | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "7845657dfb0e0c04bb1134460a2d020c5ee19cc301961382dd02a6d8ed2dc2c9",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "9006877f99821430d701f3340e8b4af3b2415c5fe925d3df1619913147c70b50",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "aad5340cea17ae5c8d71f560c6e4eea1da25870a665da28f848345233669c509",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "3509b6b64f9a9c2c16f2036c14d7e824ba4c832dec22ef66d3844065baf8fd18",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line definition rather than a paragraph, five short key points and the full labelled judge-versus-person grid diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "943919ec34297e3cb84b9f5bfbd7788eb3814b1c8ab04e3bdd9f224b7dfbaf5a",
+   "verdict": "pass",
+   "reason": "Both diagrams, the confusion matrix on screen 1 and the two-judge comparison on screen 3, are undistorted, fully labelled, consistently styled, and each explains one calibration idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "559cecfef259998f956d61cd574b9812f8b28811d3a3957d8fdd22e3110a6d26",
+   "verdict": "pass",
+   "reason": "Across all seven screens, paragraphs are one or two lines; the longest are the two-line italic figure captions on screens 2 and 3 and two-line list items."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "9e2bc23886b778b0379558e39272fded0d1992904208bfc74c639e30af10b603",
+   "verdict": "pass",
+   "reason": "Every counted section is under 1080 px tall, and each pairs its heading with one table, figure or short list carrying a single point, such as 'Why calibration matters' with its judge figure."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "b2482acfbad843576f4607b65141d59225eb7be3e7816f34bcffcdd798ff95d7",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, figure or list, with at most one short sentence first, and the blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "0821aa522c03d8785f7cae9348e104782dfb8f9fc0792029252046606cd7ff2e",
+   "verdict": "pass",
+   "reason": "Every content section, from Where a judge fits to What goes wrong, ends with a Read more line, and longer detail (worked example, prompt, four counts) sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "f5851ba2ef5c0fcb5f33edc9287e9fcc7b6b7f004a670865cdece3f3afa95a4d",
+   "verdict": "pass",
+   "reason": "The 'Agreement alone says almost nothing' section has a worked example with arithmetic, the Judge A versus Judge B comparison table, and a 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "1270ad2c3701546ed85adb56a905f037fc2de5cc66d0f20a2bec2ab615433481",
+   "verdict": "pass",
+   "reason": "A word list near the top defines rubric, calibrate, pinned, climb and ablation; later terms are glossed inline; and Try this Monday uses only claude.ai, Claude Desktop or Copilot Chat.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Near the top, a word list defines judge, calibrate, rubric, model family, pinned, climb and ablation, rates are defined inline, and Try this Monday needs only chat apps."
+    },
+    {
+     "verdict": "pass",
+     "reason": "A word list near the top defines judge, calibrate, rubric, model family, pinned, climb and ablation; other rates are glossed inline; Try it needs only a chat app."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "4383df0bbdbeb2a6310d9f7538277f4711e08401dbd86b52835e8359cc69e4c7",
+   "verdict": "pass",
+   "reason": "Every named finding maps to an entry in Sources: bias rows to Zheng, Panickssery, Rajasekaran and Shankar, calibration to Anthropic and Husain; Sources marks all counts illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "9b6d847808208700cd7b49a1faf18f7ec1907829ae0d127fd80809e21a36b2d1",
+   "verdict": "pass",
+   "reason": "The page opens with a definition and 'Where a judge fits', moves to calibration, the how-to sections, then biases and 'What goes wrong', 'Try it' and 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 3267,
+  "cache_read_tokens": 49326,
+  "cache_write_tokens": 33326,
+  "cost_usd": 0.328692
+ }
+}

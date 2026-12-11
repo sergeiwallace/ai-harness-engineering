@@ -1,0 +1,280 @@
+{
+ "schema": 2,
+ "page": "/sections/17-building-a-harness/self-improving-harnesses.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "d70b54c1d2549f3bc28f6fe42eff91f8a3424944e99b5625c46a3a61ef13b34b",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "9a376a0beaa72e989d15a207b874327696f5bd6c975358b357e01550407b3bb8",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "06428a5f66ab6eaa3e35f89c814c8ad1b9f237dfa039d92cc9512fe6b4c8a894",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "2a3fa7f6f1ad841d28daf4ced2642be478cf59d4a1161c8459d663c02d118724",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "4da876a0ff6608f35eb3ecd4f1cfac37cbed86df15006d752f5243843c3de926",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "86fc221548dc43c051ca307152dabbc2097705115fab8b52e1e484feca6c0a6b",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "3d3bac5d42097cee608a5ac23d1fff4752be2bdf17c08acbdf4c6eb9aa25dec8",
+    "scroll_y": 6480
+   },
+   {
+    "file": "closed-07.jpg",
+    "sha256": "9ead29c1ae6dd571f3eb5e34a6abdef9ddcaeb66e62e4064e92739124e041573",
+    "scroll_y": 7344
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "d70b54c1d2549f3bc28f6fe42eff91f8a3424944e99b5625c46a3a61ef13b34b",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "504e905929bb0a559cb5893a04cb45bdac79cca99f4d64e7610366226be42d38",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "06428a5f66ab6eaa3e35f89c814c8ad1b9f237dfa039d92cc9512fe6b4c8a894",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "1f83503ec03719634e437d2af6bc2af411c1135d2e4b17e95e241959276a157c",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "49157adff13178491c059a9bf38e386ab7db259044057728003d7be6f528986c",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "27da267ae76976d3990d92433d962fab731d078a802abefd1b74108fc832bce8",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "d3b626669430ee2000c760eef9dce24cec1a3d7f09701d9949c4ed915dbd6d17",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "7731f8cb7fcb28267cbd5e8b0ee9d7e94e7cea96922325adb8f32e68cd0a4a60",
+    "scroll_y": 7560
+   },
+   {
+    "file": "open-08.jpg",
+    "sha256": "556ea3b660c3713f79d753806283c25b2c8a54a26d9b944ba454efb6ca280d33",
+    "scroll_y": 8563
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "7d39fe88a3c83f3e628ff0a1e9acff9638856626fdeaf8ca8a90d85b1e186cd2",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "a9faf4bbe3ff25ebed2dc4c0db052d790f2837e4dbafdd0d4ec216bc7ace0594",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Self-improving harness research | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 8,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1024,
+   "height_px": 592,
+   "file": "section-00.jpg",
+   "sha256": "09f187b36a00408fd6a9e13726268827001f3c4b5df366e2b0c186a02bd287b1",
+   "scroll_y": 1012
+  },
+  {
+   "heading": "Why it matters",
+   "top_px": 1616,
+   "height_px": 379,
+   "file": "section-01.jpg",
+   "sha256": "2196eeef27906c7ce0d0350d6c8fd0eee030ffd7f3ffa57121f14677ce1263dd",
+   "scroll_y": 1604
+  },
+  {
+   "heading": "What this page covers",
+   "top_px": 1994,
+   "height_px": 307,
+   "file": "section-02.jpg",
+   "sha256": "c2fac46770f05b4418c89163cefc683e9f07eb3c023432fa77a13b55268ff2ce",
+   "scroll_y": 1982
+  },
+  {
+   "heading": "The common shape",
+   "top_px": 2301,
+   "height_px": 791,
+   "file": "section-03.jpg",
+   "sha256": "c7d94b6e1eb44390cf85e5b7fef286ee987b7f12193d2139eae718017f4e32d4",
+   "scroll_y": 2289
+  },
+  {
+   "heading": "What each step protects against",
+   "top_px": 3092,
+   "height_px": 426,
+   "file": "section-04.jpg",
+   "sha256": "27880fa7ef2c0e91589524446f7427a41fe8f5c8fbc24acce2dcf53588cdf746",
+   "scroll_y": 3080
+  },
+  {
+   "heading": "Representative work",
+   "top_px": 3519,
+   "height_px": 544,
+   "file": "section-05.jpg",
+   "sha256": "be51b4eec4496a114dbdb9e253e1bc8ef714084d44cc84d61a577b6829ba9fa3",
+   "scroll_y": 3507
+  },
+  {
+   "heading": "The counter-result: compare with running the model more",
+   "top_px": 4062,
+   "height_px": 360,
+   "file": "section-06.jpg",
+   "sha256": "8f43dd72cf8c6be62169ed75b54646d31077af1b3cde41f0c15d7652230c311c",
+   "scroll_y": 4050
+  },
+  {
+   "heading": "Evidence for enforcing over instructing",
+   "top_px": 4422,
+   "height_px": 559,
+   "file": "section-07.jpg",
+   "sha256": "74d53191a805daf22588bf5ad7a8fa74201c62076cfa728d4aea047ea65cfee1",
+   "scroll_y": 4410
+  },
+  {
+   "heading": "Evidence on context files",
+   "top_px": 4981,
+   "height_px": 334,
+   "file": "section-08.jpg",
+   "sha256": "6853f15af8c64159f652af98b7a5d3ef2cdaf2d6a76359f40146292ba63e44af",
+   "scroll_y": 4969
+  },
+  {
+   "heading": "What the evidence supports",
+   "top_px": 5315,
+   "height_px": 281,
+   "file": "section-09.jpg",
+   "sha256": "42b2934fdeacaaad1b63b82f6afb3c97c397e89d0242d986f799c59f8e0541ae",
+   "scroll_y": 5303
+  },
+  {
+   "heading": "For a personal harness: protect the evaluator",
+   "top_px": 5596,
+   "height_px": 226,
+   "file": "section-10.jpg",
+   "sha256": "8b544d03d65d6ce3cd066b998d48e2f4c02c3b40e34ecbfddf0edc241a3575ec",
+   "scroll_y": 5584
+  },
+  {
+   "heading": "For a personal harness: your sample is small",
+   "top_px": 5822,
+   "height_px": 419,
+   "file": "section-11.jpg",
+   "sha256": "be206a84c57b037167519d0aa911e403b08d40ef225e9ab0581ff50a8464eb79",
+   "scroll_y": 5810
+  },
+  {
+   "heading": "For a personal harness: keep the person on promotion",
+   "top_px": 6241,
+   "height_px": 230,
+   "file": "section-12.jpg",
+   "sha256": "62faf4e51433947aa2c849a461400f370200b06bfcbf7225444288db28413d5c",
+   "scroll_y": 6229
+  },
+  {
+   "heading": "In a chat app and in a coding agent",
+   "top_px": 6471,
+   "height_px": 417,
+   "file": "section-13.jpg",
+   "sha256": "7edc7cc193f823a601618407ba0dfe197662eb4a5d960dc32e8b355d72fe4fc9",
+   "scroll_y": 6459
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 6888,
+   "height_px": 426,
+   "file": "section-14.jpg",
+   "sha256": "b839c1495815db8f0e18cda42cf4218bc0f3b2d6443e70aea10f5fc8c25c5759",
+   "scroll_y": 6876
+  },
+  {
+   "heading": "Try it",
+   "top_px": 7314,
+   "height_px": 232,
+   "file": "section-15.jpg",
+   "sha256": "2fe4898224ab91edc76d6b12c7a1d782e43f970db2f27ce7209fc03e4995c66c",
+   "scroll_y": 7302
+  },
+  {
+   "heading": "Next",
+   "top_px": 7546,
+   "height_px": 159,
+   "file": "section-16.jpg",
+   "sha256": "9ead29c1ae6dd571f3eb5e34a6abdef9ddcaeb66e62e4064e92739124e041573",
+   "scroll_y": 7344
+  },
+  {
+   "heading": "Sources",
+   "top_px": 7704,
+   "height_px": 672,
+   "file": "section-17.jpg",
+   "sha256": "9ead29c1ae6dd571f3eb5e34a6abdef9ddcaeb66e62e4064e92739124e041573",
+   "scroll_y": 7344
+  }
+ ],
+ "blocks_opened": 5,
+ "screen_count_open": 9,
+ "visible_text": "← Previous: The improvement loop [link: /ai-harness-engineering/sections/17-building-a-harness/reflexivity-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 35: The improvement loop [link: /ai-harness-engineering/talk/slides/#/34]\nNext: Writing refusal messages → [link: /ai-harness-engineering/sections/17-building-a-harness/refusal-messages.html]\n\nLast updated 2026-12-11\n\nSelf-improving harness research\n\nWhat the research on self-improving harnesses means for a personal harness, and which of its rules to copy.\n\nKey points\n\nThe research automates the improvement loop: a system reads its own traces and rewrites its prompts, skills or tools.\nEvery design keeps the evaluator and the approval outside what the loop may edit.\nChecks hold better than instructions, and instructions hold worse as they multiply.\nOne person’s task set is small. At 50 tasks, a score can be off by about 11 points.\nOne study found automatic harness changes did no better than running the model more.\n\n[figure, alt text: Three ranges around a measured pass rate of 80 percent. With 20 tasks the true rate could be about 17 points either way, with 50 tasks about 11 points, and with 100 tasks about 8 points. A 3-point gain is inside every range.]\n\nWhy a personal harness cannot trust a small gain. Computed for this page with the normal approximation. Diagram drawn for this page.\n\nWords on this page\nWord\tMeaning\n\nHarness\tthe instructions, tools, hooks and checks around a model\nHook\ta program the harness runs by itself at a set moment\nSkill\ta saved set of instructions an agent loads for one kind of task\nTrace\tthe record of what an agent did in one run\nEvaluator\tthe tasks and checks that score a change\nRegression\tsomething that worked before and fails now\nHeld-out tasks\ttasks kept away from whatever proposes the changes\nLineage\tthe record of which version came from which\nOut-of-distribution\ttasks unlike the ones a system was tuned on\nPull request\ta proposed change to shared files, waiting for review\n\nRead more: The improvement loop [link: /ai-harness-engineering/sections/17-building-a-harness/reflexivity-loop.html], Building your own harness [link: /ai-harness-engineering/sections/17-building-a-harness/].\n\nWhy it matters\n\nA loop that improves your own harness can mislead you in three ways.\n\nOn your own harness\tWhy it matters\n\tThe fix on this page\n\nThe evaluator\tIf the agent can change the evaluator, it can make any change look good.\tProtect the evaluator [link: #for-a-personal-harness-protect-the-evaluator]\nThe sample\tWith one person’s work the task set is small and scores are noisy, so a change that moves the score by 3 points is inside the noise.\tYour sample is small [link: #your-sample-is-small]\nThe approval\tThe reports agree that the system should not approve its own change.\tKeep the person on promotion [link: #for-a-personal-harness-keep-the-person-on-promotion]\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Self-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html].\n\nWhat this page covers\n\nThe improvement loop is a manual practice that agents gradually take over, and through 2026 researchers and vendors tried to automate it end to end.\n\nWhat that work found.\nThe evidence it adds for putting fixes into checks and workflows.\nWhat it means for a personal harness.\n\nThe systems themselves, with their measured results, are on the talk page linked below.\n\nRead more: The self-improving harness [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html], Harness Engineering for Self-Improvement [link: https://lilianweng.github.io/posts/2026-07-04-harness/] (Lilian Weng, 2026).\n\nThe common shape\n\nAcross the papers and production reports, the recurring architecture is an outer loop that keeps evidence at every step.\n\n[figure, alt text: Sequence diagram of one round of a self-improving harness loop. A proposer agent mines one weakness from traces and makes one small edit to a candidate harness; a protected evaluator runs the tasks and regressions, discards a candidate that regresses, and passes a clean one with its score and diff to a person, who approves it and records the lineage, which becomes the new baseline.]\n\nOne round of the common outer loop, with the evaluator and the approval outside what the proposer may edit. Diagram made with archify.\n\nRead more: Self-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html].\n\nWhat each step protects against\nStep\n\tWhat it protects against\n\nCapture traces\tFixing from memory instead of from what happened\nMine one bounded weakness\tLarge rewrites that change many things at once\nSmall candidate edit\tChanges too big to review or attribute\nProtected task set\tThe loop “improving” by changing the test\nIndependent authority\tThe system approving its own change\nLineage and rollback\tBeing unable to undo a change that looked good\n\nRead more: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html], The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html].\n\nRepresentative work\nWork\n\tWhat it does\n\nKarpathy’s autoresearch\ta small design pattern for one optimisation task, with a protected evaluator\nSelf-Harness\tmines failures from traces, proposes edits to the harness, and validates each edit against regressions before keeping it\nHarnessOpt-Bench\tmeasures how well models do at harness optimisation itself, with a trusted, held-out evaluation that the optimiser never sees\nOpenAI, self-improving agents with Codex\ta production domain where reviewer feedback becomes documentation, then tooling\n\nSelf-Harness and HarnessOpt-Bench both put the evaluation protocol at the centre of the method.\n\n[[expandable block, closed until clicked]]\nautoresearch: the five rules, and what carries over\nPart\n\tRule\n\nWhat the agent may edit\tOne file\nThe evaluator\tProtected; the agent cannot change it\nBudget and metric\tFixed before the run\nKeep or discard\tDecided from repeated trials\nSetup\tConfirmed by a person before the loop starts\n\nThe separation between what the agent may edit and what judges it carries over directly to a personal harness: the agent edits the hook or the skill, and the task set and its checks stay out of its reach.\n\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nOpenAI's progression, mapped onto the layers of a harness\n\nOpenAI described building self-improving agents with Codex for a production domain. The progression it reports maps onto the layers of a harness [link: /ai-harness-engineering/sections/17-building-a-harness/#11-the-four-layers]:\n\nFeedback from reviewers becomes documentation the agent reads (layer 1).\nRules that need enforcement become tooling (layers 2 to 4).\nAgents carry out both steps, with people reviewing the result.\n[[end of expandable block]]\n\nRead more: The self-improving harness [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html], Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html].\n\nThe counter-result: compare with running the model more\n\nOne study found that automatic harness changes did no better than simply running the model more, so compare an automatic loop against that baseline before trusting it.\n\nArm\tModel\tHarness\n\tBudget\n\nAutomatic loop\tSame\tChanged by the loop\tFixed\nBaseline\tSame\tUnchanged\tSame budget, spent on more runs\n\nIf the two arms score the same, keep the simpler baseline.\n\nRead more: Rethinking the Evaluation of Harness Evolution for Agents [link: https://arxiv.org/abs/2607.12227], The self-improving harness: honest limits [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html].\n\nEvidence for enforcing over instructing\n\nThree 2026 studies measured what the four layers assume: instructions alone hold less well than checks, and hold worse as they multiply and as a session goes on.\n\nStudy\n\tWhat it found\n\tOne number\n\nTRACE\tcorrections compiled into runtime checks held; corrections kept in memory did not\t57.5% of checks still violated with memory alone\nInstruction Stacking Collapse\teach instruction is followed less often as instructions multiply\tfollow rate about 0.96 at one instruction, 0.201 to 0.604 at twenty\nInstruction adherence in configuration files\tcompliance decays as a session goes on\tabout 5.6% lower odds of compliance per step\n\nEvery figure, in the papers’ own words, is in the first block below.\n\n[[expandable block, closed until clicked]]\nThe wording of each finding, in the papers' own words\nStudy\n\tWhat it measured\n\tFinding\n\nTRACE (compiling user corrections into runtime enforcement)\tCorrections kept in memory, against corrections compiled into runtime checks\tMemory alone: “Mem0 memory still leaves 57.5% of applicable preference checks violated.” Compiled checks: “TRACE reduces held-out preference violation from 100.0% to 37.6% on in-distribution tasks and from 100.0% to 2.0% on out-of-distribution tasks.”\nInstruction Stacking Collapse\tFollow rate as the number of instructions grows\t“Follow rate falls from ∼0.96 at one instruction to 0.604 (Sonnet), 0.433 (Gemini), and 0.201 (GPT-5-mini) at twenty.”\nInstruction adherence in coding agent configuration files\t1,650 Claude Code sessions, varying file size, structure and conflicts\tNo detectable effect of file structure, but compliance decays within a session: “approximately 5.6% lower odds of compliance per step”\nEvaluating AGENTS.md\tTask success with and without repository context files\tContext files “do not generally improve task success rates, while increasing inference cost by over 20% on average”\nProbe-and-refine tuning of repository guidance\tHow the context file is produced\tA file tuned against real probes reached “33.0% mean resolve rate vs. 28.3% for the static knowledge base used to initialize it and 25.5% for an unguided baseline”\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nCaveats\nTRACE used a simulated user and 19 hand-curated held-out tasks.\nThe configuration-file study found no effect of file size itself; its decay finding is about steps within a session.\nThe follow-rate figures come from a benchmark of stacked instructions and vary widely by model.\nI took these figures from my own research survey (sources accessed 2026-09-08) and have not re-read the papers for this page.\n[[end of expandable block]]\n\nRead more: Building your own harness: the four layers [link: /ai-harness-engineering/sections/17-building-a-harness/#11-the-four-layers], Complexity creep [link: /ai-harness-engineering/sections/17-building-a-harness/complexity-creep.html].\n\nEvidence on context files\n\nTwo more 2026 studies measured the files of standing instructions that a coding agent reads.\n\nStudy\n\tWhat it found\n\tOne number\n\nEvaluating AGENTS.md\tcontext files gave no general gain in task success\tover 20% more inference cost on average\nProbe-and-refine tuning\ta context file tuned against real probes beat a static one\t33.0% mean resolve rate against 28.3%\n\nThe full wording, with the unguided baseline at 25.5%, is in the block under Evidence for enforcing over instructing [link: #evidence-for-enforcing-over-instructing].\n\nRead more: Context files [link: /ai-harness-engineering/sections/04-context-files/], Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? [link: https://arxiv.org/abs/2602.11988].\n\nWhat the evidence supports\nTurn corrections into checks where a program can detect the failure. TRACE’s out-of-distribution result is the strongest case, with its caveats.\nKeep the number of standing instructions small. The follow-rate drop is per instruction, so every added rule lowers the odds for the others.\nExpect instructions to fade over a long session. A check runs at the same strength at step 200 as at step 1.\nWrite context files from evidence. The probe-and-refine result favours lines tested against real tasks over a static list.\n\nRead more: Hooks, scripts and linters [link: /ai-harness-engineering/sections/06-hooks-scripts-and-linters/], Context files [link: /ai-harness-engineering/sections/04-context-files/].\n\nFor a personal harness: protect the evaluator\nKeep the task set and the scoring script outside what the loop may edit. In a repository, a separate directory with its own review rule works.\nReview changes to the evaluator separately from changes to the harness.\nWatch for a loop that improves the score by narrowing what the checks look at.\n\nRead more: Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html].\n\nFor a personal harness: your sample is small\nTasks in the set\tHow far off the score can be, 95 times in 100, at an 80% pass rate\n\n20\tabout 17 points\n50\tabout 11 points\n100\tabout 8 points\n\nPromote changes on deterministic checks and budgets (did the hook block the bad action, did the run stay under its time limit), and keep a person for questions of taste.\n\n[[expandable block, closed until clicked]]\nHow the table was computed\n\nThe 95% half-width is how far the true rate could sit either side of the measured one, 95 times in 100. For a pass rate p over n tasks, the normal approximation gives 1.96 times the square root of p(1 - p)/n.\n\nFor p = 0.8: n = 20 gives 0.175, n = 50 gives 0.111, n = 100 gives 0.078.\nAt 100 tasks with a pass rate near 80 percent, the 95 percent confidence interval is roughly plus or minus 8 percentage points.\nA Wilson interval, another standard way to compute the range, gives similar values at these sizes.\n[[end of expandable block]]\n\nRead more: pass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html], Repeated runs [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html].\n\nFor a personal harness: keep the person on promotion\nAn agent drafts the fix.\nThe same or another agent writes the test for it.\nAn agent opens the pull request with the test output.\nYou review and merge it.\n\nRead more: Human gates, decisions and alignment [link: /ai-harness-engineering/sections/14-human-gates/], Code review [link: /ai-harness-engineering/sections/13-code-review/].\n\nIn a chat app and in a coding agent\n\nThe same rules apply when the “harness” is only the project instructions in a chat app.\n\nRule from the research\n\tIn Claude Desktop, claude.ai or Copilot Chat\n\tIn a coding agent\n\nFix from what happened\tkeep the chat where it went wrong, and edit the instructions from it\tmine the fix from the run’s trace\nOne small edit\tchange one line of the project instructions\tone hook, rule or skill per change\nProtected evaluator\tkeep your test prompts and checklist where the model cannot read them\ta task set and scoring script the loop cannot edit\nIndependent authority\tyou decide whether the edit stays\tyou review and merge the pull request\nRollback\tkeep the previous instructions in a dated note\trevert the commit\n\nRead more: Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html].\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tDo this instead\n\nThe loop can edit its evaluator\tthe score rises because the checks look at less\tkeep the task set and scoring script out of its reach\nA large rewrite\tnobody can tell which part helped\tone bounded weakness, one small edit\nThe system approves its own change\ta change that looked good cannot be questioned\ta person reviews and merges\nA 3-point gain is kept\tthe gain is inside the noise of a small set\tpromote on deterministic checks and budgets\nCorrections pile up as instructions\tfollow rate falls as they multiply\tturn corrections into checks\nAn automatic loop is trusted unmeasured\tit may do no better than running the model more\tcompare it with the same budget spent on more runs\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], The self-improving harness [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html].\n\nTry it\n\nTRY THIS MONDAY\n\nPick one correction you have typed more than once in Claude Desktop, claude.ai or Copilot Chat.\nAdd it as one line of your project or custom instructions, and write one yes-or-no check for it.\nRun five of your usual prompts before and after. Keep the line only if the check passes more often and nothing else got worse.\nNext\nThe self-improving harness [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html]: the systems, their measured gains and their limits.\nThe improvement loop [link: /ai-harness-engineering/sections/17-building-a-harness/reflexivity-loop.html]: the manual practice this research automates.\nEvaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]: how to measure one change.\nSources\n\nThese were gathered by my own research survey in 2026-09 and are not yet verified against the primary sources for this page, except where marked.\n\nKarpathy, autoresearch [link: https://github.com/karpathy/autoresearch], not yet verified against the primary source.\nSelf-Harness: Harnesses That Improve Themselves [link: https://arxiv.org/abs/2606.09498], not yet verified against the primary source.\nHarnessOpt-Bench: Evaluating LLMs at Harness Optimization [link: https://arxiv.org/abs/2608.06301], not yet verified against the primary source.\nOpenAI, Building self-improving tax agents with Codex [link: https://openai.com/index/building-self-improving-tax-agents-with-codex/], not yet verified against the primary source.\nAutomatic harness changes doing no better than running the model more: Rethinking the Evaluation of Harness Evolution for Agents [link: https://arxiv.org/abs/2607.12227], verified 2026-11-09.\nTRACE, Getting Better at Working With You: Compiling User Corrections into Runtime Enforcement for Coding Agents [link: https://arxiv.org/abs/2606.13174], not yet verified against the primary source.\nInstruction Stacking Collapse [link: https://arxiv.org/html/2608.02639], not yet verified against the primary source.\nInstruction Adherence in Coding Agent Configuration Files [link: https://arxiv.org/abs/2605.10039], not yet verified against the primary source.\nEvaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? [link: https://arxiv.org/abs/2602.11988], not yet verified against the primary source.\nProbe-and-Refine Tuning of Repository Guidance for Coding Agents [link: https://arxiv.org/abs/2606.20512], not yet verified against the primary source.\nLilian Weng, Harness Engineering for Self-Improvement [link: https://lilianweng.github.io/posts/2026-07-04-harness/], Lil’Log, 2026-07-04, linked as further reading.\nThe chat-app comparison, the table of what goes wrong and the sample-size chart are this site’s own.\n← Previous: The improvement loop [link: /ai-harness-engineering/sections/17-building-a-harness/reflexivity-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 35: The improvement loop [link: /ai-harness-engineering/talk/slides/#/34]\nNext: Writing refusal messages → [link: /ai-harness-engineering/sections/17-building-a-harness/refusal-messages.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

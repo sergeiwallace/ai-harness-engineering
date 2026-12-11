@@ -175,6 +175,8 @@ Later runs add to this.
 | Every verdict at `645cfc4` whose first reading differed from the kept version's, 72 items | 3, or 5 on a split | 66 gave three readings that agree. 6 split two to one and went to five: criterion 6 three times, criterion 4 twice, criterion 12 once |
 | Every verdict at `d4eef2e` whose first reading differed from the one stored at `645cfc4`, 19 items | 3, or 5 on a split | 11 gave three readings that agree. 8 split and went to five: criterion 6 four times, criteria 4, 5, 11 and 12 once each |
 | Criterion 6 on Hill-climbing and its traps, where the page text is the same at `645cfc4` and `d4eef2e` | 10, five at each commit | 5 pass, 5 fail. Four of five passed at `645cfc4` and four of five fail at `d4eef2e`. Recorded in [scores/keep-645cfc4-to-d4eef2e.md](scores/keep-645cfc4-to-d4eef2e.md) |
+| Every verdict at `b28e65f` whose first reading differed from the one stored at `d4eef2e`, 17 items | 3, or 5 on a split | 9 gave three readings that agree. 8 split and went to five: criterion 6 four times, criterion 4 twice, criterion 10 twice |
+| The two changed verdicts on the two pages read at `35ee31e` | 3 each | Both gave three readings that agree |
 
 Criterion 6 is the least steady. Where a section holds a chart, a table and a short list, the
 judge sometimes counts it as one point and sometimes as several.
@@ -227,6 +229,8 @@ List prices from the AWS Pricing API, read 2026-12-11.
 | `a884167-linked-pages` | second | 8 | 74 | 2.22 |
 | `645cfc4` | second | 26, of which 20 carried from earlier runs | 60 | 2.51 |
 | `d4eef2e` | second | 26, none carried | 260 | 9.10 |
+| `b28e65f` | second | 26, of which 4 carried from `d4eef2e` | 220 | 7.56 |
+| `35ee31e` | second | 2 | 20 | 0.73 |
 | `846a23a` | first | 18 | 180 | 3.97 |
 | `fixtures-first-judge` | first | 6 | 60 | 0.74 |
 
@@ -241,4 +245,6 @@ Calls made outside these runs, at the same prices:
 | The depth wording probes | not counted | about 1.2 |
 | Further readings at `645cfc4` under the majority rule: 72 verdicts, 66 settled on three readings and 6 on five | 155 | 6.66 |
 | Further readings at `d4eef2e` under the majority rule: 19 verdicts, 11 settled on three readings and 8 on five | 54 | 1.63 |
+| Further readings at `b28e65f` under the majority rule: 17 verdicts, 9 settled on three readings and 8 on five | 50 | 1.71 |
+| Further readings at `35ee31e`: 2 verdicts, both settled on three readings | 4 | 0.05 |
 | Two readings to check the reread command | 2 | 0.05 |

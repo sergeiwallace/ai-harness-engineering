@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/16-logging-and-evaluation/pass-at-k.html",
+ "title": "pass@k and pass^k | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "74199375d4509b81e6abaec34c75769f43989ae9c22ce72b288d7e9d3d758298",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "981630ed8d61727e202f64270774ce96d28463948dc736e6d4fb2a4f8c0cf4c4",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "76f3ba4e4b5cb0d71aa96cc0eaa67b7172f9676b29cc7720b02cb3bf8fee3049",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "ea7e2dde295af61361dbec86a7feef665fe12b4a84aa6daf08afb472ce1d246f",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line description, four short key points and a fully labelled pass@k versus pass^k bar chart."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "af0299189f8cad66ad73dd3849f0e5470a4bb19e0cf407e567c2c0e87fa06453",
+   "verdict": "pass",
+   "reason": "Screen 1 has one bar chart. It is undistorted at 100% and 200%, with a legend, k labels and a value on every bar, and it explains how pass@k and pass^k diverge."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "e0288bf9b3a2fc2b995196ffbc3514182b9740d68eafa22ae357e4db5f388250",
+   "verdict": "pass",
+   "reason": "Across all six screens no paragraph runs past three lines; the longest, the second Sources bullet on screen 6, wraps to exactly three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "1f2161c659f957e2b8d0feca38fa787f817a33934a05e1d6306594b8a714bfb6",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Try it', is under 600 px and fits one screen, each carrying one table or short list under a heading that states its point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "e57efd39539b1a7e8c43dd3177cec828c474d196091e482d0e001a25625a1262",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table or list, preceded by at most one sentence of two lines or fewer, with clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "22be8f47c6373e2038e6646512b403eabd5a97523d65b57422843822db9163d1",
+   "verdict": "pass",
+   "reason": "Every content section, from 'What the two measures count' through 'What goes wrong', ends with a Read more line, and the code and derivations sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "2063e97f3c14c007270b86deba139bc42a41a476abe8132d179143fc2f895f6c",
+   "verdict": "pass",
+   "reason": "The page has worked examples with numbers (nightly job: 18 of 20, pass^7 about 0.48), a Version A versus B comparison table, and a three-column 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "d9b58c2a89b3107fe509ab696f0d4727a109be53aaca6dc008391ecf2a06b636",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as 'scheduler' and 'dependency report' in the nightly-job example and 'samples without replacement' in the aside, are never explained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "e694abe6edd56dc5037a05d1e51bd78661dc349b367dc40535d205a6e6db516a",
+   "verdict": "pass",
+   "reason": "The only outside claims are the pass@k/pass^k definitions and the per-task estimator, tied in Sources to Anthropic's guide and Chen et al.; all other numbers are illustrative arithmetic."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "da6c082a7e5eaabb4719e4a87b2c557a52d0dc88abce93ed9572951ce82ff98e",
+   "verdict": "pass",
+   "reason": "Sections run in order: what the measures count, why it matters, how it works, worked material, what goes wrong, try it, then sources at the end."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 2819,
+  "cache_read_tokens": 48002,
+  "cache_write_tokens": 33034,
+  "cost_usd": 0.316939
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/start-monday.html",
+ "title": "How to start on Monday | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "f38351a14a930c9f9e05cb91cbfca0e4f39d95dc080b87ab4eff4be2bc23bd24",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "9b834dbe9015b74ae1d6f2d1bbe2b6df8f32a7c73ba567fa5778a79bd86a700b",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "bc2f2de706fba9b5837629c579a3ecf519b63f387c99596ce2003fd2fae1f2d6",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "56b3629825a568b44f654f298b78c8344fd16d2ff810bb4e3255e784561a3e1f",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead sentence, four short key points and the full six-step diagram, with no long paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "85cfa8ee33a753febfe78ce3a3fe44faea22ef440e71d003e19f587331d80dee",
+   "verdict": "pass",
+   "reason": "Screen 1's six-step diagram has equal boxes, same-size arrows and labels; screen 2's bar chart is labelled and in proportion. Both explain an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "4cca059aefbc264ce6745cc779b70267eedfc351c451a1e03c45484e73760d01",
+   "verdict": "pass",
+   "reason": "Across all five screens, text is single sentences, short bullets, tables and captions of at most two lines, such as the screen 2 chart caption."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "43d5cc0b01bb8534515dcb0b3e7ba1e62181b125428cb3a6fa7fa20756b7be94",
+   "verdict": "pass",
+   "reason": "Every counted section, from Words on this page through Try it, measures under 1080 px and carries one table, chart or short list under a heading that states its point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "69215f4892ed6cd2ed1823128b2cc9862b2c3ce736d9310c9d80f4c8d2643f2e",
+   "verdict": "pass",
+   "reason": "Every section opens directly with a table, labelled chart or list and has no prose before it, from \"Words on this page\" to \"Sources\"; blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "624ded52773118c3c3bb282930591304cf97e922f68ce951f1785fbd4dda0a12",
+   "verdict": "pass",
+   "reason": "Every content section from Words on this page through What goes wrong ends with a Read more line, and the worked example and extra detail sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "7421e4193e113e038cddfe5385b6aa2ca7608715ad144b7345d5d1c34e51f0ca",
+   "verdict": "pass",
+   "reason": "The six-steps section has a worked example with numbers (6, 8 and 8 of 10), \"Which route fits you\" compares routes, and \"What goes wrong\" tabulates mistakes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "3177159ef9e62d09f4b717a40705ab242635eadf8a08716429a6cd242b6c2ce1",
+   "verdict": "pass",
+   "reason": "An early word list defines eval-driven loop, case, check, model judge and keep rule; tables give chat-app routes; the Try this Monday box needs only a chat app."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "7fa29bdc2580e30c8221d8eede2ad42b68105dcc940fd966b5f3dcf4baffae02",
+   "verdict": "pass",
+   "reason": "The 30-output, 60 percent, 33-to-95 percent, 60-80% quote, LangChain and GitHub retirement claims are each attributed in text to a source in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "d4bfbd698eb7293b75d5508384a9abb93e07f01d78785a79e9834fe26eb5b49e",
+   "verdict": "pass",
+   "reason": "The opening lede, key points and 'What you need' come first, then 'Why it matters', 'How it works', 'What goes wrong', 'Try it' and 'Sources', in that order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 3488,
+  "cache_read_tokens": 39371,
+  "cache_write_tokens": 24878,
+  "cost_usd": 0.27405
+ }
+}

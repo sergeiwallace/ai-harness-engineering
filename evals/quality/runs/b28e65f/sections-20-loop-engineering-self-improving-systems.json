@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "24acc1fce3f98d8eb467979df723aa9c64103dfaeb80dd45889d9bd6140a29a0",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "07ac604a27f831131b7c7e6f0a8894f9b265ddba02cfb734198bfb11de3057a2",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "6147a8cda590add0b77a456dabf731d6c5ee4ebe5e40d57fb5db7066de9a0617",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "78f2faf000b5f602ca67cb93c37dc1d072f4e115d069130a1256017bf045f23b",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead sentence, five short key points and the full labelled diagram; no multi-sentence paragraph comes before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "235fa9a9cd488e173dcc44b0958e7db1e62f59e31c6dcc965a9349697f241541",
+   "verdict": "pass",
+   "reason": "All four figures (screens 1–4) are evenly styled, undistorted, fully labelled and each explains one idea; the only arrow, on screen 2, is a single consistent size."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "e498064944c0701cfac40e28ca06a87d3953e4acc63d8c3484d41303a5a0f3c9",
+   "verdict": "pass",
+   "reason": "Across screens 1 to 8, prose paragraphs, captions and list items run at most two lines, such as the two-line intro under 'How it works' on screen 4."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "d929a72cbfe42aa359a787e0149977fc2f9ee68ac626f54ee00a4c9e02449ab5",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', is under 600 px and carries one table, chart or short list under a heading that states its point.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section, from Words on this page to Try it, is 232–592 px, so each fits one screen with one heading and a single table, chart or short list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section, from 'Words on this page' to 'Try it', is under 600 px tall and pairs its heading with a single table, chart or short list carrying one point."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "0e9a3d014e7d393e320b5c320425768e3fc430aae672a84ff02d7c1acc3f1ed0",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, figure or list, with at most one short sentence first, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "3caff8993176b6877763f3b480653b9db615f0d45981dbaff0e285776c7bc6aa",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Words on this page' through 'What goes wrong', ends with a Read more line, and the longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "376ae06cbcdf80fd63c70350b2c05b5e8b0c064e912f4551cf776fa426c07676",
+   "verdict": "pass",
+   "reason": "The 'How it works' section has a worked example with concrete pass counts for three candidates, the 'What goes wrong' table lists breaks, and several comparison tables appear."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "e1a3b36a9f002e2edfceaeed560f9a67633cd49c582682882cde5c230df7b8ea",
+   "verdict": "fail",
+   "reason": "In the 'Honest limits: three studies' table, 'test-time scaling' is defined only in a closed block below it, and 'baseline' and 'lineage' are never defined."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "a7a073f22e5d6d7c292162a6cefb687a04f41b34a3cc78ba69e3f90829f3cd2c",
+   "verdict": "pass",
+   "reason": "Every external number, quotation and finding, from GEPA through the RSI Tax and the Copilot Automations quote, matches a named entry in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "66434f31eb351fe66efd55a40b3ab09269ba650be67ebb54503b4d0aca4a60af",
+   "verdict": "pass",
+   "reason": "The sections run in order: definition and key points, 'Why it matters', 'How it works', limits and practice sections, then 'What goes wrong', 'Try it' and 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3374,
+  "cache_read_tokens": 66384,
+  "cache_write_tokens": 40027,
+  "cost_usd": 0.382505
+ }
+}

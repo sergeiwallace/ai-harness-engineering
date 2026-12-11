@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-harness.html",
+ "title": "The self-improving harness | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "7abb4743a604ec40b83eb6fed6b50c44d956034fe520185cdd29a9c66785886f",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "b58ea65b9dba65ff2a993e3718ad56f08a47c381c0273bc385310504156554dc",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "e01fb485f8a2f9c14e3d2db279472e6cc03e6f05bab5015b24d99d77711b61e8",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "3ee8f6300c928cb8c3fc321651e85e2e6bc0787147ef0ace7704dde89158d384",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead rather than a paragraph, five short key points, and the full labelled loop diagram beneath them."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "6cb26dd182933ddeba0db9ceeb67a62ba908531c72f62693242c68d868cea2f5",
+   "verdict": "pass",
+   "reason": "Screen 1 has the page's only diagram: labelled boxes for harness, inner loop, outer loop and evaluator, matching arrowheads, no distortion, and it explains the two-loop idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "40ecdc269124a7c9e84325aa0cbdaa4b6b168a7b5ae193b0dea1ef3cc3da5234",
+   "verdict": "pass",
+   "reason": "Across all nine screens, prose paragraphs, captions and list items such as the screen 7 note and screen 8 sources run at most two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "79e68cd02454cc0ae547c34a4addb27c52909f66f81d0d2a0b9d6febc22d34e3",
+   "verdict": "pass",
+   "reason": "Every counted section, from Words on this page to Try it, is under 1080 px and carries one table or short list under a heading that states its point.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from \"Words on this page\" to \"Try it\", is under 1080 px and pairs its heading and one-line lead with a single table or short list."
+    },
+    {
+     "verdict": "fail",
+     "reason": "The \"How it works: four families\" section packs a dense six-row table of two-sentence cells plus a definitions paragraph, so its point does not come across in seconds."
+    },
+    {
+     "verdict": "fail",
+     "reason": "The Honest limits section packs five studies into a three-column table of long sentences full of figures, which a skimming viewer cannot take in within a few seconds."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from \"Words on this page\" to \"Try it\", fits within one 1080 px screen and makes one point through its heading plus one table or short list."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "f5d297393208d6ddc555bcec5210341055d2f954bf8c8ad857e02b4d0915a450",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table or list on its first screen after at most one sentence of two lines, with clear spacing."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "99e6cfbf44a7f53244a8fee49d656f49be399154d26fdcad28d939cd0c6c9678",
+   "verdict": "pass",
+   "reason": "Every content section, from 'What a harness is' to 'What goes wrong', ends with a Read more line. Dates, caveats and source detail sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "2a7f7e3979dafd0cf0ccb84cfc0891e3aab1cc30748cb50363ff4acd92283a08",
+   "verdict": "pass",
+   "reason": "The accept-rule section works four edits with held-in and held-out counts, the Honest limits section compares studies in a table, and the What goes wrong section tabulates failures with defences."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "4966274a5acc13d689a9f173bdf63766c81b54c9bee27a789ae76f178bda7242",
+   "verdict": "fail",
+   "reason": "In the Honest limits table, \"overfitting explained 54 percent of the gain\" uses overfitting without defining it, and the word list on the first screens omits it."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "72783182cddbf23b684fc8449beb571b58eb5451ff1750d4f377eb028014972f",
+   "verdict": "pass",
+   "reason": "Every figure and quotation can be traced to a named entry in Sources, including Weng, Self-Harness Table 1, the RSI Tax, Sakana and GitHub; the worked example is marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "139057cef8461d8426ce7688fb94529c697b997d2a7253b80057f99ed95d1ac7",
+   "verdict": "pass",
+   "reason": "Sections run in order: \"What a harness is\", \"Why it matters\", \"How it works\" and its mechanics, \"Honest limits\", \"What goes wrong\", \"Try it\", then \"Sources\" at the end."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 17943,
+  "output_tokens": 4243,
+  "cache_read_tokens": 70762,
+  "cache_write_tokens": 43273,
+  "cost_usd": 0.425864
+ }
+}
