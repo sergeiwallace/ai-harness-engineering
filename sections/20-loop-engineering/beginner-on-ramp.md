@@ -160,7 +160,7 @@ You are the grader in the hand-run loop. That works for ten cases and gets tirin
 | Contains | the summary contains the ticket's error code | a script | a required fact can be searched for |
 | Model judge | "does this summary state the customer's actual problem?" | a second model, checked against your own marks on a sample | no script can answer the question |
 
-Prefer the first two. [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) explains how to check that a judge agrees with you before you rely on it.
+Prefer the first two. Check that a judge agrees with your own marks before you rely on it.
 
 Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
 
