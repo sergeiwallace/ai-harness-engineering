@@ -21,9 +21,9 @@ This page lists the packages that have come out of, or are planned to come out o
 
 ## Public
 
-### evalratchet, an eval-loop engine
+### eval-ratchet, an eval-loop engine
 
-[evalratchet](https://github.com/sergeiwallace/evalratchet) checks changes to a coding-agent harness the way a test suite checks code. It runs a fixed set of recorded agent tasks several times, compares each task with the last kept run, and keeps a change only if no reliable task got worse. It is a small, configuration-driven Python library with a command-line tool, an MCP server and an agent plugin, in early development.
+[eval-ratchet](https://github.com/sergeiwallace/eval-ratchet) checks changes to a coding-agent harness the way a test suite checks code. It runs a fixed set of recorded agent tasks several times, compares each task with the last kept run, and keeps a change only if no reliable task got worse. It is a small, configuration-driven Python library with a command-line tool, an MCP server and an agent plugin, in early development.
 
 It runs trials through tools that already do that well, such as a plain subprocess, a headless agent command-line tool or Inspect AI. It adds what those leave out. A comparability key refuses to compare runs that differ in more than the change under test. Each case has a keep-or-revert rule, every claim states reliability bounds, a budget is reserved before any paid call, and records are append-only.
 
@@ -70,7 +70,7 @@ The general parts of the harness itself, built by a release engine from a pinned
 
 ## Sources
 
-- evalratchet's design and status: [evalratchet repository](https://github.com/sergeiwallace/evalratchet), its README, read for [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}).
+- eval-ratchet's design and status: [eval-ratchet repository](https://github.com/sergeiwallace/eval-ratchet), its README, read for [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}).
 - firstmate: [kunchenguid/firstmate on GitHub](https://github.com/kunchenguid/firstmate), as cited on [Coordinating several sessions]({{ '/sections/09-session-coordination/' | relative_url }}). My fork: Sergei Wallace and contributors, [firstmate](https://github.com/sergeiwallace/firstmate). Verified 2026-12-09.
 - LangGraph: LangChain, [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview). Verified 2026-12-09.
 - aido's description: from its README in the author's private checkout, read 2026-12-09.

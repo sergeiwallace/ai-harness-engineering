@@ -7,7 +7,7 @@
     page_score.py table <run> [--out <file>]
         the score table of one run, one row per page, with the judge's sentence per failed criterion
     page_score.py observations <run> [<run> ...]
-        the runs' verdicts as lines in the engine's observation format, for `evalratchet calibrate`
+        the runs' verdicts as lines in the engine's observation format, for `eval-ratchet calibrate`
 
 A run is a directory of verdict files written by page_judge.py, or its name under
 evals/quality/runs/. The band rules are those of docs/adr/0009-page-quality-loop.md.
