@@ -23,9 +23,22 @@ A public benchmark is a shared case set with fixed graders: good for comparing m
 
 *The life of SWE-bench Verified in published figures. The emphasised box is its retirement. Diagram drawn for this page.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Benchmark | a public set of tasks with fixed graders |
+| Case | one task with a known way to judge the result |
+| Grader | a check that turns an output into pass or fail |
+| Saturation | scores so near the top that gains stop showing |
+| Held out | set aside and never used for tuning |
+| Regression suite | cases that passed before, rerun to catch breakage |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
+
 ## What a benchmark is
 
-SWE-bench grades a coding agent on real GitHub issues. SWE-bench Verified is a subset that people reviewed for clear issues and fair tests.
+SWE-bench grades a coding agent on real GitHub issues, and SWE-bench Verified is a subset that people reviewed for clear issues and fair tests.
 
 | Part | In SWE-bench | In your own eval |
 |---|---|---|
@@ -79,7 +92,7 @@ Read more: [Why SWE-bench Verified no longer measures frontier coding capabiliti
 
 ## How it works: your own case set saturates too
 
-The same thing happens to your own cases, on a smaller scale. Illustrative numbers for a set of 40:
+The same thing happens to your own cases, on a smaller scale, shown here with illustrative numbers for a set of 40.
 
 | Month | Cases passed | What the set can still tell you |
 |---|---|---|
@@ -88,7 +101,9 @@ The same thing happens to your own cases, on a smaller scale. Illustrative numbe
 | 3 | 38 of 40 | two cases left: a one-case gain is noise |
 | 4 | 40 of 40 | saturated: it can only catch breakage |
 
-When your set saturates:
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
+## When your set saturates
 
 1. Keep it as a regression suite. It still catches what breaks.
 2. Add harder cases from new real failures.
