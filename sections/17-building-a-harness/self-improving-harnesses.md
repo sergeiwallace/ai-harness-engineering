@@ -69,7 +69,7 @@ Read more: [The self-improving harness]({{ '/sections/20-loop-engineering/self-i
 
 Across the papers and production reports, the recurring architecture is an outer loop that keeps evidence at every step.
 
-![Sequence diagram of one round of a self-improving harness loop. A proposer agent mines one weakness from traces and makes one small edit to a candidate harness; a protected evaluator runs the tasks and regressions, discards a candidate that regresses, and passes a clean one with its score and diff to a person, who approves it and records the lineage, which becomes the new baseline.]({{ '/assets/images/17-building-a-harness/optimizer-round-sequence.svg' | relative_url }}){: style="width:100%;max-width:44rem"}
+![Sequence diagram of one round of a self-improving harness loop. A proposer agent mines one weakness from traces and makes one small edit to a candidate harness; a protected evaluator runs the tasks and regressions, discards a candidate that regresses, and passes a clean one with its score and diff to a person, who approves it and records the lineage, which becomes the new baseline.]({{ '/assets/images/17-building-a-harness/optimizer-round-sequence.svg' | relative_url }}){: style="width:100%"}
 
 *One round of the common outer loop, with the evaluator and the approval outside what the proposer may edit. A diff is the list of lines a change adds and removes. Diagram made with archify.*
 
