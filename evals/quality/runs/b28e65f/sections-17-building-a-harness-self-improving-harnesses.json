@@ -1,0 +1,155 @@
+{
+ "schema": 1,
+ "page": "/sections/17-building-a-harness/self-improving-harnesses.html",
+ "title": "Self-improving harness research | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "d443fbbedb556c6b60098643eb1fdaab824543cea732ace885b291df03704256",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "d829a24c574354195a6aa5da3d5b31a2a4580273eb4303713d9cdf154cbd1467",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "1e71ca24745ac8335b34f50f1e0934a73b6ebd1a8f047e48fc48d8224d0f3f50",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "1f22655acb82d2427b8104d79e6a79c3c804aaa273b18cb6d349cdf57a39a4c2",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, five short key points and a fully labelled pass-rate diagram, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "bd4b72d570d78d2228b575d1324923a8be6d9985741c748675d08d20871aa36d",
+   "verdict": "pass",
+   "reason": "Screen 1's labelled sample-size bar chart and screen 3's loop diagram are undistorted, with consistent arrow sizes, labelled parts and a legend, and each explains one idea.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The pass-rate bar chart on screen 1 and the labelled loop sequence diagram with legend on screen 3 are undistorted, use consistent arrow sizes and each explain an idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1's interval chart and screen 3's outer-loop sequence diagram are undistorted, with labelled lanes, a legend, consistent arrow sizes, and a clear idea each."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "2b44d73c5c036f0a693eb154bafa32e796eb6a7a80f294274be5f2cce0783184",
+   "verdict": "pass",
+   "reason": "Across all eight screens, every paragraph, bullet and caption runs to at most two lines, for example the intros on screens 4, 5 and 8."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "5a783a28bf3b3e882132ea0eb48e5d8c9b6a6f9bbfd3ad42b2eb26e1911174c5",
+   "verdict": "fail",
+   "reason": "The \"Evidence for enforcing over instructing\" section packs three studies into one table, with dense figures such as \"0.201 to 0.604 at twenty\" that a skimming viewer cannot grasp in seconds.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every counted section is under 1080 px. Each pairs its heading with one table, list or labelled diagram making a single point, e.g. 'Representative work', 'Your sample is small' and 'What goes wrong'."
+    },
+    {
+     "verdict": "fail",
+     "reason": "In \"The common shape\", the one figure is a dense sequence diagram with six lanes, three phases and about ten labelled messages, too much to grasp in seconds."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from \"Words on this page\" to \"Try it\", measures under 1080 px. Each pairs its heading with one table, list or the loop diagram carrying one point."
+    },
+    {
+     "verdict": "fail",
+     "reason": "The 'For a personal harness: your sample is small' section pairs its noise table with a separate point about promoting on deterministic checks and keeping a person for taste."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "2f0ba7d6538ef24d85af0ceed4bb09b0720dc7c76889e0248872d2870ad4f913",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, list or figure after at most one sentence of two lines or fewer, with clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "60206ec9a01ddbc4efbf65fdba7f894c83338f8f6ec358fdffb8efb216a2cd20",
+   "verdict": "pass",
+   "reason": "Every content section, from Why it matters through What goes wrong, ends with a Read more line, and long detail such as the paper quotes and computation sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "d5d97fd746c4e998ac324e7e7e5cabb758cd8fb3ed34b336e90828dc0cf320aa",
+   "verdict": "pass",
+   "reason": "'How the table was computed' works the formula through p=0.8 and n=20, 50, 100, the chat-app section has a comparison table, and 'What goes wrong' has its own table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "7f52815e232a4fdc82853c4d6b15dea25ec531dca2e00d092981269c9a69c7a6",
+   "verdict": "fail",
+   "reason": "The word list leaves out terms a chat-only user would not know, such as promotion, diff, commit, inference cost, deterministic checks and Wilson interval, and none is explained where it first appears."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "dcb8b44e350d276b5aaa4152252b7450e241356c81a16cd759ca4257141131e2",
+   "verdict": "pass",
+   "reason": "Every external figure and quotation, including TRACE, Instruction Stacking Collapse, AGENTS.md, probe-and-refine and the counter-result study, maps to a named entry in Sources; the sample-size figures are marked as the site's own."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "7038fe50c662d37370c4a1ebe94c0ea26f650318f1481af89e2389e4d90c1924",
+   "verdict": "pass",
+   "reason": "The page runs intro and key points, then Why it matters, then The common shape and the evidence sections, then What goes wrong, then Try it, then Sources.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The page runs key points and terms, then Why it matters, then the common shape and evidence sections, then What goes wrong, Try it, and Sources, in that order."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The sections run in order: intro and key points, Why it matters, then The common shape through evidence and personal-harness sections, then What goes wrong, Try it and Sources."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3998,
+  "cache_read_tokens": 64815,
+  "cache_write_tokens": 42830,
+  "cost_usd": 0.411304
+ }
+}

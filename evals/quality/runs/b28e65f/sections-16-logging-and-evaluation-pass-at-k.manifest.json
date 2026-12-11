@@ -1,0 +1,228 @@
+{
+ "schema": 2,
+ "page": "/sections/16-logging-and-evaluation/pass-at-k.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "3ad2bc628b13d260a2000d1759684934c648f169d569365c7ca2dbe059e20a05",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "8b9e41b200b34cf82be40e40569014effc107be191976546d734242c40a7ffd2",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "95ad08d31f0cf4fdaae512faec16eb66ff996f50064456ed2e1becd682cbb8cc",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "2e93dc5bc7f3d4821067723209150c433c688f56709096b24423fa6cd58662ac",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "2813ec078b8bad1f8f210115a4e80c6141df68c31bc5b1396f8add500212e70d",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "a4ca1974993916bf20c81b9ffd2548937677d50d0fbac30f7241424b7e541cc9",
+    "scroll_y": 5225
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "3ad2bc628b13d260a2000d1759684934c648f169d569365c7ca2dbe059e20a05",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "8b9e41b200b34cf82be40e40569014effc107be191976546d734242c40a7ffd2",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "696b2f3e9c79add867aa54436aa7f25db0af5fd7eeb2778e9fcafbb7142bee35",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "9eadf1f4940c78e4add43fbc82c18df49fc4ecd5eb596e50831dc6c3350a634f",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "684ccd4cb89ea2036330ed6c79bf42cf0b7d2310dafab0804677f3f53c46db9e",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "9fbd71b67e001114c1feabe45e5bd88ea72814aa0a7c4a665fb5436521d3a6e9",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "882c03171038f3abd538c05d6fd8cbeaab2be382da086ccdb8b0a174f0378221",
+    "scroll_y": 6187
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "5cebd05e027cfac7bd0c62957a3d814d6f97d3a04d55933adb418e51af4b084a",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "11dd56b0d0d01f28799b3af5244699e2d01c314f86dc295a3a61bde67decb368",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "pass@k and pass^k | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1032,
+   "height_px": 592,
+   "file": "section-00.jpg",
+   "sha256": "9d1340ae744de14cab1961ea32154eb643a3d495f045cecd0a5d90f8e07fde95",
+   "scroll_y": 1020
+  },
+  {
+   "heading": "What the two measures count",
+   "top_px": 1624,
+   "height_px": 340,
+   "file": "section-01.jpg",
+   "sha256": "34883521a34a2ffe97ca72b283fdd673e0063d576ab72b02302ee8d0e40e97ad",
+   "scroll_y": 1612
+  },
+  {
+   "heading": "Why it matters: which one to use",
+   "top_px": 1964,
+   "height_px": 359,
+   "file": "section-02.jpg",
+   "sha256": "e649e81930c90c22c6215c93a14057abc0cc01a5d0524a0de7f1a9d0768facda",
+   "scroll_y": 1952
+  },
+  {
+   "heading": "How it works: the arithmetic",
+   "top_px": 2323,
+   "height_px": 466,
+   "file": "section-03.jpg",
+   "sha256": "f689e8c3a00bbb13527158921496d1299d8c9fc9d8ecc3b5362c26974d88d685",
+   "scroll_y": 2311
+  },
+  {
+   "heading": "Estimating from your runs: two ways",
+   "top_px": 2790,
+   "height_px": 470,
+   "file": "section-04.jpg",
+   "sha256": "7fc9c2f761f80f989713dc196de5daf81aeb854e91b38cf175a29b821b652b29",
+   "scroll_y": 2778
+  },
+  {
+   "heading": "Average per task, not over the pooled runs",
+   "top_px": 3260,
+   "height_px": 425,
+   "file": "section-05.jpg",
+   "sha256": "640d7d263464aaf718b83373f06221b2a5e926d77c9525f3db95e8e6ee5654e6",
+   "scroll_y": 3248
+  },
+  {
+   "heading": "Choosing n and k",
+   "top_px": 3684,
+   "height_px": 283,
+   "file": "section-06.jpg",
+   "sha256": "ab75d68337131f4cfe93a84993343ab4ba0d8ee74747ad8676bf25a5fae478b7",
+   "scroll_y": 3672
+  },
+  {
+   "heading": "Worked example: a nightly job",
+   "top_px": 3967,
+   "height_px": 385,
+   "file": "section-07.jpg",
+   "sha256": "6feb1ec88d5ab683c917dafb8bd083fbd98833ebf5e8f527cfa49ec799e465a3",
+   "scroll_y": 3955
+  },
+  {
+   "heading": "Worked example: two harness versions",
+   "top_px": 4352,
+   "height_px": 359,
+   "file": "section-08.jpg",
+   "sha256": "e9cabe0bf612164a850ed0e92312cc65cc1f3531e2509a596230cc2b125020e4",
+   "scroll_y": 4340
+  },
+  {
+   "heading": "In a chat app and in a coding agent",
+   "top_px": 4712,
+   "height_px": 375,
+   "file": "section-09.jpg",
+   "sha256": "443d9d981a6a56ec3970dc4acd6ec57ecb231cb1c7fd04cd1171120cc7bb6a81",
+   "scroll_y": 4700
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 5087,
+   "height_px": 388,
+   "file": "section-10.jpg",
+   "sha256": "c1bf0e24b1afa3fe4f02f5905f2ba99edcff0e6ef2dd302589f718a61fb694f8",
+   "scroll_y": 5075
+  },
+  {
+   "heading": "Try it",
+   "top_px": 5475,
+   "height_px": 257,
+   "file": "section-11.jpg",
+   "sha256": "a4ca1974993916bf20c81b9ffd2548937677d50d0fbac30f7241424b7e541cc9",
+   "scroll_y": 5225
+  },
+  {
+   "heading": "Next",
+   "top_px": 5732,
+   "height_px": 159,
+   "file": "section-12.jpg",
+   "sha256": "a4ca1974993916bf20c81b9ffd2548937677d50d0fbac30f7241424b7e541cc9",
+   "scroll_y": 5225
+  },
+  {
+   "heading": "Sources",
+   "top_px": 5891,
+   "height_px": 366,
+   "file": "section-13.jpg",
+   "sha256": "a4ca1974993916bf20c81b9ffd2548937677d50d0fbac30f7241424b7e541cc9",
+   "scroll_y": 5225
+  }
+ ],
+ "blocks_opened": 5,
+ "screen_count_open": 7,
+ "visible_text": "← Previous: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 33: Evaluating harness changes [link: /ai-harness-engineering/talk/slides/#/32]\nNext: Building your own harness → [link: /ai-harness-engineering/sections/17-building-a-harness/]\n\nLast updated 2026-12-11\n\npass@k and pass^k\n\nThe reference for pass@k and pass^k: what each one counts, the arithmetic, and how to estimate both from your own runs.\n\nKey points\n\npass@k counts a task as solved if any of k attempts succeeds. pass^k counts it only if all k succeed.\nThe same agent can look excellent under one and poor under the other.\nPick the one that matches how you use the agent: retries with a check, or unattended.\nEstimate per task. A pooled success rate hides the hard tasks.\n\n[figure, alt text: Paired bars for a per-attempt success rate of 0.7. For k from 1 to 5, pass@k rises 0.70, 0.91, 0.97, 0.99, 1.00, while pass^k falls 0.70, 0.49, 0.34, 0.24, 0.17.]\n\nOne agent, two stories. Retries make it look reliable; consistency requirements make it look fragile. Diagram drawn for this page.\n\nWords on this page\nWord\tMeaning\n\nAttempt\tone run of the agent on one task\nk\thow many attempts are counted together\np\tthe chance that one attempt succeeds\nIndependent\tone attempt’s result does not change another’s\nPooled\truns from every task counted as one pile\nUnattended\trunning with nobody checking each result\nHarness\teverything around the model: instructions, tools, checks and settings\nEval\ta repeatable test that scores an output\nTest suite\tthe set of automated tests for a piece of code\nPatch\tone proposed change to code\n\nRead more: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html], Logging, observability and evaluation [link: /ai-harness-engineering/sections/16-logging-and-evaluation/].\n\nWhat the two measures count\n\nAn agent that runs the same task several times does not always get the same result, and two measures from Anthropic’s eval guide describe repeated attempts.\n\nMeasure\tSolved when\n\tModels the case where\n\npass@k\tat least one of k attempts succeeds\tyou can try several times and keep the best, for example with a test that tells you which attempt worked\npass^k\tevery one of k attempts succeeds\tthe agent must get it right every time, for example a task that runs unattended every day\n\nRead more: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html], Demystifying evals for AI agents [link: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents].\n\nWhy it matters: which one to use\n\nA change that raises pass@3 and lowers pass^3 made the agent more capable and less consistent, and whether that helps depends on which row describes how you run it.\n\nMeasure\tUse when\n\tExample\n\npass@k\ta check tells you which attempt worked, so you can keep the best\ta test suite picks the passing patch out of three\npass^k\tthe agent runs unattended, or its first answer is trusted\ta nightly job; a customer-facing agent\nBoth\tcomparing two harness versions\treport both, side by side\n\nRead more: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html], Repeated runs: which number to read [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html#which-number-to-read].\n\nHow it works: the arithmetic\n\nIf one attempt succeeds with probability p and attempts are independent, both measures follow from p, shown here for p = 0.7.\n\nk\tpass@k = 1 - (1 - p)^k\tpass^k = p^k\n1\t0.70\t0.70\n2\t0.91\t0.49\n3\t0.97\t0.34\n4\t0.99\t0.24\n5\t1.00 (0.998)\t0.17\n[[expandable block, closed until clicked]]\nWhat each formula says\npass@k = 1 - (1 - p)^k      the chance that not all k attempts fail\npass^k = p^k                the chance that all k attempts succeed\n\n[[end of expandable block]]\n\nRead more: Repeated runs: the arithmetic [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html#how-it-works-the-arithmetic].\n\nEstimating from your runs: two ways\n\nReal attempts are not perfectly independent, so estimate from what you observe.\n\nWay\n\tHow\n\tGood for\n\nFrom an overall success rate\testimate p as c / n from n runs with c successes, then plug it into the formulas\tquick, and good enough for a first reading\nPer task, from that task’s own runs\tcount subsets (smaller groups) of k runs, then average over tasks\tcloser to the truth for small samples\n[[expandable block, closed until clicked]]\nFrom n runs with c successes: a worked example\nEstimate p as c / n.\nPlug it into the formulas above.\n10 runs, 7 successes: p = 0.7, pass@3 = 0.97, pass^3 = 0.34.\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nDirectly, per task: the estimate and the code\n\nWith n runs per task (n at least k), you can estimate pass^k per task as the fraction of size-k subsets of the runs that are all successes, and pass@k as one minus the fraction that are all failures. Average over tasks.\n\nfrom math import comb\n\ndef pass_at_k(n, c, k):\n    \"\"\"At least one of k runs drawn from n (c successes) succeeds.\"\"\"\n    if n - c < k:\n        return 1.0\n    return 1 - comb(n - c, k) / comb(n, k)\n\ndef pass_hat_k(n, c, k):\n    \"\"\"All k runs drawn from n (c successes) succeed.\"\"\"\n    return comb(c, k) / comb(n, k)\n\nprint(pass_at_k(10, 7, 3), pass_hat_k(10, 7, 3))   # 0.992, 0.292\n\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nAside: why the per-task estimate differs from the formula\n\nWith 10 runs and 7 successes:\n\nMethod\n\tpass^3\nFormula, p = 0.7\t0.343\nSubset estimate\t0.292\n\nThe subset estimate samples without replacement from the runs you actually have, which reads a small sample more closely. The gap shrinks as n grows.\n\n[[end of expandable block]]\n\nRead more: Evaluating Large Language Models Trained on Code [link: https://arxiv.org/abs/2107.03374], Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html].\n\nAverage per task, not over the pooled runs\n\nTasks differ in difficulty, and pooling them hides it, as these two tasks, each run many times, show.\n\nTask\n\tp\tpass^3\nA, easy\t1.0\t1.000\nB, hard\t0.4\t0.064\nMean of the per-task values\t \t0.532\nFrom the pooled p of 0.7\t0.7\t0.343\n[[expandable block, closed until clicked]]\nWhat the pooled figure hides\nThe pooled figure says the agent gets three in a row about a third of the time.\nIn fact it always succeeds on A and almost never on B.\n\nReport per-task values, or their mean, and look at the hard tasks by name.\n\n[[end of expandable block]]\n\nRead more: Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html], Evaluating a harness change: read the result [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html#read-the-result].\n\nChoosing n and k\nChoice\tGuidance\n\nk\tmatch it to the use: 1 for a single trusted answer, the retry budget for pass@k, the run length you need clean for pass^k (7 for a week of nightly runs)\nn, runs per task\tat least k; more runs give a steadier estimate, at the cost of a longer and more expensive evaluation\n\nRead more: Evaluating a harness change: run fairly [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html#run-fairly], Spend tracking and budget checks [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html].\n\nWorked example: a nightly job\nStep\tValue\n\nTask\tupdate a dependency report every night\nTest runs\t20, of which 18 succeed: p = 0.9\npass^7, a clean week\t0.9^7 = about 0.48\nReading\ta failure-free week is close to a coin flip\nFix in the system\tthe scheduler retries a failed run once and alerts on a second failure\n\nRead more: Long-running autonomy [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html], Goals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html].\n\nWorked example: two harness versions\n\nVersion B improves both, but the reliability gain (pass^3 nearly doubles) is much larger than the capability gain, and for an unattended agent that is the number to report.\n\n \tVersion A\tVersion B\np per attempt\t0.6\t0.75\npass@3\t0.94\t0.98\npass^3\t0.22\t0.42\n\nRead more: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html], Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html].\n\nIn a chat app and in a coding agent\n\nThe same two questions apply whether you press regenerate in a chat app or a scheduler runs an agent for you.\n\nHow you work\n\tMeasure that fits\tWhy\n\nYou regenerate an answer and keep the best one\tpass@k\tyou are the check that tells which attempt worked\nYou rely on the first answer of a saved prompt\tpass^k\tthe first answer is trusted\nA coding agent retries until the tests pass\tpass@k\tthe test suite picks the passing attempt\nA scheduled agent runs every night\tpass^k\tit runs unattended\n\nRead more: Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html].\n\nWhat goes wrong\nWhat goes wrong\n\tWhy it misleads\n\tDo this instead\n\nReporting pass@k for an agent that runs unattended\tit looks more reliable than it is\tuse pass^k for that case\nComputing pass^k from a pooled success rate\tit hides the hard tasks\taverage per task\nRuns that share state, such as a cache or a dirty working tree (files an earlier run changed and left behind)\tthey are not independent\tstart each run from a clean copy\nComparing pass@3 for one version with pass@5 for another\tit mixes two values of k\tfix k before the runs\n\nRead more: Repeated runs: what goes wrong [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html#what-goes-wrong], Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html].\n\nTry it\n\nTRY THIS MONDAY\n\nPick one prompt you reuse in Claude Desktop, claude.ai or Copilot Chat, and write one yes-or-no check for its answer.\nRun it five times in fresh chats and mark each answer pass or fail.\nRead the count twice: did any answer pass (pass@5), and did all five pass (pass^5)? Use the one that matches how you rely on the prompt.\nNext\nRepeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]: the talk version, with published results and repeated runs inside a loop.\nEvaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]: the recipe these measures belong to.\nNegative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]: checking that a gain is real.\nSources\npass@k, pass^k, capability and regression evals: Anthropic, Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents] (2026-01-09), verified 2026-11-08.\nThe per-task pass@k estimator is the unbiased estimator introduced for code-generation evaluation in Chen et al., “Evaluating Large Language Models Trained on Code” [link: https://arxiv.org/abs/2107.03374] (2021), not re-checked for this page. The pass^k analogue and the other formulas on this page are standard combinatorics.\nThe chat-app comparison is this site’s own.\n← Previous: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 33: Evaluating harness changes [link: /ai-harness-engineering/talk/slides/#/32]\nNext: Building your own harness → [link: /ai-harness-engineering/sections/17-building-a-harness/]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

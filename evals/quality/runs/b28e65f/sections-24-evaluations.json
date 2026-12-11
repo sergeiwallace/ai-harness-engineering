@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/",
+ "title": "Evaluations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "355d2e0d177dc6591c6a508c3eec47356086aecefad79693fd5642165013df99",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "9440e820ee899418f4fc0323951a6bc83475d3c057f5914d34db6200ff12ec20",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "83c05fcf5b85d3c2c9d6f2552a6a2c602a8a6028837206eb63d49bc311d47c31",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "f1ce88151f61f5d545f4abae11193e156a37441d49e2b22c5e3e6f65b6403b49",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title 'Evaluations', a one-sentence definition, five short key points, then the labelled case-set diagram. No multi-sentence paragraph comes before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "5b970c3dbe0580cf6504221f77aa1095e09b8394babd134ade7b160472875ee7",
+   "verdict": "pass",
+   "reason": "All three diagrams (case-set grid on screen 1, eval flow on screen 2, bar chart on screen 4) are undistorted, consistently drawn and fully labelled; flow arrows match in size."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "54ad653211004490bff64eb6752272180346712f260979e2d69879a799797e44",
+   "verdict": "pass",
+   "reason": "Across all seven screens, the longest paragraphs run to two lines: the agent paragraph on screen 3, figure captions on screens 2 and 4, and the Sources bullets on screen 7."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "7196f22819953cffbc999efeb11e0d2bbf0a508fefc6b437ad8b07ea3fb68411",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', is under 1080 px and carries one point through a single table, diagram or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "002f34b630956de2e4f72d523dd096bfa2935a798c43f05630dd69ffe8573afc",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, figure or list after at most one short sentence, and the blocks are well spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "14b266b9a8c040fbff2fadac478aa47c389f2088c81e5215a413728a044832b8",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line, and the worked example and caveats sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "2413bdc72e4b777d1abdec8b47d473123118a5bc033aab654220d13477c2db06",
+   "verdict": "pass",
+   "reason": "The page has a worked example with run counts and percentages for versions A to C, comparison tables (without/with eval, climb table), and a \"What goes wrong\" table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "7895a4c813149cab3d0693fa6f947ce4edda6d6670ad77ffcade7602afe49880",
+   "verdict": "pass",
+   "reason": "An early word list defines eval, case, grader, model judge, agent loop and climb; later terms are defined in tables; and Try this Monday needs only a chat app and a spreadsheet."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "a1c585836b55f78be75cbeb25ffc28c2be45067f0d5161cc1b3ff5d3c55e1cc6",
+   "verdict": "pass",
+   "reason": "The outside findings are each tied to a dated source in Sources: Anthropic's suites, trials and held-out sets, Husain's real examples, LangChain's per-case regressions. The climb numbers are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "5babbb7e35dcd27e44e98d2a59afd8b31cf04d311b4dc4a147a0d9d12cd4f52c",
+   "verdict": "pass",
+   "reason": "Sections run in order: What an eval is, Why it matters, How it works with case set and repeated runs, What goes wrong, Try it, then Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 2996,
+  "cache_read_tokens": 52559,
+  "cache_write_tokens": 36025,
+  "cost_usd": 0.343711
+ }
+}
