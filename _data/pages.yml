@@ -385,6 +385,9 @@
 - url: "/sections/20-loop-engineering/self-improving-systems.html"
   title: "Self-improving systems"
   level: 1
+- url: "/sections/20-loop-engineering/self-improving-harness.html"
+  title: "The self-improving harness"
+  level: 2
 - url: "/sections/20-loop-engineering/long-running-autonomy.html"
   title: "Long-running autonomy with a person in the loop"
   level: 1
