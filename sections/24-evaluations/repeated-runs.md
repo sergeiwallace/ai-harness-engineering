@@ -37,6 +37,8 @@ A score from one run per case mixes how good the agent is with how lucky the run
 | The environment | a slow service, a time limit, less memory | same resources for every run you compare |
 | The grader | a model judge changes its verdict | pin the judge, as on [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}) |
 
+Read more: [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}), [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise)
+
 ## Which number to read
 
 | Question | Read | Why |
@@ -44,6 +46,8 @@ A score from one run per case mixes how good the agent is with how lucky the run
 | Can the agent do this at all? | pass@k | one success is enough, as when a person picks the best of several drafts |
 | Can I rely on it every time? | pass^k | every run must work, as in an unattended job |
 | Did a change break something? | pass^k at baseline, per case | a case that passed every run before and fails now is unlikely to be noise |
+
+Read more: [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }})
 
 ## How it works: the arithmetic
 
@@ -103,6 +107,8 @@ The formulas assume each try is independent and has the same chance of success. 
 
 </details>
 
+Read more: [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
 ## What published results show
 
 | Source | Result | What it shows |
@@ -113,6 +119,8 @@ The formulas assume each try is independent and has the same chance of success. 
 | Segato, Anthropic, 2026 | on Terminal-Bench 2.0 the most and least resourced setups differed by 6 percentage points | the environment moves the score too |
 
 Segato advises doubt about leaderboard gaps under 3 points unless the setups match.
+
+Read more: [Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374), [τ-bench](https://arxiv.org/abs/2406.12045)
 
 ## Repeated runs inside a loop
 
@@ -129,6 +137,8 @@ Segato advises doubt about leaderboard gaps under 3 points unless the setups mat
 | 3 of 5 | 4 of 5 | within noise: run more before you claim a gain |
 | 0 of 5 | 5 of 5 | fixed |
 
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }})
+
 ## What goes wrong
 
 | What goes wrong | How it shows up | Do this instead |
@@ -139,6 +149,8 @@ Segato advises doubt about leaderboard gaps under 3 points unless the setups mat
 | Three passes are taken as proof | the failure shows up a week later | more runs where a failure is costly |
 | Scores from two setups are compared | the gap is the environment | same resources and time limits for both |
 | Runs share a cache or a seed | repeat runs agree too well | a fresh session for each run |
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }})
 
 ## Try it
 
