@@ -15,24 +15,26 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.10.14] - 2026-12-11T14:25:08Z
+## [0.11.0] - 2026-12-11T14:03:25Z
 
-[Pull request #63](https://github.com/sergeiwallace/ai-harness-engineering/pull/63): Twelve talk pages explain the terms a chat-app user would not know, in the word list or where the term first appears.
+[Pull request #58](https://github.com/sergeiwallace/ai-harness-engineering/pull/58): Add a further reading page to Loop Engineering: six themes, 47 verified sources, four of them woven into existing pages, and a stop-rule wording fix.
+
+### Added
+
+- `assets/images/20-loop-engineering/reading-map.svg`
+- Further reading: loops, evals and self-improving harnesses (`sections/20-loop-engineering/further-reading.md`)
 
 ### Changed
 
-- Evaluating a harness change (`sections/16-logging-and-evaluation/evaluating-changes.md`)
-- pass@k and pass^k (`sections/16-logging-and-evaluation/pass-at-k.md`)
-- Anatomy of an eval-driven loop (`sections/20-loop-engineering/anatomy-of-an-eval-loop.md`)
-- Start here: loops without a custom harness (`sections/20-loop-engineering/beginner-on-ramp.md`)
-- From prompts to context to loops (`sections/20-loop-engineering/from-prompts-to-loops.md`)
+- `_data/pages.yml`
+- `assets/images/10-orchestration/climb-rounds.svg`
+- Hill-climbing and quality ratchets (`sections/10-orchestration/hill-climbing.md`)
+- Building your own harness (`sections/17-building-a-harness/overview.md`)
 - Hill-climbing and its traps (`sections/20-loop-engineering/hill-climbing-traps.md`)
-- The ratchet (`sections/20-loop-engineering/the-ratchet.md`)
-- Case study: green checks, broken page (`sections/24-evaluations/case-study-green-checks-broken-page.md`)
-- Negative controls and ablations (`sections/24-evaluations/controls-and-ablations.md`)
-- Graders: deterministic first (`sections/24-evaluations/graders.md`)
-- Model judges and how to trust them (`sections/24-evaluations/model-judges.md`)
-- Repeated runs: pass@k and pass^k (`sections/24-evaluations/repeated-runs.md`)
+- Loop Engineering (`sections/20-loop-engineering/overview.md`)
+- The self-improving harness (`sections/20-loop-engineering/self-improving-harness.md`)
+- Benchmarks and saturation (`sections/24-evaluations/benchmarks.md`)
+- Evaluations (`sections/24-evaluations/overview.md`)
 
 ## [0.10.13] - 2026-12-11T13:48:50Z
 

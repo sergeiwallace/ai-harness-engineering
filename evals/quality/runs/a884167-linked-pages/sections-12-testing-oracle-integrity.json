@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/12-testing/oracle-integrity.html",
+ "title": "Test tampering and oracle integrity | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "a0f6e0ace03850fb9ae4c0e821961ae7bcbdedd8ee86fc497f9b62c0d1859470",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "972d21464fd736e90ef02c27949b912d69b19b220534477b055dd5ce6b9b990d",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "8b5fe41a4c1706dbd0180453995ac0462e60bebc5b03b5d6384754d7b2f875b6",
+   "verdict": "fail",
+   "reason": "At 150 percent zoom div.highlight needs 15 px of sideways scrolling; overflow was measured at 150, 200, 250 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "416b891f0d843f9033cdc9f7e0694d597206514644b2a1c818d25fd470837035",
+   "verdict": "fail",
+   "reason": "Screen 1 opens with a sentence before the lists, and neither list has 3 to 5 items: the bullets have 2 and the numbered list has 6."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "0fb932b294207547d4a35af4382e31570f17e008350b2760dac55687dc675333",
+   "verdict": "fail",
+   "reason": "Screen 2's sequence diagram legend uses generic labels ('security', 'async trace', 'main request') that do not match its arrows, such as a dispute report drawn as 'security'."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "eae0cd2af9c6724a869ffb48484312156273455121121d0dc37a04b0c2fcd08a",
+   "verdict": "pass",
+   "reason": "Across all nine screens the longest paragraphs, such as the 2026 study intro on screen 4 and the launcher-as-judge text on screen 5, run two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "995f368911450f7d420b4beeb923588e0910a6f0251f3973bb27ac804763e0bf",
+   "verdict": "fail",
+   "reason": "By measurement the section \"Heavier controls\" is 1464 px tall, more than one 1080 px screen, and 2 more section(s) are also taller than a screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "6a91522b88bd7db197e5b23fe9b85839d57599daaf337856878d44a913517584",
+   "verdict": "fail",
+   "reason": "In the \"When it happens\" section, two sentences appear before the evidence table, which exceeds the limit of one sentence before the first table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "1fa77f4a09235c3673f8a3d56ea629294c033d9ea03aa9d7bed69070870e5643",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line; \"What tampering looks like\", \"When it happens\", \"Heavier controls\" and \"Pitfalls\" end on tables or prose without one."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "3014d1d291d7ae328331d06ee20df26e9c9fba57878da0ca849fc5241d7d2ce0",
+   "verdict": "pass",
+   "reason": "The worked report and ruling gives 12 rows expected versus 9 exported, the conditions table compares tampering rates (23.6% vs 5.3%), and the Pitfalls table lists what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "b8bbedb5610ad0e15c878c2c49ee5b2ff55752927e66aca79dd12a2dd9cd5439",
+   "verdict": "fail",
+   "reason": "The opening screens use \"reward hacking\" and \"launcher\" without explaining them, and later \"PreToolUse hook\", \"commit trailer\" and \"merge gate\" are never defined, with no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "479ca2a2b8b5b8e65e5545b7a432e5ec2aadc9627aee73ae9e5cca3e39f79ae4",
+   "verdict": "fail",
+   "reason": "The exploratory-approaches aside quotes Consort and cites SpecGuard's 72.8% detection rate, but neither preprint appears in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "e68a8f4b4dee4d5b8769eb1e9e5d764ccb4bebed76fce8e5b6e7b20795d21b44",
+   "verdict": "fail",
+   "reason": "No try-it step follows the Pitfalls section; 'From my harness' is a personal account, and the copyable brief appears earlier, under 'Putting it in a brief'."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 16591,
+  "output_tokens": 2595,
+  "cache_read_tokens": 40865,
+  "cache_write_tokens": 31730,
+  "cost_usd": 0.313596
+ }
+}

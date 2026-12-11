@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "page": "/sections/12-testing/oracle-integrity.html",
+ "title": "Test tampering and oracle integrity | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "c7ed514913fcfd39648a183517555018197390cf645d3b70bdb9e310ae549f68",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "91a03b9dcdf099f20bc4cffb7f29bcf3cdcd6b8abc6b67b662136490092c6286",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "81006dc106e0bb5230347dc026215015a5ea849c0430e53e8c3cf7d61b2aba18",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "785337b937a75766da6102ea16cf21d23bc974ebc6abbb705e2829b99506ec78",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, five short key points, then a fully labelled bar diagram of tampering rates, with no paragraph before the list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, one short lead sentence rather than a paragraph, five short key points, and the full labelled bar diagram of tampering rates."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-sentence lead rather than a paragraph, five short key points and the full labelled bar diagram on test tampering rates."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "f2e9a99e741d6ef1e8136417db1201e94a4d2b62720622acec6f2b6b601a7b19",
+   "verdict": "pass",
+   "reason": "The bar chart on screen 1 and the sequence diagram on screens 4–5 are undistorted, have labelled parts and same-sized arrows with a legend, and each explains an idea.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The screen 1 bar chart has proportional, labelled bars, and the screen 4–5 sequence diagram has labelled lanes, a legend and consistent arrowheads; both explain an idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The top bar chart (screen 1) is proportional and labelled, and the sequence diagram (screens 4–5) has labelled lanes, a legend, uniform arrows and no distortion."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "6104821ce42ed45cd314b1224544ddf879c89cd722c1e1b5b9dc6bec61e14ff4",
+   "verdict": "pass",
+   "reason": "Every prose paragraph on screens 1–9 runs at most two lines; the six-line block on screen 4 is a preformatted prompt sample, not a paragraph."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "d6b9ad348a5874e64a62530e8dbc8b6a373f12103a556a60c0a1aa882f38285a",
+   "verdict": "fail",
+   "reason": "\"Examples from my own harness\" fits one screen, but its two-line intro and four long numbered rules with nested sub-bullets take far more than a few seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "35f03d61528401eee7b84f2f2a477f76187d14d818c73779292fdd7aeff84004",
+   "verdict": "fail",
+   "reason": "The sections \"Putting it in a brief\" and \"File formats the model rewrites less\" show only a code block, with no figure, table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "9ca28e5ca892b347871711bc5a812ad20eb8216ba1a6fc220622d8f03b0ab2d2",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Words on this page' through 'What goes wrong', ends with a Read more line, and longer detail such as caveats, the hook script and the worked ruling sits in expandable blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from the four shapes table to What goes wrong, ends with a Read more line; worked examples, caveats and hook scripts sit in expandable blocks."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from 'What tampering looks like' to 'What goes wrong', ends with a Read more line, and the code, caveats and model lists sit in expandable blocks."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "c0717761e9477c6a67e620c61cd3e87fed67f95a761fc84f4b51d50e2eafd29b",
+   "verdict": "pass",
+   "reason": "The worked example uses a count of 12 loosened to >0, and a 12-versus-9 report; there is a chat-versus-coding-agent comparison table and a 'What goes wrong' pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "52d61a29b34c2cc9a7b0bc0cf3e349574aa2dd39f65b4974f917c879cf0bcae8",
+   "verdict": "fail",
+   "reason": "The word list near the top leaves out terms a chat-app user would not know, such as escalation, hook, branch, fixture, merge gate and commit trailer, and the page never explains them."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "ad08a9d9177be360fb19e4460812ff0100c3ac9bd27063f37f89dbf154a29fdb",
+   "verdict": "fail",
+   "reason": "The exploratory-approaches aside quotes Consort and gives SpecGuard's 72.8% figure, but neither preprint appears in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f7303f9d2873f2ea187b40aea8de53f1edeb6dfa5469550c187bf64fbc855bfb",
+   "verdict": "pass",
+   "reason": "Sections run in order: definition and four shapes, \"Why it matters\", \"How it works\" and its mechanisms, \"What goes wrong\", \"Try it\", then \"Sources\" at the end.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The page opens with the definition and the four shapes, then runs \"Why it matters\", \"How it works\", \"What goes wrong\", \"Try it\" and finally \"Sources\", in that order."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The page runs in order: definition and tampering shapes, then \"Why it matters\", \"How it works\" and its controls, \"What goes wrong\", \"Try it\", then \"Sources\"."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 19176,
+  "output_tokens": 3754,
+  "cache_read_tokens": 48417,
+  "cache_write_tokens": 73832,
+  "cost_usd": 0.58369
+ }
+}

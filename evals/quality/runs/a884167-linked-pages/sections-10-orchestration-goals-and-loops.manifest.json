@@ -1,0 +1,283 @@
+{
+ "schema": 2,
+ "page": "/sections/10-orchestration/goals-and-loops.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "02288f43db4d43010e7054cf3befebb8043839dd08734ce79ed1dd93f1b9f1c4",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "119a21cefc4944e265e9abc7fb94ff1c2b6b9b8defa3520b062b6c6537fc797c",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "9754e06c276dd530f9e64265085fe536555b798e2a22361f208d2e257556118f",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "fb18cca4fb0af1f29c51ab9c9ed1ae881961749c7b7f9ea78316cc9b37c13dcd",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "48f95196ddc54a46a1f88071e46b2bfb424c87707e1b9ecc8ee54d5dbd7751e9",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "092f5c1163c11f39b2c2e1c26b88dcf8c467df6f7b60013db57dd051dd4d0eb0",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "b68914e1efe7eedc996e08de14cfe2c8f844cddf63b292dbc4373dcbbc71037b",
+    "scroll_y": 6480
+   },
+   {
+    "file": "closed-07.jpg",
+    "sha256": "945fee04774b6a2b46371e90c6dbd4768be8d635e979e190ddaeb6d93c23d02c",
+    "scroll_y": 7560
+   },
+   {
+    "file": "closed-08.jpg",
+    "sha256": "4f8d05680591ee89acdffbcf10f68e7687990fed5c9bb52ad013d49b2cc6d965",
+    "scroll_y": 8640
+   },
+   {
+    "file": "closed-09.jpg",
+    "sha256": "035d7f00aeae7ed4fb2f83ed142d47e145a034c24aab00b800084bcfd85b6cb5",
+    "scroll_y": 9720
+   },
+   {
+    "file": "closed-10.jpg",
+    "sha256": "8be4cb6c26137aefe95749aca05f8872ee907545d6c1392b9819f09c880a54c9",
+    "scroll_y": 10800
+   },
+   {
+    "file": "closed-11.jpg",
+    "sha256": "ee080d9288881d0d4c660a81674ecd39760d0f8cc0c6771f64c93702910cc86a",
+    "scroll_y": 11142
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "02288f43db4d43010e7054cf3befebb8043839dd08734ce79ed1dd93f1b9f1c4",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "119a21cefc4944e265e9abc7fb94ff1c2b6b9b8defa3520b062b6c6537fc797c",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "9754e06c276dd530f9e64265085fe536555b798e2a22361f208d2e257556118f",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "fb18cca4fb0af1f29c51ab9c9ed1ae881961749c7b7f9ea78316cc9b37c13dcd",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "48f95196ddc54a46a1f88071e46b2bfb424c87707e1b9ecc8ee54d5dbd7751e9",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "092f5c1163c11f39b2c2e1c26b88dcf8c467df6f7b60013db57dd051dd4d0eb0",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "b68914e1efe7eedc996e08de14cfe2c8f844cddf63b292dbc4373dcbbc71037b",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "945fee04774b6a2b46371e90c6dbd4768be8d635e979e190ddaeb6d93c23d02c",
+    "scroll_y": 7560
+   },
+   {
+    "file": "open-08.jpg",
+    "sha256": "4f8d05680591ee89acdffbcf10f68e7687990fed5c9bb52ad013d49b2cc6d965",
+    "scroll_y": 8640
+   },
+   {
+    "file": "open-09.jpg",
+    "sha256": "035d7f00aeae7ed4fb2f83ed142d47e145a034c24aab00b800084bcfd85b6cb5",
+    "scroll_y": 9720
+   },
+   {
+    "file": "open-10.jpg",
+    "sha256": "8be4cb6c26137aefe95749aca05f8872ee907545d6c1392b9819f09c880a54c9",
+    "scroll_y": 10800
+   },
+   {
+    "file": "open-11.jpg",
+    "sha256": "ee080d9288881d0d4c660a81674ecd39760d0f8cc0c6771f64c93702910cc86a",
+    "scroll_y": 11142
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "3c6c9aa41d9f554b5ff8ec6a5adbad53b5976087feae690d6d098e70d4746181",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "6aaf4710d2092b7d44e7d4ebbec4c947f8a1dd5445d34224fc5f2cc1eef3ff91",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [
+    {
+     "kind": "box",
+     "what": "div.highlight",
+     "excess_px": 153
+    }
+   ],
+   "250": [
+    {
+     "kind": "box",
+     "what": "div.highlight",
+     "excess_px": 65
+    }
+   ],
+   "150 open": [],
+   "200 open": [
+    {
+     "kind": "box",
+     "what": "div.highlight",
+     "excess_px": 153
+    }
+   ],
+   "250 open": [
+    {
+     "kind": "box",
+     "what": "div.highlight",
+     "excess_px": 65
+    }
+   ]
+  }
+ },
+ "title": "Goals and loops | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 12,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 665,
+   "height_px": 848,
+   "file": "section-00.jpg",
+   "sha256": "af1565d1ed34678e4027f240d524fd233afd5ddd4a8ba445775966825b725cac",
+   "scroll_y": 653
+  },
+  {
+   "heading": "Three ways to keep a session running",
+   "top_px": 1514,
+   "height_px": 369,
+   "file": "section-01.jpg",
+   "sha256": "63d25aa9efe089ed25f215bef92b36042d900fa4a94224996070039cabb0c0af",
+   "scroll_y": 1502
+  },
+  {
+   "heading": "/goal",
+   "top_px": 1883,
+   "height_px": 3089,
+   "file": "section-02.jpg",
+   "sha256": "76576e8d9396df86a2120f409701076d107ae28ecb02adb92f7e41e15e9011e9",
+   "scroll_y": 1871
+  },
+  {
+   "heading": "Writing a condition",
+   "top_px": 4971,
+   "height_px": 1072,
+   "file": "section-03.jpg",
+   "sha256": "523fda392c17177bfd0bd3854abc54b868f177e5292789de5364849c7a645547",
+   "scroll_y": 4959
+  },
+  {
+   "heading": "A Stop hook as an enforced goal",
+   "top_px": 6043,
+   "height_px": 1447,
+   "file": "section-04.jpg",
+   "sha256": "c82c6f41583edc6eb5ebd894447fd7a9f66679d7a6a6e2a323753f845b32d007",
+   "scroll_y": 6031
+  },
+  {
+   "heading": "/loop and scheduled tasks",
+   "top_px": 7490,
+   "height_px": 1114,
+   "file": "section-05.jpg",
+   "sha256": "93011890c7813c22d1926866c2efd03445a05ab23e909b140f4f85ba08db8256",
+   "scroll_y": 7478
+  },
+  {
+   "heading": "How goals and loops end",
+   "top_px": 8604,
+   "height_px": 649,
+   "file": "section-06.jpg",
+   "sha256": "0a225bd846f308be07155e271b4cf6545a7b67d0bb6382a8c0fd58deb569ecfb",
+   "scroll_y": 8592
+  },
+  {
+   "heading": "Backlog pickup: the next task without a prompt",
+   "top_px": 9253,
+   "height_px": 1839,
+   "file": "section-07.jpg",
+   "sha256": "37ce47eef2bceb3dc64e34058acc056c13e9c9dd895fdbda9ac2e0eae0dbd3b3",
+   "scroll_y": 9241
+  },
+  {
+   "heading": "Examples from my own harness",
+   "top_px": 11092,
+   "height_px": 260,
+   "file": "section-08.jpg",
+   "sha256": "e9a146423db1bf3c03467bc6b86ea71ecc158ea4570672b4932639433b1febfc",
+   "scroll_y": 11080
+  },
+  {
+   "heading": "Pitfalls and lessons",
+   "top_px": 11351,
+   "height_px": 418,
+   "file": "section-09.jpg",
+   "sha256": "ee080d9288881d0d4c660a81674ecd39760d0f8cc0c6771f64c93702910cc86a",
+   "scroll_y": 11142
+  },
+  {
+   "heading": "Sources",
+   "top_px": 11770,
+   "height_px": 404,
+   "file": "section-10.jpg",
+   "sha256": "ee080d9288881d0d4c660a81674ecd39760d0f8cc0c6771f64c93702910cc86a",
+   "scroll_y": 11142
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 12,
+ "visible_text": "← Previous: Orchestration frameworks [link: /ai-harness-engineering/sections/10-orchestration/orchestration-frameworks.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Two kinds of orchestration [link: /ai-harness-engineering/talk/slides/#/23]\nNext: Hill-climbing and quality ratchets → [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html]\n\nLast updated 2026-12-09 · Slide: Two kinds of orchestration [link: /ai-harness-engineering/talk/slides/#/23]\n\nGoals and loops\n\nA goal keeps an agent working until a condition is met, and a loop repeats a prompt on a schedule. Both turn a single answer into sustained work, so both need an exit condition and a limit.\n\nThis page covers:\n\n/goal and its evaluator.\nWriting a condition the evaluator can judge.\nStop hooks, the enforced version of a goal.\n/loop and scheduled tasks.\nHow each one ends.\nBacklog pickup: what a session does when its own work is finished.\n\nThe section overview [link: /ai-harness-engineering/sections/10-orchestration/] is the short version. The sub-topic page hill-climbing and quality ratchets [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html] covers loops that keep only improvements.\n\nFor the loops built around a goal (graders, a keep-best ratchet, budgets, review cadence and self-improving systems), see Loop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/], in particular Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html].\n\nCONTENTS\nThree ways to keep a session running [link: #three-ways-to-keep-a-session-running]\n/goal [link: #goal]\nHow it works [link: #how-it-works]\nManaging a goal [link: #managing-a-goal]\nSettings [link: #settings]\nWhat the evaluator can and cannot see [link: #what-the-evaluator-can-and-cannot-see]\nWriting a condition [link: #writing-a-condition]\nBefore and after [link: #before-and-after]\nA Stop hook as an enforced goal [link: #a-stop-hook-as-an-enforced-goal]\nHow a Stop hook works [link: #how-a-stop-hook-works]\nExample: do not stop while tests fail [link: #example-do-not-stop-while-tests-fail]\n/loop and scheduled tasks [link: #loop-and-scheduled-tasks]\nUses [link: #uses]\nStopping a loop [link: #stopping-a-loop]\nLimits and behaviour [link: #limits-and-behaviour]\nHow goals and loops end [link: #how-goals-and-loops-end]\nWhat a good stop report says [link: #what-a-good-stop-report-says]\nBacklog pickup: the next task without a prompt [link: #backlog-pickup-the-next-task-without-a-prompt]\nWhen a session picks up [link: #when-a-session-picks-up]\nWhat a session may take [link: #what-a-session-may-take]\nGrooming before claiming [link: #grooming-before-claiming]\nThe reminders [link: #the-reminders]\nExample: an afternoon of pickup [link: #example-an-afternoon-of-pickup]\nExamples from my own harness [link: #examples-from-my-own-harness]\nPitfalls and lessons [link: #pitfalls-and-lessons]\nSources [link: #sources]\nThree ways to keep a session running\nApproach\tNext turn starts when\n\tStops when\n\tLives in\n\n/goal\tThe previous turn finishes\tA model judges the condition met or impossible, a turn fails on an error you must fix, or you clear it\tThe current session only\n/loop\tAn interval elapses, or one Claude picks\tYou stop it, Claude ends a self-paced loop, or 30 days pass\tThe current session; restored on resume\nStop hook\tThe previous turn finishes\tYour script or prompt allows the stop\tA settings file; every session in its scope\n\nAuto mode is a different thing: it approves tool calls inside a turn but never starts a new turn. It pairs with /goal for unattended runs.\n\n/goal\n\n[figure, alt text: A sequence diagram of one goal. You set the goal \"suite shows 0 failures\". Inside a loop fragment the agent runs the test suite, gets 2 failures printed, ends its turn, and the evaluator, which only reads, answers \"not met: continue\". The agent fixes and runs again, gets 0 failures printed, ends its turn, and the evaluator answers \"condition met\". The agent reports done with the output.]\n\nFigure: a /goal run; the evaluator judges only what was printed. Made with archify.\n\nHow it works\nYou set the goal: /goal <condition>. Setting it starts a turn at once, with the condition as the instruction.\nThe agent works a turn and ends it.\nClaude Code sends the condition and the conversation to the configured small fast model.\nIt calls no tools and reads no files.\nIt returns one of three verdicts, each with a short reason.\nThe verdict decides what happens next.\nVerdict\tWhat happens\n\nNot yet met\tThe agent starts another turn, with the reason as guidance\nMet\tThe goal clears and an achieved entry is recorded\nImpossible\tThe goal clears and a failed entry is recorded with the reason\n\nUnder the hood, /goal is a session-scoped prompt-based Stop hook.\n\nManaging a goal\nCommand\tDoes\n\n/goal <condition>\tSets a goal (one per session; a new one replaces the old)\n/goal\tShows the condition, running time, turns evaluated, token spend and the evaluator’s last reason\n/goal clear\tRemoves it; stop, off, reset, none and cancel also work, and /clear removes it too\nclaude -p \"/goal <condition>\"\tRuns the whole loop in one non-interactive call; add --output-format stream-json --verbose to watch it\n\nA goal is restored when you resume the session, with its turn count, timer and token baseline reset.\n\nSettings\nSetting\tEffect\n\nANTHROPIC_DEFAULT_HAIKU_MODEL\tPicks the evaluator model; it also changes every other use of the small fast model\nCLAUDE_CODE_GOAL_CHECKIN_MINUTES\tFirst check-in interval while background work keeps a goal waiting (30 by default); 0 turns off check-ins and automatic retries\nWhat the evaluator can and cannot see\nCan see\n\tCannot see\n\nEverything printed in the conversation\tFiles on disk\nCommand output the agent showed\tWhether a command was really run, if its output was not shown\nThe agent’s own claims\tWhether those claims are true\n\nSo the condition has to name evidence the agent will print. Compare:\n\n“The bug is fixed” invites the agent to say so.\n“The regression test’s output, shown after the last change, reports it passing” asks for output the evaluator can read.\nWriting a condition\n\nA condition the evaluator can judge has these properties:\n\nProperty\n\tQuestion it answers\n\tMissing it looks like\n\nOne measurable end state\tWhat does done look like?\t“Improve the docs”\nA stated check\tWhat printed output proves it?\t“The bug is fixed”\nConstraints\tWhat must not change on the way?\tTests “fixed” by editing them\nA bound\tWhen should it stop trying?\tIt runs until it stops making progress\nA way out\tWhat if it cannot finish?\tIt spins to the bound\n\nA condition can be up to 4,000 characters. To bound a goal, put a turn or time clause in the condition, such as “or stop after 20 turns”; Claude reports progress against it and the evaluator judges it.\n\nNAME THE EVIDENCE\n\nSay which output proves the condition, and that it must appear after the last change.\n\nMAKE IT FINITE\n\n“All tasks done” needs a list of tasks. Name the list or the place it lives.\n\nSAY WHAT COUNTS AS BLOCKED\n\nTell the agent what to report when it cannot finish, so a blocked goal ends with a report and does not spin.\n\nBefore and after\nWeak\n\tCheckable\n\nFix the flaky test\ttest_upload_retry has passed 20 times in a row, shown by the loop’s printed output after the last change; or stop after 10 turns\nFinish the docs\tEvery page listed in docs/index.md exists and the link checker’s printed output shows 0 broken links\nWork through the backlog\tEvery in-progress task in the tracker is closed or marked blocked with its reason, shown by the tracker’s printed list\nEXAMPLE: A FULL GOAL\n/goal Every in-progress task in the tracker is either closed with its commit\nnamed, or marked blocked with what unblocks it. Print the tracker's list of\nin-progress tasks as the last thing you do; it must be empty or contain only\nblocked tasks with reasons. No test file may be edited to make a test pass.\nOr stop after 30 turns and report what is left.\n\nA Stop hook as an enforced goal\n\n/goal relies on a model reading what the agent printed. A Stop hook can run the check itself:\n\n“Done” is decided by the check, and not by the agent’s account of it.\nThe hook lives in a settings file, so it applies to every session in that scope without anyone typing it.\nIt is the systems approach applied to finishing: the condition is enforced by a tool, and a written “run the tests before you stop” becomes the second layer.\nHow a Stop hook works\nClaude finishes a turn and is about to stop.\nClaude Code runs the hook, passing JSON on standard input, including stop_hook_active (true when an earlier Stop hook already kept Claude going).\nThe hook decides.\nExit code 0: Claude stops.\nExit code 2: Claude does not stop; the hook’s standard error is given to Claude as the reason, and it keeps working.\nClaude Code overrides a hook that blocks eight times in a row with no tool call in between; CLAUDE_CODE_STOP_HOOK_BLOCK_CAP raises the cap.\nExample: do not stop while tests fail\n#!/usr/bin/env bash\n# Stop hook: keep working while the export tests fail. Allows the stop on a\n# second consecutive block, so a stuck run ends and reports.\ninput=\"$(cat)\"\nif [[ \"$(jq -r '.stop_hook_active' <<<\"$input\")\" == \"true\" ]]; then\n  exit 0\nfi\nif git diff --quiet origin/main -- src/export; then\n  exit 0                      # no change in this area since main: no check needed\nfi\nif ! out=\"$(pytest tests/export -q 2>&1)\"; then\n  printf 'tests/export still fails:\\n%s\\n' \"$(tail -n 20 <<<\"$out\")\" >&2\n  exit 2\nfi\nexit 0\n\n\nRegistered in .claude/settings.json:\n\n{\n  \"hooks\": {\n    \"Stop\": [\n      { \"hooks\": [ { \"type\": \"command\", \"command\": \"tools/stop-tests.sh\" } ] }\n    ]\n  }\n}\n\n \t/goal\n\tStop hook running a script\n\nWho judges\tA small model reading the conversation\tYour script\nSees\tOnly printed output\tThe repository, the tests, anything a script can run\nScope\tOne session, typed each time\tEvery session in the settings scope\nBest for\tAd hoc, judgment-shaped conditions\tChecks that must always hold\n/loop and scheduled tasks\n\n/loop repeats a prompt while the session stays open.\n\nYou type\tWhat happens\n\n/loop 5m check the deploy\tRuns on a fixed schedule; units s, m, h, d, rounded to cron’s one-minute steps\n/loop check whether CI passed and address review comments\tSelf-paced: Claude picks a delay between one minute and one hour each time, and says why\n/loop\tRuns a built-in maintenance prompt, or your .claude/loop.md (project) or ~/.claude/loop.md (user)\n/loop 20m /review-pr 1234\tRe-runs a skill each time, if Claude is allowed to invoke it\nUses\nUse\n\tExample\nWatch a deploy\t/loop 5m check the deploy status and stop when it is live or failed\nFollow a pull request\t/loop 30m read new review comments and answer the ones you can\nA one-time reminder\tin 45 minutes, check whether the integration tests passed (plain words, no /loop)\nStopping a loop\nA self-paced loop: press Esc while it waits, or let Claude end it when the work is done.\nA fixed-interval loop: ask Claude to cancel it (“cancel the deploy check loop”); Esc does not stop it.\nAny recurring task expires 30 days after creation, after one final run (7 days before Claude Code v2.1.330).\nLimits and behaviour\nItem\n\tValue\n\nScheduled tasks per session\tUp to 50\nWhen a task fires\tBetween your turns, never mid-response\nMissed runs\tNo catch-up: one run when Claude becomes idle\nTiming\tRecurring tasks run a little late on purpose (jitter), up to half the interval and at most 30 minutes\nUnderlying tools\tCronCreate, CronList, CronDelete\nTurning it off\tCLAUDE_CODE_DISABLE_CRON=1\n\nFor work that should run without an open session, use cloud scheduled tasks, Desktop scheduled tasks or a scheduled CI job.\n\nHow goals and loops end\nEnding\t/goal\n\t/loop\n\tStop hook\n\nWork done\tEvaluator says met\tClaude ends a self-paced loop\tScript exits 0\nCannot be done\tEvaluator says impossible\tYou cancel it\tBlock cap reached\nStalled\tNo tool calls for several turns: control returns to you, goal still set\t7-day expiry\tBlock cap reached\nError\tAuth, credit, unrecoverable context overflow or unavailable model clears it; other errors retry or pause\t \t \nYou end it\t/goal clear\tEsc or ask to cancel\tRemove the hook\n\nIn each case, write the end state to the tracker or a notes file, so the next session knows where things stand.\n\nWhat a good stop report says\nStopped at the turn limit (30).\nDone: 4 of 6 tasks closed (commits named above).\nLeft: task 5 waits on a credential only a person can renew;\n      task 6 fails a test that also fails on main (output above).\nNext: renew the credential, then rerun task 5.\n\nBacklog pickup: the next task without a prompt\n\nA goal ends when its condition is met. What the session does next is a separate question. Left alone, it waits for the person. Backlog pickup answers it in the harness. A session whose own work is finished takes the next ready task from the tracker by itself, highest priority first. It is reminded until nothing it may work on is left.\n\n[figure, alt text: A flow from own work settled, to a script that finds a workable task, to a check that the task is still worth doing, to claiming and working it, and back for the next task. Nudges remind an idle session, first after two minutes and then less often. A task that is done, duplicated or stale is closed with evidence; an unclear one is held for the owner.]\n\nFigure 2. Backlog pickup, from a settled session to its next task.\n\nWhen a session picks up\n\nTwo conditions, both checked by code at the end of each turn:\n\nThe session is settled. It has no task in progress, every task it owns that is blocked records an attempt to unblock it, and none of its worktrees holds unlanded work.\nA script finds a task it may take.\n\nA session that is not settled but has work waiting is told what to finish first: land the change, or work the blocker and record the attempt.\n\nWhat a session may take\n\nA script decides, so the session never reasons about eligibility itself:\n\nRule\n\tWhy\n\nIts own repository’s ready tasks come first\tThe session already has that context\nPersonal repositories may share work when one runs dry\tIdle capacity goes where work is\nA repository that belongs to someone else offers its work only to its own sessions\tThat work has its own owners and rules\nTasks marked for a person, epics, and tasks needing approval are not offered\tThey are not a session’s to start\nA task another live session updated recently is not offered\tNo two sessions on one task\nGrooming before claiming\n\nBefore a session claims the top task, it checks the task is still worth doing:\n\nVerdict\n\tWhat happens\n\nRelevant\tThe session claims it and works it\nDone, superseded, duplicate or stale\tClosed, with the evidence in a comment\nAmbiguous\tHeld for the owner as a decision, and the session moves to the next task\nThe reminders\n\nAn idle session with work available gets a nudge two minutes after it goes idle, then every fifteen minutes, doubling up to an hour. The nudges stop on their own when the session claims a task or nothing workable is left, and start again when new work appears. Sub-agents never get them.\n\nExample: an afternoon of pickup\n15:02  export-fix lands its change; no task in progress     -> settled\n15:02  turn ends; workable tasks found                       -> nudge: run pickup\n15:03  top task: \"retry flaky upload test\"                   -> already fixed on main; closed with the commit\n15:03  next: \"add CSV header option\"                         -> relevant; claimed\n16:40  change merged; next task is in another person's repository -> not offered\n16:40  nothing else workable                                 -> no nudge; session stays idle\n\nExamples from my own harness\nGoal templates, such as “work every task in progress to the end”, started and ended through skills.\nStarting through a skill means the condition always names the tracker’s printed list as its evidence.\nEnding through a skill means every run closes with the same report: what landed, what is blocked, what needs me.\nBacklog pickup: a settled session takes the next workable task itself, checks it is still worth doing, and is nudged until nothing it may take is left.\n\nTo start: one /goal with a clear finish condition, the printed output that proves it, and a turn clause.\n\nPitfalls and lessons\nPitfall\n\tWhat helps\n\nThe evaluator accepts a confident summary\tName printed output in the condition, or move the check into a Stop hook\nA goal with no way to say “blocked” spins until its bound\tPut the blocked case in the condition\nA Stop hook that blocks forever\tCheck stop_hook_active; the block cap is eight\nA Stop hook that runs the full suite after every turn\tRun it only when relevant files changed\nA loop that reports every check, including “nothing changed”\tReport only changes\nA forgotten fixed loop\tIt expires after 30 days; cancel it sooner when the work is done\nA finished session waits for the person\tBacklog pickup: take the next workable task, checked first\nSources\n/goal, verdicts, settings and the comparison with /loop and Stop hooks: Keep Claude working toward a goal (Claude Code docs) [link: https://code.claude.com/docs/en/goal.md], verified 2026-11-09.\nStop hook behaviour, stop_hook_active and the block cap: Automate actions with hooks (Claude Code docs) [link: https://code.claude.com/docs/en/hooks-guide.md] and Hooks reference (Claude Code docs) [link: https://code.claude.com/docs/en/hooks.md], verified 2026-11-09.\n/loop and scheduled tasks: Run prompts on a schedule (Claude Code docs) [link: https://code.claude.com/docs/en/scheduled-tasks.md], verified 2026-11-09; the 30-day expiry read 2026-12-02.\nBacklog pickup, its eligibility rules, grooming and nudges: from the author’s own harness, described conceptually. The transcript is an illustration written for this page.\nOpus 5.5 harness guidance: Prompting Claude Opus 5.5 (Claude Platform docs) [link: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5], verified 2026-11-08.\n← Previous: Orchestration frameworks [link: /ai-harness-engineering/sections/10-orchestration/orchestration-frameworks.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Two kinds of orchestration [link: /ai-harness-engineering/talk/slides/#/23]\nNext: Hill-climbing and quality ratchets → [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}
