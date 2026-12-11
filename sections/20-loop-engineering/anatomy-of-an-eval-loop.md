@@ -204,7 +204,7 @@ Tools that do the bookkeeping in the right column include Inspect AI, LangSmith 
 
 - The human checkpoint that a script cannot replace, and the absence of a measured gate in loop 4: Sydney Runkle, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering), LangChain blog, 2026-06-16. Verified 2026-12-09.
 - Capability and regression suites, repeated trials, held-out sets: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
-- Averages hiding per-example regressions, and overfitting to the development cases: LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026. Verified 2026-12-09.
+- Averages hiding per-example regressions, and overfitting to the development cases: Divya Santhanam, LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026-11-09. Verified 2026-12-11.
 - The four-case example with its scores before and after one bad change, and acting on evals as the point of running them: Pier Paolo Ippolito and Elia Secchi, Google Developers Blog, [Hill-Climbing Agent Quality with Agents CLI Evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026-10-28. Verified 2026-12-11.
 - Paired comparisons and the statistics of eval results: Anthropic, [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals), 2024. Verified 2026-12-09.
 - Inspect AI: UK AI Security Institute and Meridian Labs, [Inspect](https://inspect.aisi.org.uk/). Verified 2026-12-09.

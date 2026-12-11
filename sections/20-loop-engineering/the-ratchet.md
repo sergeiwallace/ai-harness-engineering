@@ -204,7 +204,7 @@ Record these settings with every run, and refuse to compare two runs whose setti
 ## Sources
 
 - Capability evals that become regression evals, and repeated trials: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
-- Averages hiding per-example regressions: LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026. Verified 2026-12-09.
+- Averages hiding per-example regressions: Divya Santhanam, LangChain, [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development), 2026-11-09. Verified 2026-12-11.
 - Keep when the score rises, revert when it falls: Pier Paolo Ippolito and Elia Secchi, Google Developers Blog, [Hill-Climbing Agent Quality with Agents CLI Evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026-10-28. Verified 2026-12-11.
 - The held-in and held-out acceptance rule, and the split the proposer never sees: Hangfan Zhang et al., [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498), 2026. Verified 2026-12-11.
 - One metric, a fixed five-minute run and about 12 experiments an hour: Andrej Karpathy, [autoresearch](https://github.com/karpathy/autoresearch). Verified 2026-12-11.
