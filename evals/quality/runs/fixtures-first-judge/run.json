@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "site_commit": "fixtures",
+ "pages": 6,
+ "not_judged": 0,
+ "started": "2026-12-11T09:46:16Z",
+ "finished": "2026-12-11T09:50:40Z",
+ "usage": {
+  "calls": 60,
+  "input_tokens": 51793,
+  "output_tokens": 13200,
+  "cache_read_tokens": 118285,
+  "cache_write_tokens": 35473,
+  "cost_usd": 0.739413
+ },
+ "prices_usd_per_million_tokens": {
+  "input": 4.4,
+  "output": 22.0,
+  "cache_read": 0.22,
+  "cache_write": 5.5
+ },
+ "price_source": "AWS Pricing API, standard on-demand rows for the model in the us geography, read 2026-12-11"
+}

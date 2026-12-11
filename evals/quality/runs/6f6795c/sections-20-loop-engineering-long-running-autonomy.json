@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/long-running-autonomy.html",
+ "title": "Long-running autonomy with a person in the loop | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "ca57e1d4aec81dbe50723abe2876d9f92a249229141901cd8c0e121d7335b079",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "82a66a180faceb09f6f691118a8bfc2995ed0f9a557d198830def9c1188dbb15",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "af438a2d4642d0e9312c9cb9c333d84a5578cad58b0b9c44c9c06f05e1bccbc9",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "f36eac1c512337475c634912b57c70faf538aaf9d1d1a74ed273df9a1aea7b90",
+   "verdict": "fail",
+   "reason": "Screen 1 opens with a paragraph under the title, then shows a seven-item contents list rather than 3 to 5 key points, and no diagram appears."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "db07e42804bcae5ce2fa3dc888872ae94c493c3f31264f70bf7e0f9251bb3577",
+   "verdict": "fail",
+   "reason": "Screens 1 to 4 hold only tables, a code block and prose, with no diagram anywhere, so no labelled figure explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "89e838dea237ea70ef5dc9037de815193eda8057bbdeceb0991bef7a0913afa5",
+   "verdict": "pass",
+   "reason": "The longest paragraphs, the intro on screen 1 and the Bainbridge paragraph on screen 3, run exactly three lines; every other paragraph is two lines or less."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "8bb6a1ee16c3dafeaba9050d0c5cfa23a9c27f5fa9bf1cf1b2f9f3569d00c245",
+   "verdict": "fail",
+   "reason": "All sections fit one screen, but 'Keeping a session working' adds goal-writing advice and a code example to its table, and 'The review cadence' adds a separate prose subsection."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "432f6f70803f947ba410b93890b136943618af858e8eaace10d9d1f4ec15e654",
+   "verdict": "fail",
+   "reason": "In \"Keeping a session working\", three sentences come before the table, and \"The ironies of automation\" opens with three sentences over three lines before its table."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "e4e31ed72090e728cd66cc972c72bd7d28e96653c127afb546a2cc8e37ff7f32",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line; for example, \"Keeping a session working\" ends on prose and \"State outside the context window\" ends on a paragraph."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "8bc3a0cc9d010b3a8410359101ff0a560f463017ec350f4c9069f6746b32e848",
+   "verdict": "fail",
+   "reason": "The comparison table (Keeping a session working) and Pitfalls table are present, but 'Example: a goal for a climb' is one goal command with numbers, never worked through."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "39a960963c9aea1f6653d7f772343a44b0047f1057387d0462c3b449833b5be3",
+   "verdict": "fail",
+   "reason": "Terms such as Goodhart risk, held-out score, graders and Stop hook appear in the review cadence and earlier sections, unexplained for a chat-only user, with no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "a5fbbff0d3b9eb54dc5529e1c94201a7e7f3a890f8a69c671cb3a012f21d7e5a",
+   "verdict": "fail",
+   "reason": "The review cadence and Pitfalls sections invoke Goodhart risk, a named outside finding, but the Sources list has no entry for it. It is only linked to another site page."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "002baf6cf7920c5b1975641daa1a86d014b2e4a728bbc58f2c2aad4d5f9002cf",
+   "verdict": "fail",
+   "reason": "The page has no try-it section: Pitfalls goes straight to Sources, and the only example, the /goal text, sits early in the how-it-works part."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2806,
+  "cache_read_tokens": 31283,
+  "cache_write_tokens": 20984,
+  "cost_usd": 0.230424
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/from-prompts-to-loops.html",
+ "title": "From prompts to context to loops | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "33565cdd6389f6093c1125cb783fa370931f5ccf1dc28dd6f6aefde8ebe576f7",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "d09a90d517458d28ae080cb83307a373bfd056e1213ded7be2ec7c52805678d0",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "ef85688028f8088e685d0070f9d25d960d8524c1cae86542584cdff681dfbb68",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 263 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "7fbd4807d4c75aa4aa2e32a9d4f1ab73d69a0443e4790f72bb760e23489de116",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, four short key points and the top of the nested diagram, but a two-line intro paragraph sits between the title and the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "43a592ab7d0412ba67370bcab373952c4080e613b5610491bd5c239cdee54489",
+   "verdict": "pass",
+   "reason": "The nested-layers diagram (screen 1) and the outer-loop flow diagram (screen 3) are undistorted and fully labelled, with matching arrowheads, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "e84af48e0ebeaeb28727b86004311f4fb54d651f156e1d1f27c83b4438f29bf6",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest paragraphs, such as the screen 1 intro and the screen 3 caption and benchmark note, run two lines at most."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "827ee51e3c39689e65a6810889bd45a9caab781eecef4a51c69ea99111f65a40",
+   "verdict": "pass",
+   "reason": "Every counted section is under 1080 px (largest 889 px, 'The outer loops') and makes one point readable from its heading and a single table, diagram or list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "6c057c39e78535e3ef01ead02a6ba8523d11cb7b9297a527dc99e6723a6d1731",
+   "verdict": "fail",
+   "reason": "In \"Why it matters: same model, better harness\", two sentences sit before the first table, more than the one sentence the criterion allows."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "64b54324b3a334750a7ee1b1521d5e77b24c61de3aacbfa73d48be5d8069bee4",
+   "verdict": "pass",
+   "reason": "Each content section, from Three shifts through What goes wrong, ends with a Read more line, and the worked examples and caveats sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "17bb1cb6740eea27d7448d66fc0683a76e454802fe088a58b5b33117b1cafb80",
+   "verdict": "pass",
+   "reason": "The page has the five-step test-fix worked example, Terminal Bench scores (52.8 to 66.5 percent), comparison tables in 'Three shifts' and 'Where each layer lives', and a 'What goes wrong' pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "319749d1ff4399e5f1e4e7ae018517531d31eb79588d648e4342f13e1b058921",
+   "verdict": "fail",
+   "reason": "The first sections use \"harness\", \"grader\", \"token limit\" and \"keep-or-revert rules\" without explaining them, and no word list appears. The Try it box itself needs no custom tooling."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "31d794d51e19f6dc718546015c36b5ac4c84e9bbc97fbf17ca049a2738936714",
+   "verdict": "pass",
+   "reason": "The Terminal Bench scores, the four changes, the overfitting warning, Weng's ordering and the Anthropic and OpenAI practices each match a named entry in Sources; the examples are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "788d3c25f31012d9a00bc5652fdce08a0eb5cb0385b4c5dc281852748dc9a26d",
+   "verdict": "fail",
+   "reason": "The 'Why it matters' section follows the how-it-works sections ('The inner loop' and 'The outer loops') instead of preceding them."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 2978,
+  "cache_read_tokens": 42292,
+  "cache_write_tokens": 25594,
+  "cost_usd": 0.278261
+ }
+}

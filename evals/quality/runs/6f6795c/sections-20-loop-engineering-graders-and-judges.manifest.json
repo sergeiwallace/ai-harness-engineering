@@ -1,0 +1,193 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/graders-and-judges.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "ccece4c1258acb99780911b641fcea8c3a026dfa0aa109bc2e1dce5d3f534e6d",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "c540c4cd1e57061d9717ff6a6dcb7aa33364bdb56ce2a3e956b1ab165b64818e",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "b21b2c45b272b398f8e828c11b9362b3dce4eaa2c6afe5f6f5a2979c53e45469",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "bbad0e1bff7a51e43728099d5b5b591481be877c6dcae4497b83ed8ec11338ee",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "aa0c2f9b00ada6bb2e03f9ba6b19010fc71ae57e5653b1c8efa7c364a00bb5b7",
+    "scroll_y": 4022
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "ccece4c1258acb99780911b641fcea8c3a026dfa0aa109bc2e1dce5d3f534e6d",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "c540c4cd1e57061d9717ff6a6dcb7aa33364bdb56ce2a3e956b1ab165b64818e",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "b21b2c45b272b398f8e828c11b9362b3dce4eaa2c6afe5f6f5a2979c53e45469",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "bbad0e1bff7a51e43728099d5b5b591481be877c6dcae4497b83ed8ec11338ee",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "aa0c2f9b00ada6bb2e03f9ba6b19010fc71ae57e5653b1c8efa7c364a00bb5b7",
+    "scroll_y": 4022
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "b79971090854d16e18e41972b018534393bb43dda7cd21eb335fbe0445e9fa0f",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "155bc4325b657cb588d2f17d72afa7cb19d13ef7de34c166272c67b67d88b9c3",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 272
+    }
+   ],
+   "250": [],
+   "150 open": [],
+   "200 open": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 272
+    }
+   ],
+   "250 open": []
+  }
+ },
+ "title": "Graders and judges | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 5,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 418,
+   "height_px": 422,
+   "file": "section-00.jpg",
+   "sha256": "8c834ed1baf0223aef3d44bb82012506e9c6f85957346d8607fc6adc08efee82",
+   "scroll_y": 406
+  },
+  {
+   "heading": "Two kinds of grader",
+   "top_px": 840,
+   "height_px": 713,
+   "file": "section-01.jpg",
+   "sha256": "fd0bcfea4f58ce22cf239992bf67fa98db59086262e10210e7c7eca741bda0f5",
+   "scroll_y": 828
+  },
+  {
+   "heading": "Grade the outcome, not the route",
+   "top_px": 1553,
+   "height_px": 190,
+   "file": "section-02.jpg",
+   "sha256": "9cfa3226f5af6a99453bc0870f2f86eb87eb14e6c680598b6acb4a4219589698",
+   "scroll_y": 1541
+  },
+  {
+   "heading": "Writing a model judge",
+   "top_px": 1744,
+   "height_px": 763,
+   "file": "section-03.jpg",
+   "sha256": "8bd300d6d858ca9cf82030c1552abcee281c813ed6252fe9ae7bb3d6d66f4249",
+   "scroll_y": 1732
+  },
+  {
+   "heading": "Calibrate the judge before it blocks anything",
+   "top_px": 2506,
+   "height_px": 894,
+   "file": "section-04.jpg",
+   "sha256": "da3b3324960f74debb76e015baaa374abd2e4c36fe18f9030075658d5168e6b7",
+   "scroll_y": 2494
+  },
+  {
+   "heading": "When a model judge may block",
+   "top_px": 3400,
+   "height_px": 339,
+   "file": "section-05.jpg",
+   "sha256": "93245559720b71731b6c7a8ab07a105d297f30c0989cd61b072fb306f6ef0fc7",
+   "scroll_y": 3388
+  },
+  {
+   "heading": "What graders cannot see",
+   "top_px": 3739,
+   "height_px": 262,
+   "file": "section-06.jpg",
+   "sha256": "67f63fdff1a954bf2c4645b594251468a8748ec3b429892721937c1bc83540c1",
+   "scroll_y": 3727
+  },
+  {
+   "heading": "Repeated runs",
+   "top_px": 4001,
+   "height_px": 123,
+   "file": "section-07.jpg",
+   "sha256": "0027011c6f8cbb00b03b9fc8b41d9a4e9afb1168050f2e552193dc290de33b23",
+   "scroll_y": 3989
+  },
+  {
+   "heading": "Pitfalls",
+   "top_px": 4124,
+   "height_px": 335,
+   "file": "section-08.jpg",
+   "sha256": "aa0c2f9b00ada6bb2e03f9ba6b19010fc71ae57e5653b1c8efa7c364a00bb5b7",
+   "scroll_y": 4022
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4459,
+   "height_px": 595,
+   "file": "section-09.jpg",
+   "sha256": "aa0c2f9b00ada6bb2e03f9ba6b19010fc71ae57e5653b1c8efa7c364a00bb5b7",
+   "scroll_y": 4022
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 5,
+ "visible_text": "← Previous: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Graders: deterministic first [link: /ai-harness-engineering/talk/loop-engineering/slides/#/graders-deterministic-first]\nNext: Hill-climbing and its traps → [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nLast updated 2026-12-09 · Slide: Graders: deterministic first [link: /ai-harness-engineering/talk/slides/#/]\n\nGraders and judges\n\nPart of Loop engineering and eval-driven loops [link: /ai-harness-engineering/sections/20-loop-engineering/].\n\nA grader is the check that turns an output into pass or fail. Use deterministic graders wherever the property can be checked by a program, and use a model as a judge only for what a program cannot check. Treat a model judge as advisory until you have measured how often it agrees with a person on cases you labeled yourself. The grader decides what the loop climbs toward, so a wrong grader produces a confident climb in the wrong direction.\n\nCONTENTS\nTwo kinds of grader [link: #two-kinds-of-grader]\nDeterministic first [link: #deterministic-first]\nGrade the outcome, not the route [link: #grade-the-outcome-not-the-route]\nWriting a model judge [link: #writing-a-model-judge]\nExample: one judge prompt [link: #example-one-judge-prompt]\nCalibrate the judge before it blocks anything [link: #calibrate-the-judge-before-it-blocks-anything]\nTwo calibration traps [link: #two-calibration-traps]\nWhen a model judge may block [link: #when-a-model-judge-may-block]\nWhat graders cannot see [link: #what-graders-cannot-see]\nRepeated runs [link: #repeated-runs]\nPitfalls [link: #pitfalls]\nSources [link: #sources]\nTwo kinds of grader\nKind\tWhat it is\n\tStrengths\n\tWeaknesses\n\nDeterministic\ta program: a test, a regex, a schema check, a link checker, a diff against a known answer\tgives the same verdict every time, costs almost nothing, cannot be argued with\tchecks only what someone thought to write down\nModel judge\ta model given the output and a rubric, asked for a verdict\tcan check meaning, tone, completeness and fit for an audience\tvaries between runs, has known biases, can be persuaded by the output it grades\nDeterministic first\n\nOrder the graders so the cheap, exact ones run first, and the model judge runs only on outputs that passed them. An output with a broken link or invalid JSON fails without spending a judge call.\n\nEXAMPLE: GRADING A GENERATED HOW-TO PAGE\nOrder\tGrader\n\tKind\n\tFails the page when\n\n1\tfront matter parses and has a title\tdeterministic\tthe YAML is invalid or the title is missing\n2\tevery internal link resolves\tdeterministic\ta link points to a page that does not exist\n3\tevery code block runs\tdeterministic\ta shell example exits non-zero in a clean container\n4\tno banned phrases\tdeterministic\tthe page contains a phrase from a style list\n5\t“does each section define its terms before using them?”\tmodel judge\tthe judge answers no, with the term it found\n\nGraders 1 to 4 settle most failures. The judge answers one narrow question.\n\nGrade the outcome, not the route\n\nAgents often find a valid path the case author did not expect. A grader that checks the steps (“it must call the search tool first”) fails a correct answer reached another way. Grade the final state: the file contents, the test results, the answer. Anthropic’s guide to agent evals makes the same recommendation.\n\nCheck the route only when the route is the requirement, for example “the agent must ask before deleting files”.\n\nWriting a model judge\n\nA judge is a prompt, and the same care applies as for any prompt. These rules come up across the practitioner and lab guidance:\n\nAsk one atomic question with a binary answer. “Does the summary state the customer’s problem? yes or no” is gradable. “Rate the summary from 1 to 10” is not, because two people, or two judge runs, read the scale differently.\nAsk for the reason before the verdict, so the verdict follows from something you can read.\nGive it the rubric and examples of a pass and a fail, taken from real outputs.\nKeep the judge from a different model family than the generator where you can, and do not tell it which system produced the output. Judges tend to favor outputs like their own.\nFor a comparison of two outputs, run it in both orders. Judges tend to favor the first option shown.\nTreat a change to the judge’s prompt or model as a new grader. Scores from before and after are not comparable.\nExample: one judge prompt\nYou are checking a support-ticket summary.\n\nQuestion: does the summary state the customer's actual problem, as written\nin the ticket, in the summary's first sentence?\n\nTicket:\n<ticket text>\n\nSummary:\n<summary text>\n\nFirst write one sentence quoting the problem from the ticket. Then answer\nPASS or FAIL on its own line.\n\nCalibrate the judge before it blocks anything\n\nCalibrating a judge means measuring how often it agrees with a person who knows the domain. Until you have, its verdicts are suggestions.\n\nTake 50 to 100 real outputs. A person who knows the domain labels each pass or fail and writes a one-line reason.\nSplit the labeled outputs: one part for writing and tuning the judge prompt, one part kept aside for measuring it.\nRun the judge on the kept-aside part.\nCount four numbers:\n \tPerson: pass\tPerson: fail\n\nJudge: pass\ttrue pass\tmissed failure\nJudge: fail\tfalse alarm\tcaught failure\nReport two rates. Here a caught failure counts as the positive event, as in a defect detector. The true positive rate is the share of real failures the judge catches. The true negative rate is the share of good outputs it passes.\nEXAMPLE: A JUDGE FOR SUMMARIES\n\nThe kept-aside set has 60 outputs, of which the person failed 15.\n\nCount\n\tValue\n\nCaught failures\t12 of 15, a true positive rate of 80 percent\nGood outputs passed\t41 of 45, a true negative rate of 91 percent\n\nA judge that misses one failure in five can advise but should not gate a release on its own. Improve the prompt on the tuning part and measure again on the kept-aside part.\n\nTwo calibration traps\nYour criteria change as you read outputs. Shankar and colleagues call this criteria drift: you need criteria to grade, and grading is how you discover them. Label some outputs before you fix the rubric.\nHigh agreement can hide a weak judge. If 95 percent of outputs pass, a judge that passes everything agrees with the person 95 percent of the time and catches nothing. Read the two rates, not raw agreement.\nWhen a model judge may block\nCondition\n\tWhy\n\nits true positive and true negative rates are measured on outputs it was not tuned on\totherwise you are measuring the tuning\nthe rates are good enough for the cost of a wrong verdict\ta judge on a release gate needs higher rates than one that flags drafts\nits prompt and model are pinned\ta silent change to either makes old rates meaningless\na person samples its passes\ta judge can agree with your labels and still miss what matters, as the next section shows\nWhat graders cannot see\n\nA grader checks what it was written to check. Two failure patterns recur:\n\nThe grader and the person agree, and both measure the wrong thing. A 2026 study of user-simulated agent evals (GAUGE) found a judge validated against human satisfaction ratings that carried almost no information about whether the task was done.\nThe output satisfies the grader without doing the task. An agent can special-case the test inputs so tests pass. Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html] covers this as reward hacking.\n\nThe defense in both cases is a second, independent check: a different kind of grader, a held-out set, or a person reading a sample.\n\nRepeated runs\n\nA grader’s verdict on one run is one sample. Run each case several times and report both pass@k (any of k runs passed) and pass^k (all k runs passed). pass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html] has the arithmetic.\n\nPitfalls\nPitfall\n\tWhat happens\n\tInstead\n\nA 1-to-10 judge scale\tscores drift between runs and reviewers\tbinary verdicts on atomic questions\nThe generator grading its own work\tit praises what it wrote\ta separate grader, ideally from another model family\nA judge with no calibration gating a release\tan unknown share of failures ships\tmeasure its rates on held-out human labels first\nChanging the judge mid-climb\tthe score moves because the judge changed\tpin it for the climb\nOnly deterministic checks on prose\tthe page is valid and still unclear\tadd one narrow judge question and a human sample\nSources\nGrade outcomes not paths; calibrate model graders against human experts; pass@k and pass^k: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nBinary labels from one domain expert, train and test splits, true positive and true negative rates: Hamel Husain, with contributions from Shreya Shankar, AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], 2026. Verified 2026-12-09.\nCriteria drift: Shreya Shankar, J. D. Zamfirescu-Pereira, Björn Hartmann, Aditya Parameswaran and Ian Arawjo, Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences [link: https://arxiv.org/abs/2404.12272], 2024. Verified 2026-12-09.\nSeparating the worker from the judge, and a judge talking itself out of real issues: Prithvi Rajasekaran, Anthropic, Harness design for long-running application development [link: https://www.anthropic.com/research/harness-design-long-running-apps], 2026. Verified 2026-12-09.\nJudge biases toward longer and first-shown answers, and atomic binary criteria: Anthropic, Building Strong Safety Evaluations [link: https://www.anthropic.com/research/building-strong-safety-evaluations], 2026. Verified 2026-12-09.\nA human-validated judge measuring the wrong construct: Umesh Bodhwani, Thanh Tran and Kai Wei, GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents [link: https://arxiv.org/abs/2609.12191], 2026, preprint. Verified 2026-12-09.\nJudges favoring answers from their own model: Lianmin Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena [link: https://arxiv.org/abs/2306.05685], 2023. Verified 2026-12-09.\nThe page-grading table, judge prompt and calibration numbers are illustrative.\n← Previous: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Graders: deterministic first [link: /ai-harness-engineering/talk/loop-engineering/slides/#/graders-deterministic-first]\nNext: Hill-climbing and its traps → [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

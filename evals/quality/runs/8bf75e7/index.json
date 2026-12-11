@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/",
+ "title": "Introduction | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "e70c0e310054fa07720bc77788933ca7b1b5772be8501c8a924c411a96ad8f88",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "196f9f22b777c9eb06bb8e25f93668b3dfb599238ac879e016d505c1b66b5cd0",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "767c7ca337617977865518d0e5bb39dd1a590fbe333500077cae965026caf7fa",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 179 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "4e4e255d574479cca7df9469e99789e8f33a92a2f72b48b769caddca2c7e77ae",
+   "verdict": "fail",
+   "reason": "On screen 1 a paragraph (\"This wiki is a guide...\") sits before the bullet list, and only two short points are visible."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "8403768c8e59d2eac1af5adfb2e41dd2a77c1716f84fa4df3734d135968ac319",
+   "verdict": "fail",
+   "reason": "The conductor-model diagram (screens 3–4) and the layers diagram (screens 5–6) carry legends for Frontend, Backend, Database and Cloud that do not match their parts."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "ca18695f96795b1290adecf36c192ad76576f45e4d337cddb3973670d04c8d88",
+   "verdict": "pass",
+   "reason": "Across all 13 screens every paragraph and bullet runs at most two lines, for example the opening paragraph on screen 1 and 'Layers 2 to 4…' on screen 6."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "a00fbe77aa9e899b7365393b6c895b90a0b243c967b08f3513ac8b94e4c8d790",
+   "verdict": "fail",
+   "reason": "By measurement the section \"Contents\" is 4908 px tall, more than one 1080 px screen, and 2 more section(s) are also taller than a screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "0c4322b74b33ea8f26cc65a46c0abe188b205a6f5642c3a94f285c7f6e8b7af2",
+   "verdict": "fail",
+   "reason": "In \"Who this is for\" and \"What a harness is\", two sentences come before the first table, which is more than the one sentence allowed."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "a3872253cf49e82bfefde6a592790ea2f3dc158840b3715243c99c63b124b1ea",
+   "verdict": "fail",
+   "reason": "No section ends with a \"Read more\" line; \"The conductor model\", \"The story\", \"Talk path\" and \"Pitfalls and lessons\" end with no deeper link at all."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "3304b7c80e490a35eaf5074066463bbdb2693514d8efe972c406e8b3df4760e2",
+   "verdict": "fail",
+   "reason": "The section \"A systems approach\" has a worked example on commits with failing tests that gives no concrete numbers, though comparison and pitfalls tables exist."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "20c657558fde94c66d16e902bcd10c48d3a659efaa072829da50d66d07923961",
+   "verdict": "fail",
+   "reason": "The Key points and 'What a harness is' table use CLI, MCP server, linter, docstring, CI job and commit without explaining them, and no word list appears."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "dabbde7b6dd0396d7ddbb75a8afdd20a2dd5bc356ae2b62a572d5192f432b0b1",
+   "verdict": "pass",
+   "reason": "The only outside quotation, Claude Code's \"as context, not enforced configuration\" in the systems-approach section, is tied to the verified docs entry in Sources; all numbers are internal timings."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "87e5da007b97b11ec3bbed370a92bb4b1ba1979443935b2fc0ccc114728de56d",
+   "verdict": "fail",
+   "reason": "The page has no try-it section between Pitfalls and Sources, and the site-organisation and talk-path sections break the sequence between how it works and pitfalls."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 21523,
+  "output_tokens": 2302,
+  "cache_read_tokens": 75788,
+  "cache_write_tokens": 45284,
+  "cost_usd": 0.411081
+ }
+}

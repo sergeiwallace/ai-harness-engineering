@@ -1,0 +1,79 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/start-monday.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "4d1cc74f98236a8c2fa232d56a60ef9d16bdb8675d24e1c44fdd90ef1ee405fa",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "38eb5af7635152482b1bddd412f274a7e2427994a1b15dcaadc594c210a1e8b7",
+    "scroll_y": 405
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "4d1cc74f98236a8c2fa232d56a60ef9d16bdb8675d24e1c44fdd90ef1ee405fa",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "38eb5af7635152482b1bddd412f274a7e2427994a1b15dcaadc594c210a1e8b7",
+    "scroll_y": 405
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "afc9872af2a687f7e61246140808d46cf96fd2f43e2ba028390603435f0a2d21",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "c772549d5fd872f15a22ae440dacd9e0c239da4acc14fa1b5b4dfeae7bb41ec7",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "How to start on Monday | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 2,
+ "sections": [
+  {
+   "heading": "Sources",
+   "top_px": 1173,
+   "height_px": 264,
+   "file": "section-00.jpg",
+   "sha256": "38eb5af7635152482b1bddd412f274a7e2427994a1b15dcaadc594c210a1e8b7",
+   "scroll_y": 405
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 2,
+ "visible_text": "← Previous: Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: How to start on Monday [link: /ai-harness-engineering/talk/loop-engineering/slides/#/start-monday]\nNext: Evaluations → [link: /ai-harness-engineering/sections/24-evaluations/]\n\nLast updated 2026-12-11 · Slide: How to start on Monday [link: /ai-harness-engineering/talk/slides/#/]\n\nHow to start on Monday\n\nPart of Loop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/].\n\nThis is the whole loop as a checklist. You do not need a platform to start: a script that runs the cases and a spreadsheet of results is enough for the first month.\n\n[figure, alt text: Six numbered steps: collect real tasks, write code checks first, plant one bad answer, run each task three or more times, keep a change only if nothing got worse, set a budget and a review time.]\n\nSix steps to a first eval-driven loop. Diagram drawn for this page.\n\nCollect 10 to 20 real tasks with known good outcomes. They are your case set [link: /ai-harness-engineering/sections/24-evaluations/].\nWrite the deterministic checks first, and add a model judge only where code cannot check, as on Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html].\nPlant one bad answer and confirm your graders fail it, as on Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]. People skip this step, and it is the one that tells you whether the graders can be trusted.\nRun each task three or more times, before and after each change, as on Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html].\nKeep a change only if nothing reliable got worse, as on The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html].\nSet a budget and a review time, then let it run, as on Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html].\n\nWhen the loop works by hand, automate what you repeat, or adopt a tool such as Inspect AI, LangSmith or evalratchet for the bookkeeping.\n\nSources\nStarting small with your own data: Hamel Husain, Your AI Product Needs Evals [link: https://hamel.dev/blog/posts/evals/index.html], 2024. Verified 2026-12-09.\nDeterministic graders first, repeated trials and reference solutions: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\n← Previous: Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: How to start on Monday [link: /ai-harness-engineering/talk/loop-engineering/slides/#/start-monday]\nNext: Evaluations → [link: /ai-harness-engineering/sections/24-evaluations/]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

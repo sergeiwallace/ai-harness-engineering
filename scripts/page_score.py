@@ -164,7 +164,7 @@ def cmd_table(args) -> int:
         "",
         "A score is a band out of 5 and, inside it, the criteria passed out of 12. The judge alone",
         "never gives more than 3/5. Each failed criterion carries the one sentence the judge wrote,",
-        "or for criteria 1 and 2 what the capture measured.",
+        "or, for a criterion decided by measurement, what the capture measured.",
         "",
         "| Page | Score | Failed criteria |",
         "|---|---|---|",
@@ -193,6 +193,24 @@ def cmd_table(args) -> int:
             "apart in this run. Whether the pages or the judge is the cause is a calibration question:",
             "the judge is run on a reference fixture written to pass every criterion.",
         ]
+    again = [(page, row) for page in order for row in page["criteria"] if row.get("confirm")]
+    if again:
+        lines += [
+            "",
+            "## Second readings",
+            "",
+            "A criterion that dropped against the last kept version is judged once more. The fail counts",
+            "above only if the second reading also fails. These calls are not in the cost of the run.",
+            "",
+            "| Page | Criterion | First reading | Second reading | Counts as |",
+            "|---|---|---|---|---|",
+        ]
+        for page, row in again:
+            second = row["confirm"]
+            lines.append(
+                f"| `{page['page']}` | {row['id']} {row['name']} | {row['verdict']}: {cell(row['reason'])} "
+                f"| {second['verdict']}: {cell(second['reason'])} | {'fail' if stands(row) else 'pass'} |"
+            )
     usage = meta.get("usage")
     if usage:
         cost = usage.get("cost_usd")
@@ -216,6 +234,7 @@ def cmd_table(args) -> int:
 
 
 def cmd_observations(args) -> int:
+    seen = set()
     for name in args.runs:
         for page in load_run(run_dir(name)).values():
             for row in page["criteria"]:
@@ -225,7 +244,10 @@ def cmd_observations(args) -> int:
                     "item_sha256": row["item_sha256"],
                     "verdict": row["verdict"],
                 }
-                print(json.dumps(line, sort_keys=True))
+                text = json.dumps(line, sort_keys=True)
+                if text not in seen:
+                    seen.add(text)
+                    print(text)
     return 0
 
 
