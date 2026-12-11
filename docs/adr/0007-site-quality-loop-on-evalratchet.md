@@ -14,9 +14,10 @@ The loop has these parts:
 
 - `evalratchet.toml` at the repository root, contract version 1. `cases_dir` is `evals` and
   `records_dir` resolves outside the repository. `seal.exclude_paths` removes `evals` from every
-  trial clone. `[integrity] protected_paths` lists `evals`, `evalratchet.toml` and
-  `scripts/site_check.py`, the files a change under review may not alter, and the checks only
-  read the clone, so `[runners.command]` declares no extra read-write paths.
+  trial clone. `[integrity] protected_paths` lists `evals`, `evalratchet.toml`,
+  `scripts/site_check.py` and `scripts/app_check.py`, the files a change under review may not
+  alter, and the checks only read the clone, so `[runners.command]` declares no extra read-write
+  paths. Its one read-only path is the Playwright browser store, `~/.cache/ms-playwright`.
 - Suites under `evals/<suite>/<case_id>/case.toml`, each case with `workspace = { repo = "@self",
   commit = "@candidate" }`, so a round grades one commit of this repository and `--commit` is the
   candidate dimension when two commits are compared.
@@ -24,8 +25,20 @@ The loop has these parts:
   through the `command` runner and grades it with `exit_code` and `regex` graders. The checks
   cover page structure and front matter, every internal link and reading-order entry resolving,
   no placeholder text, no private identifiers or em dashes, every slide carrying an id and
-  speaker notes, every outside source on the loop pages listed as verified, and every step of the
-  visualization's scenario carrying an id, a phase, a caption, happens text and a state.
+  speaker notes, and every outside source on the loop pages listed as verified.
+- The loop visualization is checked end to end, never by reading its source. The `walk`, `shapes`
+  and `numbers` cases run `scripts/app_check.py`, which serves the built app in
+  `loop-visualization/app/` over local HTTP and drives it in headless Chromium through Playwright
+  at 1920x1080 and 1280x720, by clicking Next at one size and pressing the right arrow at the
+  other. `walk` checks that every move follows a drawn arrow, that Back, Restart, Home, End and a
+  step address land where they say, and that the page logs no error; it saves a screenshot of
+  every step. `shapes` checks that the nodes and arrowheads render at one size, that labels fit
+  their boxes, and that nothing runs off screen, is cut off or is too small to read. `numbers`
+  recomputes every call, tally, log row, budget count and ratchet verdict from the cases and the
+  rule shown on screen, and checks that the walk keeps a round, reverts one and ends at the human
+  checkpoint. Their adversarial trees are real builds of the app with one defect each, made by
+  `scripts/build_app_variants.py`, which patches a copy of `viz/loop/` and rebuilds it; a change
+  to the app reruns that script in the same change.
 - Model judges are advisory. A later suite may grade teaching quality with a model judge
   through a spending runner; it carries `[budget]` with a `hard_limit_usd`, a `limit_source` of
   the form `decision:<ref>` and a `[budget.pricing."<model>"]` table, and stays non-blocking
@@ -45,19 +58,19 @@ and the loop engineering talk, and a URL counts as verified only in a table row 
 source list, outside HTML comments.
 
 A case is admitted only by `evalratchet admit` with a task-validity review from a model family
-other than the one that wrote it, and `run` refuses a case that is not admitted. All eight cases
+other than the one that wrote it, and `run` refuses a case that is not admitted. All ten cases
 are admitted. A workspace overlay in a null or adversarial tree changes only the defect it
 names, rebuilt from the current file when the site content it overlays changes.
 
-The trial clone carries `scripts/site_check.py`. `protected_paths` stops a fix diff from
-changing it, and the engine's pre-trial reach check aborts a round whose sandbox could write it.
+The trial clone carries `scripts/site_check.py` and `scripts/app_check.py`. `protected_paths`
+stops a fix diff from changing either, and the engine's pre-trial reach check aborts a round whose sandbox could write it.
 The engine grades from the clone's own copy, though, and its contract names the gap: a command
 trial runs only the case's own argv, so its grade stands, but an agent trial could rewrite its
 copy before grading. Every suite here uses the command runner. If a suite ever grades agent
 trials with this script, a keep from it counts as unverified, advisory only, until the engine
 grades from a trusted copy. The `site/checker` case stays as a second guard: it prints the
-script's SHA-256 digest and blocks unless it matches the digest written in its case file, which
-the seal keeps out of the clone. A deliberate change to the script updates that digest in the
+SHA-256 digest of each script and blocks unless each matches the digest written in its case file, which
+the seal keeps out of the clone. A deliberate change to a script updates its digest in the
 same change, where review sees it, and a test fails when the two differ. Every case runs the
 script with `python3 -I`, so a module placed beside it cannot replace a standard library import.
 
@@ -65,6 +78,10 @@ The check script is not in the case set, so it was landed on the baseline commit
 round as a bootstrap step: the first round's baseline is
 `b6af233b32f256126e99f705d124596a641fa2e0`, the commit that added `scripts/site_check.py`. Every
 later change to the script follows the digest rule of the `site/checker` case.
+`scripts/app_check.py` landed in the same change as its three cases, so in that change's round the
+baseline fails them for want of the script and the candidate passes them, which `compare` reads as
+no regression. The `steps` case, which only read the visualization's step data, was retired in
+that change.
 
 The measures case blocks on its summary line only as a stopgap, because the engine at this pin
 requires a blocking grader in every case. Advisory-only suites come in a later engine release.
@@ -137,3 +154,13 @@ The move needed no change to a case or a baseline:
   Only the `validated_at` stamps changed.
 - All four suites pass, and each run's record chain verifies.
 - Records written under `v0.2.1` still verify.
+
+## Running the app cases
+
+The `walk`, `shapes` and `numbers` cases need Playwright for Python and its headless Chromium on
+the machine that runs the loop, installed with uv:
+`uv tool install playwright==1.66.0`, then `playwright install chromium-headless-shell`. The
+cases run `python3`, so the Playwright tool's interpreter has to come first on `PATH`, and they
+pass `PLAYWRIGHT_BROWSERS_PATH` through, because a trial's `HOME` is its own directory.
+`scripts/site-ratchet.sh` sets both. `[runners.command] timeout_s` is 300, since a walk with a
+screenshot of every step takes about a minute.

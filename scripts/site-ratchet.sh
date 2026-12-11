@@ -5,6 +5,10 @@ BASE="$(git rev-parse "${1:-origin/main}")"
 HEAD_SHA="$(git rev-parse "${2:-HEAD}")"
 SUITES="${SITE_SUITES:-site deck sources measures}"
 ER="${EVALRATCHET:-evalratchet}"
+export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}"
+if command -v playwright >/dev/null; then
+  PATH="$(dirname "$(readlink -f "$(command -v playwright)")"):$PATH"
+fi
 OUT="$(mktemp -d)"
 trap 'rm -r -- "$OUT"' EXIT
 

@@ -34,12 +34,12 @@ runner = "command"
 split = "development"
 
 [runners.command]
-timeout_s = 120
-ro_paths = []
+timeout_s = 300
+ro_paths = ["~/.cache/ms-playwright"]
 rw_paths = []
 
 [integrity]
-protected_paths = ["evals", "evalratchet.toml", "scripts/site_check.py"]
+protected_paths = ["evals", "evalratchet.toml", "scripts/site_check.py", "scripts/app_check.py"]
 
 [seal]
 tier = "score"

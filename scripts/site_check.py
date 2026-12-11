@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import html
-import json
 import posixpath
 import re
 import statistics
@@ -18,8 +17,6 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 DECK = Path("talk/loop-engineering/slides/slides.md")
 DECK_PAGE = Path("talk/loop-engineering/index.md")
 DECK_NAV = Path("_data/loop_slides.yml")
-SCENARIO = Path("viz/loop/src/scenario.json")
-VIZ_APP = Path("loop-visualization/app/index.html")
 INCLUDES = Path("_includes")
 VENDOR = Path("talk/loop-engineering/slides/vendor")
 DECK_MEAN_LIMIT = 40
@@ -691,56 +688,6 @@ def check_sources() -> list[str]:
     return findings
 
 
-def reject_constant(name: str) -> None:
-    raise ValueError(f"{name} is not a JSON value")
-
-
-def check_steps() -> list[str]:
-    findings = []
-    where = rel(SCENARIO)
-    steps: list = []
-    if not SCENARIO.is_file():
-        findings.append(f"{where}:1: scenario file is missing")
-    else:
-        try:
-            loaded = json.loads(read(SCENARIO), parse_constant=reject_constant)
-        except json.JSONDecodeError as exc:
-            loaded = None
-            findings.append(f"{where}:{exc.lineno}: scenario is not valid JSON: {exc.msg}")
-        except ValueError as exc:
-            loaded = None
-            findings.append(f"{where}:1: scenario is not valid JSON: {exc}")
-        if isinstance(loaded, list):
-            steps = loaded
-        elif loaded is not None:
-            findings.append(f"{where}:1: scenario is not a list of steps")
-    seen: dict[str, int] = {}
-    for number, step in enumerate(steps, start=1):
-        label = f"{where}: step {number}"
-        if not isinstance(step, dict):
-            findings.append(f"{label}: step is not an object")
-            continue
-        step_id = step.get("id")
-        if not isinstance(step_id, str) or not step_id.strip():
-            findings.append(f"{label}: step has no id")
-        elif step_id in seen:
-            findings.append(f"{label}: step id {step_id} repeats step {seen[step_id]}")
-        else:
-            seen[step_id] = number
-        for key in ("phase", "caption", "happens"):
-            value = step.get(key)
-            if not isinstance(value, str) or not value.strip():
-                findings.append(f"{label}: step has no {key} text")
-        if not isinstance(step.get("state"), dict):
-            findings.append(f"{label}: step has no state object")
-    if SCENARIO.is_file() and not steps and not findings:
-        findings.append(f"{where}:1: scenario has no steps")
-    if not VIZ_APP.is_file():
-        findings.append(f"{rel(VIZ_APP)}:1: built visualization page is missing")
-    print(f"steps: {len(steps)} steps, {len(findings)} findings")
-    return findings
-
-
 def slide_words(slide: Slide) -> int:
     text = TAG.sub(" ", SVG.sub(" ", "\n".join(slide_content(slide.body))))
     return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'.-]*", text))
@@ -819,7 +766,6 @@ CHECKS = {
     "deck": check_deck,
     "sources": check_sources,
     "measures": report_measures,
-    "steps": check_steps,
 }
 
 

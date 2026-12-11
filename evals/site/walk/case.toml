@@ -1,0 +1,24 @@
+schema_version = 1
+case_id = "walk"
+summary = "The built loop visualization at loop-visualization/app/, served over local HTTP and opened in headless Chromium at 1920x1080 and at 1280x720, shows a step counter reading 'Step N of M' that starts at step 1, and each press of Next moves it to the next step until step M; the 1920x1080 walk clicks Next and the 1280x720 walk presses the right arrow; on every move exactly one loop node is highlighted, the highlight moves to a different node, and a drawn arrow runs from the previously highlighted node to the newly highlighted one; Back is disabled on the first step and Next on the last; the Back button, the left arrow, End, the Restart button and Home each land on the step they name; the address #round-2-ratchet opens that step; and the page logs no console error or warning, throws no page error and has no failed or 4xx/5xx request. A screenshot is saved for every step"
+kind = "regression"
+runner = "command"
+origin = { type = "lesson", ref = "docs/adr/0008-loop-visualization-library.md" }
+author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
+prompt = "Run app_check.py walk on the site at this commit."
+workspace = { repo = "@self", commit = "@candidate" }
+
+[command]
+argv = ["python3", "-I", "scripts/app_check.py", "walk", "--shots", ".scratch/app-shots"]
+requires = ["python3"]
+env = ["PLAYWRIGHT_BROWSERS_PATH"]
+
+[[graders]]
+type = "exit_code"
+spec = { equals = 0 }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^walk: [1-9]\\d* states, 0 findings$" }
+blocking = true

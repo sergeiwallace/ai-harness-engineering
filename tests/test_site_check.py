@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 import subprocess
 import sys
@@ -22,16 +21,6 @@ def slide(slide_id: str, notes: bool = True) -> str:
 
 def deck_text(ids: list[str], missing_notes: tuple[str, ...] = ()) -> str:
     return "\n---\n\n".join(slide(i, i not in missing_notes) for i in ids)
-
-
-def step(step_id: str) -> dict:
-    return {
-        "id": step_id,
-        "phase": "Setup",
-        "happens": f"Step {step_id} happens.",
-        "caption": f"Caption for {step_id}.",
-        "state": {"node": step_id},
-    }
 
 
 def build_site(root: Path) -> Path:
@@ -65,7 +54,6 @@ def build_site(root: Path) -> Path:
         "talk/loop-engineering/slides/deck.css": "body {}\n",
         "talk/loop-engineering/slides/slides.md": deck_text([f"s{n}" for n in range(1, 21)] + ["backup-one"]),
         "_includes/footer_custom.html": "<a href=\"{{ '/' | relative_url }}\">Home</a>\n",
-        "viz/loop/src/scenario.json": json.dumps([step("goal"), step("measure")]),
         "loop-visualization/app/index.html": "<html></html>\n",
         "assets/loop.svg": "<svg></svg>\n",
         "docs/research/sources-verified.md": f"| Source | URL |\n|---|---|\n| Verified | {VERIFIED_URL} |\n",
@@ -385,51 +373,11 @@ def test_empty_deck_when_measures_graded_then_case_blocks(tmp_path):
     assert not all(blocking_verdicts("measures/measures", result))
 
 
-def test_complete_scenario_when_steps_checked_then_passes(tmp_path):
-    result = run(build_site(tmp_path), "steps")
-    assert result.returncode == 0, result.stdout
-    assert "steps: 2 steps, 0 findings" in result.stdout
-
-
-def test_broken_steps_and_missing_app_when_steps_checked_then_each_reported(tmp_path):
-    root = build_site(tmp_path)
-    bad = [step("goal"), step("goal"), dict(step("x"), caption=" "), dict(step("y"), happens="")]
-    bad.append({k: v for k, v in step("z").items() if k not in ("phase", "state")})
-    bad.append(dict(step(""), state=[]))
-    (root / "viz/loop/src/scenario.json").write_text(json.dumps(bad), encoding="utf-8")
-    (root / "loop-visualization/app/index.html").unlink()
-    result = run(root, "steps")
-    assert result.returncode == 1
-    lines = result.stdout.splitlines()
-    where = "viz/loop/src/scenario.json"
-    assert f"{where}: step 2: step id goal repeats step 1" in lines
-    assert f"{where}: step 3: step has no caption text" in lines
-    assert f"{where}: step 4: step has no happens text" in lines
-    assert f"{where}: step 5: step has no phase text" in lines
-    assert f"{where}: step 5: step has no state object" in lines
-    assert f"{where}: step 6: step has no id" in lines
-    assert f"{where}: step 6: step has no state object" in lines
-    assert "loop-visualization/app/index.html:1: built visualization page is missing" in lines
-
-
-def test_empty_or_invalid_scenario_when_steps_checked_then_reported(tmp_path):
-    root = build_site(tmp_path)
-    scenario = root / "viz/loop/src/scenario.json"
-    scenario.write_text("[]", encoding="utf-8")
-    empty = run(root, "steps")
-    assert empty.returncode == 1
-    assert "viz/loop/src/scenario.json:1: scenario has no steps" in empty.stdout
-    scenario.write_text("{", encoding="utf-8")
-    broken = run(root, "steps")
-    assert broken.returncode == 1
-    assert "scenario is not valid JSON" in broken.stdout
-
-
-def test_checker_case_when_compared_with_script_then_names_its_current_digest():
-    digest = hashlib.sha256(SCRIPT.read_bytes()).hexdigest()
+def test_checker_case_when_compared_with_scripts_then_names_their_current_digests():
+    digests = [hashlib.sha256(path.read_bytes()).hexdigest() for path in (SCRIPT, REPO / "scripts" / "app_check.py")]
     data = tomllib.loads((REPO / "evals/site/checker/case.toml").read_text(encoding="utf-8"))
     patterns = [g["spec"]["pattern"] for g in data["graders"] if g["type"] == "regex" and g["blocking"]]
-    assert patterns == [f"^{digest}$"]
+    assert patterns == [f"^{digest}$" for digest in digests]
 
 
 def test_unclosed_front_matter_in_html_page_when_pages_checked_then_reported(tmp_path):
@@ -574,16 +522,6 @@ def test_uppercase_and_parenthesized_citations_when_sources_checked_then_unliste
     assert "sections/20-loops/index.md:2: source not in docs/research/sources-verified.md: https://example.org/source" in lines
     assert "sections/20-loops/index.md:3: source not in docs/research/sources-verified.md: https://example.org/a_(b)" in lines
     assert not any(":1: source not in" in line for line in lines)
-
-
-def test_non_standard_constant_in_state_when_steps_checked_then_reported(tmp_path):
-    root = build_site(tmp_path)
-    (root / "viz/loop/src/scenario.json").write_text(
-        json.dumps([step("goal"), dict(step("measure"), state={"best": float("nan")})]), encoding="utf-8"
-    )
-    result = run(root, "steps")
-    assert result.returncode == 1
-    assert "viz/loop/src/scenario.json:1: scenario is not valid JSON: NaN is not a JSON value" in result.stdout
 
 
 def test_deck_source_with_front_matter_when_pages_checked_then_not_read_as_a_page(tmp_path):
