@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="540" viewBox="0 0 1200 540" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Six reading themes and how they connect</title>
+<desc>Six labelled boxes. Evaluation and benchmarks scores every result and steers loop engineering, which runs, checks, changes and repeats. The loop edits the harness and context, which is what the loop changes. Hill-climbing and optimization is the rule for what is kept, and it tells the loop to keep or revert. Kept changes to the harness make a self-improving harness, which runs the next round of the loop. A wide box at the bottom, software factories and coding agents, is many of these loops at once, from a task to a shipped change.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="1200" height="540" fill="#ffffff"/>
+<g stroke-width="3">
+<rect x="30" y="24" width="320" height="124" rx="14" fill="#e6f2f1" stroke="#0f766e"/>
+<rect x="440" y="24" width="320" height="124" rx="14" fill="#fff7f2" stroke="#c2410c"/>
+<rect x="850" y="24" width="320" height="124" rx="14" fill="#e6f2f1" stroke="#0f766e"/>
+<rect x="30" y="252" width="320" height="124" rx="14" fill="#e6f2f1" stroke="#0f766e"/>
+<rect x="850" y="252" width="320" height="124" rx="14" fill="#e6f2f1" stroke="#0f766e"/>
+<rect x="30" y="424" width="1140" height="96" rx="14" fill="#e6f2f1" stroke="#0f766e"/>
+</g>
+<g font-size="22" text-anchor="middle">
+<circle cx="466" cy="50" r="17" fill="#c2410c"/><text x="466" y="58" fill="#ffffff">1</text>
+<circle cx="56" cy="50" r="17" fill="#0f766e"/><text x="56" y="58" fill="#ffffff">2</text>
+<circle cx="876" cy="278" r="17" fill="#0f766e"/><text x="876" y="286" fill="#ffffff">3</text>
+<circle cx="56" cy="278" r="17" fill="#0f766e"/><text x="56" y="286" fill="#ffffff">4</text>
+<circle cx="56" cy="450" r="17" fill="#0f766e"/><text x="56" y="458" fill="#ffffff">5</text>
+<circle cx="876" cy="50" r="17" fill="#0f766e"/><text x="876" y="58" fill="#ffffff">6</text>
+</g>
+<g font-size="25" fill="#1f2a44" text-anchor="middle">
+<text x="190" y="92">Evals and benchmarks</text>
+<text x="600" y="92">Loop engineering</text>
+<text x="1010" y="92">Harness and context</text>
+<text x="190" y="320">Hill-climbing</text>
+<text x="1010" y="320">Self-improving harnesses</text>
+<text x="600" y="466">Software factories and coding agents</text>
+</g>
+<g font-size="22" fill="#5b6474" text-anchor="middle">
+<text x="190" y="126">score every result</text>
+<text x="600" y="126">run, check, change, repeat</text>
+<text x="1010" y="126">what the loop changes</text>
+<text x="190" y="354">the rule for what is kept</text>
+<text x="1010" y="354">a loop that edits its own setup</text>
+<text x="600" y="500">many of these loops at once, from a task to a shipped change</text>
+</g>
+<g stroke="#1f2a44" stroke-width="3" fill="none">
+<line x1="350" y1="86" x2="438" y2="86" marker-end="url(#ar)"/>
+<line x1="760" y1="86" x2="848" y2="86" marker-end="url(#ar)"/>
+<path d="M350,314 H540 V150" marker-end="url(#ar)"/>
+<line x1="1010" y1="148" x2="1010" y2="250" marker-end="url(#ar)"/>
+<path d="M850,314 H660 V150" marker-end="url(#ar)"/>
+<line x1="600" y1="148" x2="600" y2="422" marker-end="url(#ar)"/>
+</g>
+<g font-size="22" fill="#1f2a44">
+<text x="395" y="72" text-anchor="middle">steer</text>
+<text x="805" y="72" text-anchor="middle">edits</text>
+<text x="445" y="300" text-anchor="middle">keep or revert</text>
+<text x="1024" y="208">kept changes</text>
+<text x="755" y="300" text-anchor="middle">next round</text>
+<text x="614" y="400">many loops</text>
+</g>
+</svg>

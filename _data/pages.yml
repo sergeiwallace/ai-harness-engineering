@@ -397,6 +397,9 @@
 - url: "/sections/20-loop-engineering/start-monday.html"
   title: "How to start on Monday"
   level: 1
+- url: "/sections/20-loop-engineering/further-reading.html"
+  title: "Further reading: loops, evals and self-improving harnesses"
+  level: 1
 - url: "/sections/24-evaluations/"
   title: "Evaluations"
   level: 0

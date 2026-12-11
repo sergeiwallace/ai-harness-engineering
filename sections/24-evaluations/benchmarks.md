@@ -117,6 +117,7 @@ Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-mond
 |---|---|
 | Is the gap larger than 3 points? | Segato advises doubt about smaller leaderboard gaps unless the setups match |
 | Were time limits and memory the same? | resources move the score |
+| Which harness ran the model? | one model passed 50.0 to 66.7 percent of the same 30 tasks across twelve harness setups |
 | How close is the top score to the ceiling? | near the ceiling, differences are mostly noise and flaws |
 | Could the model have seen the cases? | public cases leak |
 | Does the task look like my work? | a coding benchmark says little about support tickets |
@@ -159,6 +160,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 - The successor benchmark's audits and scores: Soham Dan et al., [SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark](https://arxiv.org/abs/2610.24206), 2026. Verified 2026-12-11.
 - The 6-point spread and the advice on gaps under 3 points: Gian Segato, Anthropic, [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise), 2026. Verified 2026-12-11.
 - Contamination on BrowseComp: Russell Coleman, Anthropic, [Eval awareness in Claude Opus 4.6's BrowseComp performance](https://www.anthropic.com/research/eval-awareness-browsecomp), 2026. Verified 2026-12-11.
+- One model across twelve harness setups, one attempt per task: Shilin Zhu and Shiqi Mei, Runta, [Introducing FrontierHarness Eval](https://runta.com/blog/introducing-frontierharness-eval/), 2026-09-01. Verified 2026-12-11.
 - The monthly table is illustrative.
 
 {% include page_nav.html %}

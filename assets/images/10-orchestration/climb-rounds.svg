@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="500" viewBox="0 0 1200 500" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
 <title>One climb over five rounds: a change is kept only when the score beats the best so far</title>
-<desc>A classification prompt scored on 50 fixed examples. The baseline is 38 of 50. Round 1, adding examples, scores 42 and is kept. Round 2, rewording, scores 41 and is reverted. Round 3, asking for the reason first, scores 45 and is kept. Round 4, lower temperature, scores 45, no gain, and is reverted. Round 5, splitting a category, scores 44 and is reverted. A dashed line shows the best so far stepping from 38 to 42 to 45. After three rounds with no gain the loop stops at 45 of 50.</desc>
+<desc>A classification prompt scored on 50 fixed examples. The baseline is 38 of 50. Round 1, adding examples, scores 42 and is kept. Round 2, rewording, scores 41 and is reverted. Round 3, asking for the reason first, scores 45 and is kept. Round 4, lower temperature, scores 45, no gain, and is reverted. Round 5, splitting a category, scores 44 and is reverted. A dashed line shows the best so far stepping from 38 to 42 to 45. After two rounds in a row with no gain the loop stops at 45 of 50.</desc>
 <rect width="1200" height="500" fill="#ffffff"/>
 <text x="30" y="44" font-size="28" fill="#1f2a44">One climb: keep a change only when the score beats the best so far</text>
 <circle cx="44" cy="80" r="12" fill="#0f766e"/>
@@ -35,5 +35,5 @@
 <text x="860" y="438" text-anchor="middle" font-size="22" fill="#1f2a44">temperature</text>
 <text x="1050" y="410" text-anchor="middle" font-size="22" fill="#5b6474">Round 5</text>
 <text x="1050" y="438" text-anchor="middle" font-size="22" fill="#1f2a44">split category</text>
-<text x="30" y="484" font-size="26" fill="#1f2a44">Three rounds with no gain: the loop stops at 45/50 and hands the failures to a person.</text>
+<text x="30" y="484" font-size="26" fill="#1f2a44">Two rounds in a row with no gain: the loop stops at 45/50 and hands the failures to a person.</text>
 </svg>

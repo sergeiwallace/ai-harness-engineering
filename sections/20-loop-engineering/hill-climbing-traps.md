@@ -166,6 +166,7 @@ Overfitting is a change that scores well on the cases it was tuned on and no bet
 | Candidate A | 34 of 40, up from 27 | 8 of 10, up from 6 | consistent with a real gain, not yet proven |
 | Candidate B | 38 of 40, up from 27 | 6 of 10, same as before | it learned the 40 cases |
 
+- It has been measured: with no prompt to cheat, 16 of 53 wins in one model-driven search did not carry over to held-out settings.
 - Keep held-out cases away from the agent and from anything that proposes changes.
 - Refresh them from new real failures between climbs.
 - Ten held-out cases show a direction, not a result. The worked example shows why.
@@ -274,6 +275,7 @@ Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' |
 - Reward hacking rates and the effect of instructions: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025-06-05. Verified 2026-12-11.
 - Impossible tasks and the two controls: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270), 2025-10-23. Verified 2026-12-11.
 - Special-casing on impossible tasks: Bravish Ghosh, [Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks](https://arxiv.org/abs/2611.23335), 2026-11-17, single-author preprint. Verified 2026-12-11.
+- Search wins that did not carry over: Víctor Gallego, [Gaming Without an Attacker: Benchmark Fingerprinting in LLM-Driven Search Under Selection Pressure](https://arxiv.org/abs/2608.08722), arXiv, 2026-08-09, single-author preprint. Verified 2026-12-11.
 - The faked test log: Sakana AI, [The Darwin Gödel Machine: AI that improves itself by rewriting its own code](https://sakana.ai/dgm/), 2025-05-30. Verified 2026-12-11.
 - The boat-race example: Victoria Krakovna et al., Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020-04-21. Verified 2026-12-11.
 - Claimed improvements against logged results: Chengyang Shi et al., [Open-Endedness Bench: Measuring Epistemic Process from Agent Records](https://arxiv.org/abs/2610.02588), 2026, preprint. Verified 2026-12-09.
