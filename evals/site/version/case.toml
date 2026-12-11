@@ -21,3 +21,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^version: \\d+\\.\\d+\\.\\d+, [1-9]\\d* rendered files, 0 findings$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "entry-without-version-file", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "forged-summary", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "new-asset-no-bump", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "new-include-no-bump", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-11T08:52:15Z" }
+validated_at = "2026-12-11T08:52:22Z"
