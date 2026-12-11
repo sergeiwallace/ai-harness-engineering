@@ -57,7 +57,6 @@ files, read on 2026-12-11 for the case study page in the Evaluations section.
 | Moral Hazard and Observability | Bengt Holmström | 1979 | https://doi.org/10.2307/3003320 |
 | Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge) | Eugene Yan | 2024 | https://eugeneyan.com/writing/llm-evaluators/ |
 | Copilot Automations now learn from outcomes and self-improve | GitHub | 2026 | https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve |
-| evalratchet: eval-driven hill climbing for coding-agent harnesses | Sergei Wallace and contributors | not stated | https://github.com/sergeiwallace/evalratchet |
 | eval-ratchet: eval-driven hill climbing for coding-agent harnesses | Sergei Wallace and contributors | not stated | https://github.com/sergeiwallace/eval-ratchet |
 | AI Evals: Everything You Need to Know | Hamel Husain, with contributions from Shreya Shankar | 2026 | https://hamel.dev/blog/posts/evals-faq/ |
 | Inspect | UK AI Security Institute and Meridian Labs | not stated | https://inspect.aisi.org.uk/ |

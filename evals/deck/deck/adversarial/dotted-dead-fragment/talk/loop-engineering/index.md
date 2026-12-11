@@ -71,7 +71,7 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 | 20 | [Long runs with a human in the loop]({{ deck_url }}#/long-running-autonomy){:target="_blank" rel="noopener"} | 1 |
 | 21 | [Case study: document generation in a regulated industry]({{ deck_url }}#/case-document-generation){:target="_blank" rel="noopener"} | 1.5 |
 | 22 | [Case study: this talk]({{ deck_url }}#/case-this-talk){:target="_blank" rel="noopener"} | 1.5 |
-| 23 | [Case study: an open-source eval-loop engine]({{ deck_url }}#/case-evalratchet){:target="_blank" rel="noopener"} | 1 |
+| 23 | [Case study: an open-source eval-loop engine]({{ deck_url }}#/case-eval-ratchet){:target="_blank" rel="noopener"} | 1 |
 | 24 | [Case study: the harness behind all of this]({{ deck_url }}#/case-my-harness){:target="_blank" rel="noopener"} | 1.5 |
 | 25 | [How to start on Monday]({{ deck_url }}#/start-monday){:target="_blank" rel="noopener"} | 2 |
 | 26 | [Questions]({{ deck_url }}#/questions){:target="_blank" rel="noopener"} | 3 |

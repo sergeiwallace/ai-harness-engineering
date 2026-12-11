@@ -104,12 +104,12 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
 
 ## Quality loop
 
-Every change to the site is checked by a loop that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), an open-source eval-loop engine. [Decision record 0007](docs/adr/0007-site-quality-loop-on-evalratchet.md) explains the design. `evalratchet.toml` configures it, the cases live in `evals/`, and each case runs one subcommand of `scripts/site_check.py` on a fresh clone of one commit. The `site`, `deck` and `browser` suites block a change; `sources` and `measures` report without blocking. The `browser` suite runs `scripts/browser_check.py` on the built site instead.
+Every change to the site is checked by a loop that runs on [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet), an open-source eval-loop engine. [Decision record 0007](docs/adr/0007-site-quality-loop-on-eval-ratchet.md) explains the design. `eval-ratchet.toml` configures it, the cases live in `evals/`, and each case runs one subcommand of `scripts/site_check.py` on a fresh clone of one commit. The `site`, `deck` and `browser` suites block a change; `sources` and `measures` report without blocking. The `browser` suite runs `scripts/browser_check.py` on the built site instead.
 
 Install the engine with uv:
 
 ```sh
-uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.2"
+uv tool install "eval-ratchet @ git+https://github.com/sergeiwallace/eval-ratchet@v0.3.0"
 ```
 
 The engine runs each check in a bubblewrap sandbox, so the host needs `bwrap` with unprivileged user namespaces. The `python3` found first on `PATH` must be a real Python install, such as the system interpreter, a uv-managed one or a virtual environment, rather than a wrapper script that starts one from elsewhere.
@@ -117,16 +117,16 @@ The engine runs each check in a bubblewrap sandbox, so the host needs `bwrap` wi
 Check the config and every case, then run a suite against the current commit:
 
 ```sh
-evalratchet validate
-evalratchet run --suite site
+eval-ratchet validate
+eval-ratchet run --suite site
 ```
 
 Compare two commits: run the suite once as the baseline and once as the candidate, then compare the two run ids. The compare command exits 0 to keep the change, 3 to hold it for a confirmation run, 4 to revert it and 2 when the runs cannot be compared.
 
 ```sh
-evalratchet run --suite site --arm baseline --commit <base sha>
-evalratchet run --suite site --arm candidate --candidate-dimension harness_commit --commit <head sha>
-evalratchet compare <baseline run id> <candidate run id> --json
+eval-ratchet run --suite site --arm baseline --commit <base sha>
+eval-ratchet run --suite site --arm candidate --candidate-dimension harness_commit --commit <head sha>
+eval-ratchet compare <baseline run id> <candidate run id> --json
 ```
 
 The `browser` suite opens the built site in headless Chromium and uses it the way a visitor does: it steps through the deck with the arrow keys, clicks every page's Next link, walks the talk path in present mode and opens the talk pages and the deck at 100 to 250 percent browser zoom, failing on a console error, a failed request, a broken image, overflow or navigation that does not arrive, and saving a screenshot of every step. [Decision record 0010](docs/adr/0010-browser-checks-on-the-built-site.md) explains it. It needs a one-time setup on each machine, and a site build of the commit under test before each run, because Jekyll does not run inside the sandbox:
@@ -134,7 +134,7 @@ The `browser` suite opens the built site in headless Chromium and uses it the wa
 ```sh
 scripts/browser_setup.sh
 site-browser-python scripts/browser_check.py build .
-evalratchet run --suite browser
+eval-ratchet run --suite browser
 ```
 
 `scripts/site-ratchet.sh` builds both commits itself before it runs the `browser` suite.
@@ -144,12 +144,12 @@ The builds and screenshots go to `~/.cache/ai-harness-engineering`. Each `browse
 Read a run's report:
 
 ```sh
-evalratchet report <run id> --summary
+eval-ratchet report <run id> --summary
 ```
 
 `scripts/site-ratchet.sh [base] [head]` does the three comparison steps for every suite, with `origin/main` and `HEAD` as the defaults, prints each verdict and exits with the most severe compare code. Each check also runs on its own, for example `python3 scripts/site_check.py links`, and prints one `path:line: message` line per finding.
 
-[The 2026-12-11 round](docs/evalratchet/2026-12-11-round.md) is one full round with the engine's own reports: the four suites at the commit that split out the Evaluations section, compared with its parent.
+[The 2026-12-11 round](docs/eval-ratchet/2026-12-11-round.md) is one full round with the engine's own reports: the four suites at the commit that split out the Evaluations section, compared with its parent.
 
 ## Licences
 

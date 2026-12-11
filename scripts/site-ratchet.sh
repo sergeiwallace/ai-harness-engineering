@@ -4,7 +4,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 BASE="$(git rev-parse "${1:-origin/main}")"
 HEAD_SHA="$(git rev-parse "${2:-HEAD}")"
 SUITES="${SITE_SUITES:-site deck browser sources measures}"
-ER="${EVALRATCHET:-evalratchet}"
+ER="${EVAL_RATCHET:-eval-ratchet}"
 OUT="$(mktemp -d)"
 trap 'rm -r -- "$OUT"' EXIT
 

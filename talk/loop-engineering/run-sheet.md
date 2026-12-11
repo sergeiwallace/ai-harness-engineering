@@ -64,7 +64,7 @@ One line per slide. The speaker notes in the deck have the long version.
 | 13 | Long runs | A goal with a check the session must pass before it may stop. |
 | 14 | Document generation | A number that traces to no source table fails, whatever a judge thinks of the prose. |
 | 14 | This talk | The talk is built by the loop it describes, and a person decides. |
-| 14 | evalratchet | The keep-or-revert gate, as an open-source package. |
+| 14 | eval-ratchet | The keep-or-revert gate, as an open-source package. |
 | 14 | The harness | A repeated mistake becomes a hook, a test or a rule. |
 | 15 | Start on Monday | Ten real tasks, code checks first, one planted bad answer, three runs each. |
 

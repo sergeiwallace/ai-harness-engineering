@@ -3,7 +3,7 @@ case_id = "text"
 summary = "No placeholder marker (FILL, TODO, TBD, FIXME, XXX, lorem) and no email address (a local part, @, then a dotted domain name ending in a label of two or more letters, or a domain literal such as user@[192.0.2.1]; a dotless domain such as user@localhost is not matched), anywhere outside inline and fenced Markdown code and HTML code and pre elements, front matter and other HTML markup included, and no em dash and no absolute local path under /home/, /Users/ or /data/, written as a path or as a file: URI with or without a localhost authority, anywhere, an em dash written as a character reference included, in the Markdown and HTML files under sections/ and talk/, the Markdown files in loop-visualization/, _includes/*.html, _data/*.yml and README.md; files under talk/loop-engineering/slides/vendor/, the vendored reveal.js, are not read; at least one file is read"
 kind = "regression"
 runner = "command"
-origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-evalratchet.md" }
+origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-eval-ratchet.md" }
 author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
 prompt = "Run site_check.py text on the site at this commit."
 workspace = { repo = "@self", commit = "@candidate" }

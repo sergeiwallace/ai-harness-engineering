@@ -1,7 +1,7 @@
 # 0010. Browser checks on the built site
 
 Governs `scripts/browser_check.py`, `scripts/browser_setup.sh`, the `browser` suite in
-`evalratchet.toml` and its cases under `evals/browser/`.
+`eval-ratchet.toml` and its cases under `evals/browser/`.
 
 ## Decision
 

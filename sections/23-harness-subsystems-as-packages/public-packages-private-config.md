@@ -53,7 +53,7 @@ machines = ["build-box", "laptop"]
 | Machine | Listed | Installed | Result |
 |---|---|---|---|
 | build-box | yes | yes | the adapter calls the package |
-| laptop | yes | no | "unavailable: install with `uv tool install evalratchet`"; other work continues |
+| laptop | yes | no | "unavailable: install with `uv tool install eval-ratchet`"; other work continues |
 | a third machine | no | yes | treated as undeclared; never called |
 
 The third row matters. Installed does not mean enabled. Configuration decides, and enabling a capability grants it no extra authority: each part of the harness still checks its own permissions when it acts.
