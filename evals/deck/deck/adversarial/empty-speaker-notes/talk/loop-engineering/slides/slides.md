@@ -1,6 +1,6 @@
 <!-- .slide: id="title" class="center-slide" -->
 
-# Loop engineering
+# Self-Improving AI Loops: Hill-Climbing with Evals
 
 ## Eval-driven agent loops that keep only measured gains
 
@@ -122,7 +122,7 @@ About 1 minute. This closes the on-ramp. You can do this today in a chat app. Th
 <p class="cite">Anthropic, "Effective context engineering for AI agents", 2025; Runkle, "The Art of Loop Engineering", LangChain, 2026</p>
 
 Note:
-About 1.5 minutes. These are layers, not replacements. Anthropic's 2025 post treats the context window as a limited budget. It asks what the model should see at each step. LangChain's June 2026 post uses the term loop engineering, citing swyx's "loopcraft" idea. It moves the question one level out: which loops run, what checks the output, and how the system learns from its traces. A trace is the full record of one run. A good prompt still matters, but most of the improvement now comes from elsewhere.
+About 2 minutes. These are layers, not replacements. Anthropic's 2025 post treats the context window as a limited budget. It asks what the model should see at each step. LangChain's June 2026 post uses the term loop engineering, citing swyx's "loopcraft" idea. It moves the question one level out: which loops run, what checks the output, and how the system learns from its traces. A trace is the full record of one run. A good prompt still matters, but most of the improvement now comes from elsewhere.
 
 ---
 
@@ -188,7 +188,7 @@ About 2 minutes. Here is one agent through all four loops. It is the same bug-fi
 <p class="cite">Runkle, "The Art of Loop Engineering", LangChain, 2026</p>
 
 Note:
-About 1 minute. The post lists one human touch point per loop; this table summarizes it. My own rule: a person sets the goal and the graders, reviews at checkpoints, and owns any action that is hard to undo. Everything checkable in code is checked in code. The person's time goes to the judgments code cannot make.
+About 1.5 minutes. The post lists one human touch point per loop; this table summarizes it. My own rule: a person sets the goal and the graders, reviews at checkpoints, and owns any action that is hard to undo. Everything checkable in code is checked in code. The person's time goes to the judgments code cannot make.
 
 ---
 
@@ -261,7 +261,7 @@ About 1.5 minutes. Anthropic's January 2026 evals post recommends deterministic 
 <p class="cite">Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023; Yan, "Evaluating the Effectiveness of LLM-Evaluators", 2024; Anthropic, 2026</p>
 
 Note:
-About 1.5 minutes. The 2023 MT-Bench paper by Zheng and colleagues found strong judges agree with people about as often as people agree with each other. It also documented position, length and self-preference biases. Eugene Yan's 2024 survey says to measure a judge like a classifier, against labeled examples. A worked example: 60 labeled outputs, 15 real failures, and the judge catches 12. Raw agreement can mislead. If 95 percent pass, a judge that passes everything agrees 95 percent and catches nothing. In my loops an uncalibrated judge is advisory. It also comes from a different model family than the writer.
+About 2 minutes. The 2023 MT-Bench paper by Zheng and colleagues found strong judges agree with people about as often as people agree with each other. It also documented position, length and self-preference biases. Eugene Yan's 2024 survey says to measure a judge like a classifier, against labeled examples. A worked example: 60 labeled outputs, 15 real failures, and the judge catches 12. Raw agreement can mislead. If 95 percent pass, a judge that passes everything agrees 95 percent and catches nothing. In my loops an uncalibrated judge is advisory. It also comes from a different model family than the writer.
 
 ---
 
@@ -313,13 +313,13 @@ About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues
 <circle cx="650" cy="60" r="10" fill="#0f766e"/>
 <text x="670" y="67" font-size="20" fill="#1f2a44">kept, the best so far steps up</text>
 <circle cx="650" cy="95" r="10" fill="#b8bfc9"/>
-<text x="670" y="102" font-size="20" fill="#1f2a44">reverted, no worse than before</text>
+<text x="670" y="102" font-size="20" fill="#1f2a44">reverted, the best so far stays</text>
 </svg>
 
 <p class="small">Keep a change only if no reliable case got worse and the target improved, measured on repeated runs.</p>
 
 Note:
-About 2 minutes. Most candidates are reverted, and that is normal. The line only moves up. Look at round 5: its average was higher, yet it broke a reliable case, so it was reverted. That is why the rule compares per case, not by average. Compare against the best kept version, not the last candidate, or noise walks you downhill. Confirm a gain with fresh runs, because a lucky run looks real. The rule blocks measured regressions only. It does not stop grader gaming, overfitting, unsafe actions or cost overruns. The chart is illustrative.
+About 2.5 minutes. Most candidates are reverted, and that is normal. The line only moves up. Look at round 5: its average was higher, yet it broke a reliable case, so it was reverted. That is why the rule compares per case, not by average. Compare against the best kept version, not the last candidate, or noise walks you downhill. Confirm a gain with fresh runs, because a lucky run looks real. The rule blocks measured regressions only. It does not stop grader gaming, overfitting, unsafe actions or cost overruns. The chart is illustrative.
 
 ---
 
@@ -357,8 +357,8 @@ About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly:
 <line x1="40" y1="290" x2="40" y2="20" stroke="#1f2a44" stroke-width="2"/>
 <path d="M40,270 C150,200 260,110 430,40" fill="none" stroke="#c2410c" stroke-width="5"/>
 <path d="M40,275 C140,190 220,150 270,160 C330,175 380,220 430,250" fill="none" stroke="#0f766e" stroke-width="5"/>
-<text x="300" y="70" font-size="20" fill="#c2410c">grader score</text>
-<text x="300" y="235" font-size="20" fill="#0f766e">real quality</text>
+<text x="420" y="28" text-anchor="end" font-size="20" fill="#c2410c">grader score</text>
+<text x="430" y="282" text-anchor="end" font-size="20" fill="#0f766e">real quality</text>
 <text x="240" y="318" text-anchor="middle" font-size="18" fill="#5b6474">optimization rounds</text>
 </svg>
 </div>
@@ -384,7 +384,7 @@ About 1.5 minutes. Manheim and Garrabrant split Goodhart's law into four variant
 <p class="cite">Anthropic, "Demystifying evals for AI agents", 2026</p>
 
 Note:
-About 1.5 minutes. These are the cheapest protections against the last slide's traps. A negative control is a planted bad answer. A grader that passes it would also pass a hacked one. The null change measures your noise floor. Held-out cases catch overfitting. Ablations keep the harness lean, because every rule costs context and attention. Anthropic's post says not to trust a score until someone reads the transcripts behind it. That matches my experience.
+About 2 minutes. These are the cheapest protections against the last slide's traps. A negative control is a planted bad answer. A grader that passes it would also pass a hacked one. The null change measures your noise floor. Held-out cases catch overfitting. Ablations keep the harness lean, because every rule costs context and attention. Anthropic's post says not to trust a score until someone reads the transcripts behind it. That matches my experience.
 
 ---
 
@@ -418,7 +418,7 @@ About 1.5 minutes. None of these retrains the base model. They improve what sits
 <p class="cite">Novikov et al., "AlphaEvolve", Google DeepMind, 2025; Zhang et al., "Darwin Godel Machine", 2025</p>
 
 Note:
-About 1.5 minutes. AlphaEvolve, from Google DeepMind in 2025, pairs Gemini models with automated evaluators. It reports new results on algorithm and scheduling problems. The Darwin Gödel Machine, from Zhang and colleagues with Sakana AI, lets a coding agent rewrite itself. The shared lesson: search works when the evaluator is solid and sealed off. When the agent can touch its grader, it finds a way to please it. The paper reports exactly that.
+About 2 minutes. AlphaEvolve, from Google DeepMind in 2025, pairs Gemini models with automated evaluators. It reports new results on algorithm and scheduling problems. The Darwin Gödel Machine, from Zhang and colleagues with Sakana AI, lets a coding agent rewrite itself. The shared lesson: search works when the evaluator is solid and sealed off. When the agent can touch its grader, it finds a way to please it. The paper reports exactly that.
 
 ---
 
@@ -463,7 +463,7 @@ About 1.5 minutes. This project got me building these loops seriously. It genera
 - I review a new version each day and steer
 
 Note:
-About 1 minute. I wanted the talk to practice what it describes. Every slide has a stable id, so a grader can address it. The first graders are plain checks that run in seconds. A scan finds only the patterns it was written for. My own review stays the real check for private details and uncited ideas. Judges from different model families review the prose, and their findings feed the next round. A person decides. If you spot something wrong here, that is a missing grader; please tell me.
+About 1.5 minutes. I wanted the talk to practice what it describes. Every slide has a stable id, so a grader can address it. The first graders are plain checks that run in seconds. A scan finds only the patterns it was written for. My own review stays the real check for private details and uncited ideas. Judges from different model families review the prose, and their findings feed the next round. A person decides. If you spot something wrong here, that is a missing grader; please tell me.
 
 ---
 
@@ -511,7 +511,7 @@ About 1.5 minutes. These are the loops at the scale of a whole working setup. Go
 6. Set a budget and a review time, then let it run
 
 Note:
-About 1.5 minutes. This is the whole talk as a checklist. You do not need a platform to start. A script that runs the cases and a spreadsheet of results is enough for the first month. People skip step 3, and it tells you whether your graders can be trusted. When the loop works by hand, automate what you repeat. Or adopt a tool such as Inspect AI, LangSmith or evalratchet for the bookkeeping.
+About 2 minutes. This is the whole talk as a checklist. You do not need a platform to start. A script that runs the cases and a spreadsheet of results is enough for the first month. People skip step 3, and it tells you whether your graders can be trusted. When the loop works by hand, automate what you repeat. Or adopt a tool such as Inspect AI, LangSmith or evalratchet for the bookkeeping.
 
 ---
 
@@ -526,11 +526,30 @@ Slides, the full write-up, the loop visualization and every source:
 <p class="small">Backup slides follow: glossary, a sample eval config, workflows versus agents, benchmark saturation, judge biases, and the full source lists.</p>
 
 Note:
-About 7 minutes for questions. Likely ones, with short answers.
+About 3 minutes for questions. Likely ones, with short answers.
 Cost: set the budget first, then watch the spend per kept change.
 Judge trust: see the backup slide on judge biases.
 Starting small: go back to the Monday slide.
 Sources: the last two backup slides list every one.
+
+---
+
+<!-- .slide: id="backup-demo-fallback" -->
+
+<span class="tag backup">Backup</span>
+
+## The live demo, if it fails
+
+<div class="fallback-shots">
+<figure><img src="../../../assets/images/talk-fallback/demo-round-1-ratchet.png" alt="Round 1: the change is kept and the best score steps up from 0.55 to 0.675."><figcaption>Round 1: a general change, kept</figcaption></figure>
+<figure><img src="../../../assets/images/talk-fallback/demo-round-2-ratchet.png" alt="Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the change was reverted."><figcaption>Round 2: an overfit change, reverted</figcaption></figure>
+<figure><img src="../../../assets/images/talk-fallback/demo-stop.png" alt="The stop rule: the best kept score is 0.775 and the spend is 12.80 of 15.00 dollars."><figcaption>The stop rule ends the loop</figcaption></figure>
+</div>
+
+<p class="small">Screenshots of the loop visualization, in the order the live demo shows them.</p>
+
+Note:
+Backup. Jump here if the live demo does not open. Round 1 adds one general instruction, and the held-out cases rise, so the ratchet keeps it. Round 2 adds narrow rules for seven error messages: the development score reaches 0.85, the held-out cases fall from 7 to 4, and the ratchet reverts it. The loop stops when the money left cannot pay for another round.
 
 ---
 
