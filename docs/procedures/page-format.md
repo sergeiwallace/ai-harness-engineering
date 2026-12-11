@@ -86,7 +86,7 @@ loop visualization sits in the appendix until its owner calls it ready, and no t
 | Hero visual | One diagram or chart near the top, in the site's diagram style, with alt text and a caption that says where it came from |
 | Key points | 3 to 5 bullets on the first screen |
 | Depth | More than a definition: at least one worked example with real numbers, one comparison table and one table of what goes wrong |
-| Word list | A table headed "Words on this page" on the first two screens: at most six rows, each definition under twelve words, covering every term a person who uses only a chat app would not know |
+| Word list | A table headed "Words on this page" on the first two screens: at most ten rows, each definition under twelve words, covering every term a person who uses only a chat app would not know. A page with more than ten such terms explains the less central ones in a few words at first use |
 | Read more links | Every content section ends with a "Read more:" line |
 | "Try this Monday" box | Two or three steps a person can do in Claude Desktop, claude.ai or GitHub Copilot, with no custom harness |
 | Sources | Every claim that is not the site's own carries a source in the page's Sources list |
