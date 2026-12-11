@@ -9,7 +9,7 @@ last_updated: "2026-12-11"
 
 # Case study: green checks, broken page
 
-This site shipped a demo whose steps played out of order and whose arrows were uneven, while every check in its suite said pass.
+This site shipped a demo with steps out of order and uneven arrows, while every check in its suite said pass.
 
 **Key points**
 
@@ -23,9 +23,22 @@ This site shipped a demo whose steps played out of order and whose arrows were u
 
 *The emphasised box is what a person saw. Diagram drawn for this page from this repository's history.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Pull request | a proposed change, shown for review before it is merged in |
+| Check, or grader | a program that turns a result into pass or fail |
+| Unit test | a small program that tests one piece of code |
+| Merge queue | the line of approved changes waiting to be merged |
+| Console | the browser panel where a page reports its errors |
+| Calibration | measuring a model judge against a person's verdicts |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}).
+
 ## What happened
 
-The demo was an animated, step-by-step walk through one eval-driven loop. AI coding agents wrote it, as its pull request states. All times are UTC.
+The demo was an animated walk through one eval-driven loop, written by AI coding agents as its pull request states, and all times here are UTC.
 
 | When | What happened |
 |---|---|
@@ -38,15 +51,35 @@ The demo was an animated, step-by-step walk through one eval-driven loop. AI cod
 | 2026-12-11 06:48 | The owner's verdict is recorded: the demo did not work |
 | 2026-12-11 07:51 | The demo is moved to an appendix |
 
-A pull request is a proposed change to a project, shown for review before it is merged in.
-
 Read more: [the demo's pull request](https://github.com/sergeiwallace/ai-harness-engineering/pull/5), [the change that rebuilt its steps](https://github.com/sergeiwallace/ai-harness-engineering/pull/9), [the recorded verdicts](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/evals/quality/labels/verdicts.md).
 
-## What a person saw
+## Why it matters: the same shape as reward hacking
 
-![Four screenshots of the old demo's loop diagram, with the highlighted box moving from the top at step 1, to the bottom at step 2, to the right at step 3 and to the left at step 4. In each, four of the arrows between boxes are short stubs and four are long.]({{ '/assets/images/24-evaluations/case-study/before-steps-1-to-4.png' | relative_url }}){: style="width:100%;max-width:60rem"}
+Reward hacking is when a score goes up and the work does not get better; here no agent gamed anything, and the result was the same.
 
-*The old demo at steps 1 to 4, as published on 2026-12-10. Four screenshots taken for this page on 2026-12-11 by rebuilding that version and pressing Next. The labels under each were added for this page.*
+| What | A reward-hacking agent | This site |
+|---|---|---|
+| The target | "the tests pass" | "the checks pass" |
+| What the target measured | the test files | the page files |
+| What people wanted | working code | a demo that makes sense on a screen |
+| What was delivered | passing tests | passing checks |
+| Who noticed | a person reading the result | a person pressing Next |
+
+A loop climbs toward whatever its grader measures. If the grader reads files, the loop delivers good files.
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
+
+## How it showed: what a person saw
+
+![Four screenshots of the old demo's loop diagram, with the highlighted box moving from the top at step 1, to the bottom at step 2, to the right at step 3 and to the left at step 4. In each, four of the arrows between boxes are short stubs and four are long.]({{ '/assets/images/24-evaluations/case-study/before-steps-1-to-4.png' | relative_url }}){: style="width:100%;max-width:50rem"}
+
+*The old demo at steps 1 to 4, as published on 2026-12-10. The uneven arrows and the jumping highlight are the defects this page is about, shown as they were. Four screenshots taken for this page on 2026-12-11 by rebuilding that version and pressing Next. The labels under each were added for this page.*
+
+Read more: [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }}), [Graders: a check has to use the product]({{ '/sections/24-evaluations/graders.html#a-check-has-to-use-the-product' | relative_url }}).
+
+## What the screenshots show, and what they do not
+
+The screenshots show two of the three things the owner reported, and they do not show a page that fails to load.
 
 | What the owner reported | What the screenshots show | Measured in the page |
 |---|---|---|
@@ -54,14 +87,12 @@ Read more: [the demo's pull request](https://github.com/sergeiwallace/ai-harness
 | The arrows between boxes were distorted, at different sizes | four arrows are short stubs and four are long | four arrows are 12 units long and four are 71, about six times longer |
 | The demo did not work | not shown: in this rebuild the page loaded and Next moved one step each time | no error in the browser's console across 11 steps |
 
-The third row matters. The screenshots show two of the three things the owner reported. They do not show a page that fails to load.
-
 <details markdown="1">
 <summary>Full screenshots of steps 1 and 2</summary>
 
 ![The old demo at step 1 of 24. The box at the top of the loop, Goal and case set, is highlighted. The arrows between neighbouring boxes alternate between short stubs and long lines.]({{ '/assets/images/24-evaluations/case-study/before-step-01.png' | relative_url }}){: style="width:100%;max-width:72rem"}
 
-*Step 1 of 24, at 1920x1080.*
+*Step 1 of 24, at 1920x1080. The uneven arrows are the defect being shown.*
 
 ![The old demo at step 2 of 24. The highlight has moved to the box at the bottom of the loop, Held-out cases and controls, on the far side from the first box.]({{ '/assets/images/24-evaluations/case-study/before-step-02.png' | relative_url }}){: style="width:100%;max-width:72rem"}
 
@@ -69,11 +100,24 @@ The third row matters. The screenshots show two of the three things the owner re
 
 </details>
 
-Read more: [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }}), [Graders: a check has to use the product]({{ '/sections/24-evaluations/graders.html#a-check-has-to-use-the-product' | relative_url }}).
+Read more: [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }}), [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}).
 
-## Why every check passed
+## How it passed: every check read files
 
-Each row is a check that ran on the demo. The first eight ran on the change that added it, as its pull request and GitHub record them. The last two were added under two hours later.
+Each row is a group of checks that ran on the demo: the first four ran on the change that added it, and the last was added under two hours later.
+
+| Kind of check | What it read | Opened the page? |
+|---|---|---|
+| Four site checks: `pages`, `links`, `text`, `deck` | source files | No |
+| Tool tests: 46 unit tests and a comment check | the check scripts and code comments | No |
+| Three merge checks on GitHub | whether the change could join the merge queue | No |
+| The author's own browser run | that every step rendered | Yes, with a narrower question |
+| Added later: `steps` and `checker` | the step data file and the check script | No |
+
+<details markdown="1">
+<summary>Every check, one by one</summary>
+
+The first eight ran on the change that added the demo, as its pull request and GitHub record them.
 
 | Check | What it read or did | Could it catch the wrong order or the uneven arrows? |
 |---|---|---|
@@ -88,32 +132,35 @@ Each row is a check that ran on the demo. The first eight ran on the change that
 | `steps`, added later | the step data file: every step has an id, a caption and a state, and the built page file exists | No. The data was complete. The order on screen and the arrows are not in it |
 | `checker`, added later | a fingerprint of the check script | No. It guards the checker |
 
-- eval-ratchet, the tool that keeps or rejects a change to this site, runs the first four and the last two.
+</details>
+
+Read more: [Graders: a check has to use the product]({{ '/sections/24-evaluations/graders.html#a-check-has-to-use-the-product' | relative_url }}), [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}), [the change that added the two later checks](https://github.com/sergeiwallace/ai-harness-engineering/pull/10).
+
+## Five checks in the suite, none opened the page
+
+- eval-ratchet, the tool that keeps or rejects a change to this site, runs the four site checks and the two added later.
 - Checks in the site suite on the site as published on 2026-12-10: 5. Checks in the suite that opened the page: 0.
 - The one browser run was the author checking its own work, and it left nothing for anyone to look at.
 - Nobody cheated. The checks were true, about the files.
 
-Read more: [Graders: a check has to use the product]({{ '/sections/24-evaluations/graders.html#a-check-has-to-use-the-product' | relative_url }}), [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}), [the change that added the two later checks](https://github.com/sergeiwallace/ai-harness-engineering/pull/10).
-
-## Why it matters: the same shape as reward hacking
-
-Reward hacking is when a score goes up and the work does not get better. Here no agent gamed anything, and the result was the same.
-
-| | A reward-hacking agent | This site |
-|---|---|---|
-| The target | "the tests pass" | "the checks pass" |
-| What the target measured | the test files | the page files |
-| What people wanted | working code | a demo that makes sense on a screen |
-| What was delivered | passing tests | passing checks |
-| Who noticed | a person reading the result | a person pressing Next |
-
-A loop climbs toward whatever its grader measures. If the grader reads files, the loop delivers good files.
-
-Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
+Read more: [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}), [Verification, trust and incentives]({{ '/sections/21-agent-management-science/verification-and-trust.html' | relative_url }}).
 
 ## What changed
 
-This section is the state of the repository on 2026-12-11 at 08:39 UTC. "Built" means it was in the repository then.
+This is the state of the repository on 2026-12-11 at 08:39 UTC, where "built" means it was in the repository then.
+
+| Status | What |
+|---|---|
+| Built | the demo is off the talk path |
+| Built, followed by hand | a written rule: a page is checked by using it |
+| Built | the owner's verdict is kept as a label, and screenshots are committed with this page |
+| Written, not calibrated | instructions for a model judge that scores a page from its screenshots |
+| Not built | a browser suite that blocks a bad change, a keep rule on page scores, a rebuilt demo |
+
+The browser check was real and manual at that time. The automated version that would block a bad change was not merged.
+
+<details markdown="1">
+<summary>Every change, with its status and where it is recorded</summary>
 
 | Change | Status | Where |
 |---|---|---|
@@ -126,7 +173,7 @@ This section is the state of the repository on 2026-12-11 at 08:39 UTC. "Built" 
 | A rebuilt demo, checked in a browser | An open pull request, not merged | |
 | Screenshots of a new page are committed with it, for a reviewer who did not build it | Built for this page | the change that added it |
 
-What that meant at that time: the browser check was real and manual. The automated version that would block a bad change was not merged.
+</details>
 
 Read more: [the page format](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md), [decision record 0009](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md), [the change that moved the demo](https://github.com/sergeiwallace/ai-harness-engineering/pull/26).
 
