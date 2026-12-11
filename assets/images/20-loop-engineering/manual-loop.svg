@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="440" viewBox="0 0 960 440" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>One round of a loop run by hand</title>
+<desc>Collect ten cases once. Then each round has four steps in a circle: run the same prompt on all ten cases, mark each answer pass or fail, keep the new prompt only if the score rose and no pass turned to fail, and change one line of the prompt before the next run. The keep-or-undo step is highlighted.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="440" fill="#ffffff"/>
+<rect x="20" y="30" width="210" height="110" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="125" y="62" text-anchor="middle" font-size="18" fill="#5b6474">Once, before you start</text>
+<text x="125" y="92" text-anchor="middle" font-size="23" fill="#1f2a44">Collect 10 cases</text>
+<text x="125" y="118" text-anchor="middle" font-size="18" fill="#5b6474">and a check for each</text>
+<rect x="290" y="30" width="270" height="110" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="425" y="70" text-anchor="middle" font-size="25" fill="#1f2a44">1. Run</text>
+<text x="425" y="98" text-anchor="middle" font-size="18" fill="#5b6474">the same prompt</text>
+<text x="425" y="120" text-anchor="middle" font-size="18" fill="#5b6474">on all 10 cases</text>
+<rect x="670" y="30" width="270" height="110" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="805" y="70" text-anchor="middle" font-size="25" fill="#1f2a44">2. Score</text>
+<text x="805" y="98" text-anchor="middle" font-size="18" fill="#5b6474">mark each answer</text>
+<text x="805" y="120" text-anchor="middle" font-size="18" fill="#5b6474">pass or fail</text>
+<rect x="670" y="300" width="270" height="110" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="805" y="340" text-anchor="middle" font-size="25" fill="#c2410c" font-weight="700">3. Keep or undo</text>
+<text x="805" y="368" text-anchor="middle" font-size="18" fill="#1f2a44">keep only if the score rose</text>
+<text x="805" y="390" text-anchor="middle" font-size="18" fill="#1f2a44">and no pass turned to fail</text>
+<rect x="290" y="300" width="270" height="110" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="425" y="340" text-anchor="middle" font-size="25" fill="#1f2a44">4. Change one thing</text>
+<text x="425" y="368" text-anchor="middle" font-size="18" fill="#5b6474">one line of the prompt,</text>
+<text x="425" y="390" text-anchor="middle" font-size="18" fill="#5b6474">aimed at the failures</text>
+<line x1="230" y1="85" x2="286" y2="85" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="258" y="72" text-anchor="middle" font-size="18" fill="#1f2a44">cases</text>
+<line x1="560" y1="85" x2="666" y2="85" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="613" y="72" text-anchor="middle" font-size="18" fill="#1f2a44">10 answers</text>
+<line x1="805" y1="140" x2="805" y2="296" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="793" y="226" text-anchor="end" font-size="18" fill="#1f2a44">score per case</text>
+<line x1="670" y1="355" x2="564" y2="355" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="617" y="342" text-anchor="middle" font-size="18" fill="#1f2a44">best version</text>
+<line x1="425" y1="300" x2="425" y2="144" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="437" y="226" font-size="18" fill="#1f2a44">new prompt</text>
+<text x="20" y="320" font-size="19" fill="#1f2a44">Stop after</text>
+<text x="20" y="346" font-size="19" fill="#1f2a44">5 rounds, or</text>
+<text x="20" y="372" font-size="19" fill="#1f2a44">2 rounds with no gain</text>
+</svg>
