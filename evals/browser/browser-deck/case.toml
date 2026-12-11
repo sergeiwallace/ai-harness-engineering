@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "browser-deck"
-summary = "Opened in headless Chromium at 1920x1080 and at 1280x720 from the site built from this tree, the loop talk deck at talk/loop-engineering/slides/ steps with the Right arrow key through every slide and fragment in the order of the slide ids in slides.md, each press moving forward, until the last slide; at every step 300 ms after the key press no slide but the current one is visible, no element of the current slide (speaker notes and hidden fragments aside) lies outside the slide's box, every image on the current slide has loaded, and the page logs no script error and no console error other than the browser's failed-resource message, and no request to the site fails or returns HTTP 400 or above (requests to other hosts are not graded, and the site search index is served empty); at least 20 slides are reached; a screenshot of every step is saved"
+summary = "Opened in headless Chromium at 1920x1080 and at 1280x720 from the site built from this tree, the loop talk deck at talk/loop-engineering/slides/ steps with the Right arrow key through every slide and fragment in the order of the slide ids in slides.md, each press moving forward, until the last slide, which is reached within 400 presses; at every step 300 ms after the key press no slide but the current one is visible, no element of the current slide (speaker notes and hidden fragments aside) lies outside the slide's box, every image on the current slide has loaded, and the page logs no script error and no console error other than the browser's failed-resource message, and no request to the site fails or returns HTTP 400 or above (requests to other hosts are not graded, and the site search index is served empty); at least 20 slides are reached; a screenshot of every step is saved"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0009-browser-checks-on-the-built-site.md" }
@@ -20,3 +20,4 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^browser deck: [1-9]\\d* slides, 2 sizes, 0 findings$" }
 blocking = true
+
