@@ -153,7 +153,7 @@ stops:
     minutes: 5.5
     slides: [case-document-generation, case-this-talk, case-evalratchet, case-my-harness]
     image: "/assets/images/20-loop-engineering/case-studies.svg"
-    alt: "Three case studies side by side: regulated documents, this site and talk, and the open-source engine evalratchet."
+    alt: "Three case studies side by side: regulated documents, this site and talk, and the open-source engine eval-ratchet."
     caption: "Diagram drawn for this site."
     points:
       - "Every case: cases, a check, a keep rule"

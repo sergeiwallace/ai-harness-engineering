@@ -93,7 +93,7 @@ Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.h
 | Claude Desktop or claude.ai | a Project, your saved inputs and a spreadsheet | you want to improve instructions you reuse |
 | GitHub Copilot Chat | the same saved inputs, each in a new chat | your work is already in the editor |
 | A coding agent | a script that runs the cases and prints a table | you can run commands |
-| A team with a working loop | Inspect AI, LangSmith or evalratchet for the bookkeeping | the loop already works by hand |
+| A team with a working loop | Inspect AI, LangSmith or eval-ratchet for the bookkeeping | the loop already works by hand |
 
 <details markdown="1">
 <summary>One route that is closed: GitHub Models</summary>

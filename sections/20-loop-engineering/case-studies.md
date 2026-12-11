@@ -19,7 +19,7 @@ Real eval-driven loops, published and my own, including one where every check pa
 - The checks read files. Nobody used the page in a browser.
 - The fix is a check that uses the page, and a person who looks.
 
-![Three boxes side by side, one per case. Regulated documents: past expert documents as the case set, every number traced to a source. This site and talk: browser checks, advisory judges, a daily human review. evalratchet: an open-source engine for the keep-or-revert gate.]({{ '/assets/images/20-loop-engineering/case-studies.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
+![Three boxes side by side, one per case. Regulated documents: past expert documents as the case set, every number traced to a source. This site and talk: browser checks, advisory judges, a daily human review. eval-ratchet: an open-source engine for the keep-or-revert gate.]({{ '/assets/images/20-loop-engineering/case-studies.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
 
 *Three of my own cases. The middle box names browser checks, which are still being built, as the section below says. Diagram drawn for this site.*
 
@@ -27,12 +27,14 @@ Real eval-driven loops, published and my own, including one where every check pa
 
 | Case | What the loop improves | The check | Who decides |
 |---|---|---|---|
-| autoresearch (published) | one training file | one metric, after a run of exactly 5 minutes | the loop keeps or discards; a person edits the instructions |
-| Tax agents (published) | an agent that prepares tax returns | the agent's fields against the filed return | engineers review each proposed fix |
-| This wiki and its talk | pages, slides and a visualization | file checks, and now the page in a browser | the author, reading the rendered site |
-| Regulated documents | a drafting pipeline | traceable numbers, required sections, a comparison with expert documents | subject experts |
-| evalratchet | a coding-agent harness | recorded tasks, compared case by case | a keep, hold or revert verdict, then a person |
-| A personal harness | its own rules and skills | an eval on fixed cases | a person promotes each change |
+| autoresearch | one training file | one metric, after a run of exactly 5 minutes | the loop keeps or discards; a person edits the instructions |
+| Tax agents | an agent that prepares tax returns | the agent's fields against the filed return | engineers review each proposed fix |
+| This wiki | pages, slides and a visualization | file checks, and now the page in a browser | the author, reading the rendered site |
+| Regulated docs | a drafting pipeline | traceable numbers, required sections, a comparison with expert documents | subject experts |
+| eval-ratchet | a coding-agent harness | recorded tasks, compared case by case | a keep, hold or revert verdict, then a person |
+| My harness | its own rules and skills | an eval on fixed cases | a person promotes each change |
+
+The first two are published by others. The other four are mine.
 
 Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}) · [The improvement loop]({{ '/sections/17-building-a-harness/reflexivity-loop.html' | relative_url }})
 
@@ -101,7 +103,7 @@ Every number was true. None of them was about the thing the audience would look 
 
 Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}) · the page format, `docs/procedures/page-format.md` in this site's repository
 
-## evalratchet: an engine that is mostly refusals
+## eval-ratchet: an engine that is mostly refusals
 
 | Suite | Baseline | Candidate | Verdict |
 |---|---|---|---|
@@ -112,14 +114,14 @@ Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | rela
 
 *One real round on this site, 2026-12-11. The full report is `docs/evalratchet/2026-12-11-round.md` in this site's repository.*
 
-- [evalratchet](https://github.com/sergeiwallace/evalratchet) is an open-source Python package, in early development. It checks changes to a coding-agent harness the way a test suite checks code.
+- [eval-ratchet](https://github.com/sergeiwallace/evalratchet) is an open-source Python package, in early development. It checks changes to a coding-agent harness the way a test suite checks code.
 - It refuses to compare unlike runs, to spend past a budget, or to keep a change that broke a reliable case.
 - With one trial per case, a pass supports only a weak claim: a failure rate of at most 0.95 at 95 percent confidence.
 
 <details markdown="1">
-<summary>How evalratchet maps to the parts of a loop</summary>
+<summary>How eval-ratchet maps to the parts of a loop</summary>
 
-| Part | In evalratchet |
+| Part | In eval-ratchet |
 |---|---|
 | Case set | one folder per case; suites are marked regression or capability, development or sealed |
 | Graders | deterministic graders first; a model judge is advisory unless a recorded policy says otherwise |
@@ -177,7 +179,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 - autoresearch: Andrej Karpathy, [autoresearch](https://github.com/karpathy/autoresearch), repository with no date shown. Verified 2026-12-11.
 - Deep Agents: Vivek Trivedy, LangChain, [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), 2026-02-17. Verified 2026-12-11.
 - Error analysis and the date-handling example: Hamel Husain, [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/), 2025-03-24. Verified 2026-12-11.
-- The engine's design and status: Sergei Wallace and contributors, [evalratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet), its README. Verified 2026-12-09.
+- The engine's design and status: Sergei Wallace and contributors, [eval-ratchet](https://github.com/sergeiwallace/evalratchet), its README. Verified 2026-12-09.
 - This wiki's case: this repository's history, pull request 5, decision records 0007 and 0009, the recorded review verdicts and the 2026-12-11 round report.
 - The regulated-documents case describes my own project in general terms.
 

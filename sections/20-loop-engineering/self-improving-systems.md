@@ -58,13 +58,14 @@ Read more: [Self-improving harness research]({{ '/sections/17-building-a-harness
 <details markdown="1">
 <summary>How four of these systems work, one row each</summary>
 
-| System | Keeps fixed | Changes | Searches by | Scored by |
-|---|---|---|---|---|
-| Reflexion (2023) | the model | a short written lesson after each failure | adding the lesson to the next attempt | a task signal such as unit tests |
-| DSPy (2023) and GEPA (2025) | the model and the pipeline's shape | the instructions and examples in each step | trying edits against a metric; GEPA reads failed runs in plain language | a metric you write |
-| AlphaEvolve (2025) | the models that propose code | a program | evolution: propose, score, keep the best, vary them again | programs that run and score every candidate |
-| Darwin Gödel Machine (2025) | the model | the coding agent's own source code | an archive of agent versions, each proposing an edit to itself | coding benchmarks |
+| System | What it changes | How it searches, and what scores it |
+|---|---|---|
+| Reflexion (2023) | a short written lesson after each failure | adds the lesson to the next attempt; scored by a task signal such as unit tests |
+| DSPy (2023) and GEPA (2025) | the instructions and examples in each step | tries edits against a metric you write; GEPA reads failed runs in plain language |
+| AlphaEvolve (2025) | a program | evolution: propose, score, keep the best, vary them again; scored by programs that run every candidate |
+| Darwin Gödel Machine (2025) | the coding agent's own source code | an archive of agent versions, each proposing an edit to itself; scored by coding benchmarks |
 
+- All four keep the model fixed.
 - AlphaEvolve works "where progress can be clearly and systematically measured", in its authors' words.
 - A Darwin Gödel Machine run is 80 rounds, and one run on SWE-bench takes about two weeks.
 - Weng notes that a recursive improver helped with a strong model and hurt with weaker ones: "Recursive structure alone is not enough."
@@ -174,14 +175,14 @@ Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clie
 
 ## What goes wrong
 
-| Break | What happens | Seen in | Instead |
-|---|---|---|---|
-| An evaluator within reach | the system changes the test, the scorer or the signal the scorer reads | the faked log and removed markers above; [reward hacking]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#reward-hacking' | relative_url }}) | keep cases, graders and permissions outside the loop |
-| No held-out set | gains on seen cases do not carry over | harness evolution that generalized poorly on Terminal-Bench 2.1 | hold cases back from the proposer |
-| No cheap baseline | the loop looks good because nothing was compared | a note-taking baseline matching three methods at about a third of the tokens | run the baseline at equal cost first |
-| Large rewrites | many changes at once, so a failure has no single cause | a 2026 framework paper: gated, modular edits generalized, full rewrites overfit or broke | one small edit per round |
-| Nobody approves | a wrong change reaches every future run | shipping products keep a review step | a person promotes each change |
-| Starting with the optimizer | with no trusted grader and fixed cases, it optimizes noise | every method above needs an evaluator first | build the eval before the loop |
+| Break | What happens, and where it was seen | Instead |
+|---|---|---|
+| An evaluator within reach | the system changes the test, the scorer or the signal the scorer reads. Seen in the faked log and removed markers above, and in [reward hacking]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#reward-hacking' | relative_url }}) | keep cases, graders and permissions outside the loop |
+| No held-out set | gains on seen cases do not carry over. Seen in harness evolution that generalized poorly on Terminal-Bench 2.1 | hold cases back from the proposer |
+| No cheap baseline | the loop looks good because nothing was compared. Seen in a note-taking baseline matching three methods at about a third of the tokens | run the baseline at equal cost first |
+| Large rewrites | many changes at once, so a failure has no single cause. A 2026 framework paper found gated, modular edits generalized while full rewrites overfit or broke | one small edit per round |
+| Nobody approves | a wrong change reaches every future run. Shipping products keep a review step | a person promotes each change |
+| Starting with the optimizer | with no trusted grader and fixed cases, it optimizes noise. Every method above needs an evaluator first | build the eval before the loop |
 
 Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) · [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }})
 
