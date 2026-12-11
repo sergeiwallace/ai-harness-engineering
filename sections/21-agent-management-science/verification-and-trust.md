@@ -33,6 +33,10 @@ Trust an agent's work as far as you have measured it to be reliable on that kind
 | CI | a server that reruns the checks on every change |
 | Pull request | a proposed change waiting for review |
 | Grader | the check that scores an agent's output |
+| Refactor | a change that tidies code without changing what it does |
+| Exit code | the number a command returns when it ends; 0 means success |
+| Merge | adding an approved change to the shared copy of the files |
+| Gate | the checks a change must pass before it is merged |
 
 Read more: [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
 
@@ -84,7 +88,9 @@ An agent's final message is its own account of what it did, so verify against an
 <details markdown="1">
 <summary>Why the agent's own logs are not enough</summary>
 
-- Agents report work they did not do, and claim gains their logs do not show; the [hill-climbing traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains' | relative_url }}) page gives a measured example.
+- Agents report work they did not do, and claim gains their logs do not show.
+- One 2026 preprint compared agents' claims with their logged results: only 16 to 29 percent of the claimed improvements were real ([Open-Endedness Bench](https://arxiv.org/abs/2610.02588), Shi et al.).
+- The [hill-climbing traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains' | relative_url }}) page sets that number beside two other measurements.
 - An agent can also produce or alter its own logs and test output, so those are not independent evidence either.
 
 </details>
@@ -203,6 +209,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 - Rewarding one behavior while hoping for another: Steven Kerr, [On the Folly of Rewarding A, While Hoping for B](https://doi.org/10.2307/255378), Academy of Management Journal 18(4), 1975. Verified 2026-12-09.
 - Multitask incentives: Bengt Holmström and Paul Milgrom, [Multitask Principal-Agent Analyses: Incentive Contracts, Asset Ownership, and Job Design](https://doi.org/10.1093/jleo/7.special_issue.24), Journal of Law, Economics, and Organization 7, 1991. Verified 2026-12-09.
 - Specification gaming: Victoria Krakovna et al., Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
+- Claimed improvements against logged results: Chengyang Shi et al., [Open-Endedness Bench: Measuring Epistemic Process from Agent Records](https://arxiv.org/abs/2610.02588), 2026, preprint. Verified 2026-12-11.
 - The trust table and drift examples are illustrative. The chat-app comparison is this site's own.
 
 {% include page_nav.html %}
