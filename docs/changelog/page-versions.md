@@ -19,6 +19,41 @@ No calibration has been recorded yet. Each entry will give the date, the judge i
 count, agreement, true positive rate and true negative rate with their lower bounds, and whether
 every labelled-light page scored at most 2/5.
 
+## Judged runs
+
+One table per judged commit. A judge id names the model, the prompt and the wording of the twelve
+criteria, so a reworded criterion is a new judge and scores are never compared across judge ids.
+The judge is the same model family as the page authors, so its scores are advisory until the
+calibration above is recorded.
+
+### Commit `846a23a`, judge `judge-a68b56752fb2ef5f` (first wording of the criteria)
+
+Judged 2026-12-11. Full table with the judge's sentence for each failed criterion:
+[scores/846a23a.md](scores/846a23a.md). No page reached 3/5. Three pages scored 1/5 because a
+table needs sideways scrolling at 200 percent zoom. Criteria 6 and 10 failed every page, which
+is why they were reworded in decision record 0009.
+
+| Page | Score (band out of 5, criteria passed out of 12) | Failed criteria |
+|---|---|---|
+| [From prompts to context to loops](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html) | 1/5 (6 of 12) | 2, 3, 6, 7, 10, 12 |
+| [Loop Engineering](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/) | 1/5 (7 of 12) | 2, 4, 6, 8, 10 |
+| [Graders: deterministic first](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/graders.html) | 1/5 (7 of 12) | 2, 6, 7, 8, 10 |
+| [Self-Improving AI Loops: Hill-Climbing with Evals](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/) | 2/5 (3 of 12) | 3, 4, 5, 6, 7, 8, 9, 10, 12 |
+| [Case study: green checks, broken page](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html) | 2/5 (6 of 12) | 4, 6, 7, 8, 10, 12 |
+| [Case studies](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/case-studies.html) | 2/5 (8 of 12) | 6, 7, 8, 10 |
+| [Long-running autonomy with a person in the loop](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html) | 2/5 (8 of 12) | 4, 6, 8, 10 |
+| [The self-improving harness](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html) | 2/5 (8 of 12) | 3, 6, 8, 10 |
+| [The ratchet](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html) | 2/5 (8 of 12) | 6, 7, 10, 12 |
+| [Negative controls and ablations](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html) | 2/5 (8 of 12) | 4, 6, 8, 10 |
+| [Hill-climbing and its traps](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html) | 2/5 (9 of 12) | 6, 8, 10 |
+| [Self-improving systems](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html) | 2/5 (9 of 12) | 6, 8, 10 |
+| [How to start on Monday](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/start-monday.html) | 2/5 (9 of 12) | 6, 8, 10 |
+| [Evaluations](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/) | 2/5 (9 of 12) | 6, 8, 10 |
+| [Model judges and how to trust them](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/model-judges.html) | 2/5 (9 of 12) | 6, 8, 10 |
+| [Repeated runs: pass@k and pass^k](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/repeated-runs.html) | 2/5 (9 of 12) | 6, 8, 10 |
+| [Anatomy of an eval-driven loop](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html) | 2/5 (10 of 12) | 6, 10 |
+| [Start here: loops without a custom harness](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html) | 2/5 (10 of 12) | 6, 10 |
+
 ## Versions
 
 | Landed (UTC) | Pull request | Merge commit | Page | Score before | Score after | Criteria that changed | What changed | Live page | Source |
