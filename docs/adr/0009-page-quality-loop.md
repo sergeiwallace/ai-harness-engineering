@@ -236,3 +236,60 @@ scripts/page_score.py <baseline run id> <candidate run id>
 - Letting the judge block alone. With one model family and few labels, a wrong verdict would
   hold good pages back.
 - Judging the Markdown source. The failure this loop answers was invisible in the source.
+
+## Implementation state
+
+As built on 2026-12-11. This section says what runs today and where it differs from the text
+above.
+
+### What runs
+
+| Part | File | State |
+|---|---|---|
+| Capture for the judge | `evals/quality/capture.py` | Runs. Takes the screens, one screenshot per section, section heights, zoom overflow and visible text |
+| Rubric judge | `scripts/page_judge.py run` | Runs. One model call per judged criterion per page |
+| Score table and keep rule | `scripts/page_score.py` | Runs. Exit codes as in Interfaces, plus 2 when the two runs name different judges |
+| Second reading of a drop | `scripts/page_judge.py confirm` | Runs |
+| Fixtures and labels | `evals/quality/fixtures/`, `evals/quality/labels/` | In place. Calibration is in `docs/changelog/judge-calibration.md` |
+| Engine-native `quality` suite | `evalratchet.toml` | Not wired. See the fallback below |
+
+### Declared fallback: the judge runs beside the engine, not inside it
+
+The decision above has the engine call the judge through its `llm` grader. Today the two scripts
+run the judge directly and write the verdict files the score rule reads. The reasons:
+
+1. A suite's cases are every subdirectory of `evals/<suite name>/`. A suite named `quality` over
+   `evals/quality/` makes `evalratchet validate` stop with `evals/quality/fixtures: no case.toml`,
+   exit 2, because `fixtures/`, `labels/` and `runs/` are not cases. The suite needs its own
+   directory, or those three need a new home.
+2. A trial runs in the engine's sandbox, which has no browser. The screenshots must exist before
+   the trial starts, so each case would carry a capture made outside the engine. That is what the
+   fallback already does.
+
+What is proven for the engine path: `scripts/page_judge.py` with no subcommand is the wrapper the
+`llm` grader expects. Fed the engine's own prompt on standard input in one real call, it printed
+`{"verdict": "pass", "cost_usd": 0.032042}` and wrote the reason to the file named by
+`--reasons`.
+
+What the fallback gives up:
+
+| The engine would give | The fallback does instead |
+|---|---|
+| Protected files restored from the pinned commit before grading | `evals/` is in `[integrity] protected_paths`. The two scripts are not yet, because another open change edits the same line. Add `scripts/page_judge.py` and `scripts/page_score.py` when it lands |
+| A recorded run per trial in the engine's records | Verdict files, the judged manifests and `run.json` committed under `evals/quality/runs/` |
+| `[budget]` with a hard limit | Each run prints its token counts and its cost at the list prices it was given |
+| A refusal to compare across judges | `scripts/page_score.py` exits 2 when the two runs name different judge ids |
+| Verdicts marked `same_family` and advisory | Stated in each table. The score steers the loop and never outranks a person |
+
+### Other differences from the text above
+
+- The screenshots and the manifest the judge reads come from `evals/quality/capture.py`, not from
+  `scripts/browser_check.py`.
+- Criteria 1 and 2 are decided in code from the capture's findings. The model is not asked.
+- Criterion 6 fails in code, with no model call, when a counted section is taller than one 1080
+  pixel screen. A heading that is not shown, such as the present-mode card's, starts no section.
+- Part 1 of the keep rule, the `browser` suite, belongs to a separate change. `scripts/page_score.py`
+  applies parts 2 and 3 and the second reading.
+- `evalratchet calibrate` was run with a fresh records directory. The records directory on the
+  build host holds a comparison written by an older engine version, and the engine refuses to
+  load it. The repository's configuration was not changed.
