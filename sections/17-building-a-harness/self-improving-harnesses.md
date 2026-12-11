@@ -146,8 +146,8 @@ Three 2026 studies measured what the four layers assume: instructions alone hold
 
 | Study | What was compared | Headline number |
 |---|---|---|
-| TRACE | corrections kept in memory, against corrections turned into checks | with memory alone, more than half of the checks were still broken |
-| Instruction Stacking Collapse | one instruction, against twenty | at twenty, no model followed more than about 6 in 10 |
+| TRACE | corrections kept in memory, against corrections turned into checks | with memory alone, more than half of the preference checks still failed |
+| Instruction Stacking Collapse | one instruction, against twenty | at twenty, the best of three models followed about 6 in 10 |
 | Instruction adherence in configuration files | early steps of a session, against later ones | the odds of compliance fell about 5.6% with each step |
 
 <details markdown="1">
