@@ -9,12 +9,15 @@ last_updated: "2026-12-10"
 
 # Self-Improving AI Loops: Hill-Climbing with Evals
 
-This deck is a 45-minute talk on loop engineering: the loops we build around a coding or writing agent. Its focus is the eval-driven loop, which scores each change and keeps only those that raise the measured score. It is for an intermediate technical audience. A four-slide on-ramp serves people who use Claude Desktop or the Claude Code CLI as installed. The talk runs 38 minutes, including a live demo of about 2.5 minutes, then 7 minutes of questions. The backup slides answer likely questions and list every source.
+This deck is a 45-minute talk on loop engineering: the loops we build around a coding or writing agent. Its focus is the eval-driven loop, which scores each change and keeps only those that raise the measured score. It is for an intermediate technical audience. A four-slide on-ramp serves people who use Claude Desktop or the Claude Code CLI as installed. The talk runs about 42 minutes, including a live demo of about 2.5 minutes, then 3 minutes of questions. The backup slides answer likely questions and list every source.
+
+The talk can also be given from this site. Press P, or start with the button below, and each page on the talk path opens as one screen with a large heading, a diagram and its key points. The arrow keys and Page Up and Page Down move between stops, and P again returns to the normal page. The bar at the bottom shows the stop, the minute mark and a link to the matching slides. The [presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | relative_url }}) lists every stop with what to say.
 
 {% assign deck_url = "/talk/loop-engineering/slides/" | relative_url %}
 {% assign viz_url = "/loop-visualization/app/" | relative_url %}
 
-[Present the slides]({{ deck_url }}){: .btn .btn-primary target="_blank" rel="noopener" }
+[Present from this site]({{ '/talk/loop-engineering/?present' | relative_url }}){: .btn .btn-primary }
+[Present the slides]({{ deck_url }}){: .btn target="_blank" rel="noopener" }
 [Open the loop visualization]({{ viz_url }}){: .btn target="_blank" rel="noopener" }
 
 The live demo slide, after the ratchet slide, steps through the [loop visualization]({{ viz_url }}){:target="_blank" rel="noopener"}. It opens at the [Round 1 keep]({{ viz_url }}#round-1-ratchet){:target="_blank" rel="noopener"} and the [Round 2 revert]({{ viz_url }}#round-2-ratchet){:target="_blank" rel="noopener"}.
