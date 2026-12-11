@@ -15,6 +15,14 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.2] - 2026-12-11T09:33:23Z
+
+[Pull request #27](https://github.com/sergeiwallace/ai-harness-engineering/pull/27): Present mode shows each stop's key points and diagram once, on the card.
+
+### Changed
+
+- `_includes/head_custom.html`
+
 ## [0.10.1] - 2026-12-11T09:20:16Z
 
 [Pull request #37](https://github.com/sergeiwallace/ai-harness-engineering/pull/37): Twelve more talk slides carry a diagram or a table.
