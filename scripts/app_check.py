@@ -66,7 +66,7 @@ SNAPSHOT_JS = """
   }));
   const text = (id) => document.getElementById(id)?.textContent?.trim() ?? null;
   const fonts = [...document.body.querySelectorAll('*')]
-    .filter((e) => !(e instanceof SVGElement) && e.getClientRects().length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+    .filter((e) => !(e instanceof SVGElement) && e.getClientRects().length && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && (() => { const r = e.getBoundingClientRect(); return r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight; })() && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
     .map((e) => ({ sel: e.closest('.caption') ? 'caption' : (e.id || e.className || e.tagName), px: parseFloat(getComputedStyle(e).fontSize), box: box(e) }));
   const svgFonts = svg ? [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim()).map((t) => {
     const r = t.getBoundingClientRect();
@@ -80,16 +80,19 @@ SNAPSHOT_JS = """
   const lum = (rgb) => rgb.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
     .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
   const ground = (e) => {
+    const layers = [];
     const node = e.tagName === 'text' && e.closest('g.node');
     if (node) {
       const fill = rgba(getComputedStyle(node.querySelector('rect')).fill);
-      if (fill && fill[3] > 0) return fill;
+      if (fill) layers.push([fill[0], fill[1], fill[2], fill[3] * +getComputedStyle(node.querySelector('rect')).fillOpacity]);
     }
-    for (let n = e instanceof SVGElement ? e.ownerSVGElement : e; n; n = n.parentElement) {
+    for (let n = e instanceof SVGElement ? e.ownerSVGElement : e; n && !(layers.length && layers[layers.length - 1][3] >= 1); n = n.parentElement) {
       const bg = rgba(getComputedStyle(n).backgroundColor);
-      if (bg && bg[3] > 0) return bg;
+      if (bg && bg[3] > 0) layers.push(bg);
     }
-    return [255, 255, 255, 1];
+    let out = [255, 255, 255];
+    for (const [r, g, b, a] of layers.reverse()) out = [r, g, b].map((v, i) => a * v + (1 - a) * out[i]);
+    return out;
   };
   const look = (e, paints) => {
     if (!e) return { why: 'is missing' };
@@ -238,6 +241,7 @@ def check_order(rep: Report, where: str, before: dict, after: dict) -> None:
         rep.add(where, f"{len(b)} highlighted nodes, expected exactly one")
         return
     if len(a) != 1:
+        rep.add(where, f"the step before showed {len(a)} highlighted nodes, expected exactly one")
         return
     if a == b:
         rep.add(where, f"the highlight stayed on {a[0]} although the step changed")
@@ -412,6 +416,8 @@ def check_numbers(rep: Report, where: str, snap: dict) -> None:
         if len(row) != 5:
             rep.add(where, f"log row {i + 1} has {len(row)} cells")
             continue
+        if row[0] != ("Baseline" if i == 0 else str(i)):
+            rep.add(where, f"log row {i + 1} is labelled {row[0]!r}, expected {'Baseline' if i == 0 else str(i)!r}")
         rule = [w.strip() for w in row[1].split(",") if w.strip()]
         d, h = PAIR.match(row[2]), PAIR.match(row[3])
         if not d or not h:
@@ -485,6 +491,10 @@ def walk_forward(rep: Report, page, label: str, how: str, shots: Path | None, mo
     if pos[0] != 1:
         rep.add(f"{label}", f"the app opened on step {pos[0]}, not step 1")
     total = pos[1]
+    if total < 1:
+        rep.add(f"{label} step 1", f"the step counter says there are {total} steps")
+        rep.states += 1
+        return states
     if "walk" in checks and states[0]["prevDisabled"] is not True:
         rep.add(f"{label} step 1", "Back is enabled on the first step")
     for n in range(1, total + 1):

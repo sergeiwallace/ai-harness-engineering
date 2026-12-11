@@ -45,6 +45,12 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
     ("shapes", "counter-hidden"): [
         ("src/main.js", "  ui.count.textContent = `Step ${index + 1} of ${steps.length}`;", "  ui.count.textContent = `Step ${index + 1} of ${steps.length}`;\n  ui.count.style.visibility = \"hidden\";"),
     ],
+    ("walk", "first-step-unhighlighted"): [
+        ("src/main.js", "    const active = id === step.node;", "    const active = index > 0 && id === step.node;"),
+    ],
+    ("shapes", "zero-step-total"): [
+        ("src/main.js", "`Step ${index + 1} of ${steps.length}`", "`Step ${index + 1} of 0`"),
+    ],
     ("shapes", "arrowheads-scaled-by-length"): [
         ("src/graph.js", "  const base = { x: tip.x - ux * ARROW.length, y: tip.y - uy * ARROW.length };", "  const k = len / 200;\n  const base = { x: tip.x - ux * ARROW.length * k, y: tip.y - uy * ARROW.length * k };"),
         ("src/graph.js", "  const px = -uy * (ARROW.width / 2);\n  const py = ux * (ARROW.width / 2);", "  const px = -uy * (ARROW.width / 2) * k;\n  const py = ux * (ARROW.width / 2) * k;"),
@@ -91,6 +97,13 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
     ],
     ("numbers", "labels-say-ham"): [
         ("src/main.js", '    label.textContent = c.spam ? "spam" : "not spam";', '    label.textContent = c.spam ? "spam" : "ham";'),
+    ],
+    ("numbers", "round-labels-repeat"): [
+        ("src/main.js", '      h.round === 0 ? "Baseline" : String(h.round),', '      "Baseline",'),
+    ],
+    ("numbers", "translucent-panels-on-white"): [
+        ("src/style.css", "  height: 100%;\n  background: var(--bg);", "  height: 100%;\n  background: #ffffff;"),
+        ("src/style.css", ".panel {\n  background: var(--panel);", ".panel {\n  background: rgba(0, 0, 0, 0.05);"),
     ],
     ("numbers", "typed-in-control"): [
         ("src/main.js", '`Negative control, "${CONTROL_NAME}": ${c.correct} of ${c.total} development cases right (${fraction(c)}).`', '`Negative control, "${CONTROL_NAME}": 3 of 12 development cases right (0.25).`'),
