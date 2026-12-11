@@ -1,0 +1,219 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "25d452858e7fa7a49c537aeafe07aeb15f6b2fd21bf964bf0b89105c8de71a92",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "ce07dbfe112334108f22d5d6fd315438a6f282cf3a7b2ae5a6c3b8766c17f014",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "a0e8cae3e099581a398ad8cc052795c22e5a105bd6255a03c351a76c1b1081e7",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "e1dd18bf11628ec8902f4f85ddcb0e7e682ad50b298013707159346f9f2f780a",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "3b874fa67703c69b1f78d365b1cde85044ee039b3997ad025b26843f925e6029",
+    "scroll_y": 4005
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "25d452858e7fa7a49c537aeafe07aeb15f6b2fd21bf964bf0b89105c8de71a92",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "ce07dbfe112334108f22d5d6fd315438a6f282cf3a7b2ae5a6c3b8766c17f014",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "a0e8cae3e099581a398ad8cc052795c22e5a105bd6255a03c351a76c1b1081e7",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "e1dd18bf11628ec8902f4f85ddcb0e7e682ad50b298013707159346f9f2f780a",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "3b874fa67703c69b1f78d365b1cde85044ee039b3997ad025b26843f925e6029",
+    "scroll_y": 4005
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "e0d4d09c393b07cc2e2939a56f9ce228e99b1d7de1ec7151c94724a2691ab486",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "e7a36a14b143bcec56b6157225d2bc06b21c58d4cf9c232984d1f11083965da0",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 234
+    },
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 64
+    }
+   ],
+   "250": [],
+   "150 open": [],
+   "200 open": [
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 234
+    },
+    {
+     "kind": "box",
+     "what": "div.table-wrapper",
+     "excess_px": 64
+    }
+   ],
+   "250 open": []
+  }
+ },
+ "title": "Anatomy of an eval-driven loop | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 5,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 997,
+   "height_px": 381,
+   "file": "section-00.jpg",
+   "sha256": "e2171833dad43bce7cd054dfe3d4350d1314a95220ab8a2cfe525db7348aad00",
+   "scroll_y": 985
+  },
+  {
+   "heading": "The parts",
+   "top_px": 1378,
+   "height_px": 642,
+   "file": "section-01.jpg",
+   "sha256": "33f35b94179e00ad0b429f8242904eee4ac7817d8e99f114925e3f27bf44c285",
+   "scroll_y": 1366
+  },
+  {
+   "heading": "The generator",
+   "top_px": 2020,
+   "height_px": 190,
+   "file": "section-02.jpg",
+   "sha256": "3b4255c96392a6931cd808ca1220faffad02aeb4f70fef23277b62721b22921f",
+   "scroll_y": 2008
+  },
+  {
+   "heading": "The case set",
+   "top_px": 2210,
+   "height_px": 123,
+   "file": "section-03.jpg",
+   "sha256": "5b2e8584c83cef8389a6066ced6470532ff61078241903cdd19f3a1dc06a9ada",
+   "scroll_y": 2198
+  },
+  {
+   "heading": "The ratchet",
+   "top_px": 2334,
+   "height_px": 123,
+   "file": "section-04.jpg",
+   "sha256": "e9c16bb5fad0e8bf3ea7022ae103291564918ec6b69fc29dadfde425ecd58c26",
+   "scroll_y": 2322
+  },
+  {
+   "heading": "The budget",
+   "top_px": 2457,
+   "height_px": 240,
+   "file": "section-05.jpg",
+   "sha256": "4c89d6bf8334068afe1607fe3cc9d65e74971aed6a89cd2b902868e0e7d4c23c",
+   "scroll_y": 2445
+  },
+  {
+   "heading": "The stop rule",
+   "top_px": 2697,
+   "height_px": 334,
+   "file": "section-06.jpg",
+   "sha256": "f221f07050c897e76abe625f649fd59cd1cdd567542f77a5c4b22087b76466ed",
+   "scroll_y": 2685
+  },
+  {
+   "heading": "Human checkpoints",
+   "top_px": 3031,
+   "height_px": 295,
+   "file": "section-07.jpg",
+   "sha256": "97795a610fe9d8bc39ae940da361371e279a7deab7504580bcecdffade9e8dca",
+   "scroll_y": 3019
+  },
+  {
+   "heading": "The record",
+   "top_px": 3326,
+   "height_px": 149,
+   "file": "section-08.jpg",
+   "sha256": "db4b24a4ad8a1656d3b6fc7bc2484d74d0e5aa67a066691139dcc6eada005227",
+   "scroll_y": 3314
+  },
+  {
+   "heading": "Worked example: five rounds",
+   "top_px": 3474,
+   "height_px": 743,
+   "file": "section-09.jpg",
+   "sha256": "e0f98fe69fb13d4db6ec58adcc6316858f026356124460ed84a346db823e6b2a",
+   "scroll_y": 3462
+  },
+  {
+   "heading": "Pitfalls",
+   "top_px": 4217,
+   "height_px": 335,
+   "file": "section-10.jpg",
+   "sha256": "3b874fa67703c69b1f78d365b1cde85044ee039b3997ad025b26843f925e6029",
+   "scroll_y": 4005
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4552,
+   "height_px": 485,
+   "file": "section-11.jpg",
+   "sha256": "3b874fa67703c69b1f78d365b1cde85044ee039b3997ad025b26843f925e6029",
+   "scroll_y": 4005
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 5,
+ "visible_text": "← Previous: From prompts to context to loops [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Anatomy of an eval-driven loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/eval-loop-anatomy]\nNext: The ratchet → [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\n\nLast updated 2026-12-09 · Slide: Anatomy of an eval-driven loop [link: /ai-harness-engineering/talk/slides/#/]\n\nAnatomy of an eval-driven loop\n\nPart of Loop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/].\n\nAn eval-driven loop has seven parts: a generator, a case set, graders, a ratchet, a budget, a stop rule and human checkpoints. The generator proposes a candidate, and the graders score it on a fixed case set. The ratchet keeps the candidate only if it beats the best version so far. Each part guards against its own failure, named in the last column of the table below.\n\n[figure, alt text: A flow diagram. A generator proposes a candidate. The candidate runs on a frozen case set several times. Graders score each run, deterministic checks first and a model judge second. A ratchet compares the scores with the best version so far, case by case. If no reliable case got worse and the score rose, the candidate becomes the new best; otherwise it is reverted. Every round is written to an append-only record. A budget check and a stop rule sit before the next round. A person reviews the kept versions at set points.]\n\nThe seven parts of one round. Diagram drawn for this page.\n\nTo watch these parts work over several rounds, open the loop visualization [link: /ai-harness-engineering/loop-visualization/app/]. It steps through a baseline, a kept round, a reverted round and the stop rule. The visualization page [link: /ai-harness-engineering/loop-visualization/] lists its controls.\n\nCONTENTS\nThe parts [link: #the-parts]\nThe generator [link: #the-generator]\nThe case set [link: #the-case-set]\nThe ratchet [link: #the-ratchet]\nThe budget [link: #the-budget]\nThe stop rule [link: #the-stop-rule]\nHuman checkpoints [link: #human-checkpoints]\nThe record [link: #the-record]\nWorked example: five rounds [link: #worked-example-five-rounds]\nPitfalls [link: #pitfalls]\nSources [link: #sources]\nThe parts\nPart\tWhat it is\n\tExample for a prompt that writes test names\n\tWithout it\n\nGenerator\twhatever proposes the next candidate: an agent editing a prompt, a script trying settings, a person\tan agent rewrites one sentence of the prompt each round\tnothing new is proposed\nCase set\tfixed inputs with a known way to judge each output, frozen for the whole climb\t40 functions, each with the behavior its test must name\tscores from different rounds measure different things\nGraders\tthe checks that turn an output into pass or fail\ta regex that the name follows test_<given>_<when>_<then>, then a model judge asked whether the name states the behavior\tthere is no way to tell a pass from a fail\nRatchet\tthe keep-or-revert rule, applied per case against the best version so far\tkeep only if the pass count rises and no case that passed reliably now fails\ta worse candidate can replace a better one\nBudget\ta limit on money, time or rounds, checked before each round\tat most 10 rounds and a set dollar amount of model calls\tcost has no ceiling\nStop rule\twhen the loop ends, decided before it starts\tstop at 38 of 40, at the budget, or after 3 rounds with no gain\tthe loop runs until something looks like a gain\nHuman checkpoints\twhere a person reads results and decides\tbefore a kept prompt is used by the team; when the loop stops\toutput a grader wrongly passes reaches users unseen\nThe generator\n\nThe generator is the only part that is creative. Everything else in the loop exists to check it.\n\nA generator can be a person, a script or an agent. An agent is the usual choice once the case set and graders exist, because it can read the failures and propose a targeted change. Give it the failures, not the case set’s answers. An agent that can read the expected outputs will write a candidate that matches them, which is a form of the overfitting described in Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html].\n\nThe case set\n\nA case is one input plus a way to judge its output. The case set is frozen for the whole climb and split into development and held-out cases. Evaluations [link: /ai-harness-engineering/sections/24-evaluations/] covers the split, repeated runs and the bound a pass count gives.\n\nThe ratchet\n\nThe ratchet keeps a candidate only when it beats the best version so far, case by case, and otherwise reverts. The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html] works through a per-case comparison and what makes two runs comparable.\n\nThe budget\n\nEvery round costs model calls, compute and time. Set the budget before the first round and check it before each one:\n\nEstimate the round’s cost from a measured sample: cases times runs times the cost per run.\nCompare it with what is left.\nRefuse the round if it would exceed the budget.\n\nSpend tracking and budget checks [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html] works through the arithmetic.\n\nThe stop rule\n\nA stop rule names when the loop ends. Write it before the first round, so the loop does not keep going because it has not yet found a gain.\n\nStop when\n\tExample\n\na target is reached\t38 of 40 cases pass\nthe budget is spent\t10 rounds, or the dollar cap\nprogress stalls\t3 rounds in a row with no kept candidate\n\nWhen it stops, the loop reports the best version, its scores on both splits, and the cases that still fail, so a person can see what is left.\n\nHuman checkpoints\n\nA person checks the loop at the points where a wrong result is expensive. Typical points:\n\napproving the case set and graders before the first round, because every later number depends on them\nreading the failures when the loop stops\npromoting a kept candidate into use\nreviewing a sample of passing outputs, since a grader can pass work a person would reject.\n\nThe last point catches problems no grader was written for. LangChain’s article puts it in terms of links: a script can check that links resolve, and it takes a person to see that the framing is wrong for the audience.\n\nThe record\n\nWrite every round to an append-only record: the candidate’s identity, the comparability fields, the per-case results and the verdict. An append-only file means a line is never edited or deleted after it is written. The record lets you reproduce a decision, and it is the evidence a person reads at a checkpoint. An agent’s summary of what it improved is not evidence until the record confirms it.\n\nWorked example: five rounds\n\nThe prompt that writes test names, 40 development cases and 10 held-out cases, 3 runs per case. For the development score, a case passes if at least 2 of its 3 runs pass. A reliable case is one that passed 3 of 3 in the best kept version. Each round is compared with the best kept version, not with the round before it.\n\nRound\tChange\n\tDevelopment\tBest kept before the round\tReliable cases broken\tVerdict\n\n0\tbaseline\t27 of 40\t \t \tbaseline\n1\tadd two example names\t31\t27\t0\tkeep\n2\task for the behavior before the name\t34\t31\t1\thold; a 10-run confirmation fails the case 6 times, so revert\n3\tforbid the word “works” in names\t33\t31\t0\tkeep\n4\tname the three parts of the pattern\t35\t33\t0\tkeep\n5\tshorten the instructions\t35\t35\t0\tno gain, revert\n\nRound 2 scored highest so far and was still reverted, because it broke a case that had always passed. Round 3 scored lower than round 2 and was kept, because the bar was round 1’s 31.\n\nAfter round 5 the loop runs the round-4 prompt on the held-out cases: 8 of 10, against 6 of 10 for the baseline. Two cases out of ten is consistent with a gain, but it does not establish one. A paired comparison over repeated trials, or a larger held-out set, would be needed before the team relies on it. A person also reads the five development cases that still fail, finds two whose expected behavior is ambiguous, and fixes those cases before the next climb.\n\nPitfalls\nPitfall\n\tWhat happens\n\tInstead\n\nStarting each round from the last attempt\ta reverted change’s damage carries forward\tstart from the best kept version\nGating on the average\ta broken reliable case hides under gains elsewhere\tcompare per case\nEditing cases mid-climb\tthe score moves for reasons unrelated to the candidate\tfreeze the set; fix cases between climbs\nNo held-out split\tyou cannot tell learning the task from learning the cases\tkeep a split the generator never sees\nA stop rule written after the climb starts\tthe loop runs until something looks like a gain\twrite it first\nSources\nThe human checkpoint that a script cannot replace, and the absence of a measured gate in loop 4: Sydney Runkle, The Art of Loop Engineering [link: https://www.langchain.com/blog/the-art-of-loop-engineering], LangChain blog, 2026-06-16. Verified 2026-12-09.\nCapability and regression suites, repeated trials, held-out sets: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nAverages hiding per-example regressions, and overfitting to the development cases: Dhruv Santhanam, LangChain, What Is Eval-Driven Development? How to Improve AI Agents [link: https://www.langchain.com/blog/what-is-eval-driven-development], 2026. Verified 2026-12-09.\nPer-case comparison as the place the climb happens: Google Developers Blog, Hill-Climbing Agent Quality with Agents CLI Evaluation [link: https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/], 2026. Verified 2026-12-09.\nPaired comparisons and the statistics of eval results: Anthropic, A statistical approach to model evaluations [link: https://www.anthropic.com/research/statistical-approach-to-model-evals], 2024. Verified 2026-12-09.\nThe one-sided 95 percent upper confidence limit with zero failures is the exact binomial bound under independent trials with a fixed failure probability, computed for this page. The worked example is illustrative.\n← Previous: From prompts to context to loops [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Anatomy of an eval-driven loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/eval-loop-anatomy]\nNext: The ratchet → [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

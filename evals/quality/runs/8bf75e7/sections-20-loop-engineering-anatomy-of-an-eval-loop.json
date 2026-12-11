@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
+ "title": "Anatomy of an eval-driven loop | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "b25f1798f7798982ae78d0f2d9d8ab3d5baf7297b72a170cf1dbab537cc5f0ae",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "4a21a8e61c145371d8892791a1909d58286a449c13d37c3b74e3f888c3ba9e5a",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "2adfd4d8759c8f23d0ab13240f5237b6c3ffb9eddbdb048007021527628c6f65",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 234 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "d77f37d5259deff5202d926680ed71a6691b6ab50fa56a7c222b08946002d15b",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, then a three-sentence paragraph and the diagram, with no list of 3 to 5 short key points anywhere."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "d405725091663837b861049fd0e1da6a8fd1c4dcc3991941f9d14f4dd408ba3f",
+   "verdict": "pass",
+   "reason": "Screen 1 has one diagram, undistorted at both zoom levels, with consistent boxes and same-size arrows; every part is labelled and it shows one round's flow."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "65d70412fc9aa0db14348d057caf426f3ba2d697d17c7d3e18b99d8b4a8d5514",
+   "verdict": "fail",
+   "reason": "On screens 4 and 5, the paragraph beginning \"After round 5 the loop runs the round-4 prompt\" wraps to four lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "bd7854d23e3f678d399d807d7313d291c4e7fe01221a88a59340489cb94e5c63",
+   "verdict": "fail",
+   "reason": "The generator, The case set, The ratchet and The record sections are paragraphs only, with no figure, table or short list to carry the point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "fc8ef61b3fb828c3b93377597cd48a2cb585fcfb6d180b8fecd1840279a9bc13",
+   "verdict": "fail",
+   "reason": "The sections \"The generator\", \"The case set\", \"The ratchet\" and \"The record\" are prose paragraphs only, with no figure, table or list on their screens."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "19a9dbae212ceac385e996ac05223575ff6d49fa6889f1c6713d7911dbac5dd6",
+   "verdict": "fail",
+   "reason": "No section ends with a \"Read more\" line, and The parts, The stop rule, Human checkpoints, The record, Worked example and Pitfalls end without any deeper link."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "8de1186a19531ee1bd1284ae73238c3d2b7c62e034c71e88a07a3be09145ace8",
+   "verdict": "pass",
+   "reason": "The 'Worked example: five rounds' section gives concrete scores per round, 'The parts' table compares the parts, and the 'Pitfalls' table lists what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "e1dab78a67b0425ff2d879427bce230b3e6ffeea75dcb18314c07f8234ffbd44",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as regex, model judge, held-out cases, comparability fields and paired comparison, are used without explanation in The parts table and later sections."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "75423a95a133651367bdbf9dbbc62f7dd8debb53463ceff95ea8c2afe6bde036",
+   "verdict": "pass",
+   "reason": "The only outside claims are the LangChain link-checking point in Human checkpoints and the eval practices in Pitfalls, each matched to a named Sources entry; the worked-example numbers are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "2ea300d203931d3ca3faf53844e74a8430bcdc61f4ec6d042e7dd70d91606e0f",
+   "verdict": "fail",
+   "reason": "The page has no 'why it matters' section, and the try-it link sits at the top while the worked example comes before Pitfalls, so the order breaks."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 2236,
+  "cache_read_tokens": 43974,
+  "cache_write_tokens": 26250,
+  "cost_usd": 0.255064
+ }
+}
