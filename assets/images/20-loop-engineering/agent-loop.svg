@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="400" viewBox="0 0 960 400" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>The agent loop</title>
+<desc>You give a task. The model reads its context and picks a step, usually a tool call. The tool result goes back into the context and the model decides again, until it answers.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<rect x="20" y="150" width="170" height="90" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="105" y="190" text-anchor="middle" font-size="26" fill="#1f2a44">You</text>
+<text x="105" y="220" text-anchor="middle" font-size="18" fill="#5b6474">a task</text>
+<rect x="330" y="130" width="240" height="130" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="450" y="185" text-anchor="middle" font-size="28" fill="#1f2a44">Model</text>
+<text x="450" y="214" text-anchor="middle" font-size="18" fill="#5b6474">reads its context,</text>
+<text x="450" y="236" text-anchor="middle" font-size="18" fill="#5b6474">picks the next step</text>
+<rect x="710" y="150" width="220" height="90" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="820" y="190" text-anchor="middle" font-size="26" fill="#1f2a44">Tools</text>
+<text x="820" y="220" text-anchor="middle" font-size="18" fill="#5b6474">read, edit, run, search</text>
+<line x1="190" y1="195" x2="325" y2="195" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M570,160 C640,90 700,100 760,145" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#ar)"/>
+<text x="660" y="95" text-anchor="middle" font-size="20" fill="#0f766e">tool call</text>
+<path d="M770,245 C710,320 640,320 575,235" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#ar)"/>
+<text x="670" y="335" text-anchor="middle" font-size="20" fill="#c2410c">result goes back into context</text>
+<path d="M400,262 C380,330 220,330 160,245" fill="none" stroke="#1f2a44" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+<text x="275" y="350" text-anchor="middle" font-size="20" fill="#1f2a44">answer when done</text>
+</svg>

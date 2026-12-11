@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="440" viewBox="0 0 960 440" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Prompt, context and loop engineering as nested layers</title>
+<desc>Three nested rounded rectangles. Inside is prompt engineering: one message. Around it is context engineering: what the model sees at each step. Outside is loop engineering: what runs around the agent, checks its output and learns from its runs.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="440" fill="#ffffff"/>
+<rect x="20" y="20" width="920" height="400" rx="28" fill="#fff7f2" stroke="#c2410c" stroke-width="3"/>
+<text x="50" y="62" font-size="28" fill="#c2410c">Loop engineering</text>
+<text x="50" y="92" font-size="20" fill="#1f2a44">what runs around the agent, what checks it, how it learns from its runs</text>
+<text x="50" y="395" font-size="20" fill="#5b6474">tune: graders, triggers, budgets, the improvement loop</text>
+<rect x="90" y="115" width="780" height="245" rx="22" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="120" y="155" font-size="26" fill="#0f766e">Context engineering</text>
+<text x="120" y="183" font-size="20" fill="#1f2a44">what the model sees at each step</text>
+<text x="120" y="342" font-size="19" fill="#5b6474">tune: instructions, retrieved files, memory, tool results</text>
+<rect x="300" y="205" width="360" height="95" rx="16" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="480" y="245" text-anchor="middle" font-size="26" fill="#1f2a44">Prompt engineering</text>
+<text x="480" y="275" text-anchor="middle" font-size="19" fill="#5b6474">tune: one message</text>
+</svg>

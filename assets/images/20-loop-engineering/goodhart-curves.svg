@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="460" height="330" viewBox="0 0 460 330" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Grader score and real quality under optimization</title>
+<desc>Two curves over optimization rounds. The grader score keeps rising. Real quality rises at first, then falls once the optimization exploits the grader. Illustrative.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="460" height="330" fill="#ffffff"/>
+<line x1="40" y1="290" x2="440" y2="290" stroke="#1f2a44" stroke-width="2"/>
+<line x1="40" y1="290" x2="40" y2="20" stroke="#1f2a44" stroke-width="2"/>
+<path d="M40,270 C150,200 260,110 430,40" fill="none" stroke="#c2410c" stroke-width="5"/>
+<path d="M40,275 C140,190 220,150 270,160 C330,175 380,220 430,250" fill="none" stroke="#0f766e" stroke-width="5"/>
+<text x="420" y="28" text-anchor="end" font-size="20" fill="#c2410c">grader score</text>
+<text x="430" y="282" text-anchor="end" font-size="20" fill="#0f766e">real quality</text>
+<text x="240" y="318" text-anchor="middle" font-size="18" fill="#5b6474">optimization rounds</text>
+</svg>
