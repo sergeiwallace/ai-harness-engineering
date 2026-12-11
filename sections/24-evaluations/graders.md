@@ -18,7 +18,7 @@ A grader is the check that turns one output into pass or fail, and it decides wh
 - Use code checks wherever a program can check the property. They are cheap and give the same answer every run.
 - Use a model judge only for what code cannot check, and a person at checkpoints.
 - Grade the result, not the steps the agent took or what it says it did.
-- A check has to use the product the way a person does. File checks can pass while the page is broken.
+- A check has to use the product the way a person does. File checks can pass on a broken page.
 
 ![Three steps from cheapest to costliest: code checks every round, model judges for what code cannot check, and a person at checkpoints.]({{ '/assets/images/24-evaluations/grader-ladder.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
