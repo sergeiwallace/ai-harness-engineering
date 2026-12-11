@@ -281,6 +281,8 @@ What the fallback gives up:
 | A refusal to compare across judges | `scripts/page_score.py` exits 2 when the two runs name different judge ids |
 | Verdicts marked `same_family` and advisory | Stated in each table. The score steers the loop and never outranks a person |
 
+Post-build review: the judge runs beside the engine and not as an engine suite, which narrows this record's decision that the engine calls the judge. The coordinator accepted the fallback to get a scored version before the talk. It waits for the owner's review, and the two reasons above are the work needed to undo it.
+
 ### Other differences from the text above
 
 - The screenshots and the manifest the judge reads come from `evals/quality/capture.py`, not from
