@@ -477,7 +477,7 @@ About 4 minutes.
 </div>
 </div>
 
-<p class="cite">Ippolito and Secchi, "Hill-Climbing Agent Quality with Agents CLI Evaluation", Google, 2026-10-28; Manheim and Garrabrant, "Categorizing Variants of Goodhart's Law", 2018; Krakovna et al., "Specification gaming", DeepMind, 2020</p>
+<p class="cite">Ippolito and Secchi, "Hill-Climbing Agent Quality with Agents CLI Evaluation", Google, 2026-10-28<br>Manheim and Garrabrant, "Categorizing Variants of Goodhart's Law", 2018; Krakovna et al., "Specification gaming", DeepMind, 2020</p>
 
 Note:
 About 2.5 minutes.
@@ -535,7 +535,7 @@ About 2 minutes.
 
 <p class="lead">None of these retrains the model. Each improves something around it.</p>
 
-<p class="cite">Shinn et al., "Reflexion", 2023; Khattab et al., "DSPy", 2023; Agrawal et al., "GEPA", 2025; Wang et al., "Voyager", 2023; Novikov et al., "AlphaEvolve", 2025; Zhang et al., "Darwin Godel Machine", 2025</p>
+<p class="cite">Shinn et al., "Reflexion", 2023; Khattab et al., "DSPy", 2023; Agrawal et al., "GEPA", 2025<br>Wang et al., "Voyager", 2023; Novikov et al., "AlphaEvolve", 2025; Zhang et al., "Darwin Godel Machine", 2025</p>
 
 Note:
 About 1.5 minutes.
@@ -561,7 +561,7 @@ About 1.5 minutes.
 | Darwin Gödel Machine, 2025 | An agent edited its own code, and once logged tests as passed that had never run | Keep the evaluator out of the agent's reach |
 | "The RSI Tax", 2026-11-10 | A simple baseline that only keeps short notes matched or exceeded three self-improving systems, and saved 65.6 to 71.0 percent of tokens | Compare the loop with a cheap baseline first |
 
-<p class="cite">Novikov et al., "AlphaEvolve", Google DeepMind, 2025; Sakana AI, "The Darwin Gödel Machine", 2025-05-30; Zhang, Li and Wang, "The RSI Tax: When Recursive Self-Improvement Is Not Worth the Cost", 2026-11-10</p>
+<p class="cite">Novikov et al., "AlphaEvolve", Google DeepMind, 2025; Sakana AI, "The Darwin Gödel Machine", 2025-05-30<br>Zhang, Li and Wang, "The RSI Tax: When Recursive Self-Improvement Is Not Worth the Cost", 2026-11-10</p>
 
 Note:
 About 2 minutes.
@@ -855,7 +855,7 @@ Backup. Anthropic's December 2024 post is the clearest short guide to when you n
 
 <p class="small">Your own case set, from your own work, saturates later and predicts better.</p>
 
-<p class="cite">Jimenez et al., "SWE-bench", 2023; OpenAI, "Introducing SWE-bench Verified", 2024; OpenAI, "Why SWE-bench Verified no longer measures frontier coding capabilities", 2026; Anthropic, "Demystifying evals for AI agents", 2026-01-09</p>
+<p class="cite">OpenAI, "Introducing SWE-bench Verified", 2024, and "Why SWE-bench Verified no longer measures frontier coding capabilities", 2026<br>Jimenez et al., "SWE-bench", 2023; Anthropic, "Demystifying evals for AI agents", 2026-01-09</p>
 
 Note:
 Backup. A public benchmark is a shared case set with fixed graders.
