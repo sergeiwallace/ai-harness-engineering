@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="490" viewBox="0 0 1200 490" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>pass@k rises and pass^k falls as k grows, for one agent</title>
+<desc>Paired bars for an agent whose single attempt succeeds 7 times in 10. For k from 1 to 5, pass@k, the chance that any of k attempts succeeds, rises 0.70, 0.91, 0.97, 0.99, 1.00. pass^k, the chance that all k attempts succeed, falls 0.70, 0.49, 0.34, 0.24, 0.17.</desc>
+<rect width="1200" height="490" fill="#ffffff"/>
+<text x="60" y="44" font-size="28" fill="#1f2a44">One attempt succeeds 7 times in 10. Count k attempts together:</text>
+<rect x="60" y="66" width="24" height="24" rx="4" fill="#0f766e"/>
+<text x="96" y="86" font-size="24" fill="#1f2a44">pass@k: any of k succeeds</text>
+<rect x="470" y="66" width="24" height="24" rx="4" fill="#c2410c"/>
+<text x="506" y="86" font-size="24" fill="#1f2a44">pass^k: all k succeed</text>
+<line x1="60" y1="400" x2="1140" y2="400" stroke="#1f2a44" stroke-width="2"/>
+<rect x="83" y="211" width="80" height="189" fill="#0f766e"/>
+<rect x="173" y="211" width="80" height="189" fill="#c2410c"/>
+<text x="123" y="201" text-anchor="middle" font-size="22" fill="#1f2a44">0.70</text>
+<text x="213" y="201" text-anchor="middle" font-size="22" fill="#1f2a44">0.70</text>
+<text x="168" y="434" text-anchor="middle" font-size="24" fill="#1f2a44">k = 1</text>
+<rect x="299" y="154.3" width="80" height="245.7" fill="#0f766e"/>
+<rect x="389" y="267.7" width="80" height="132.3" fill="#c2410c"/>
+<text x="339" y="144" text-anchor="middle" font-size="22" fill="#1f2a44">0.91</text>
+<text x="429" y="258" text-anchor="middle" font-size="22" fill="#1f2a44">0.49</text>
+<text x="384" y="434" text-anchor="middle" font-size="24" fill="#1f2a44">k = 2</text>
+<rect x="515" y="138.1" width="80" height="261.9" fill="#0f766e"/>
+<rect x="605" y="308.2" width="80" height="91.8" fill="#c2410c"/>
+<text x="555" y="128" text-anchor="middle" font-size="22" fill="#1f2a44">0.97</text>
+<text x="645" y="298" text-anchor="middle" font-size="22" fill="#1f2a44">0.34</text>
+<text x="600" y="434" text-anchor="middle" font-size="24" fill="#1f2a44">k = 3</text>
+<rect x="731" y="132.7" width="80" height="267.3" fill="#0f766e"/>
+<rect x="821" y="335.2" width="80" height="64.8" fill="#c2410c"/>
+<text x="771" y="123" text-anchor="middle" font-size="22" fill="#1f2a44">0.99</text>
+<text x="861" y="325" text-anchor="middle" font-size="22" fill="#1f2a44">0.24</text>
+<text x="816" y="434" text-anchor="middle" font-size="24" fill="#1f2a44">k = 4</text>
+<rect x="947" y="130.5" width="80" height="269.5" fill="#0f766e"/>
+<rect x="1037" y="354.1" width="80" height="45.9" fill="#c2410c"/>
+<text x="987" y="121" text-anchor="middle" font-size="22" fill="#1f2a44">1.00</text>
+<text x="1077" y="344" text-anchor="middle" font-size="22" fill="#1f2a44">0.17</text>
+<text x="1032" y="434" text-anchor="middle" font-size="24" fill="#1f2a44">k = 5</text>
+<text x="60" y="474" font-size="26" fill="#1f2a44">Retries make the agent look reliable. Needing every run clean makes it look fragile.</text>
+</svg>

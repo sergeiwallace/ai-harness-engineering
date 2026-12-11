@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="450" viewBox="0 0 1200 450" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>How far a pass rate of 80 percent can be off, by size of task set</title>
+<desc>Three horizontal ranges on an axis from 60 to 100 percent, each centred on a measured pass rate of 80 percent. With 20 tasks the range is about 17 points either way, from about 63 to 97 percent, and it is the emphasised bar. With 50 tasks it is about 11 points either way. With 100 tasks it is about 8 points either way. A gain of 3 points is inside every range. Computed for this page with the normal approximation.</desc>
+<rect width="1200" height="450" fill="#ffffff"/>
+<text x="30" y="44" font-size="28" fill="#1f2a44">You measured an 80 percent pass rate. The true rate could be anywhere in the bar.</text>
+<line x1="740" y1="70" x2="740" y2="330" stroke="#5b6474" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="30" y="118" font-size="26" fill="#1f2a44">20 tasks</text>
+<text x="30" y="146" font-size="22" fill="#5b6474">about 17 points either way</text>
+<rect x="390" y="100" width="700" height="48" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="30" y="198" font-size="26" fill="#1f2a44">50 tasks</text>
+<text x="30" y="226" font-size="22" fill="#5b6474">about 11 points either way</text>
+<rect x="518" y="180" width="444" height="48" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="30" y="278" font-size="26" fill="#1f2a44">100 tasks</text>
+<text x="30" y="306" font-size="22" fill="#5b6474">about 8 points either way</text>
+<rect x="584" y="260" width="312" height="48" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<circle cx="740" cy="124" r="8" fill="#1f2a44"/>
+<circle cx="740" cy="204" r="8" fill="#1f2a44"/>
+<circle cx="740" cy="284" r="8" fill="#1f2a44"/>
+<line x1="340" y1="330" x2="1150" y2="330" stroke="#1f2a44" stroke-width="2"/>
+<line x1="340" y1="330" x2="340" y2="340" stroke="#1f2a44" stroke-width="2"/>
+<line x1="540" y1="330" x2="540" y2="340" stroke="#1f2a44" stroke-width="2"/>
+<line x1="740" y1="330" x2="740" y2="340" stroke="#1f2a44" stroke-width="2"/>
+<line x1="940" y1="330" x2="940" y2="340" stroke="#1f2a44" stroke-width="2"/>
+<line x1="1140" y1="330" x2="1140" y2="340" stroke="#1f2a44" stroke-width="2"/>
+<text x="340" y="366" text-anchor="middle" font-size="22" fill="#5b6474">60%</text>
+<text x="540" y="366" text-anchor="middle" font-size="22" fill="#5b6474">70%</text>
+<text x="740" y="366" text-anchor="middle" font-size="22" fill="#1f2a44">80% measured</text>
+<text x="940" y="366" text-anchor="middle" font-size="22" fill="#5b6474">90%</text>
+<text x="1140" y="366" text-anchor="middle" font-size="22" fill="#5b6474">100%</text>
+<text x="30" y="366" font-size="22" fill="#5b6474">pass rate</text>
+<text x="30" y="424" font-size="26" fill="#1f2a44">A change that moves the score by 3 points is inside every bar.</text>
+</svg>

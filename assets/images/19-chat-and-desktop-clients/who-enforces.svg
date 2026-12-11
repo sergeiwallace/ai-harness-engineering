@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="470" viewBox="0 0 1200 470" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Who enforces a habit: a program in a terminal harness, you in a chat app</title>
+<desc>Two rows. Top row, in a terminal harness: the model writes an answer, hooks, tests and gates check the work every time, and you review what passed. Bottom row, in a chat app: the model writes an answer and it goes straight to you, the emphasised box, where you save the notes, restate the ask, run a checklist and approve, before the result is used. The habits are the same in both rows.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="1200" height="470" fill="#ffffff"/>
+<text x="30" y="40" font-size="24" fill="#5b6474">In a terminal harness</text>
+<rect x="30" y="56" width="230" height="120" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="145" y="108" text-anchor="middle" font-size="28" fill="#1f2a44">The model</text>
+<text x="145" y="142" text-anchor="middle" font-size="22" fill="#5b6474">writes an answer</text>
+<rect x="400" y="56" width="390" height="120" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="595" y="100" text-anchor="middle" font-size="28" fill="#1f2a44">Hooks, tests and gates</text>
+<text x="595" y="134" text-anchor="middle" font-size="22" fill="#5b6474">programs check the work,</text>
+<text x="595" y="160" text-anchor="middle" font-size="22" fill="#5b6474">every time</text>
+<rect x="930" y="56" width="240" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="1050" y="108" text-anchor="middle" font-size="28" fill="#1f2a44">You</text>
+<text x="1050" y="142" text-anchor="middle" font-size="22" fill="#5b6474">review what passed</text>
+<line x1="260" y1="116" x2="392" y2="116" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="326" y="100" text-anchor="middle" font-size="22" fill="#1f2a44">output</text>
+<line x1="790" y1="116" x2="922" y2="116" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="856" y="100" text-anchor="middle" font-size="22" fill="#1f2a44">checked</text>
+<text x="30" y="250" font-size="24" fill="#5b6474">In a chat app</text>
+<rect x="30" y="266" width="230" height="120" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="145" y="318" text-anchor="middle" font-size="28" fill="#1f2a44">The model</text>
+<text x="145" y="352" text-anchor="middle" font-size="22" fill="#5b6474">writes an answer</text>
+<rect x="400" y="266" width="390" height="120" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="595" y="310" text-anchor="middle" font-size="28" font-weight="bold" fill="#1f2a44">You</text>
+<text x="595" y="344" text-anchor="middle" font-size="22" fill="#5b6474">save the notes, restate the ask,</text>
+<text x="595" y="370" text-anchor="middle" font-size="22" fill="#5b6474">run a checklist, approve</text>
+<rect x="930" y="266" width="240" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="1050" y="318" text-anchor="middle" font-size="28" fill="#1f2a44">The result</text>
+<text x="1050" y="352" text-anchor="middle" font-size="22" fill="#5b6474">you rely on</text>
+<line x1="260" y1="326" x2="392" y2="326" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="326" y="310" text-anchor="middle" font-size="22" fill="#1f2a44">output</text>
+<line x1="790" y1="326" x2="922" y2="326" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="856" y="310" text-anchor="middle" font-size="22" fill="#1f2a44">checked</text>
+<text x="30" y="446" font-size="26" fill="#1f2a44">The habits are the same. In a chat app, nothing runs them for you.</text>
+</svg>
