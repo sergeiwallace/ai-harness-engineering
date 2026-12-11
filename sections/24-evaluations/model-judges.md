@@ -23,6 +23,19 @@ A model judge is a model that reads an output and answers one question about it,
 
 *Calibrating a judge against human labels, with the example numbers from this page. Diagram drawn for this page.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Model judge | a model that reads an output and answers one question |
+| Calibrate | measure how often the judge agrees with a person |
+| Rubric | the written question or rule a judge grades by |
+| Model family | the models from one maker, such as Claude or GPT |
+| Pinned | fixed at one version, so it cannot change unnoticed |
+| Climb | a run of rounds that each try to raise a score |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
+
 ## Where a judge fits
 
 A judge comes after the code checks on [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), and before a person.
@@ -39,11 +52,25 @@ Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.h
 
 ## Why calibration matters
 
+Calibrating a judge means measuring how often it agrees with a person who knows the work.
+
 ![Two panels. Judge A passes everything, agrees with the person 95 percent of the time and catches 0 of 5 real failures. Judge B asks one narrow question, agrees 90 percent of the time and catches 4 of 5.]({{ '/assets/images/24-evaluations/agreement-trap.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *Two judges on the same 100 outputs. The emphasised figure is judge A's catch rate: it agrees most often and catches nothing. Illustrative numbers. Diagram drawn for this page.*
 
-Calibrating a judge means measuring how often it agrees with a person who knows the work. When most outputs are good, agreement alone says almost nothing.
+Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
+## Agreement alone says almost nothing
+
+When most outputs are good, a judge that passes everything agrees with the person almost every time.
+
+| Measured on 100 outputs, 5 of them real failures | Judge A: passes everything | Judge B: one narrow question |
+|---|---|---|
+| Verdicts that match the person | 95 of 100 | 90 of 100 |
+| Share of failures caught | 0 percent | 80 percent |
+| Share of good outputs passed | 100 percent | 91 percent |
+
+Judge A looks better on agreement and is useless. Always report the last two rows.
 
 <details markdown="1">
 <summary>Worked example: the arithmetic behind the two judges</summary>
@@ -103,10 +130,11 @@ Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/
 3. Run the judge on the kept-aside part and fill in the four counts.
 4. Report the two rates. Improve the prompt on the tuning part, then measure again on the kept-aside part.
 
-| On 60 kept-aside outputs | Person: fail (15) | Person: pass (45) |
-|---|---|---|
-| Judge: fail | 12 caught | 4 false alarms |
-| Judge: pass | 3 missed | 41 passed |
+Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), [Who Validates the Validators?](https://arxiv.org/abs/2404.12272)
+
+## Read the two rates
+
+These are the rates for the 60 kept-aside outputs in the figure at the top of the page.
 
 | Rate | Count | Value |
 |---|---|---|
@@ -116,19 +144,27 @@ Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/
 
 A judge that misses one failure in five can advise. It should not block a release on its own.
 
-Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), [Who Validates the Validators?](https://arxiv.org/abs/2404.12272)
+<details markdown="1">
+<summary>The four counts behind these rates</summary>
+
+| On 60 kept-aside outputs | Person: fail (15) | Person: pass (45) |
+|---|---|---|
+| Judge: fail | 12 caught | 4 false alarms |
+| Judge: pass | 3 missed | 41 passed |
+
+</details>
+
+Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }})
 
 ## Known biases and their fixes
 
-| Bias | What the judge does | Fix |
-|---|---|---|
-| Position | favours the first option shown | run both orders and keep only verdicts that agree |
-| Length | favours the longer answer | ask one narrow question, not "which is better" |
-| Self-preference | favours text its own model wrote | judge with a different model family |
-| Leniency | finds a real problem, then talks itself out of it | a separate judge with a strict rubric, reason first |
-| Criteria drift | your own standard moves as you read outputs | label some outputs before you fix the rubric |
-
-Zheng and colleagues measured the first three. Panickssery and colleagues showed that a judge can recognise and favour its own writing. An Anthropic harness study reported the leniency case, and Shankar and colleagues named criteria drift.
+| Bias | What the judge does | Fix | Reported by |
+|---|---|---|---|
+| Position | favours the first option shown | run both orders and keep only verdicts that agree | Zheng and colleagues, measured |
+| Length | favours the longer answer | ask one narrow question, not "which is better" | Zheng and colleagues, measured |
+| Self-preference | favours text its own model wrote, which it can recognise | judge with a different model family | Zheng and colleagues, measured; Panickssery and colleagues |
+| Leniency | finds a real problem, then talks itself out of it | a separate judge with a strict rubric, reason first | an Anthropic harness study |
+| Criteria drift | your own standard moves as you read outputs | label some outputs before you fix the rubric | Shankar and colleagues, who named it |
 
 Read more: [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076)
 
