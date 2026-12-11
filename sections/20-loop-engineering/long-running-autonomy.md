@@ -47,14 +47,16 @@ Read more: [Sessions and state]({{ '/sections/01-agentic-ai-fundamentals/session
 | Who checks the work | you, at the end | a check every round, and you on a schedule |
 | Length | minutes | hours to days, across many sessions |
 
-Four things to fix before the run starts:
+Read more: [Sessions and state]({{ '/sections/01-agentic-ai-fundamentals/sessions-and-state.html' | relative_url }})
+
+## Four things to fix before the run starts
 
 1. A goal that a check can confirm.
 2. A budget, with a stop rule.
 3. State kept in files, outside the conversation.
 4. The times a person reviews.
 
-Read more: [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html' | relative_url }}) · [Sessions and state]({{ '/sections/01-agentic-ai-fundamentals/sessions-and-state.html' | relative_url }})
+Read more: [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html' | relative_url }})
 
 ## Why it matters: what long runs build, and what they cost
 
@@ -98,6 +100,8 @@ Read more: [Building a C compiler with a team of parallel Claudes](https://www.a
 
 ## What a "time horizon" number does and does not tell you
 
+A time horizon says how hard a task a model can finish; how long your loop runs unattended depends on this page's four things, most of all the check.
+
 | Question | Answer, from METR's time-horizons page (updated 2026-09-08) |
 |---|---|
 | What it measures | the length of task, in human expert time, that a model completes half the time |
@@ -107,21 +111,17 @@ Read more: [Building a C compiler with a team of parallel Claudes](https://www.a
 | Its ceiling | "Measurements above 16 hrs are unreliable with our current task suite." |
 | Its status | "This page is no longer actively updated." It gives no doubling time. |
 
-- A time horizon says how hard a task a model can finish. It does not say how long your loop can run unattended.
-- That depends on the four things on this page, and most of all on the check.
-
 Read more: [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/) (METR, updated 2026-09-08) · [Benchmarks]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
 
 ## How it works, part 1: a goal a check can confirm
+
+"Improve the docs" never ends; "every page passes the link check, or 12 rounds have run" ends, and a script can confirm it.
 
 | Mechanism in Claude Code | Keeps working until | Good for |
 |---|---|---|
 | `/goal` | a separate evaluator judges the stated condition met, or a turn limit | a climb toward a target, such as "38 of 40 cases pass" |
 | A Stop hook | a script you wrote says the work is acceptable | an enforced rule, such as "the tests pass" |
 | `/loop` or a scheduled task | the schedule ends | a recurring run, such as a nightly eval |
-
-- "Improve the docs" never ends.
-- "Every page passes the link check, or 12 rounds have run" ends, and a script can confirm it.
 
 <details markdown="1">
 <summary>Example: a goal for a climb</summary>
@@ -141,6 +141,8 @@ Read more: [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html
 
 ## How it works, part 2: state in files
 
+A context window fills and is then compacted or reset, so anything the loop needs after that must be in a file.
+
 | File | Holds | Written |
 |---|---|---|
 | Round record | each round's candidate, scores and verdict | every round, by adding a line |
@@ -148,13 +150,19 @@ Read more: [Goals and loops]({{ '/sections/10-orchestration/goals-and-loops.html
 | Best version pointer | the commit (a saved snapshot of the files) or file of the current best | on every keep |
 | Case set | the frozen cases | once, before the climb |
 
-- A context window fills and is then compacted or reset. Anything the loop needs after that must be in a file.
+<details markdown="1">
+<summary>Two published versions of this rule</summary>
+
 - Lilian Weng's rule (2026-07-04): an agent "should keep durable state in files."
 - In Anthropic's pattern (2025-11-26), the first session writes a feature list and a progress file, and every later session reads them first.
+
+</details>
 
 Read more: [Memory files]({{ '/sections/11-context-window/memory-files.html' | relative_url }}) · [Compaction]({{ '/sections/11-context-window/compaction.html' | relative_url }}) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) (Anthropic, 2025-11-26)
 
 ## How it works, part 3: a budget that holds for days
+
+A total budget alone lets one bad day spend everything.
 
 | Part | Example | Checked |
 |---|---|---|
@@ -162,12 +170,18 @@ Read more: [Memory files]({{ '/sections/11-context-window/memory-files.html' | r
 | Per day | a daily cap across all rounds | before each round |
 | Total | the cap for the whole climb | before each round; reaching it is a stop |
 
-- A total budget alone lets one bad day spend everything.
-- A loop that resumes after a restart must not repeat paid work. Record each finished run, and skip the runs the record already holds.
+<details markdown="1">
+<summary>After a restart: do not pay for the same work twice</summary>
+
+A loop that resumes after a restart must not repeat paid work. Record each finished run, and skip the runs the record already holds.
+
+</details>
 
 Read more: [Spend and budgets]({{ '/sections/16-logging-and-evaluation/spend-and-budgets.html' | relative_url }})
 
 ## How it works, part 4: the review schedule
+
+A daily review can be short; what matters is that it happens.
 
 | When | The person reads | And decides |
 |---|---|---|
@@ -176,8 +190,12 @@ Read more: [Spend and budgets]({{ '/sections/16-logging-and-evaluation/spend-and
 | When the loop stops | the remaining failures and the record | whether to promote, adjust the cases, or end |
 | On an alert | a budget warning, a grader error, a held-out score that fell | what to fix before the loop continues |
 
-- A daily review can be short. What matters is that it happens.
-- Make it easy to start: a link in a message, or a short diff (the lines a change adds and removes) with the scores beside it.
+<details markdown="1">
+<summary>How to make the review easy to start</summary>
+
+Make it easy to start: a link in a message, or a short diff (the lines a change adds and removes) with the scores beside it.
+
+</details>
 
 Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) · [Verification and trust calibration]({{ '/sections/21-agent-management-science/verification-and-trust.html' | relative_url }})
 
