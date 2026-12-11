@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="400" viewBox="0 0 960 400" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>A climb that stops on the lower of two peaks</title>
+<desc>A score curve with a lower peak on the left and a higher peak on the right. Three kept changes step up the left slope and the loop stops on the lower peak, because every small change from there scores lower. A dashed arrow labelled one larger change, or a restart, reaches the higher peak.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<path d="M60,330 C160,330 220,190 300,190 C380,190 400,290 470,290 C540,290 610,80 700,80 C790,80 830,330 900,330 L900,350 L60,350 z" fill="#e6f2f1"/>
+<path d="M60,330 C160,330 220,190 300,190 C380,190 400,290 470,290 C540,290 610,80 700,80 C790,80 830,330 900,330" fill="none" stroke="#0f766e" stroke-width="5"/>
+<line x1="40" y1="350" x2="920" y2="350" stroke="#1f2a44" stroke-width="2"/>
+<line x1="40" y1="350" x2="40" y2="20" stroke="#1f2a44" stroke-width="2"/>
+<text x="52" y="38" font-size="20" fill="#5b6474">score</text>
+<text x="480" y="384" text-anchor="middle" font-size="20" fill="#5b6474">different versions of your prompt or setup</text>
+<circle cx="128" cy="308" r="8" fill="#0f766e"/>
+<circle cx="188" cy="260" r="8" fill="#0f766e"/>
+<circle cx="243" cy="212" r="8" fill="#0f766e"/>
+<text x="150" y="334" font-size="20" fill="#1f2a44">each kept change is a step up</text>
+<circle cx="300" cy="190" r="13" fill="#c2410c"/>
+<text x="292" y="128" text-anchor="end" font-size="24" font-weight="700" fill="#c2410c">Stuck here</text>
+<text x="292" y="154" text-anchor="end" font-size="20" fill="#5b6474">small changes score lower</text>
+<circle cx="700" cy="80" r="10" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="720" y="30" text-anchor="middle" font-size="24" fill="#1f2a44">A better version exists</text>
+<text x="720" y="56" text-anchor="middle" font-size="20" fill="#5b6474">small steps never reach it</text>
+<path d="M318,176 C400,90 560,70 680,80" fill="none" stroke="#1f2a44" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#ar)"/>
+<text x="465" y="172" text-anchor="middle" font-size="20" fill="#1f2a44">one larger change,</text>
+<text x="465" y="198" text-anchor="middle" font-size="20" fill="#1f2a44">or a restart</text>
+</svg>

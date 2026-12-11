@@ -124,9 +124,9 @@ stops:
     alt: "Two curves over rounds: the grader score keeps rising while real quality rises and then falls."
     caption: "Illustrative. Diagram drawn for this site."
     points:
-      - "Goodhart: once a score is the target, it stops tracking quality"
-      - "Reward hacking: the agent satisfies the grader, not the task"
-      - "Overfitting and saturation: gains that vanish, suites at 100%"
+      - "An optimized score stops measuring quality"
+      - "Agents game checks: 39 of 128 runs"
+      - "Seal the grader, hold out cases, read outputs"
   - url: "/sections/24-evaluations/controls-and-ablations.html"
     title: "Negative controls and ablations"
     minutes: 2
