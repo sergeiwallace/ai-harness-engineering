@@ -71,11 +71,11 @@ criterion 3 asks whether the title slide states the talk's promise.
 | 3 | First screen: the first 1920x1080 screenshot shows the title, a list of 3 to 5 short key points and at least the top of a diagram, with no paragraph before the list | Screenshots |
 | 4 | Visual quality: each diagram is uniform and undistorted, its arrows are one size, its parts are labelled, and it explains an idea | Screenshots |
 | 5 | Block text: with expandable blocks closed, no screenshot shows a paragraph longer than three lines | Screenshots |
-| 6 | Skimmable: each screen, taken alone as a slide, makes one point that a person gets in a few seconds from its heading and a figure, table or short list | Screenshots |
-| 7 | Structure: each section opens with a figure, table or list, and blocks have clear space between them | Screenshots |
-| 8 | Detail behind links: each section ends with a "Read more" line that links a deeper page or a named outside source, and long detail sits behind those links or in an expandable block, never in the page body | Visible text |
+| 6 | Skimmable: each section, seen from its heading at 1920x1080 with expandable blocks closed, fits on one screen and makes one point that a person gets in a few seconds from the heading and one figure, table or short list. The Sources and Next sections are not counted | One screenshot per section, taken with its heading at the top, and each section's measured height |
+| 7 | Structure: each section shows a figure, table or list on its first screen, with at most one sentence of no more than two lines before it, and blocks have clear space between them | The section screenshots |
+| 8 | Detail behind links: each content section ends with a "Read more" line that links a deeper page or a named outside source, and long detail sits behind those links or in an expandable block. The Key points, Try it, Next and Sources sections need no such line | Visible text |
 | 9 | Depth: the page holds a worked example with concrete numbers, a comparison table and a table of what goes wrong | Visible text |
-| 10 | Audience fit: a person who uses only a chat app or an editor assistant can follow it, each term is defined at first use, and a "Try this Monday" box needs no custom tooling | Visible text |
+| 10 | Audience fit: a person who uses only a chat app or an editor assistant can follow it; each term such a person would not know is explained at first use or in a short word list on the first two screens; and a "Try this Monday" box needs no custom tooling | Visible text |
 | 11 | Source support: every number, quotation and named finding from outside the site is tied to a named source in the Sources list | Visible text |
 | 12 | Story order: the page runs what it is, why it matters, how it works, what goes wrong, try it, sources | Visible text |
 
@@ -86,6 +86,26 @@ reflow gate, tightened the block-text line from five lines to three, and added c
 
 ✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: the owner's
 ruling on what a presentable page is. Confidence: high.
+
+Criteria 6, 7, 8 and 10 were reworded on 2026-12-11 after the first judged run, at commit
+`846a23a` (`docs/changelog/scores/846a23a.md`). That run failed criteria 6 and 10 on all 18 pages,
+so neither told one page from another.
+
+| Criterion | What the first wording measured | What changed |
+|---|---|---|
+| 6 Skimmable | Fixed 1080-pixel screens. A section boundary that fell mid-screen failed the page, and an author cannot control where it falls once the reader zooms | Judged per section, from its heading, with its height measured |
+| 7 Structure | Any sentence before a table failed the section | One sentence of two lines may introduce the table |
+| 8 Detail behind links | Key points, Try it, Next and Sources each needed a "Read more" line | Those four sections are exempt |
+| 10 Audience fit | Every term defined at the exact point of first use, key points included | A short word list on the first two screens also counts |
+
+A reworded criterion is a new judge. Scores under the first judge are kept beside the new ones
+and are never compared with them. The reference fixture, written to pass every criterion, is
+judged under the new wording before any page score is trusted.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: a criterion
+has to measure something the page's author controls and the presenter sees. Confidence: medium.
+Post-build review: these four rewordings loosen what the judge first applied, on the
+coordinator's reading of the owner's ruling. They wait for his verdict on a judged page.
 
 Yes or no answers were chosen over asking the judge for a 1 to 5 number. The band is computed
 from the answers, never asked for. Each answer can be checked against

@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/talk/loop-engineering/",
+ "title": "Self-Improving AI Loops: Hill-Climbing with Evals | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "a63b597e69c3133e38c8e175f86b8b67140c2da633391c401549988236b1c05f",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "a6f2c00a6885a43a8a849081848254f022f364de7cd5cdf60ed4c59e3f1bba7e",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "7f9c103f275284deb89e3a8eb048272357de5ef1c1ff22c5620372dd2134fb51",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "2131c7f003d59c274ab19e2868dea4e33f463077d896abe046d7db100f9e5c88",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by two long paragraphs and a key table, with no short key-point list and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "449ed1d6810c5cfd81e21ba7aa3e565d091e462f5589f958a8d9e49bc28ee4fd",
+   "verdict": "fail",
+   "reason": "No screen contains any diagram; the page is text, a key table, slide-list tables and a sources list, so there is no labelled figure explaining an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "b3a70a91535a3eaabd435ee65fc8016a8730a737d9b0ae28c595c960bdbb0f51",
+   "verdict": "fail",
+   "reason": "On screen 1, the opening paragraph beginning \"This deck is a talk on loop engineering\" runs four lines, and the next paragraph about presenting also runs four lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "2621d1e897c399cc4a0acf945f865e980b5c8a5e2af729495690aa742ba41cc5",
+   "verdict": "fail",
+   "reason": "Screen 1 opens with two dense paragraphs and mixes several points, and screens 3–4 carry a 23-item source list rather than one quick point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "a2fff96aac1762804e6f699eb54bb9d9ce9d683ce02e03a69bcbbfcf88744ed5",
+   "verdict": "fail",
+   "reason": "On screen 1 the opening section is two prose paragraphs, and on screen 3 the Sources section opens with a paragraph before its list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "05015dc13a45a9b2c8944566a49ede358c543b1efda9ea4af56664be102ccda1",
+   "verdict": "fail",
+   "reason": "No section ends with a \"Read more\" line, and the long slide tables and 23-item Sources list sit in the page body rather than behind links or expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "dae804d2bb3fac6c94d527170fc46e4e4db88d3d374bbf85d25688758da517bc",
+   "verdict": "fail",
+   "reason": "The page holds only a key table, slide lists and sources; no worked example with numbers, no comparison table, and no table of what goes wrong appears."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "1f6cf3fc2643049de7ebe417d7e41283f77cc07a29adb3a3902ebb047cfac18d",
+   "verdict": "fail",
+   "reason": "The opening paragraphs use \"harness\", \"hill-climbing\" and \"loop engineering\" without defining them, and the page has no \"Try this Monday\" box."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "821c8e75271342772c557b7ecb6147c7a16cc1b01e79c7fc58d36e315a94f4d9",
+   "verdict": "pass",
+   "reason": "The page's only outside claims are the four-loop diagram idea and the LangChain license note, both tied to the Runkle LangChain post listed under Sources; it has no quotations."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "ad3e56fa059579ee48b9e6a417e55445f94f80352eaa1111e77ef28f250bd494",
+   "verdict": "fail",
+   "reason": "The page runs intro, presenting keys, slide lists, then sources; it has no why-it-matters, what-goes-wrong or try-it section in between."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10277,
+  "output_tokens": 1700,
+  "cache_read_tokens": 38703,
+  "cache_write_tokens": 11121,
+  "cost_usd": 0.152299
+ }
+}

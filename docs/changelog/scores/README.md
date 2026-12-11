@@ -1,0 +1,112 @@
+# Page score tables
+
+One file per scored site commit, named by the short commit. Each table has one row per page:
+the score, and for every failed criterion the one sentence the judge wrote. The design is in
+[decision record 0009](../../adr/0009-page-quality-loop.md).
+
+## How to read a score
+
+| Part | Meaning |
+|---|---|
+| `1/5` | Criterion 1 (renders) or 2 (reflows under zoom) failed. These are decided by the capture's measurements in code |
+| `2/5` | The two gates pass and criterion 4, 5, 6 or 9 failed |
+| `3/5` | The gates and those four pass. The judge alone never gives more |
+| `(8 of 12)` | Criteria passed, out of twelve. This is the number a round climbs on |
+
+The judge is a model of the same family as the page authors, so its verdicts steer the loop and
+never outrank a person's verdict.
+
+## How a table is made
+
+1. Build the site at the commit with the GitHub Pages image, into an empty directory:
+
+   ```bash
+   docker run --rm -v "$PWD":/srv:ro -v "$OUT":/out -w /tmp --user "$(id -u):$(id -g)" \
+     -e HOME=/tmp -e JEKYLL_ENV=production --entrypoint bash \
+     ghcr.io/actions/jekyll-build-pages:latest -lc \
+     "export PATH=\$(ruby -e 'print Gem.bindir'):\$PATH; github-pages build --source /srv --destination /out/ai-harness-engineering"
+   ```
+
+2. Serve it on a local port and stop the server by its process id when done:
+
+   ```bash
+   python3 -m http.server 4340 --bind 127.0.0.1 --directory "$OUT"
+   ```
+
+3. Capture each page in headless Chromium. This writes screenshots and a `manifest.json` per page:
+
+   ```bash
+   uv run --no-project --with playwright --with pillow python evals/quality/capture.py \
+     --base http://127.0.0.1:4340/ai-harness-engineering --out "$CAPTURES" \
+     /talk/loop-engineering/ /sections/24-evaluations/graders.html
+   ```
+
+   The pages scored are the stops in `_data/loop_talk.yml`, the Evaluations overview and any page
+   the round adds.
+
+4. Judge the captures. The model id and the prices come from the environment, and so do the
+   region and the credentials:
+
+   ```bash
+   export PAGE_JUDGE_MODEL=<model id>
+   export PAGE_JUDGE_PRICES='{"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}'
+   uv run --no-project --with boto3 python scripts/page_judge.py run \
+     --captures "$CAPTURES" --out evals/quality/runs/<short commit> --commit <short commit>
+   ```
+
+   Put the real list prices in US dollars per million tokens in `PAGE_JUDGE_PRICES`. Leave the
+   variable unset and the run reports tokens only and says "not priced".
+
+5. Write the table:
+
+   ```bash
+   python3 -I scripts/page_score.py table <short commit> --out docs/changelog/scores/<short commit>.md
+   ```
+
+6. Compare with the last kept table:
+
+   ```bash
+   python3 -I scripts/page_score.py <kept commit> <new commit> --needed needed.json
+   ```
+
+   Exit 0 is keep, 4 is revert and 2 is refused (the two runs used different judges). Exit 3 is
+   hold: a page dropped, and `needed.json` lists the criteria to judge once more. Run
+   `scripts/page_judge.py confirm --captures "$CAPTURES" --run evals/quality/runs/<new commit> --needed needed.json`
+   and compare again. A drop stands only if the second reading also fails.
+
+## What the capture takes
+
+| State | Screens |
+|---|---|
+| 1920x1080, expandable blocks closed | Every screen, scrolling one screen at a time |
+| 1920x1080, every block opened by a click | Every screen |
+| 200 percent zoom | The first two screens |
+| 150, 200 and 250 percent zoom | No screenshot. Sideways overflow is measured, with blocks closed and open |
+
+Screenshots are stored 1280 pixels wide. The capture also records the status code, console
+errors, failed requests, broken images, raw markup and the page's visible text.
+
+## What each criterion is judged from
+
+| Criterion | Decided by | From |
+|---|---|---|
+| 1 Renders, 2 Reflows under zoom | Code | The capture's findings |
+| 3 First screen | Model | The first closed screen |
+| 5 Block text, 6 Skimmable, 7 Structure | Model | The closed screens |
+| 4 Visual quality | Model | The closed, open and zoomed screens |
+| 8 to 12 | Model | The visible text, with expandable blocks opened and marked |
+
+In `criterion` mode each judged criterion is one call. In `page` mode all ten are one call. A table
+names the mode in its header, and a judge id covers the mode, so two modes are never compared.
+
+## Files
+
+| Path | What it holds |
+|---|---|
+| `evals/quality/runs/<commit>/<page>.json` | The verdict and sentence per criterion, the judge id and the token counts |
+| `evals/quality/runs/<commit>/<page>.manifest.json` | The capture's findings and visible text that were judged |
+| `evals/quality/runs/<commit>/run.json` | Judge id, model, page count, token totals and the prices used |
+| `evals/quality/criteria.json` | The twelve criteria as the judge is asked them |
+| `evals/judges/page-quality.md` | The judge's instructions |
+
+Screenshots of site pages are not committed. The steps above remake them.

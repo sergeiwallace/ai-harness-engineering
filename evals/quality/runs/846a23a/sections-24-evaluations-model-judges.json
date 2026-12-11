@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/model-judges.html",
+ "title": "Model judges and how to trust them | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "f308bcb67c9bcc25c0956047c20ff16d95ddab33b98bf0d35e7982cfd51a8080",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "c329acef127363dd9cdd17ee3c70b267fd86c3e28a263009b6cdd9877a93b1d6",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "6d6497ca2f9c8a7cf235045bebb99523db3d33850e463746812c988292753bb2",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "a80d5d6bc81fba32ab7b4ae742e4b2110bcb936b7fe8694cd80f37614ebf43ea",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line definition, five short key points and the full labelled judge-versus-person grid diagram, with no prose paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "74cb7107d759a34dd14634ef4236e20275cc46b718defdc859bb0c53d5e3fccd",
+   "verdict": "pass",
+   "reason": "Both diagrams, the confusion grid on screen 1 and the two-judge comparison on screen 2, are evenly styled, undistorted at zoom, fully labelled and show a clear idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "9305e41f414ef67fa4bc0ee3e4c8ae668caac0569bd7a860f97fad7954e054c3",
+   "verdict": "pass",
+   "reason": "With blocks closed, the longest paragraphs on any screen run two lines: the calibration note on screen 3, the bias sources on screen 4, and the figure captions."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "0aa77e668af78c3c085cc0e2844dcc3df635221fe4d8c697d61b6df22c227d2f",
+   "verdict": "fail",
+   "reason": "Screen 4 packs three separate sections, each with its own table: biases, when a judge may block, and what goes wrong. Screen 3 likewise mixes writing and calibrating lists with two tables."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "a9cdcf12b1aa4ff6e1ac97a653798821cc643ba5d582ba057ab3034bd93221b3",
+   "verdict": "pass",
+   "reason": "Every section, from 'Where a judge fits' to 'Sources', opens with a table, figure or list after at most a one-line lead, and the blocks are clearly spaced on every screen."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "ac4275c8925896667499a5ca91a1c9dd860c3b6e6b13be51060398e20b832c6f",
+   "verdict": "fail",
+   "reason": "The \"Key points\" section and the \"Try it\" section end without a \"Read more\" line, so not every section ends with one."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "67b0ad99208d393a80ccd7f8a8316b707e603c92083b323f2a8e82b403846041",
+   "verdict": "pass",
+   "reason": "The page has a worked example of two judges on 100 outputs, a 60-output calibration table with rates, a comparison table of biases and fixes, and a 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "385b28d77fa41225495e879875b32fbb6bbb3df556a9403f81d526747dbaa4c9",
+   "verdict": "fail",
+   "reason": "Terms such as \"model family\", \"rubric\", \"pinned\" and \"a climb\" appear in the How to write one, biases and What goes wrong sections without definition."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "6164878a670a58bb2ccaa3904194f0dd645e06e08e3b6c4c95822f4ea42af3bb",
+   "verdict": "pass",
+   "reason": "Each outside finding (Zheng's three biases, Panickssery's self-preference, the Anthropic leniency case, Shankar's criteria drift) has a named Sources entry; the page marks its counts illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "aef532debf481a1dd32dd320e1d3f8f2822978a7db0909f92bf334e89f860fa9",
+   "verdict": "pass",
+   "reason": "The page runs definition and 'Where a judge fits', then 'Why calibration matters', then the write, calibrate, biases and block sections, then 'What goes wrong', 'Try it' and 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 12743,
+  "output_tokens": 3389,
+  "cache_read_tokens": 46333,
+  "cache_write_tokens": 13644,
+  "cost_usd": 0.215862
+ }
+}

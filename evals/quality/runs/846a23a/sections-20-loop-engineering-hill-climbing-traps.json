@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+ "title": "Hill-climbing and its traps | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "48fdce02bb3b2af640a533924acdb7d28e75639efab10ef56b5f1583553d067b",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "6fafca9255bf63692434697832783c44a4f4ea5e6a3626c712ee5e6cfeda9eef",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "d5cc0ec4d72a652ecfddb9c0bc6b8a99101e3a8423aa6f82c195dc6d91f464ba",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "145167dcc54e633807f1dcb6adc72317e5e9d95615fe7f0dc707fa1861555a14",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, five short key points, then the labelled grader-score versus real-quality diagram, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "d1fcb890abd6911021262355a58c336beccf206a58197cd4b5397e56ced44ab3",
+   "verdict": "pass",
+   "reason": "All three figures (score-versus-quality curves, the o3 bar chart, the two-peak picture) share one style, are undistorted and labelled, and each explains a trap."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "6f4ad877b7dc7791fadfd25889afe29934aa6efb724573ef92e43291e2fb5292",
+   "verdict": "pass",
+   "reason": "Across all seven screens the longest prose runs are two lines, such as the chart captions on screens 2 and 5 and the Read more lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "23817000b9e28da3fa5efdf01874a7c922f1196aaae707deb96ae4b2a740114e",
+   "verdict": "fail",
+   "reason": "Screen 3 opens on a measured-examples table whose heading sits on screen 2, then runs the Goodhart section and starts Reward hacking, so it makes several points, not one."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "409b3e835bcfc2827c2373c0826ceca7cc804085bb1105839f0baf431b92c07e",
+   "verdict": "pass",
+   "reason": "Every section, from Five traps to Sources, leads into a table, chart, diagram or list after at most a short one-line lead, and the blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "7098142ded8d2782eddb39ce8afe8a179e0f868453bb852080b579cb8feb9416",
+   "verdict": "fail",
+   "reason": "The \"Try it\" section ends with its three steps and goes straight into Sources, with no \"Read more\" line, so not every section ends with one."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "8c235f5b166df388ec5b4aee8f926973e6f64b7e199571846a4d4e69b1bcde8e",
+   "verdict": "pass",
+   "reason": "The page has numbered worked examples (summary grader rounds 60/85/97 percent, binomial luck table), a 'Five traps at a glance' comparison table, and a 'What goes wrong' pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "1bab360161d52bac646dba09e7b545ca6e81381ef51e5c229f260c7d79474d2d",
+   "verdict": "fail",
+   "reason": "Grader and held-out cases are used in Key points before the glossary defines them, and diff, checkpoint, RE-Bench and HCAST are never defined for chat-app users."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "ef31852c35433fbe952d0ae97c5d43260b17543c3b4d510d2ae04c4f6533d46f",
+   "verdict": "pass",
+   "reason": "Every outside figure and quotation, from METR's 39 of 128 and ImpossibleBench's 76 percent to the Strathern and Weng quotes and the boat race, matches a Sources entry."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "69c1187ebdc716e96a11f46efaeddc2a21361a8a7200afd3d7e0834571c9f836",
+   "verdict": "pass",
+   "reason": "The page runs in order: opening definition and traps table, \"Why it matters\", the trap sections and controls, \"What goes wrong\", \"Try it\", then \"Sources\"."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16442,
+  "output_tokens": 3167,
+  "cache_read_tokens": 63254,
+  "cache_write_tokens": 18182,
+  "cost_usd": 0.255936
+ }
+}
