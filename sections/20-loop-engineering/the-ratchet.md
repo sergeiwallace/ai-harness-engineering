@@ -159,7 +159,7 @@ Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repea
 | any split fell, or nothing rose | revert | the next round starts from the best version |
 | the two runs differ in more than the candidate | refuse to compare | rerun both on equal terms |
 
-Read more: [evalratchet](https://github.com/sergeiwallace/evalratchet), [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}).
+Read more: [eval-ratchet](https://github.com/sergeiwallace/evalratchet), [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}).
 
 ## How published loops write the rule
 
@@ -224,7 +224,7 @@ Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-mond
 - Keep when the score rises, revert when it falls: Pier Paolo Ippolito and Elia Secchi, Google Developers Blog, [Hill-Climbing Agent Quality with Agents CLI Evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026-10-28. Verified 2026-12-11.
 - The held-in and held-out acceptance rule, and the split the proposer never sees: Hangfan Zhang et al., [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498), 2026. Verified 2026-12-11.
 - One metric, a fixed five-minute run and about 12 experiments an hour: Andrej Karpathy, [autoresearch](https://github.com/karpathy/autoresearch). Verified 2026-12-11.
-- Keep, hold and revert as the three verdicts of a comparison: Sergei Wallace and contributors, [evalratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet). Verified 2026-12-09.
+- Keep, hold and revert as the three verdicts of a comparison: Sergei Wallace and contributors, [eval-ratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet). Verified 2026-12-09.
 - Paired comparisons and the statistics of eval results: Anthropic, [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals), 2024. Verified 2026-12-09.
 - The two charts, the ten-round example and the noise arithmetic are illustrative and were made for this page.
 
