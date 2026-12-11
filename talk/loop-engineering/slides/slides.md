@@ -542,9 +542,9 @@ Sources: the last two backup slides list every one.
 ## The live demo, if it fails
 
 <div class="fallback-shots">
-<figure><img src="../../../assets/images/talk-fallback/demo-round-1-ratchet.png" alt="Round 1: the change is kept and the best score steps up from 0.55 to 0.675."><figcaption>Round 1: a general change, kept</figcaption></figure>
-<figure><img src="../../../assets/images/talk-fallback/demo-round-2-ratchet.png" alt="Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the change was reverted."><figcaption>Round 2: an overfit change, reverted</figcaption></figure>
-<figure><img src="../../../assets/images/talk-fallback/demo-stop.png" alt="The stop rule: the best kept score is 0.775 and the spend is 12.80 of 15.00 dollars."><figcaption>The stop rule ends the loop</figcaption></figure>
+<figure><img src="../../../assets/images/talk-fallback/demo-round-1-ratchet.png" alt="Round 1: the rule adds winner and claim, development rises to 9 of 12 and held-out to 4 of 6, and the ratchet keeps it."><figcaption>Round 1: a general change, kept</figcaption></figure>
+<figure><img src="../../../assets/images/talk-fallback/demo-round-2-ratchet.png" alt="Round 2: the rule adds meds and account, development rises to 10 of 12, held-out falls to 3 of 6, and the ratchet reverts it."><figcaption>Round 2: an overfit change, reverted</figcaption></figure>
+<figure><img src="../../../assets/images/talk-fallback/demo-stop.png" alt="The stop rule: the kept rule gets all 12 development cases right and 5 of 6 held-out, with 4 of 5 budget rounds used."><figcaption>The stop rule ends the loop</figcaption></figure>
 </div>
 
 <p class="small">Screenshots of the loop visualization, in the order the live demo shows them.</p>
