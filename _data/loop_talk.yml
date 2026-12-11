@@ -91,9 +91,9 @@ stops:
     alt: "At 75 percent per try, pass@k rises toward 100 percent while pass^k falls to 24 percent at five tries."
     caption: "Computed for this page at 75 percent per try. Diagram drawn for this site."
     points:
-      - "Agents are not deterministic: run each case several times"
-      - "pass@k: at least one of k tries succeeds"
-      - "pass^k: all k tries succeed, the number for unattended work"
+      - "One run is one sample: repeat each case"
+      - "pass@k: at least one try succeeds"
+      - "pass^k: every try succeeds"
   - url: "/sections/20-loop-engineering/the-ratchet.html"
     title: "The ratchet keeps only gains"
     minutes: 2.5
