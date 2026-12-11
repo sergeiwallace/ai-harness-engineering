@@ -34,6 +34,8 @@ Deterministic means the same input always gets the same verdict. This page is pa
 | Model judge | a model given the output and one question | meaning, tone, fit for a reader | varies between runs, has known biases | only on outputs that passed the code checks |
 | Person | someone who knows the work | catching what no check was written for | slow, and tires | at checkpoints, on a sample |
 
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
 ## Why the order matters
 
 ![Forty pages go to the code checks, where 9 fail. The 31 that pass go to a model judge, where 4 fail. The 27 that pass go to a person, who reads 5 and finds 1 more.]({{ '/assets/images/24-evaluations/grader-funnel.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
@@ -56,6 +58,8 @@ Deterministic means the same input always gets the same verdict. This page is pa
 - A person reads 5 of the 27 and finds one page written for the wrong reader. That finding becomes a new judge question.
 
 </details>
+
+Read more: [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
 ## Grade the result, not the route
 
@@ -82,6 +86,8 @@ Check the result first and the route second. A transcript alone rewards a good s
 
 </details>
 
+Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}), [Detecting test edits in a diff]({{ '/sections/12-testing/test-edit-detection.html' | relative_url }})
+
 ## A check has to use the product
 
 ![Two rows. The files are read by file checks, which report that every check passes. The page on a screen is used by a person or a browser test, which reports that the page is broken.]({{ '/assets/images/24-evaluations/files-vs-screen.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
@@ -99,6 +105,8 @@ It happened here. Every check on this site passed while its loop visualization p
 
 A check that only parses a file, counts items or tests that a file exists is a check of the files. Add one that opens the product, clicks through it and looks at the result, as on [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}) and [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }}).
 
+Read more: [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}), [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }})
+
 ## What goes wrong
 
 | What goes wrong | How it shows up | Defence |
@@ -112,6 +120,8 @@ A check that only parses a file, counts items or tests that a file exists is a c
 
 The gaming row is reward hacking, covered on [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}). The agreement row is the finding of the GAUGE study listed under Sources.
 
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }})
+
 ## Tools that do the checking
 
 | You want to check | A tool for it | Use when |
@@ -123,6 +133,8 @@ The gaming row is reward hacking, covered on [Hill-climbing and its traps]({{ '/
 | a page works when used | a browser test with screenshots | the output is something a person clicks |
 | agent tasks, in a sandbox | [Inspect](https://inspect.aisi.org.uk/) | you grade whole agent runs |
 | keep or revert across a whole suite | [evalratchet](https://github.com/sergeiwallace/evalratchet) | you compare a change with the last kept version |
+
+Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Logging and observability]({{ '/sections/16-logging-and-evaluation/logging-and-observability.html' | relative_url }})
 
 ## Try it
 
