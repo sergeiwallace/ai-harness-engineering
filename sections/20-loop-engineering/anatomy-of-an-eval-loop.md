@@ -184,7 +184,7 @@ Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.h
 | Record | dated rows in the spreadsheet | an append-only log |
 | Human checkpoints | you are at every step | you approve the cases first and review at the stop |
 
-Tools that do the bookkeeping in the right column include Inspect AI, LangSmith and [evalratchet](https://github.com/sergeiwallace/evalratchet).
+Tools that do the bookkeeping in the right column include Inspect AI, LangSmith and [eval-ratchet](https://github.com/sergeiwallace/evalratchet).
 
 Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
 
@@ -220,7 +220,7 @@ Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-mond
 - The four-case example with its scores before and after one bad change, and acting on evals as the point of running them: Pier Paolo Ippolito and Elia Secchi, Google Developers Blog, [Hill-Climbing Agent Quality with Agents CLI Evaluation](https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/), 2026-10-28. Verified 2026-12-11.
 - Paired comparisons and the statistics of eval results: Anthropic, [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals), 2024. Verified 2026-12-09.
 - Inspect AI: UK AI Security Institute and Meridian Labs, [Inspect](https://inspect.aisi.org.uk/). Verified 2026-12-09.
-- The engine that returns keep, hold or revert: Sergei Wallace and contributors, [evalratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet). Verified 2026-12-09.
+- The engine that returns keep, hold or revert: Sergei Wallace and contributors, [eval-ratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet). Verified 2026-12-09.
 - The five-round example and the cost arithmetic are illustrative.
 
 {% include page_nav.html %}
