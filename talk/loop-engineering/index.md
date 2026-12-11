@@ -110,7 +110,7 @@ The deck cites these sources. Its diagrams are drawn for this talk; the four-loo
 - Eugene Yan, 2024, [Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)](https://eugeneyan.com/writing/llm-evaluators/)
 - Victoria Krakovna et al., Google DeepMind, 2020, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
 - OpenAI, 2024, [Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
-- Sergei Wallace and contributors, [evalratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet)
+- Sergei Wallace and contributors, [eval-ratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/eval-ratchet)
 - Shunyu Yao et al., 2022, [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 - Shunyu Yao et al., 2024, [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)
 - Noah Shinn et al., 2023, [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)

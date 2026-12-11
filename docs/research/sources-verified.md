@@ -58,6 +58,7 @@ files, read on 2026-12-11 for the case study page in the Evaluations section.
 | Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge) | Eugene Yan | 2024 | https://eugeneyan.com/writing/llm-evaluators/ |
 | Copilot Automations now learn from outcomes and self-improve | GitHub | 2026 | https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve |
 | evalratchet: eval-driven hill climbing for coding-agent harnesses | Sergei Wallace and contributors | not stated | https://github.com/sergeiwallace/evalratchet |
+| eval-ratchet: eval-driven hill climbing for coding-agent harnesses | Sergei Wallace and contributors | not stated | https://github.com/sergeiwallace/eval-ratchet |
 | AI Evals: Everything You Need to Know | Hamel Husain, with contributions from Shreya Shankar | 2026 | https://hamel.dev/blog/posts/evals-faq/ |
 | Inspect | UK AI Security Institute and Meridian Labs | not stated | https://inspect.aisi.org.uk/ |
 | Recent Frontier Models Are Reward Hacking | Sydney von Arx, Lawrence Chan and Beth Barnes, METR | 2025 | https://metr.org/blog/2025-06-05-recent-reward-hacking/ |
