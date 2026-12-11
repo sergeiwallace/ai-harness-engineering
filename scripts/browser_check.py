@@ -269,6 +269,11 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 256
+    daemon_threads = True
+
+
 class Session:
     def __init__(self, check: str, src: Path) -> None:
         key = digest(src)
@@ -285,7 +290,7 @@ class Session:
         self.shots = cache_root() / "shots" / check / f"{stamp}-{key[:12]}"
         self.shots.mkdir(parents=True, exist_ok=True)
         handler = functools.partial(Quiet, directory=str(self.root))
-        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        self.server = Server(("127.0.0.1", 0), handler)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.origin = f"http://127.0.0.1:{self.server.server_address[1]}"
         self.base = f"{self.origin}/{BASEURL}"
