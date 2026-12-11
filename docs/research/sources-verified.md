@@ -4,7 +4,9 @@ Status: 2026-12-09. Each entry below was checked against its live page by a web 
 title, author or organization, year and URL confirmed. Pages on this site cite these forms. Rows
 from the second check follow the first check's rows in the same table. Rows from a third
 check, for the pages on shipping with agents and on harness subsystems, follow those. The Truthgate title is
-written with a colon where the source uses a dash.
+written with a colon where the source uses a dash. A fourth check on 2026-12-11, the source sweep
+for the loop talk, added the rows that follow those, with the Eugene Yan process title written with
+a colon where the source uses a dash.
 
 | Source | Author or organization | Year | URL |
 |---|---|---|---|
@@ -88,6 +90,87 @@ written with a colon where the source uses a dash.
 | Flaky Tests at Google and How We Mitigate Them | John Micco, Google | 2016 | https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html |
 | Trunk Based Development | Paul Hammant | not stated | https://trunkbaseddevelopment.com/ |
 | Project Gating | Zuul project | not stated | https://zuul-ci.org/docs/zuul/latest/gating.html |
+| Harness Engineering for Self-Improvement | Lilian Weng | 2026 | https://lilianweng.github.io/posts/2026-07-04-harness/ |
+| ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases | Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini | 2025 | https://arxiv.org/abs/2510.20270 |
+| Why SWE-bench Verified no longer measures frontier coding capabilities | OpenAI | 2026 | https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/ |
+| autoresearch | Andrej Karpathy | not stated | https://github.com/karpathy/autoresearch |
+| The Darwin Gödel Machine: AI that improves itself by rewriting its own code | Sakana AI | 2025 | https://sakana.ai/dgm/ |
+| Meta-Harness: End-to-End Optimization of Model Harnesses | Yoonho Lee et al. | 2026 | https://arxiv.org/abs/2603.28052 |
+| Self-Harness: Harnesses That Improve Themselves | Hangfan Zhang et al. | 2026 | https://arxiv.org/abs/2606.09498 |
+| The RSI Tax: When Recursive Self-Improvement Is Not Worth the Cost | Yitong Zhang, Ang Li and Yisen Wang | 2026 | https://arxiv.org/abs/2611.13524 |
+| Waiting for Gödel: Do Self-Improving Agents Improve at Improving? | Anja Surina, Thomas Foster, Louis Kirsch and Edward Hughes | 2026 | https://arxiv.org/abs/2612.06167 |
+| Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents | Minhua Lin et al. | 2026 | https://arxiv.org/abs/2605.30621 |
+| Building self-improving tax agents with Codex | Aravind Srinivasan, Samay Shamdasani, Arthur Fernandes Araujo and John de Wasseige, OpenAI | 2026 | https://openai.com/index/building-self-improving-tax-agents-with-codex/ |
+| Improving Deep Agents with harness engineering | Vivek Trivedy, LangChain | 2026 | https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering |
+| Quantifying infrastructure noise in agentic coding evals | Gian Segato, Anthropic | 2026 | https://www.anthropic.com/research/infrastructure-noise |
+| Eval awareness in Claude Opus 4.6's BrowseComp performance | Russell Coleman, Anthropic | 2026 | https://www.anthropic.com/research/eval-awareness-browsecomp |
+| Task-Completion Time Horizons of Frontier AI Models | METR | 2026 | https://metr.org/time-horizons/ |
+| Using LLM-as-a-Judge For Evaluation: A Complete Guide | Hamel Husain | 2024 | https://hamel.dev/blog/posts/llm-judge/ |
+| Building a C compiler with a team of parallel Claudes | Nicholas Carlini, Anthropic | 2026 | https://www.anthropic.com/research/building-c-compiler |
+| Automated Design of Agentic Systems | Shengran Hu, Cong Lu and Jeff Clune | 2024 | https://arxiv.org/abs/2408.08435 |
+| Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses | Jiahang Lin et al. | 2026 | https://arxiv.org/abs/2604.25850 |
+| Detecting misbehavior in frontier reasoning models | Bowen Baker et al., OpenAI | 2025 | https://openai.com/index/chain-of-thought-monitoring/ |
+| Measuring AI Ability to Complete Long Software Tasks | Thomas Kwa, Ben West, Joel Becker et al., METR | 2025 | https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/ |
+| Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity | Joel Becker, Nate Rush, Beth Barnes and David Rein, METR | 2025 | https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ |
+| The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason | Shanchao Liang, Spandan Garg and Roshanak Zilouchian Moghaddam | 2025 | https://arxiv.org/abs/2506.12286 |
+| SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks? | Xiang Deng et al. | 2025 | https://arxiv.org/abs/2509.16941 |
+| Establishing Best Practices for Building Rigorous Agentic Benchmarks | Yuxuan Zhu et al. | 2025 | https://arxiv.org/abs/2507.02825 |
+| AI Agents That Matter | Sayash Kapoor, Benedikt Stroebl, Zachary S. Siegel, Nitya Nadgir and Arvind Narayanan | 2024 | https://arxiv.org/abs/2407.01502 |
+| Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge | Jiayi Ye et al. | 2024 | https://arxiv.org/abs/2410.02736 |
+| LLM Evaluators Recognize and Favor Their Own Generations | Arjun Panickssery, Samuel R. Bowman and Shi Feng | 2024 | https://arxiv.org/abs/2404.13076 |
+| A Survey on LLM-as-a-Judge | Jiawei Gu et al. | 2024 | https://arxiv.org/abs/2411.15594 |
+| An LLM-as-Judge Won't Save The Product: Fixing Your Process Will | Eugene Yan | 2025 | https://eugeneyan.com/writing/eval-process/ |
+| A Field Guide to Rapidly Improving AI Products | Hamel Husain | 2025 | https://hamel.dev/blog/posts/field-guide/ |
+| How we evaluate AI models and LLMs for GitHub Copilot | Connor Adams and Klint Finley, GitHub | 2025 | https://blog.github.com/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/ |
+| Toward goal-oriented agent improvement with LangSmith Engine | Ben Tannyhill, LangChain | 2026 | https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine |
+| The Citizen Evaluator: the missing half of the Citizen Developer | Joel Johnson, LangChain | 2026 | https://www.langchain.com/blog/citizen-evaluator-developer |
+| Designing agentic loops | Simon Willison | 2025 | https://simonwillison.net/2025/Sep/30/designing-agentic-loops/ |
+| Ralph Wiggum as a "software engineer" | Geoffrey Huntley | 2025 | https://ghuntley.com/ralph/ |
+| Unrolling the Codex agent loop | Michael Bolin, OpenAI | 2026 | https://openai.com/index/unrolling-the-codex-agent-loop/ |
+| A Self-Improving Coding Agent | Maxime Robeyns, Martin Szummer and Laurence Aitchison | 2025 | https://arxiv.org/abs/2504.15228 |
+| Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement | Xunjian Yin et al. | 2024 | https://arxiv.org/abs/2410.04444 |
+| Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation | Eric Zelikman, Eliana Lorch, Lester Mackey and Adam Tauman Kalai | 2023 | https://arxiv.org/abs/2310.02304 |
+| Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models | Qizheng Zhang et al. | 2025 | https://arxiv.org/abs/2510.04618 |
+| Hyperagents | Jenny Zhang et al. | 2026 | https://arxiv.org/abs/2603.19461 |
+| OpenEvolve | algorithmicsuperintelligence contributors | not stated | https://github.com/algorithmicsuperintelligence/openevolve |
+| DSPy optimizers | DSPy contributors | not stated | https://github.com/stanfordnlp/dspy/blob/main/docs/docs/learn/optimization/optimizers.md |
+| Why LLMs Aren't Scientists Yet: Lessons from Four Autonomous Research Attempts | Dhruv Trehan and Paras Chopra | 2026 | https://arxiv.org/abs/2601.03315 |
+| RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research | Xinyu Ye et al. | 2026 | https://arxiv.org/abs/2612.12838 |
+| HarnessOpt-Bench: Evaluating LLMs at Harness Optimization | Varun Ursekar et al. | 2026 | https://arxiv.org/abs/2608.06301 |
+| HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses | Jiakang Yu, Yun Chen, Jian Yang, Pinyan Lu and Guanhua Chen | 2026 | https://arxiv.org/abs/2612.15249 |
+| AI systems could cover up misbehavior | David Rein, METR | 2026 | https://metr.org/blog/2026-10-06-ai-systems-could-cover-up-misbehavior/ |
+| Demonstrating specification gaming in reasoning models | Alexander Bondarenko, Denis Volk, Dmitrii Volkov and Jeffrey Ladish | 2025 | https://arxiv.org/abs/2502.13295 |
+| Designing AI-resistant technical evaluations | Tristan Hume, Anthropic | 2026 | https://www.anthropic.com/research/AI-resistant-technical-evaluations |
+| Define success criteria and build evaluations | Anthropic | not stated | https://platform.claude.com/docs/en/test-and-evaluate/develop-tests |
+| Beyond vibe checks: A PM's complete guide to evals | Aman Khan | 2025 | https://www.lennysnewsletter.com/p/beyond-vibe-checks-a-pms-complete |
+| Hill climbing | Wikipedia contributors | not stated | https://en.wikipedia.org/wiki/Hill_climbing |
+| File:Local maximum.png (public domain) | Headlessplatter, Wikimedia Commons | 2007 | https://commons.wikimedia.org/wiki/File:Local_maximum.png |
+| Goodhart's law | Wikipedia contributors | not stated | https://en.wikipedia.org/wiki/Goodhart%27s_law |
+| Meta Context Engineering via Agentic Skill Evolution | Haoran Ye et al. | 2026 | https://arxiv.org/abs/2601.21557 |
+| AFlow: Automating Agentic Workflow Generation | Jiayi Zhang et al. | 2024 | https://arxiv.org/abs/2410.10762 |
+| Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution | Chrisantha Fernando et al. | 2023 | https://arxiv.org/abs/2309.16797 |
+| ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution | Robert Tjarko Lange, Yuki Imajuku and Edoardo Cetin | 2025 | https://arxiv.org/abs/2509.19349 |
+| SIA: Self Improving AI with Harness & Weight Updates | Prannay Hebbar et al. | 2026 | https://arxiv.org/abs/2605.27276 |
+| Towards end-to-end automation of AI research | Chris Lu, Cong Lu, Robert Tjarko Lange et al. | 2026 | https://www.nature.com/articles/s41586-026-10265-5 |
+| RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts | Hjalmar Wijk et al. | 2024 | https://arxiv.org/abs/2411.15114 |
+| MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering | Jun Shern Chan et al. | 2024 | https://arxiv.org/abs/2410.07095 |
+| PaperBench: Evaluating AI's Ability to Replicate AI Research | Giulio Starace et al. | 2025 | https://arxiv.org/abs/2504.01848 |
+| Continual Harness: Online Adaptation for Self-Improving Foundation Agents | Seth Karten et al. | 2026 | https://arxiv.org/abs/2605.09998 |
+| DemoEvolve: Demonstration-Guided Harness Evolution under Sparse Feedback | Lirong Che et al. | 2026 | https://arxiv.org/abs/2605.24539 |
+| ThetaEvolve: Test-time Learning on Open Problems | Yiping Wang et al. | 2025 | https://arxiv.org/abs/2511.23473 |
+| Autodata: An agentic data scientist to create high quality synthetic data | Ilia Kulikov et al. | 2026 | https://arxiv.org/abs/2606.25996 |
+| ScientistOne: Towards Human-Level Autonomous Research via Chain-of-Evidence | Rui Meng et al. | 2026 | https://arxiv.org/abs/2605.26340 |
+| Absolute Zero: Reinforced Self-play Reasoning with Zero Data | Andrew Zhao et al. | 2025 | https://arxiv.org/abs/2505.03335 |
+| Self-Rewarding Language Models | Weizhe Yuan et al. | 2024 | https://arxiv.org/abs/2401.10020 |
+| Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models | Zixiang Chen et al. | 2024 | https://arxiv.org/abs/2401.01335 |
+| Learning to Discover at Test Time | Mert Yuksekgonul et al. | 2026 | https://arxiv.org/abs/2601.16175 |
+| Epistemic Uncertainty for Test-Time Discovery | Kainat Riaz et al. | 2026 | https://arxiv.org/abs/2605.11328 |
+| Early science acceleration experiments with GPT-5 | Sébastien Bubeck et al. | 2025 | https://arxiv.org/abs/2511.16072 |
+| ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery | Ziru Chen et al. | 2024 | https://arxiv.org/abs/2410.05080 |
+| CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark | Zachary S. Siegel et al. | 2024 | https://arxiv.org/abs/2409.11363 |
+| KernelBench: Can LLMs Write Efficient GPU Kernels? | Anne Ouyang et al. | 2025 | https://arxiv.org/abs/2502.10517 |
+| Recursive Self-Improvement | Eliezer Yudkowsky | 2008 | https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement |
+| GitHub Models (retired 2026-07-30) | GitHub | not stated | https://docs.github.com/en/github-models/use-github-models/evaluating-ai-models |
 
 The anchor article is organized as four loop levels: the agent's own tool loop, a verification
 loop that grades and revises, an event-driven loop that triggers work, and a hill-climbing loop
