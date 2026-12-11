@@ -169,3 +169,7 @@
 .le-footer a:hover {
   color: var(--le-teal);
 }
+.reveal .fallback-shots {display:grid; grid-template-columns:repeat(3, 1fr); gap:0.5em; margin-top:0.4em}
+.reveal .fallback-shots figure {margin:0}
+.reveal .fallback-shots img {width:100%; margin:0; border:1px solid #b8bfc9}
+.reveal .fallback-shots figcaption {font-size:0.5em; color:#5b6474; margin-top:0.2em}
