@@ -36,7 +36,9 @@ The loop has these parts:
   their boxes, and that nothing runs off screen, is cut off or is too small to read. `numbers`
   recomputes every call, tally, log row, budget count and ratchet verdict from the cases and the
   rule shown on screen, and checks that the walk keeps a round, reverts one and ends at the human
-  checkpoint. Their adversarial trees are real builds of the app with one defect each, made by
+  checkpoint. Each case also checks that what it reads is visible: displayed, on screen, painted,
+  not covered, and with a contrast of at least 4.5:1 for text and 3:1 for shapes, so a part hidden
+  by a style fails as it would for a person. Their adversarial trees are real builds of the app with one defect each, made by
   `scripts/build_app_variants.py`, which patches a copy of `viz/loop/` and rebuilds it; a change
   to the app reruns that script in the same change.
 - Model judges are advisory. A later suite may grade teaching quality with a model judge

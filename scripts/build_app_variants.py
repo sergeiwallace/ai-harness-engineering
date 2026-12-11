@@ -29,6 +29,10 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
     ("walk", "frozen-highlight"): [
         ("src/main.js", "    const active = id === step.node;", '    const active = id === "goal";'),
     ],
+    ("walk", "arrows-in-panel-colour"): [
+        ("src/style.css", ".edge {\n  stroke: var(--line);", ".edge {\n  stroke: var(--panel);"),
+        ("src/style.css", ".arrowhead {\n  fill: var(--line);", ".arrowhead {\n  fill: var(--panel);"),
+    ],
     ("shapes", "arrowheads-scaled-by-length"): [
         ("src/graph.js", "  const base = { x: tip.x - ux * ARROW.length, y: tip.y - uy * ARROW.length };", "  const k = len / 200;\n  const base = { x: tip.x - ux * ARROW.length * k, y: tip.y - uy * ARROW.length * k };"),
         ("src/graph.js", "  const px = -uy * (ARROW.width / 2);\n  const py = ux * (ARROW.width / 2);", "  const px = -uy * (ARROW.width / 2) * k;\n  const py = ux * (ARROW.width / 2) * k;"),
@@ -46,6 +50,12 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
     ("shapes", "label-wider-than-node"): [
         ("src/graph.js", 'label: ["Check the", "dev cases"]', 'label: ["Check every one of the", "development cases"]'),
     ],
+    ("shapes", "diagram-hidden"): [
+        ("src/style.css", ".loop-panel > svg {\n", ".loop-panel > svg {\n  visibility: hidden;\n"),
+    ],
+    ("shapes", "log-wider-than-its-panel"): [
+        ("src/style.css", "  font-size: 0.78rem;\n  width: 100%;", "  font-size: 0.78rem;\n  width: 150%;"),
+    ],
     ("numbers", "typed-in-tally"): [
         ("src/main.js", "`${graded.correct} of ${graded.total} right (${fraction(graded)})`", '"9 of 12 right (0.75)"'),
     ],
@@ -57,6 +67,9 @@ VARIANTS: dict[tuple[str, str], list[tuple[str, str, str]]] = {
     ],
     ("numbers", "every-label-says-spam"): [
         ("src/main.js", '    label.textContent = c.spam ? "spam" : "not spam";', '    label.textContent = "spam";'),
+    ],
+    ("numbers", "case-lists-hidden"): [
+        ("src/style.css", ".cases {\n  list-style: none;", ".cases {\n  visibility: hidden;\n  list-style: none;"),
     ],
     ("numbers", "typed-in-control"): [
         ("src/main.js", '`Negative control, "${CONTROL_NAME}": ${c.correct} of ${c.total} development cases right (${fraction(c)}).`', '`Negative control, "${CONTROL_NAME}": 3 of 12 development cases right (0.25).`'),

@@ -21,6 +21,9 @@ MIN_HEAD_SIDE_PX = 9.0
 MIN_TEXT_PX = 12.0
 LABEL_INSET_PX = 4.0
 MIN_CAPTION_PX = 14.0
+MIN_TEXT_CONTRAST = 4.5
+MIN_SHAPE_CONTRAST = 3.0
+SEEN_BY = {"walk": ("diagram", "controls"), "shapes": ("diagram", "panels"), "numbers": ("numbers",)}
 DEEP_LINK = "round-2-ratchet"
 TALLY = re.compile(r"^(\d+) of (\d+) right \((\d\.\d\d)\)$")
 COUNT = re.compile(r"^Step (\d+) of (\d+)$")
@@ -67,6 +70,63 @@ SNAPSHOT_JS = """
     const r = t.getBoundingClientRect();
     return { text: t.textContent, px: r.height, box: [r.left, r.top, r.right, r.bottom] };
   }) : [];
+  const lum = (c) => {
+    const m = (c || '').match(/[\\d.]+/g);
+    if (!m || m.length < 3 || (m.length > 3 && +m[3] === 0)) return null;
+    return m.slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  };
+  const ground = (e) => {
+    const node = e.tagName === 'text' && e.closest('g.node');
+    if (node) return lum(getComputedStyle(node.querySelector('rect')).fill) ?? 1;
+    for (let n = e instanceof SVGElement ? e.ownerSVGElement : e; n; n = n.parentElement) {
+      const l = lum(getComputedStyle(n).backgroundColor);
+      if (l !== null) return l;
+    }
+    return 1;
+  };
+  const look = (e, paints) => {
+    if (!e) return { why: 'is missing' };
+    if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return { why: 'is hidden' };
+    const r = e.getBoundingClientRect();
+    if (r.width < 1 && r.height < 1) return { why: 'has no size' };
+    if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return { why: 'is off screen' };
+    if (!paints) return {};
+    const svgEl = e instanceof SVGElement;
+    const cs = getComputedStyle(e);
+    const prop = !svgEl ? 'color' : (e.tagName === 'line' || e.tagName === 'rect' ? 'stroke' : 'fill');
+    if (svgEl && (cs[prop] === 'none' || +cs[prop + 'Opacity'] === 0 || (prop === 'stroke' && parseFloat(cs.strokeWidth) <= 0))) return { why: 'is not painted' };
+    const fg = lum(cs[prop]);
+    if (fg === null) return { why: 'is transparent' };
+    const bg = ground(e);
+    const contrast = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+    if (!svgEl) {
+      const top = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+      if (top && !e.contains(top) && !top.contains(e)) return { why: 'is covered by another element', contrast };
+    }
+    return { contrast, text: !svgEl || e.tagName === 'text' };
+  };
+  const seen = [];
+  const need = (group, what, e, paints = true) => seen.push({ group, what, ...look(e, paints) });
+  if (svg) {
+    svg.querySelectorAll('g.node').forEach((g) => { need('diagram', `node ${g.dataset.node} box`, g.querySelector('rect')); need('diagram', `node ${g.dataset.node} label`, g.querySelector('text')); });
+    svg.querySelectorAll('g.edge-group').forEach((g, k) => {
+      need('diagram', `arrow ${k + 1} shaft`, g.querySelector('line.edge'));
+      need('diagram', `arrow ${k + 1} head`, g.querySelector('polygon.arrowhead'));
+    });
+    svg.querySelectorAll('text.edge-label').forEach((t) => need('diagram', `arrow label ${t.textContent}`, t));
+  }
+  need('diagram', 'diagram', svg, false);
+  ['count', 'prev', 'next', 'restart'].forEach((id) => need('controls', `#${id}`, document.getElementById(id)));
+  ['dev-tally', 'held-tally', 'control'].forEach((id) => need('numbers', `#${id}`, document.getElementById(id)));
+  need('numbers', 'budget line', document.querySelector('#budget .budget-label'));
+  document.querySelectorAll('#rule .word').forEach((w) => need('numbers', `rule word ${w.textContent}`, w));
+  document.querySelectorAll('#dev-cases li, #held-cases li').forEach((li) => {
+    const name = li.querySelector('.msg')?.textContent ?? '?';
+    ['.msg', '.label', '.call'].forEach((c) => need('numbers', `case ${name} ${c.slice(1)}`, li.querySelector(c)));
+  });
+  document.querySelectorAll('#log-body tr td').forEach((td, k) => need('numbers', `log cell ${k + 1}`, td));
+  document.querySelectorAll('.panel, .caption, .controls, header').forEach((e) => need('panels', `the ${e.className} area`, e, false));
   return {
     step: document.body.dataset.step ?? null,
     count: text('count'),
@@ -84,8 +144,8 @@ SNAPSHOT_JS = """
     nextDisabled: document.getElementById('next')?.disabled ?? null,
     viewport: [innerWidth, innerHeight],
     scroll: [document.documentElement.scrollWidth, document.documentElement.scrollHeight],
-    fonts, svgFonts,
-    panels: [...document.querySelectorAll('.panel, .caption, .controls, header')].map((e) => ({ sel: e.className, box: box(e), over: e.scrollHeight > e.clientHeight + 2 })),
+    fonts, svgFonts, seen,
+    panels: [...document.querySelectorAll('.panel, .caption, .controls, header')].map((e) => ({ sel: e.className, box: box(e), over: e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2 })),
   };
 }
 """
@@ -239,6 +299,19 @@ def check_overlaps(rep: Report, where: str, snap: dict) -> None:
                 rep.add(where, f"diagram label {a['text']!r} crosses arrow {k + 1}")
 
 
+def check_seen(rep: Report, where: str, snap: dict, checks: set[str]) -> None:
+    groups = {g for c in checks for g in SEEN_BY[c]}
+    for e in snap["seen"]:
+        if e["group"] not in groups:
+            continue
+        if "why" in e:
+            rep.add(where, f"{e['what']} {e['why']}")
+        elif "contrast" in e:
+            floor = MIN_TEXT_CONTRAST if e["text"] else MIN_SHAPE_CONTRAST
+            if e["contrast"] < floor:
+                rep.add(where, f"{e['what']} has contrast {e['contrast']:.2f}:1 against its background, below {floor}:1")
+
+
 def check_layout(rep: Report, where: str, snap: dict) -> None:
     vw, vh = snap["viewport"]
     sw, sh = snap["scroll"]
@@ -314,6 +387,8 @@ def check_numbers(rep: Report, where: str, snap: dict) -> None:
         spam = sum(c["label"] == "spam" for c in snap["dev"])
         if (int(cm.group(1)), int(cm.group(2))) != (spam, len(snap["dev"])):
             rep.add(where, f"the control shows {cm.group(1)} of {cm.group(2)}, flagging every message gets {spam} of {len(snap['dev'])}")
+        elif int(cm.group(2)) and f"{int(cm.group(1)) / int(cm.group(2)):.2f}" != cm.group(3):
+            rep.add(where, f"the control shows {cm.group(3)} for {cm.group(1)} of {cm.group(2)}")
     elif not (snap["control"] or "").endswith("not run yet."):
         rep.add(where, f"the control line {snap['control']!r} is not a computed result")
     best = None
@@ -401,6 +476,7 @@ def walk_forward(rep: Report, page, label: str, how: str, shots: Path | None, mo
         cur = states[-1]
         if shots is not None:
             page.screenshot(path=str(shots / f"{label}-{n:02d}-{cur['step']}.png"))
+        check_seen(rep, where, cur, checks)
         if "shapes" in checks:
             check_shapes(rep, where, cur)
             check_layout(rep, where, cur)
@@ -492,7 +568,9 @@ def run(checks: set[str], root: Path, shots: Path | None, url: str | None) -> Re
                 settle(page, motion)
                 states = walk_forward(rep, page, label, how, shots if "walk" in checks else None, motion, checks)
                 total = len(states)
-                if "walk" in checks and total > 3:
+                if "walk" in checks and total <= 3:
+                    rep.add(label, f"the walk has {total} steps, too few to try Back, the left arrow, End, Restart and Home")
+                elif "walk" in checks:
                     check_controls(rep, page, label, total, motion)
                     page.goto(f"{url}#{DEEP_LINK}", wait_until="networkidle")
                     page.reload(wait_until="networkidle")
