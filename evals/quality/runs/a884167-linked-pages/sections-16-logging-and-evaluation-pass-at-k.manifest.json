@@ -1,0 +1,165 @@
+{
+ "schema": 2,
+ "page": "/sections/16-logging-and-evaluation/pass-at-k.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "7efd6ee3f752f8b127421a4cd626d0e763b579684c29885ec1ffd3361ac20ad5",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "4af53cb2492819eda1b7a3976448a960f2e8731acf87a715a92df7931d6644d2",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "1e41e2c88494dddc5f15654aa860beac7d57e7e7d81043ad56e7d39e7e5119ba",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "683a1f0d27aa250ccb7d019d4c899eca62b25a543fe162127010c6afacdd83b1",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "7445148509af8bdd31839b0fcc585ad9937b0c68d697ad270eb0187cd84cee4a",
+    "scroll_y": 4014
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "7efd6ee3f752f8b127421a4cd626d0e763b579684c29885ec1ffd3361ac20ad5",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "4af53cb2492819eda1b7a3976448a960f2e8731acf87a715a92df7931d6644d2",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "8dd526df8bc32403ee6912c5a643f28235c257b937890b7c7ef0ca456874a588",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "a36cb7ec34567ab879f60d00013d58792aa2d18f6cf59f6b1b6310f64eeb36cb",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "b146b0e067df382113a9aa6588e8cca73ba77323b0c6f54bded2cbbcd01bfeb3",
+    "scroll_y": 4276
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "3a117a21d7160de89166fd87f7a546638624cb7e706f85d79d69413104629e69",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "91284ff2461aa2aef0dc1a59fe78896953983814e5f0aaa8c7ac607ec645b7e9",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "pass@k and pass^k | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 5,
+ "sections": [
+  {
+   "heading": "Contents",
+   "top_px": 498,
+   "height_px": 311,
+   "file": "section-00.jpg",
+   "sha256": "3840f8f5a1b6e5b8c4c46c28e9b9c7d1329883a029abff5cc8bab12395064650",
+   "scroll_y": 486
+  },
+  {
+   "heading": "Definitions",
+   "top_px": 808,
+   "height_px": 234,
+   "file": "section-01.jpg",
+   "sha256": "a22b9d9a419e1806fa6def257684a9a7b15653bccd2eeb830fe3bbca1d326440",
+   "scroll_y": 796
+  },
+  {
+   "heading": "The arithmetic",
+   "top_px": 1042,
+   "height_px": 999,
+   "file": "section-02.jpg",
+   "sha256": "4cf15ba750bff42859760fe0bb291e033f5fd276def3b1db82621900950ee87d",
+   "scroll_y": 1030
+  },
+  {
+   "heading": "Which one to use",
+   "top_px": 2041,
+   "height_px": 328,
+   "file": "section-03.jpg",
+   "sha256": "569308a46911884141b12b10201c8499bbf6e10dff642ca4fbd4304d2aa65ef0",
+   "scroll_y": 2029
+  },
+  {
+   "heading": "Estimating from runs",
+   "top_px": 2369,
+   "height_px": 1478,
+   "file": "section-04.jpg",
+   "sha256": "c2cd5f23a945cc81aebf161a7160aba1b9deb9330fe69d029a5de0616d3a952d",
+   "scroll_y": 2357
+  },
+  {
+   "heading": "Worked examples",
+   "top_px": 3847,
+   "height_px": 696,
+   "file": "section-05.jpg",
+   "sha256": "14ee0c1720612f61daa31534b4ca8af478d530e7a582e8eac95119ad3ec94998",
+   "scroll_y": 3835
+  },
+  {
+   "heading": "Pitfalls",
+   "top_px": 4543,
+   "height_px": 188,
+   "file": "section-06.jpg",
+   "sha256": "7445148509af8bdd31839b0fcc585ad9937b0c68d697ad270eb0187cd84cee4a",
+   "scroll_y": 4014
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4731,
+   "height_px": 315,
+   "file": "section-07.jpg",
+   "sha256": "7445148509af8bdd31839b0fcc585ad9937b0c68d697ad270eb0187cd84cee4a",
+   "scroll_y": 4014
+  }
+ ],
+ "blocks_opened": 1,
+ "screen_count_open": 5,
+ "visible_text": "← Previous: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Evaluating harness changes [link: /ai-harness-engineering/talk/slides/#/32]\nNext: Building your own harness → [link: /ai-harness-engineering/sections/17-building-a-harness/]\n\nLast updated 2026-11-09 · Slide: Evaluating harness changes [link: /ai-harness-engineering/talk/slides/#/32]\n\npass@k and pass^k\n\nPart of Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html], in Logging, observability and evaluation [link: /ai-harness-engineering/sections/16-logging-and-evaluation/].\n\nAn agent that runs the same task several times does not always get the same result. Two measures from Anthropic’s eval guide describe repeated attempts:\n\npass@k counts a task as solved if any of k attempts succeeds.\npass^k counts it as solved only if all k attempts succeed.\n\nThe same agent can look excellent under one and poor under the other, so pick the one that matches how you use the agent.\n\nContents\nDefinitions [link: #definitions]\nThe arithmetic [link: #the-arithmetic]\nWhich one to use [link: #which-one-to-use]\nEstimating from runs [link: #estimating-from-runs]\nAverage per task, not over the pooled runs [link: #average-per-task-not-over-the-pooled-runs]\nChoosing n and k [link: #choosing-n-and-k]\nWorked examples [link: #worked-examples]\nPitfalls [link: #pitfalls]\nDefinitions\nMeasure\tSolved when\n\tModels the case where\n\npass@k\tat least one of k attempts succeeds\tyou can try several times and keep the best, for example with a test that tells you which attempt worked\npass^k\tevery one of k attempts succeeds\tthe agent must get it right every time, for example a task that runs unattended every day\nThe arithmetic\n\nIf one attempt succeeds with probability p, and attempts are independent:\n\npass@k = 1 - (1 - p)^k      the chance that not all k attempts fail\npass^k = p^k                the chance that all k attempts succeed\n\n\nFor p = 0.7:\n\nk\tpass@k\tpass^k\n1\t0.70\t0.70\n2\t0.91\t0.49\n3\t0.97\t0.34\n4\t0.99\t0.24\n5\t1.00 (0.998)\t0.17\n\n[figure, alt text: Bar chart for a per-attempt success rate of 0.7. For k from 1 to 5, pass@k rises 0.70, 0.91, 0.97, 0.99, 1.00, while pass^k falls 0.70, 0.49, 0.34, 0.24, 0.17.]\n\nOne agent, two stories. Retries make it look reliable; consistency requirements make it look fragile.\n\nWhich one to use\nMeasure\tUse when\n\tExample\n\npass@k\ta check tells you which attempt worked, so you can keep the best\ta test suite picks the passing patch out of three\npass^k\tthe agent runs unattended, or its first answer is trusted\ta nightly job; a customer-facing agent\nBoth\tcomparing two harness versions\treport both, side by side\n\nA change that raises pass@3 and lowers pass^3 made the agent more capable and less consistent. Whether that helps depends on which row above describes how you run it.\n\nEstimating from runs\n\nReal attempts are not perfectly independent, so estimate from what you observe. Two ways:\n\nFrom an overall success rate: quick, and good enough for a first reading.\nPer task, from that task’s own runs: closer to the truth for small samples.\nFrom n runs with c successes\nEstimate p as c / n.\nPlug it into the formulas above.\n10 runs, 7 successes: p = 0.7, pass@3 = 0.97, pass^3 = 0.34.\nDirectly, per task\n\nWith n runs per task (n at least k), you can estimate pass^k per task as the fraction of size-k subsets of the runs that are all successes, and pass@k as one minus the fraction that are all failures. Average over tasks.\n\nfrom math import comb\n\ndef pass_at_k(n, c, k):\n    \"\"\"Chance that at least one of k runs drawn from n (c successes) succeeds.\"\"\"\n    if n - c < k:\n        return 1.0\n    return 1 - comb(n - c, k) / comb(n, k)\n\ndef pass_hat_k(n, c, k):\n    \"\"\"Chance that all k runs drawn from n (c successes) succeed.\"\"\"\n    return comb(c, k) / comb(n, k)\n\nprint(pass_at_k(10, 7, 3), pass_hat_k(10, 7, 3))   # 0.992, 0.292\n\n[[expandable block, closed until clicked]]\nAside: why the per-task estimate differs from the formula\n\nWith 10 runs and 7 successes:\n\nMethod\n\tpass^3\nFormula, p = 0.7\t0.343\nSubset estimate\t0.292\n\nThe subset estimate samples without replacement from the runs you actually have, which reads a small sample more closely. The gap shrinks as n grows.\n\n[[end of expandable block]]\nAverage per task, not over the pooled runs\n\nTasks differ in difficulty, and pooling them hides it. Two tasks, each run many times:\n\nTask\n\tp\tpass^3\nA, easy\t1.0\t1.000\nB, hard\t0.4\t0.064\nMean of the per-task values\t \t0.532\nFrom the pooled p of 0.7\t0.7\t0.343\nThe pooled figure says the agent gets three in a row about a third of the time.\nIn fact it always succeeds on A and almost never on B.\n\nReport per-task values, or their mean, and look at the hard tasks by name.\n\nChoosing n and k\nChoice\tGuidance\n\nk\tmatch it to the use: 1 for a single trusted answer, the retry budget for pass@k, the run length you need clean for pass^k (7 for a week of nightly runs)\nn, runs per task\tat least k; more runs give a steadier estimate, at the cost of a longer and more expensive evaluation\nWorked examples\nExample 1: a nightly job\nStep\tValue\n\nTask\tupdate a dependency report every night\nTest runs\t20, of which 18 succeed: p = 0.9\npass^7, a clean week\t0.9^7 = about 0.48\nReading\ta failure-free week is close to a coin flip\nFix in the system\tthe scheduler retries a failed run once and alerts on a second failure\nExample 2: two harness versions\n \tVersion A\tVersion B\np per attempt\t0.6\t0.75\npass@3\t0.94\t0.98\npass^3\t0.22\t0.42\n\nVersion B improves both, but the reliability gain (pass^3 nearly doubles) is much larger than the capability gain. For an unattended agent, that is the number to report.\n\nPitfalls\nReporting pass@k for an agent that runs unattended makes it look more reliable than it is. Use pass^k for that case.\nComputing pass^k from a pooled success rate hides the hard tasks. Average per task.\nRuns that share state, such as a cache or a dirty working tree, are not independent. Start each run from a clean copy.\nComparing pass@3 for one version with pass@5 for another mixes two values of k. Fix k before the runs.\nSources\npass@k, pass^k, capability and regression evals: Anthropic, Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents] (2026-01-09), verified 2026-11-08.\nThe per-task pass@k estimator is the unbiased estimator introduced for code-generation evaluation in Chen et al., “Evaluating Large Language Models Trained on Code” [link: https://arxiv.org/abs/2107.03374] (2021), not re-checked for this page. The pass^k analogue and the other formulas on this page are standard combinatorics.\n← Previous: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Evaluating harness changes [link: /ai-harness-engineering/talk/slides/#/32]\nNext: Building your own harness → [link: /ai-harness-engineering/sections/17-building-a-harness/]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

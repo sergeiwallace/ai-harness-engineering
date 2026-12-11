@@ -60,7 +60,9 @@ never outrank a person's verdict.
    Add `--carry-from evals/quality/runs/<earlier commit>` to skip pages that did not change. A
    page whose capture is byte for byte the one the earlier run judged, with the same judge, takes
    that run's verdict. The table lists those pages and where each was judged, and their calls
-   stay in the earlier run's cost.
+   stay in the earlier run's cost. An unchanged page nearly always gives the same bytes. When a
+   screenshot differs at all the page is judged again: at `e494454` one unchanged page of 18 was,
+   for a difference of two brightness levels in one 8 by 8 pixel block.
 
 5. Write the table:
 
@@ -120,7 +122,7 @@ when they name the same judge id, and the keep rule refuses a pair that does not
 | Judge id | What changed | Runs |
 |---|---|---|
 | `judge-a68b56752fb2ef5f` | The first judge. Criteria 6, 7, 8 and 10 as first written, judged from whole-page screens | `846a23a`, `fixtures-first-judge` |
-| `judge-593e49d653fa75cd` | Criteria 6, 7, 8 and 10 reworded. Criteria 6 and 7 judged from one screenshot per section with its measured height | `a884167`, `29808a3`, `bdd6113`, `6f6795c`, `8bf75e7`, `fixtures` |
+| `judge-593e49d653fa75cd` | Criteria 6, 7, 8 and 10 reworded. Criteria 6 and 7 judged from one screenshot per section with its measured height | `a884167`, `a884167-linked-pages`, `29808a3`, `bdd6113`, `e494454`, `6f6795c`, `8bf75e7`, `fixtures` |
 
 How well the judge agrees with a person's labels is in
 [judge-calibration.md](../judge-calibration.md).

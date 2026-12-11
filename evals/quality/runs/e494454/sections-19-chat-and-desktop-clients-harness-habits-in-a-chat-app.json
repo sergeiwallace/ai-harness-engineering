@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html",
+ "title": "Harness habits in a chat app | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "0c4c121307faa31f610ed801713fc061d26ce9d750e81aaaaca94bfc2c43de36",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "a3e0bb5529d6bdab0241629e627630f7665dddb93b0be6edcfd9e55466f77b53",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "aaa880ae643fc2573651156e5be6d25a95edc35dfbb006efa5d0730056450bb8",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "1b23da3d5db8f4396078b400c38426470bee8c72511e54f3188b7d193529c3f3",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle, four short key points and the full labelled terminal-versus-chat diagram, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "902e3068f14dd25d1316b5bc2cdb372e658677405eacdaca3acb3389ce5e409b",
+   "verdict": "pass",
+   "reason": "Screen 1's harness-versus-chat flow and screen 3's two-session sequence diagram both have labelled parts, consistent arrows, undistorted proportions, and each explains who enforces a habit."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "642f903b4c6a85273c26c8d2d6ef5d3da2dbe3d2f5c8578d5c6aa0e504dd86dd",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest paragraphs run two lines, such as the Habit 1, Habit 3 and Habit 4 intros on screens 2 and 4; none exceeds three."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "619cd0a1b7cd47f3ed7736cd50a09fe63e482f2b2b95dad7adfed4a9994db56d",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Examples from my own harness', is under 760 px and pairs its heading with one table, short list or labelled diagram."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "85e25ed627c5ab902eccac56b7c23ab520fb16d9d8236593483d5e303af1e36f",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, list or figure, with at most one sentence of up to two lines before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "e304814a3ac31d43b5985441123f791f4ce495eb244e0c4a1535a37e00b1787e",
+   "verdict": "pass",
+   "reason": "Every content section, from \"What a chat app gives you\" through Habits 1–5, \"What goes wrong\" and \"Examples from my own harness\", ends with a Read more line; worked examples sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "0c405735bc37f16ab40ce8d9754c2f37856df65f2f89d01e57bf44ed615992f9",
+   "verdict": "fail",
+   "reason": "Comparison and what-goes-wrong tables exist, but the worked examples are text prompts; numbers like Q3, 2025 and section 3 are labels, not quantities worked through."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "731765fd624916e4f7c99dd9f50acdc57c36a10de3cfe90189327512f29f490e",
+   "verdict": "fail",
+   "reason": "The word list covers harness, hook, gate and sub-agent, but 'memory files', 'brief' and 'validators' in the Habit 1–3 tables are never explained for chat-only users."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "378548e20c50e8684cb079741f2820e0ee61bb746c127f63c1e128afdc104880",
+   "verdict": "fail",
+   "reason": "Habit 3 says a model checking its own answer often repeats its mistake, and Habit 5 makes an instruction-consistency claim; neither appears in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "389c0bc9704bca454ab2aa3a58e7872b81759b2f62c92f30eff6f50f2e780316",
+   "verdict": "fail",
+   "reason": "After the 'Try it' section, 'Examples from my own harness' goes back to how the terminal harness enforces each habit, breaking the order before Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3826,
+  "cache_read_tokens": 47582,
+  "cache_write_tokens": 32929,
+  "cost_usd": 0.343848
+ }
+}
