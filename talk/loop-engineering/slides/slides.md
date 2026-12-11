@@ -17,14 +17,24 @@ About 1 minute. This talk is about the loops we build around coding and writing 
 
 ## Who this is for
 
-- You use a coding agent today, in a chat app, a desktop app or a terminal
-- You want it to do longer work with less supervision
-- You need a way to tell whether a change made it better or worse
+| You work in | The loop you can run after this talk |
+|---|---|
+| Claude Desktop or claude.ai | Ten real inputs in a Project file, a new chat for each, and you mark pass or fail |
+| GitHub Copilot Chat | The same ten inputs in a file open in your editor, and a failing test before each fix |
+| Claude Code or Codex | The agent runs a score script every round, under a round limit |
+| Your own harness | A gate that keeps or reverts every harness change |
 
 <p class="lead">You leave with a loop you can build on Monday: a case set of fixed examples, graders that score each result, and a keep rule.</p>
 
 Note:
-About 1 minute. The main audience is intermediate: people who already run an agent on real work. An eval is a repeatable test that scores the agent's output. The next four slides are an on-ramp for people who use Claude Desktop or the Claude Code CLI as installed. They give you the vocabulary for the rest. If you maintain your own harness, they are a quick recap. The new material starts at the shift from prompt engineering to loop engineering.
+About 1 minute.
+
+- Find your row. Every row runs the same loop.
+- Going down the table, more of the loop runs without you.
+- An eval is a repeatable test that scores the agent's output.
+- Number: ten real inputs are enough to learn the motions. For a real case set, start from 20 to 50 real failures. Source: Anthropic, "Demystifying evals for AI agents", 2026-01-09.
+- The next four slides are an on-ramp. If you maintain your own harness, treat them as a recap.
+- Next: what an agent is.
 
 ---
 
@@ -63,18 +73,26 @@ About 1.5 minutes. An agent is a model calling tools in a loop. You give it a ta
 
 ## What a harness is
 
-Everything around the model that shapes what it does:
+| Part | What it does | In a coding agent | In a chat app |
+|---|---|---|---|
+| Standing instructions | Tell the model how to work | `CLAUDE.md` or `AGENTS.md` | Project instructions |
+| Tools | Let it act and look things up | File edits, commands, MCP servers | Connectors, uploads, search |
+| Repeated procedures | Package a task you do often | Skills and commands | Skills, or a saved prompt |
+| Checks in code | Block or flag a bad action | Hooks and scripts | None: you are the check |
+| Tests | Decide whether the work is done | A test suite it must pass | A checklist you read against |
 
-- Context files with standing instructions, such as `CLAUDE.md` or `AGENTS.md`
-- Tools and MCP servers (connectors to outside tools and data) it may call, and permissions on each
-- Skills and commands for repeated procedures
-- Hooks and scripts that check or block an action in code
-- Tests and checks that decide whether the work is done
-
-<p class="lead">You pick the model, and you can configure and improve the harness around it.</p>
+<p class="lead">You pick the model. You can change everything else in this table.</p>
 
 Note:
-About 1.5 minutes. Claude Code, Codex and similar clients ship a default harness. A hook is a script the client runs before or after an action. When you add a context file, a hook or a custom command, you are editing the harness. The last line matters most for this talk: the tests and checks. They turn "the agent says it is done" into something you can measure. The site has a section on each part.
+About 1.5 minutes.
+
+- A harness is everything around the model that shapes what it does.
+- Read the two right-hand columns. A chat app has the same parts as a coding agent, with fewer of them in code.
+- An MCP server is a connector to an outside tool or data source. A hook is a script the client runs before or after an action.
+- When you add a project instruction, a connector or a saved prompt, you are editing the harness.
+- The last row matters most for this talk. Tests turn "the agent says it is done" into something you can measure.
+- Number: five parts, and only the last one decides whether the work is done. Source: this site's page "Start here: loops without a custom harness".
+- Next: four stages, from pasting into a chat to a loop that scores every change.
 
 ---
 
@@ -98,15 +116,20 @@ About 1.5 minutes. Most people stop at the second row. Each row moves some check
 
 ## A loop you can run by hand
 
-1. Collect 10 real support tickets, and write the two facts a good summary must contain
-2. Run your summary prompt on each one in a fresh chat, and mark it pass or fail: 6 of 10
-3. Change one line of the prompt: "Always include the error code"
-4. Run all 10 again in fresh chats: 9 of 10, and nothing that passed now fails, so keep it
+<p align="center"><img src="../../../assets/images/20-loop-engineering/manual-loop.svg" alt="One round of a loop run by hand. Collect ten cases once. Then four steps repeat: run the same prompt on all ten cases, mark each answer pass or fail, keep the new prompt only if the score rose and no pass turned to fail, and change one line of the prompt before the next run. The keep-or-undo step is highlighted." width="880"></p>
 
-<p class="small">That is a case set (fixed example inputs), a grader (you) and a keep rule. The rest of the talk automates each part.</p>
+<p class="small">Ten support tickets: prompt A passes 6 of 10. Add one line, "Always include the error code": 9 of 10, and no pass turned to fail, so keep it. That is a case set, a grader (you) and a keep rule.</p>
 
 Note:
-About 1 minute. This closes the on-ramp. You can do this today in a chat app. The ten tickets are the case set. You are the grader. The keep rule is "higher score, and nothing that passed now fails". A fresh chat per ticket stops earlier answers leaking into later ones. Hamel Husain's "Your AI Product Needs Evals" argues most teams should start this small, with their own data.
+About 1 minute.
+
+- You can do this today in a chat app. This closes the on-ramp.
+- Once: collect ten real support tickets, and write the two facts a good summary must contain.
+- Walk the four boxes: run, score, keep or undo, change one thing.
+- A new chat for each ticket stops earlier answers leaking into later ones.
+- Number: 6 of 10 became 9 of 10, and no pass turned to fail. Illustrative, from this site's page "Start here: loops without a custom harness".
+- The highlighted box is what makes it a loop and not a guess.
+- Next: the rest of the talk automates each box. First, why the effort moved from prompts to loops.
 
 ---
 
@@ -237,15 +260,25 @@ About 2 minutes. This is the loop I build, in one picture. There is a goal and a
 
 ## Graders: deterministic first
 
-- Tests, linters, schema checks, link checks, word counts, required sections
-- Same answer every run, cheap, and hard to argue with
-- Check the outcome, not only the transcript: did the file, record or page actually change?
-- Give each task a reference solution, which proves the task is solvable and the grader is wired right
+<p align="center"><img src="../../../assets/images/24-evaluations/grader-funnel.svg" alt="Forty pages go to the code checks, where 9 fail. The 31 that pass go to a model judge, where 4 fail. The 27 that pass go to a person, who reads 5 and finds 1 more." width="900"></p>
 
-<p class="cite">Anthropic, "Demystifying evals for AI agents", 2026</p>
+<ul class="small">
+<li>A grader turns one output into pass or fail. Deterministic means the same input always gets the same verdict.</li>
+<li>Grade the result, not what the agent says it did.</li>
+</ul>
+
+<p class="cite">Anthropic, "Demystifying evals for AI agents", 2026-01-09. The diagram's counts are illustrative, from this site's Graders page.</p>
 
 Note:
-About 1.5 minutes. Anthropic's January 2026 evals post recommends deterministic graders wherever possible, model graders where needed, and human graders sparingly. I use two of its points every day. First, grade the outcome, not what the agent says it did. An agent can report a booking that never happened. Second, a task no trial ever passes is more often broken than hard. A reference solution catches that before you waste a week climbing on it.
+About 1.5 minutes.
+
+- Read the picture left to right: forty generated pages, three kinds of grader.
+- Code checks run first: tests, linters, link checks, required sections. They cost almost nothing.
+- A model judge sees only what passed the code checks. A person reads a sample of what passed the judge.
+- Number: 9 of 40 pages fail at the code checks, so the judge runs 31 times, not 40. Illustrative, from this site's Graders page.
+- Grade the outcome. An agent can report a booking that never happened. Source: Anthropic, "Demystifying evals for AI agents", 2026-01-09.
+- A case that no run ever passes is more often broken than hard. A known good answer for each case catches that.
+- Next: the middle box, the model judge, and when to believe it.
 
 ---
 
@@ -253,15 +286,27 @@ About 1.5 minutes. Anthropic's January 2026 evals post recommends deterministic 
 
 ## Model judges, and how to trust them
 
-- Use a model judge where the quality is real but not codeable: clarity, tone, fit for an audience
-- Calibrate it against human labels: count the failures it catches and the good outputs it passes
-- One judge per rubric line (one item of the scoring checklist), with an explicit "cannot tell" answer
-- Watch for known biases: answer position, longer answers, a model favoring its own family's output
+<p align="center"><img src="../../../assets/images/24-evaluations/agreement-trap.svg" alt="Two judges grade the same 100 outputs, 5 of them real failures. Judge A passes everything, agrees with the person 95 percent of the time and catches 0 of 5 real failures. Judge B asks one narrow question, agrees 90 percent of the time and catches 4 of 5." width="900"></p>
+
+<ul class="small">
+<li>Use a judge only for what code cannot check: clarity, tone, fit for a reader. Ask one yes-or-no question.</li>
+<li>Check it against a person's labels, and read two rates: failures caught and good outputs passed.</li>
+</ul>
 
 <p class="cite">Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", 2023; Yan, "Evaluating the Effectiveness of LLM-Evaluators", 2024; Anthropic, 2026</p>
 
 Note:
-About 2 minutes. The 2023 MT-Bench paper by Zheng and colleagues found strong judges agree with people about as often as people agree with each other. It also documented position, length and self-preference biases. Eugene Yan's 2024 survey says to measure a judge like a classifier, against labeled examples. A worked example: 60 labeled outputs, 15 real failures, and the judge catches 12. Raw agreement can mislead. If 95 percent pass, a judge that passes everything agrees 95 percent and catches nothing. In my loops an uncalibrated judge is advisory. It also comes from a different model family than the writer.
+About 2 minutes.
+
+- A model judge is a model that reads an output and answers one question about it.
+- Read the picture: two judges, the same 100 outputs, 5 real failures.
+- Judge A passes everything. It agrees with the person 95 percent of the time and catches nothing.
+- Number: 95 percent agreement, 0 of 5 failures caught. Illustrative, from this site's Model judges page.
+- So measure a judge like a classifier, against labeled examples. Source: Eugene Yan, "Evaluating the Effectiveness of LLM-Evaluators", 2024.
+- A worked count: 60 labeled outputs, 15 real failures, and the judge catches 12. That judge can advise. It should not block a release alone.
+- Zheng and colleagues, 2023, found strong judges agree with people about as often as people agree with each other. They also measured position, length and self-preference biases.
+- In my loops an uncalibrated judge is advisory, and it comes from a different model family than the writer.
+- Next: one verdict on one run is one sample. How many runs do you need?
 
 ---
 
@@ -269,22 +314,26 @@ About 2 minutes. The 2023 MT-Bench paper by Zheng and colleagues found strong ju
 
 ## pass@k and pass^k
 
-- Agents are not deterministic, so run each task several times
-- pass@k: the chance that at least one of k tries succeeds
-- pass^k: the chance that all k tries succeed
+<p align="center"><img src="../../../assets/images/24-evaluations/five-runs.svg" alt="A grid of three cases by five runs, the same input each time. Case A passes five of five, case B passes three of five and case C passes none. Run case B once and it says pass or fail by luck." width="700"></p>
 
-| Tries, k | pass@k at 75% per try | pass^k at 75% per try |
-|---:|---:|---:|
-| 1 | 75% | 75% |
-| 3 | 98% | 42% |
-| 5 | 99.9% | 24% |
+| At 75% per try | k = 1 | k = 3 | k = 5 | Read it when |
+|---|---:|---:|---:|---|
+| pass@k: at least one of k tries succeeds | 75% | 98% | 99.9% | one success is enough |
+| pass^k: all k tries succeed | 75% | 42% | 24% | every run must work |
 
-<p class="lead">Use pass@k when one success is enough. Use pass^k when every run must work.</p>
-
-<p class="cite">Chen et al., "Evaluating Large Language Models Trained on Code", 2021; Yao et al., "τ-bench", 2024; Anthropic, "Demystifying evals for AI agents", 2026</p>
+<p class="cite">Chen et al., "Evaluating Large Language Models Trained on Code", 2021; Yao et al., "τ-bench", 2024; Anthropic, "Demystifying evals for AI agents", 2026-01-09</p>
 
 Note:
-About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues. pass^k, all k succeeding, comes from the 2024 tau-bench paper by Yao and colleagues. Anthropic's 2026 evals post recommends it for agents. The table assumes independent tries at a fixed 75 percent. Real runs can be correlated, through a shared cache or a flaky service. Then the arithmetic is only a guide. For keep-or-revert, reliability matters most. A task that passes once in five tries is not fixed.
+About 1.5 minutes.
+
+- Agents are not deterministic, so one run of a case is one sample.
+- Look at case B. Run it once and it says pass or fail by luck.
+- pass@k asks whether at least one of k tries succeeds. It comes from the 2021 Codex paper by Chen and colleagues.
+- pass^k asks whether all k tries succeed. It comes from the 2024 tau-bench paper by Yao and colleagues.
+- Number: at 75 percent per try, three passes in a row happen about 42 percent of the time. Source: Anthropic, "Demystifying evals for AI agents", 2026-01-09.
+- The table assumes independent tries. Runs that share a cache or a flaky service are correlated, and then the arithmetic is only a guide.
+- For keep-or-revert, reliability matters most. A task that passes once in five tries is not fixed.
+- Next: the rule that uses these repeated runs to decide what to keep.
 
 ---
 
