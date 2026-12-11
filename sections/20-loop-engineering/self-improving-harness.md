@@ -52,7 +52,11 @@ Lilian Weng's survey calls a harness "the system surrounding a base model that o
 | Workflow | the order of steps, and who checks the result | "draft, then check, then fix" | redesigns the steps |
 | Harness code | the program that wires the parts together | hidden inside the app | edits the program itself |
 
-Weng orders what loops have optimized, from first to latest:
+Read more: [AI harnesses]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}), [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Lilian Weng, 2026).
+
+## What loops have optimized, in order
+
+Weng orders what loops have optimized, from first to latest.
 
 1. Instruction prompts.
 2. Structured context.
@@ -60,7 +64,7 @@ Weng orders what loops have optimized, from first to latest:
 4. Harness code.
 5. Optimizer code: the loop edits the thing that makes the edits.
 
-Read more: [AI harnesses]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}), [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Lilian Weng, 2026).
+Read more: [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}), [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Lilian Weng, 2026).
 
 ## Why it matters
 
@@ -72,8 +76,13 @@ The model stays the same and the score still moves.
 | Agentic Harness Engineering, 2026 | the model settings, the verifier | harness parts, over ten rounds | 69.7 percent | 77.0 percent |
 | Darwin Gödel Machine, 2025 | the model | the agent's own code | 20.0 percent | 50.0 percent |
 
+<details markdown="1">
+<summary>What the scores are measured on, and what RSI means</summary>
+
 - Rows 1 and 2 are scored on Terminal-Bench 2, a benchmark of tasks done in a terminal. Row 3 is scored on SWE-bench, which grades fixes to real GitHub issues.
 - Weng expects self-improvement to begin here: "the near-term path of RSI is unlikely to start as a model directly rewriting its weights". RSI is recursive self-improvement, a system that improves what produces its own improvements.
+
+</details>
 
 Read more: [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}), [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498) (Zhang et al., 2026).
 
@@ -116,7 +125,11 @@ The Self-Harness paper runs the outer loop in three stages, with one model doing
 2. **Propose small edits.** The editor writes several different candidate edits. Each one targets one cause and changes one part.
 3. **Validate.** Score the current harness and each candidate on two groups of tasks. Keep a candidate only if it passes the accept rule below.
 
-What the editor is shown, and what it is not:
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498) (Zhang et al., 2026).
+
+## What the editor sees, and what it never sees
+
+Held-out tasks are tasks set aside before the loop starts, and the paper calls the other group held-in.
 
 | The editor sees | The editor never sees |
 |---|---|
@@ -125,9 +138,7 @@ What the editor is shown, and what it is not:
 | behaviour that already passes and must be kept | |
 | summaries of edits tried before | |
 
-Held-out tasks are tasks set aside before the loop starts. The paper calls the other group held-in.
-
-Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498) (Zhang et al., 2026).
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498) (Zhang et al., 2026).
 
 ## The accept rule
 
@@ -191,8 +202,13 @@ Weng's survey: "The evaluator and permission control should likely sit outside t
 | The permissions | a loop that edits its own limits has no limits | Weng: the permission and security layers "need to live outside this loop" |
 | The decision to ship | a wrong edit reaches every later run | GitHub Copilot Automations: each proposed change waits for the owner's review |
 
+<details markdown="1">
+<summary>What Weng adds, and how this site does it</summary>
+
 - Weng adds held-out tests, trace audits and human review at the decision points that matter.
 - This site does the same on a small scale with eval-ratchet, the tool that runs its checks. Its check script and its cases are listed as protected paths, and one case fails if the check script changes.
+
+</details>
 
 Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}), [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}), [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Lilian Weng, 2026).
 
@@ -208,7 +224,9 @@ The gains above are real measurements, and so are these, which point the other w
 | Harness Updating Is Not Harness Benefit, 2026-11-04 version | which models write useful edits, and which models gain from them | small and large models wrote similarly useful edits; mid-tier models gained most, weak ones little |
 | Harness-Delta Attribution, 2026-10-15 | what a gain from harness evolution is made of, in 21 settings with a significant gain | on average overfitting explained 54 percent of the gain, and extra compute 14 percent |
 
-What to take from each:
+Read more: [The RSI Tax: When Recursive Self-Improvement Is Not Worth the Cost](https://arxiv.org/abs/2611.13524) (Zhang, Li and Wang, 2026), [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227) (Wang et al., 2026).
+
+## Honest limits: what to take from each study
 
 1. **Count the cost.** In the RSI Tax study, checking the edits was 74.8 to 93.6 percent of the extra tokens for those three methods.
 2. **Compare with the cheap baseline.** Give the plain setup the same budget before crediting the loop.
@@ -225,7 +243,7 @@ What to take from each:
 
 </details>
 
-Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [The RSI Tax: When Recursive Self-Improvement Is Not Worth the Cost](https://arxiv.org/abs/2611.13524) (Zhang, Li and Wang, 2026), [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227) (Wang et al., 2026).
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}).
 
 ## What goes wrong
 
