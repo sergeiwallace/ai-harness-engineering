@@ -15,6 +15,14 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.5] - 2026-12-11T15:32:55Z
+
+[Pull request #70](https://github.com/sergeiwallace/ai-harness-engineering/pull/70): On the building-a-harness overview, the four-layer table and one code block no longer need a sideways scroll at 200 and 250 percent zoom.
+
+### Changed
+
+- Building your own harness (`sections/17-building-a-harness/overview.md`)
+
 ## [0.11.4] - 2026-12-11T15:19:44Z
 
 [Pull request #66](https://github.com/sergeiwallace/ai-harness-engineering/pull/66): Round 3 on six pages: each section holds one figure, table or list, and the research page gains a Why it matters section.
