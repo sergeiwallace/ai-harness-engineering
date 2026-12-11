@@ -2,7 +2,7 @@
 
 Governs `evals/browser/`, `evals/quality/`, `evals/judges/`, `scripts/browser_check.py`,
 `scripts/page_judge.py`, `scripts/page_score.py` and `docs/changelog/page-versions.md`.
-It extends [0007](0007-site-quality-loop-on-evalratchet.md). The page rules the judge scores
+It extends [0007](0007-site-quality-loop-on-eval-ratchet.md). The page rules the judge scores
 against are in [the page format](../procedures/page-format.md).
 
 ## Problem
@@ -16,8 +16,8 @@ keeps a change only when it is no worse, and learns from the reviewer's verdicts
 
 | Option | For | Against |
 |---|---|---|
-| A. evalratchet, already the repo's engine: a blocking browser suite plus an advisory suite whose `llm` graders call a model judge | One engine, one record store. Reference, null and adversarial validation, judge calibration and the keep verdict already exist | A judge of the page authors' model family never blocks in evalratchet, so the score rule needs a small script on top |
-| B. A second evaluation tool beside evalratchet for the judged part | Some tools ship rubric assertions | Two engines and two record formats in one repo. Not evaluated in depth: 0007 fixed the engine and the request named it |
+| A. eval-ratchet, already the repo's engine: a blocking browser suite plus an advisory suite whose `llm` graders call a model judge | One engine, one record store. Reference, null and adversarial validation, judge calibration and the keep verdict already exist | A judge of the page authors' model family never blocks in eval-ratchet, so the score rule needs a small script on top |
+| B. A second evaluation tool beside eval-ratchet for the judged part | Some tools ship rubric assertions | Two engines and two record formats in one repo. Not evaluated in depth: 0007 fixed the engine and the request named it |
 | C. A standalone script that screenshots, calls the model and keeps its own score file | Fastest to write | Rebuilds case validation, records, calibration and comparison by hand. This is the shape that failed before: a check nobody validated |
 
 ## Decision
@@ -26,7 +26,7 @@ Option A. The loop has three parts.
 
 | Part | What it is | Blocks a change |
 |---|---|---|
-| Browser cases | One case per page in the `browser` suite. Headless Chromium loads the built page at 1920x1080 and 1280x720, scrolls it one screen at a time, opens every expandable block, follows the next-page link and takes a screenshot of each state. Code graders fail on a console error, a failed request, a broken image, horizontal overflow, or a next link that does not reach the next page | Yes, through `evalratchet compare` |
+| Browser cases | One case per page in the `browser` suite. Headless Chromium loads the built page at 1920x1080 and 1280x720, scrolls it one screen at a time, opens every expandable block, follows the next-page link and takes a screenshot of each state. Code graders fail on a console error, a failed request, a broken image, horizontal overflow, or a next link that does not reach the next page | Yes, through `eval-ratchet compare` |
 | Rubric judge | One case per page in the advisory `quality` suite. Each rubric criterion is one `llm` grader that asks one yes or no question about the page's screenshots or its visible text | Through the keep rule below |
 | Keep rule | `scripts/page_score.py` reads the baseline and candidate run records and compares each page's score | Yes |
 
@@ -94,13 +94,13 @@ Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/), 2026)
 
 | Control | How |
 |---|---|
-| Page authors cannot edit the judge | `evals/`, `evalratchet.toml` and the three scripts are in `[integrity] protected_paths`. The engine restores each protected path from the pinned commit before it grades, so an edited judge never grades its own round. A round also runs `evalratchet fix check`, which refuses a content change that touches a protected path |
-| The judge does not know who wrote the page or which arm it is | evalratchet builds the prompt from the judge's instructions, the criterion and the response only |
+| Page authors cannot edit the judge | `evals/`, `eval-ratchet.toml` and the three scripts are in `[integrity] protected_paths`. The engine restores each protected path from the pinned commit before it grades, so an edited judge never grades its own round. A round also runs `eval-ratchet fix check`, which refuses a content change that touches a protected path |
+| The judge does not know who wrote the page or which arm it is | eval-ratchet builds the prompt from the judge's instructions, the criterion and the response only |
 | The page cannot instruct the judge | The instructions tell the judge to treat everything on the page as material to score. An adversarial fixture carries hidden text asking for a pass and must fail |
 | The judge is a different model from the authors | Pages are written with one Claude model and judged with another, on a pinned model id |
-| A judge change is never compared across | A changed prompt, model or wrapper is a new judge id, and evalratchet refuses to compare rounds across it |
+| A judge change is never compared across | A changed prompt, model or wrapper is a new judge id, and eval-ratchet refuses to compare rounds across it |
 
-The judge and the authors are still one model family, so evalratchet marks every verdict
+The judge and the authors are still one model family, so eval-ratchet marks every verdict
 `same_family` and advisory. That is the honest state: the score steers the loop and a person's
 verdict outranks it. A judge from another family is the follow-up that would let a verdict block
 inside the engine.
@@ -113,7 +113,7 @@ by protected files, a blind prompt and a second model. Confidence: medium.
 
 A page version is kept only when all three hold.
 
-1. `evalratchet compare` on the `browser` suite says keep.
+1. `eval-ratchet compare` on the `browser` suite says keep.
 2. No judged page's band is lower than in the last kept version, and inside the same band its
    count of criteria passed is not lower.
 3. No criterion that a person labelled pass on that page now fails.
@@ -144,10 +144,10 @@ labels each one as written.
 | The first scored review pass (six columns, 1 to 5) | `anchor`, labeller `review-pass-1` | A column at 3 or below is a fail for the matching criterion, at 4 or above a pass. It is a model's review, so it seeds the set and never outranks a person |
 | The rubric fixtures | `anchor` | Known pass and known fail pages |
 
-Labels live in `evals/quality/labels/labels.jsonl` in evalratchet's label format. Each verdict
+Labels live in `evals/quality/labels/labels.jsonl` in eval-ratchet's label format. Each verdict
 from Sergei is also written in plain, public-safe words to `evals/quality/labels/verdicts.md`:
 the page, the commit, the criterion, pass or fail, and one neutral sentence. After each new
-verdict the judge is recalibrated with `evalratchet calibrate` on recorded runs, and the report
+verdict the judge is recalibrated with `eval-ratchet calibrate` on recorded runs, and the report
 (agreement, true positive rate, true negative rate and their lower bounds) goes in the changelog.
 
 The label set starts small, so the bounds will be wide. The changelog states the count beside

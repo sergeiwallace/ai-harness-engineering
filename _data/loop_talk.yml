@@ -163,14 +163,14 @@ stops:
   - url: "/sections/20-loop-engineering/case-studies.html"
     title: "Case studies"
     minutes: 5.5
-    slides: [case-document-generation, case-this-talk, case-evalratchet, case-my-harness]
+    slides: [case-document-generation, case-this-talk, case-eval-ratchet, case-my-harness]
     image: "/assets/images/20-loop-engineering/case-studies.svg"
     alt: "Four case studies: document generation, this talk, an open-source eval-loop engine and the harness behind it."
     caption: "Diagram drawn for this site."
     points:
       - "Document generation: every number must trace to a source table"
       - "This talk: built by agents, gated by checks, reviewed daily"
-      - "evalratchet: the keep-or-revert gate as an open-source package"
+      - "eval-ratchet: the keep-or-revert gate as an open-source package"
       - "The harness: goals, worktrees, a merge queue, cross-family review"
   - url: "/sections/20-loop-engineering/start-monday.html"
     title: "How to start on Monday"

@@ -11,7 +11,7 @@ last_updated: "2026-12-09"
 
 Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
-Three eval-driven loops from my own work, described in general terms. The first generates regulated documents that must match or exceed documents written by human experts. The second is this wiki, its talk slides and an interactive visualization, improved by a loop whose first graders are deterministic. The third is an open-source engine for running such loops, evalratchet. Each case names its case set, graders, keep rule and human checkpoints, using the parts from [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}).
+Three eval-driven loops from my own work, described in general terms. The first generates regulated documents that must match or exceed documents written by human experts. The second is this wiki, its talk slides and an interactive visualization, improved by a loop whose first graders are deterministic. The third is an open-source engine for running such loops, eval-ratchet. Each case names its case set, graders, keep rule and human checkpoints, using the parts from [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}).
 
 ## Contents
 {: .no_toc .text-delta }
@@ -76,15 +76,15 @@ A scan finds only the patterns it was written for. It cannot prove that no priva
 
 The section you are reading was written under these graders: its links, navigation entries and private-content scan were checked by script before it was committed.
 
-## Case 3: evalratchet, an eval-loop engine
+## Case 3: eval-ratchet, an eval-loop engine
 
 ### The task
 
-[evalratchet](https://github.com/sergeiwallace/evalratchet) is an open-source Python package, in early development, that checks changes to a coding-agent harness the way a test suite checks code. It runs a fixed set of recorded agent tasks several times, compares each task with the last kept run, and keeps a change only if no reliable task got worse.
+[eval-ratchet](https://github.com/sergeiwallace/eval-ratchet) is an open-source Python package, in early development, that checks changes to a coding-agent harness the way a test suite checks code. It runs a fixed set of recorded agent tasks several times, compares each task with the last kept run, and keeps a change only if no reliable task got worse.
 
 ### How it maps to the anatomy
 
-| Part | In evalratchet |
+| Part | In eval-ratchet |
 |---|---|
 | Configuration | one TOML file per repository naming the suites, runners, budget and sealing tier, read at every command |
 | Case set | one folder per case with a `case.toml`; suites are marked regression or capability, development or sealed |
@@ -115,7 +115,7 @@ The design reserves a negative-control suite and per-clause ablation results in 
 
 ## Sources
 
-- The engine's design, contract and status: Sergei Wallace and contributors, [evalratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet), its README and `docs/contracts.md`. Verified 2026-12-09.
+- The engine's design, contract and status: Sergei Wallace and contributors, [eval-ratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/eval-ratchet), its README and `docs/contracts.md`. Verified 2026-12-09.
 - Inspect AI: UK AI Security Institute and Meridian Labs, [Inspect](https://inspect.aisi.org.uk/). Verified 2026-12-09.
 - Claude Code's plugin eval runner with a no-plugin baseline: Anthropic, [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals). Verified 2026-12-09.
 - Cases 1 and 2 describe the author's own projects in general terms.

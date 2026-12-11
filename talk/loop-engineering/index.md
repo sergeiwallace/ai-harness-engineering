@@ -63,7 +63,7 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 | 21 | [Long runs with a human in the loop]({{ deck_url }}#/long-running-autonomy){:target="_blank" rel="noopener"} | 1 |
 | 22 | [Case study: document generation in a regulated industry]({{ deck_url }}#/case-document-generation){:target="_blank" rel="noopener"} | 1.5 |
 | 23 | [Case study: this talk]({{ deck_url }}#/case-this-talk){:target="_blank" rel="noopener"} | 1 |
-| 24 | [Case study: an open-source eval-loop engine]({{ deck_url }}#/case-evalratchet){:target="_blank" rel="noopener"} | 1 |
+| 24 | [Case study: an open-source eval-loop engine]({{ deck_url }}#/case-eval-ratchet){:target="_blank" rel="noopener"} | 1 |
 | 25 | [Case study: the harness behind all of this]({{ deck_url }}#/case-my-harness){:target="_blank" rel="noopener"} | 1.5 |
 | 26 | [How to start on Monday]({{ deck_url }}#/start-monday){:target="_blank" rel="noopener"} | 1.5 |
 | 27 | [Questions]({{ deck_url }}#/questions){:target="_blank" rel="noopener"} | 7 |
@@ -94,7 +94,7 @@ The deck cites these sources. Its diagrams are drawn for this talk; the four-loo
 - Eugene Yan, 2024, [Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)](https://eugeneyan.com/writing/llm-evaluators/)
 - Victoria Krakovna et al., Google DeepMind, 2020, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
 - OpenAI, 2024, [Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
-- Sergei Wallace and contributors, [evalratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet)
+- Sergei Wallace and contributors, [eval-ratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/eval-ratchet)
 - Shunyu Yao et al., 2022, [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
 - Shunyu Yao et al., 2024, [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045)
 - Noah Shinn et al., 2023, [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)

@@ -24,7 +24,7 @@ This is the whole loop as a checklist. You do not need a platform to start: a sc
 5. Keep a change only if nothing reliable got worse, as on [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}).
 6. Set a budget and a review time, then let it run, as on [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}).
 
-When the loop works by hand, automate what you repeat, or adopt a tool such as Inspect AI, LangSmith or evalratchet for the bookkeeping.
+When the loop works by hand, automate what you repeat, or adopt a tool such as Inspect AI, LangSmith or eval-ratchet for the bookkeeping.
 
 ## Sources
 

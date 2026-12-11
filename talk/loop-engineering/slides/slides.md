@@ -468,17 +468,17 @@ About 1.5 minutes. I wanted the talk to practice what it describes. Every slide 
 
 ---
 
-<!-- .slide: id="case-evalratchet" -->
+<!-- .slide: id="case-eval-ratchet" -->
 
 ## Case study: an open-source eval-loop engine
 
-- evalratchet: a config-driven Python library, CLI and MCP server
+- eval-ratchet: a config-driven Python library, CLI and MCP server
 - It sits at the loop 4 gate: between a proposed harness change and its deployment
 - It runs a fixed case set several times, before and after a change
 - It keeps the change only if no reliable case got worse, and states a bound on the failure rate
 - It refuses to compare runs that differ in more than the change under test
 
-<p class="small">github.com/sergeiwallace/evalratchet · Apache 2.0 · early development</p>
+<p class="small">github.com/sergeiwallace/eval-ratchet · Apache 2.0 · early development</p>
 
 Note:
 About 1 minute. This is my loop generalized into its own open-source package. Go back to the four-loop picture: it sits on the arrow where loop 4 changes the harness. It does not run agents itself. It hands trials to existing runners, such as a plain command, a headless agent CLI or Inspect AI. It adds the keep-or-revert decision, with repeated trials and a stated failure-rate bound. It reserves budget before any paid call and keeps append-only records. It is early, and the formats may change.
@@ -512,7 +512,7 @@ About 1.5 minutes. These are the loops at the scale of a whole working setup. Go
 6. Set a budget and a review time, then let it run
 
 Note:
-About 2 minutes. This is the whole talk as a checklist. You do not need a platform to start. A script that runs the cases and a spreadsheet of results is enough for the first month. People skip step 3, and it tells you whether your graders can be trusted. When the loop works by hand, automate what you repeat. Or adopt a tool such as Inspect AI, LangSmith or evalratchet for the bookkeeping.
+About 2 minutes. This is the whole talk as a checklist. You do not need a platform to start. A script that runs the cases and a spreadsheet of results is enough for the first month. People skip step 3, and it tells you whether your graders can be trusted. When the loop works by hand, automate what you repeat. Or adopt a tool such as Inspect AI, LangSmith or eval-ratchet for the bookkeeping.
 
 ---
 
@@ -601,7 +601,7 @@ max_rounds = 20
 stop_after_rounds_without_gain = 4
 ```
 
-<p class="small">Illustrative only. The real schema of any tool, evalratchet included, is in its own docs.</p>
+<p class="small">Illustrative only. The real schema of any tool, eval-ratchet included, is in its own docs.</p>
 
 Note:
 Backup. This shows the shape of a config-driven loop. A suite of cases runs several trials each. A script grader runs first, then an advisory model judge with a rubric file. A budget sets a stop rule. The field names are illustrative and match no specific tool.
@@ -680,7 +680,7 @@ Backup. The MT-Bench paper by Zheng and colleagues documents the first three bia
 <li>Eugene Yan, 2024, "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)": <a href="https://eugeneyan.com/writing/llm-evaluators/">eugeneyan.com/writing/llm-evaluators</a></li>
 <li>Victoria Krakovna et al., Google DeepMind, 2020, "Specification gaming: the flip side of AI ingenuity": <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity</a></li>
 <li>OpenAI, 2024, "Introducing SWE-bench Verified": <a href="https://openai.com/index/introducing-swe-bench-verified/">openai.com/index/introducing-swe-bench-verified</a></li>
-<li>Sergei Wallace and contributors, "evalratchet: eval-driven hill climbing for coding-agent harnesses": <a href="https://github.com/sergeiwallace/evalratchet">github.com/sergeiwallace/evalratchet</a></li>
+<li>Sergei Wallace and contributors, "eval-ratchet: eval-driven hill climbing for coding-agent harnesses": <a href="https://github.com/sergeiwallace/eval-ratchet">github.com/sergeiwallace/eval-ratchet</a></li>
 </ul>
 
 Note:

@@ -3,7 +3,7 @@ schema_version = 1
 [project]
 name = "ai-harness-engineering"
 cases_dir = "evals"
-records_dir = "~/.local/state/evalratchet/ai-harness-engineering"
+records_dir = "~/.local/state/eval-ratchet/ai-harness-engineering"
 
 [[suites]]
 name = "site"
@@ -39,7 +39,7 @@ ro_paths = []
 rw_paths = []
 
 [integrity]
-protected_paths = ["evals", "evalratchet.toml", "scripts/site_check.py"]
+protected_paths = ["evals", "eval-ratchet.toml", "scripts/site_check.py"]
 
 [seal]
 tier = "score"
