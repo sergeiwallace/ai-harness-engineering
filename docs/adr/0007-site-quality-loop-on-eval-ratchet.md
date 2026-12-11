@@ -45,7 +45,7 @@ and the loop engineering talk, and a URL counts as verified only in a table row 
 source list, outside HTML comments.
 
 A case is admitted only by `eval-ratchet admit` with a task-validity review from a model family
-other than the one that wrote it, and `run` refuses a case that is not admitted. All eight cases
+other than the one that wrote it, and `run` refuses a case that is not admitted. All cases
 are admitted. A workspace overlay in a null or adversarial tree changes only the defect it
 names, rebuilt from the current file when the site content it overlays changes.
 
