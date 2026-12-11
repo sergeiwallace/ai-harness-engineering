@@ -3,7 +3,7 @@
 
     page_score.py <baseline run> <candidate run> [--needed <file>]
         one row per page: score before, score after, criteria that changed
-        exit 0 keep, 3 hold (a drop awaiting its confirming call), 4 revert, 2 refused
+        exit 0 keep, 3 hold (changed verdicts awaiting more readings), 4 revert, 2 refused
     page_score.py table <run> [--out <file>]
         the score table of one run, one row per page, with the judge's sentence per failed criterion
     page_score.py observations <run> [<run> ...]
@@ -11,6 +11,13 @@
 
 A run is a directory of verdict files written by page_judge.py, or its name under
 evals/quality/runs/. The band rules are those of docs/adr/0009-page-quality-loop.md.
+
+The keep rule reads a changed verdict more than once. Where the candidate's first reading of
+a criterion differs from the verdict stored for the kept version, in either direction, the
+criterion is read twice more and the majority of three is the candidate's verdict. If the
+three split two to one it is read twice more and the majority of five is the verdict. The
+comparison holds until those readings exist. Criteria decided by measurement are not read again.
+Runs made before this rule hold one second reading of a drop, which stands only if both fail.
 """
 
 from __future__ import annotations
@@ -51,11 +58,35 @@ def load_run(path: Path) -> dict[str, dict]:
     return found
 
 
+def readings(row: dict) -> list[dict]:
+    more = [row["confirm"]] if row.get("confirm") else []
+    return [{"verdict": row["verdict"], "reason": row["reason"]}, *more, *row.get("readings", [])]
+
+
+def settled(row: dict) -> str:
+    votes = [r["verdict"] for r in readings(row)]
+    if len(votes) == 2:
+        return "fail" if votes == ["fail", "fail"] else "pass"
+    return "fail" if votes.count("fail") * 2 > len(votes) else "pass"
+
+
+def owed(row: dict) -> int:
+    if row.get("decided_by") != "judge":
+        return 0
+    votes = [r["verdict"] for r in readings(row)]
+    if len(votes) < 3:
+        return 3 - len(votes)
+    if len(votes) < 5 and len(set(votes[:3])) > 1:
+        return 5 - len(votes)
+    return 0
+
+
+def sentence(row: dict) -> str:
+    return next(r["reason"] for r in readings(row) if r["verdict"] == settled(row))
+
+
 def stands(row: dict) -> bool:
-    if row["verdict"] != "fail":
-        return False
-    second = row.get("confirm")
-    return second is None or second["verdict"] == "fail"
+    return settled(row) == "fail"
 
 
 def failed(page: dict) -> dict[int, dict]:
@@ -115,27 +146,41 @@ def cmd_compare(args) -> int:
             print(f"| {after['page']} | new | {shown(after, rules)} | |")
             continue
         before = base[slug]
-        fb, fa = failed(before), failed(after)
-        gained = sorted(set(fb) - set(fa))
-        lost = sorted(set(fa) - set(fb))
-        changed = ", ".join([f"{i} now passes" for i in gained] + [f"{i} now fails" for i in lost])
+        stored = {row["id"]: row for row in before["criteria"]}
+        kept = {i: settled(row) for i, row in stored.items()}
+        notes = []
+        waiting = 0
+        for row in after["criteria"]:
+            i, now = row["id"], settled(row)
+            fresh = row != stored.get(i)
+            differs = fresh and row["verdict"] != kept.get(i, row["verdict"])
+            broke = fresh and row["verdict"] == "fail" and (after["page"], i) in labelled
+            count = len(readings(row))
+            more = owed(row) if differs or broke else 0
+            if more:
+                pending.append({"slug": slug, "criterion": i, "readings": more})
+                waiting += 1
+            if now != kept.get(i, now):
+                word = "passes" if now == "pass" else "fails"
+                notes.append(f"{i} now {word} ({count} reading{'s' if count > 1 else ''})")
+            elif differs:
+                notes.append(f"{i} unchanged ({count} readings)")
         sb, sa = score(before, rules), score(after, rules)
-        broke_label = [i for i in fa if (after["page"], i) in labelled]
+        broke_label = [i for i in failed(after) if (after["page"], i) in labelled]
         drop = sa < sb or bool(broke_label)
         note = ""
+        if waiting:
+            note = f" ({waiting} awaiting more readings)"
+        elif drop:
+            note = " (drop)"
         if drop:
             dropped_pages += 1
-            unconfirmed = [
-                i for i in sorted(set(lost) | set(broke_label))
-                if fa[i]["decided_by"] == "judge" and "confirm" not in fa[i]
-            ]
-            pending += [{"slug": slug, "criterion": i} for i in unconfirmed]
-            note = " (drop, awaiting a second reading)" if unconfirmed else " (drop)"
-        print(f"| {after['page']} | {shown(before, rules)} | {shown(after, rules)} | {changed}{note} |")
+        print(f"| {after['page']} | {shown(before, rules)} | {shown(after, rules)} | {', '.join(notes)}{note} |")
     if pending:
         if args.needed:
             Path(args.needed).write_text(json.dumps(pending, indent=1) + "\n", encoding="utf-8")
-        print(f"\nhold: {len(pending)} dropped criteria await a confirming call (page_judge.py confirm)")
+        calls = sum(p["readings"] for p in pending)
+        print(f"\nhold: {len(pending)} changed verdicts await {calls} more readings (page_judge.py reread)")
         return HOLD
     if dropped_pages:
         print(f"\nrevert: {dropped_pages} page(s) score lower than the kept version")
@@ -178,7 +223,7 @@ def cmd_table(args) -> int:
         fails = failed(page)
         for i in fails:
             fail_counts[i] = fail_counts.get(i, 0) + 1
-        why = "<br>".join(f"{i} {row['name']}: {cell(row['reason'])}" for i, row in sorted(fails.items()))
+        why = "<br>".join(f"{i} {row['name']}: {cell(sentence(row))}" for i, row in sorted(fails.items()))
         title = cell(page.get("title", "").split(" | ")[0] or page["page"])
         lines.append(f"| {title} (`{page['page']}`) | {shown(page, rules)} | {why or 'none'} |")
     lines += ["", "## Pages per band", "", "| Band | Pages |", "|---|---|"]
@@ -211,6 +256,24 @@ def cmd_table(args) -> int:
                 f"| `{page['page']}` | {row['id']} {row['name']} | {row['verdict']}: {cell(row['reason'])} "
                 f"| {second['verdict']}: {cell(second['reason'])} | {'fail' if stands(row) else 'pass'} |"
             )
+    many = [(page, row) for page in order for row in page["criteria"] if row.get("readings")]
+    if many:
+        lines += [
+            "",
+            "## Verdicts read more than once",
+            "",
+            "Where the first reading of a criterion differed from the verdict stored for the last kept",
+            "version, it was read twice more, and twice more again if the three split. The majority is",
+            "the verdict counted above.",
+            "",
+            "| Page | Criterion | Readings, in order | Counts as |",
+            "|---|---|---|---|",
+        ]
+        for page, row in many:
+            votes = [r["verdict"] for r in readings(row)]
+            lines.append(
+                f"| `{page['page']}` | {row['id']} {row['name']} | {len(votes)}: {', '.join(votes)} | {settled(row)} |"
+            )
     carried = [page for page in order if page.get("carried_from")]
     if carried:
         lines += [
@@ -218,7 +281,7 @@ def cmd_table(args) -> int:
             "## Verdicts carried from an earlier run",
             "",
             f"{len(carried)} of the {len(run)} pages have a capture that is byte for byte the one an earlier run",
-            "judged with this judge. Their verdicts are that run's and they were not judged again. Their",
+            "judged with this judge. Their first readings are that run's and were not made again here. Their",
             "calls are in that run's cost and not in the cost below.",
             "",
             "| Page | Judged at |",
@@ -237,6 +300,11 @@ def cmd_table(args) -> int:
             f"{usage['cache_write_tokens']} written to the prompt cache, {usage['cache_read_tokens']} read from it, "
             f"{usage['output_tokens']} output tokens: {priced}.",
         ]
+        again_usage = meta.get("rereads")
+        if again_usage:
+            again_cost = again_usage.get("cost_usd")
+            again_priced = f"{again_cost:.2f} US dollars" if again_cost is not None else "not priced"
+            lines.append(f"Further readings for the keep rule: {again_usage['calls']} model calls, {again_priced}.")
         if meta.get("price_source") and cost is not None:
             lines.append(f"Price source: {meta['price_source']}.")
     text = "\n".join(lines) + "\n"
@@ -279,7 +347,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("baseline")
     ap.add_argument("candidate")
-    ap.add_argument("--needed", help="write the dropped criteria that need a confirming call here")
+    ap.add_argument("--needed", help="write the changed verdicts that need more readings here")
     return cmd_compare(ap.parse_args(argv))
 
 

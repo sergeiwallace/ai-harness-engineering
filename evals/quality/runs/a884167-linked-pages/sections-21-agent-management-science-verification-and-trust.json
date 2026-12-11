@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/21-agent-management-science/verification-and-trust.html",
+ "title": "Verification, trust and incentives | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "3babdb4e656b5f810dfeb2b322fd563120630c909bb4be747580bf21904ada14",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "e859255cb576282769eba7c6b454b16e2a93df5393193d6132fc9a61031ccac5",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "7498f4a8cf40b75cd8f618c9efc374932223194cf12f387c818e4fb08b5c1bf3",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "b5b487666583d247d5e0352d02db150a37b584cac48ff58a2b40fa46cf30bc7d",
+   "verdict": "fail",
+   "reason": "Screen 1 has a paragraph right after the title, a contents list of section links rather than short key points, and a table but no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "4d2d907a438537664e9975bc3cb73fa8c497ead96b89bb8c4943df3b3d3ebabf",
+   "verdict": "fail",
+   "reason": "Screens 1 to 4 contain only tables, lists and prose, with no diagram, so there is no evidence of a labelled, undistorted diagram that explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "0b78c0070623bbde5ed4cf3af66833f273a6c3953198102bf129827bc9e29648",
+   "verdict": "fail",
+   "reason": "On screen 1 the introductory paragraph beginning \"Trust an agent's work\" wraps to four lines, more than the three-line limit."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "0e3d8c01a21d74b10ee326ec717bc8d820196663765843a67bcf290804a7c673",
+   "verdict": "fail",
+   "reason": "The \"Calibrated trust\" section has two tables making two points (misuse, disuse and abuse; a per-task trust table), and \"Incentives\" adds a specification-gaming subsection after its table."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "99248faeedf948252ae7509372c3cbf1be4f31f046b8f9bce0d6eb5cfe1e3731",
+   "verdict": "fail",
+   "reason": "Several sections open with more than one sentence before their table or list, such as 'Sampling when you cannot check everything' with three lines and 'Incentives' with two paragraphs."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "8a8e49b98df6a3071888fe62194a03272eb71969961e02fb9ca132829d8324e9",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line; for example, \"Calibrated trust\" and \"Sampling when you cannot check everything\" end in plain prose or examples."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "3bead610145f3752eb9c7abfa27bba239b3b1e54e1ff15446b3b6f6011a4a39d",
+   "verdict": "pass",
+   "reason": "The sampling section has a worked example with 40 and 12 PRs sampled at 15 percent and half, trust and incentive comparison tables appear, and the Pitfalls section has a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "e7057b656e223ea03dc90cd96ab4e442f0e395b98ae56627c36dcd2cb5445f1b",
+   "verdict": "fail",
+   "reason": "Terms such as CI, diff, pull request, refactor, graders and gate appear in the trust table, verification and sampling sections without explanation or a word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "f3e2fbdb52bd11b126682215860b8759809d80bca09b0b6a474f4b9ebea262b9",
+   "verdict": "pass",
+   "reason": "Lee and See, Parasuraman and Riley, Kerr, Holmström and Milgrom, and specification gaming all appear in Sources; the trust-table and drift numbers are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "22d8e91700ba06b2f77dc0e5f41ccdfac208c02ccd19ee4e98dea68d510e5d38",
+   "verdict": "fail",
+   "reason": "The page runs from definition through how it works to Pitfalls, then goes straight to Sources with no try-it section or hands-on exercise in between."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2240,
+  "cache_read_tokens": 30625,
+  "cache_write_tokens": 19885,
+  "cost_usd": 0.211783
+ }
+}

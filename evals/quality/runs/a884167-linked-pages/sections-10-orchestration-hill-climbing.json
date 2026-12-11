@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/10-orchestration/hill-climbing.html",
+ "title": "Hill-climbing and quality ratchets | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "c4deae78eb7cfae79976e820aca15dc574bd40e24ed8fb75f23ef99debeaea2d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "be814438c32f994f8ef08f1782f9ae9ecb734e5e63f0fa772d834075743c4473",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "24d8619aacdd3b7c010c2c97774a1eaf89bdbdd1d8a8ea5069076f74b94249a3",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "8f6aad7892e0d37665c4c97454a25738c25d8eec32f0e1f8dcf6c3ba0ab6ef02",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead-in, three short numbered loop steps, and the top of a labelled loop diagram (\"Measure a baseline\") at the bottom."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "aab1880297716e48da9b3b02577c104112d6904b2c618a63e49635c61ef32339",
+   "verdict": "fail",
+   "reason": "On screen 2, the local-maxima wireframe surface has only a formula above it, with no labels marking the lower peak, the higher peak or a starting point."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "0278e08aead274d3230a45ff954968855caeeb9438d58fc0a419766b141b02dc",
+   "verdict": "pass",
+   "reason": "Every paragraph across screens 1 to 6, including the intro, local maxima text, warning box and ratchet explanation, runs two lines or fewer."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "dcf970dc94f42fe183bc525fcb3ad50e4c63fb5339e9a0ea2caf33135fb109ca",
+   "verdict": "fail",
+   "reason": "By measurement the section \"Quality ratchets\" is 1459 px tall, more than one 1080 px screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "e7fc5f3a57bf005192a58e5fcb6852c6638d92899f2cd1c504405ca7db482ef8",
+   "verdict": "fail",
+   "reason": "In \"Quality ratchets\", three sentences and two code blocks come before the first table or list on its first screen, more than the one sentence allowed."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "77e57b8985494c1dffa60522ad113b771bc4f13db58bf18a23947869c3974eec",
+   "verdict": "fail",
+   "reason": "No content section, such as The loop, Local maxima or Quality ratchets, ends with a \"Read more\" line linking a deeper page or a named outside source."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "9192f1ca8ed36895dff9028d2969f8d45437c2c2d09b047b66d9c8b778b7d532",
+   "verdict": "pass",
+   "reason": "The worked-example section has a round-by-round table of pass rates (38/50 to 45/50), the \"Ratchet or target\" section has a comparison table, and \"Pitfalls and lessons\" tabulates failures."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "e0a1ae3fdbe131aeb38ecec1d63476628a306c3589e0be67510b8d923cbefbf4",
+   "verdict": "fail",
+   "reason": "Terms such as commit, git revert, pre-commit hook, CI job, lint warnings, compaction and /goal are used unexplained in later sections, and no word list appears on the first two screens."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "8a45ff98edd8825c0391723017d2a00136f364b19c665a2e66cfebac792d83df",
+   "verdict": "fail",
+   "reason": "In the 'Running a climb in Claude Code' table, the external '1,000-agent run cap' figure is not tied to any Sources entry; the workflows entry covers only the prompt pattern."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "c27b35670ecde99d1e65b4f9d62199c82ff8a8eba1d8b81e5faac99671981bd5",
+   "verdict": "fail",
+   "reason": "No section says why hill-climbing matters, and the try-it line sits in 'Examples from my own harness', which comes before 'Pitfalls and lessons'."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 12892,
+  "output_tokens": 2308,
+  "cache_read_tokens": 27308,
+  "cache_write_tokens": 26870,
+  "cost_usd": 0.261294
+ }
+}

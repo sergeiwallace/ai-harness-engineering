@@ -1,0 +1,191 @@
+{
+ "schema": 2,
+ "page": "/sections/10-orchestration/hill-climbing.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "d2128d1c915289db6d304dc91f37f0f7b79d156b702af4e8597289eaeb7e5685",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "2804a8b28aaf7c9931bcaa5bce2749b8ed9e63803248e62e1ee802d72d38a80b",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "b98474b5fc5a9f40b0c913aa4010fc35141c7bc54a557afaa75513011182eb76",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "353e65130d972e58c1a5e2a52f6174827832e84a519e21ea242bae274ced2f5b",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "edc5ef96f8e124f3ddd81e5479d23c09dd2ad6514503742199219f50019ed668",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "9b9fec74f17fe4252d1c2db5f43ee798e2656cb4b58d3f0e0e4e8cbc2a442b52",
+    "scroll_y": 5295
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "d2128d1c915289db6d304dc91f37f0f7b79d156b702af4e8597289eaeb7e5685",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "2804a8b28aaf7c9931bcaa5bce2749b8ed9e63803248e62e1ee802d72d38a80b",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "b98474b5fc5a9f40b0c913aa4010fc35141c7bc54a557afaa75513011182eb76",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "353e65130d972e58c1a5e2a52f6174827832e84a519e21ea242bae274ced2f5b",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "edc5ef96f8e124f3ddd81e5479d23c09dd2ad6514503742199219f50019ed668",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "9b9fec74f17fe4252d1c2db5f43ee798e2656cb4b58d3f0e0e4e8cbc2a442b52",
+    "scroll_y": 5295
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "0f61a1631d7b79c442210c70eba6c6aa970f270ed0537e2125a7e6f28e4aa5cd",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "a93e2038080670428cfa6d957e25aa8b079039e7ce556759d960a8d63f226fbd",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Hill-climbing and quality ratchets | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 468,
+   "height_px": 418,
+   "file": "section-00.jpg",
+   "sha256": "1c7cf32e2ec34e61577400c5c714f161f25377aff08fdfa3f044507fa24184de",
+   "scroll_y": 456
+  },
+  {
+   "heading": "The loop",
+   "top_px": 886,
+   "height_px": 901,
+   "file": "section-01.jpg",
+   "sha256": "61ea01d280cee7f55ca12a984d8f2807dc6ef2086613bf61efb79648fbdf4294",
+   "scroll_y": 874
+  },
+  {
+   "heading": "Local maxima",
+   "top_px": 1787,
+   "height_px": 556,
+   "file": "section-02.jpg",
+   "sha256": "e6dd0ec8744bc4619b49aa58b06b7bcf64846cffe70b8e85eb4cc9e11aa73921",
+   "scroll_y": 1775
+  },
+  {
+   "heading": "What makes a good measure",
+   "top_px": 2343,
+   "height_px": 421,
+   "file": "section-03.jpg",
+   "sha256": "8ffd152452fcbff17e9e32991941f7515b5a1cd1ffacc7884bd8179d4b45f090",
+   "scroll_y": 2331
+  },
+  {
+   "heading": "Worked example: a prompt’s pass rate",
+   "top_px": 2764,
+   "height_px": 484,
+   "file": "section-04.jpg",
+   "sha256": "d459f3189c001e86b2f4d5b508f9a9898e2c9833d24a2e5709458842e951683a",
+   "scroll_y": 2752
+  },
+  {
+   "heading": "Running a climb in Claude Code",
+   "top_px": 3248,
+   "height_px": 787,
+   "file": "section-05.jpg",
+   "sha256": "6b00cdb5be774c7a2722868d2e5630d96e2ced603456e93202807ffcee57b6b5",
+   "scroll_y": 3236
+  },
+  {
+   "heading": "Quality ratchets",
+   "top_px": 4035,
+   "height_px": 1459,
+   "file": "section-06.jpg",
+   "sha256": "d6dd88f7eaf1aa1e10e813e33b16a21a25fe369902a5c6f97543de3e130ac1fa",
+   "scroll_y": 4023
+  },
+  {
+   "heading": "Examples from my own harness",
+   "top_px": 5494,
+   "height_px": 204,
+   "file": "section-07.jpg",
+   "sha256": "9b9fec74f17fe4252d1c2db5f43ee798e2656cb4b58d3f0e0e4e8cbc2a442b52",
+   "scroll_y": 5295
+  },
+  {
+   "heading": "Pitfalls and lessons",
+   "top_px": 5698,
+   "height_px": 335,
+   "file": "section-08.jpg",
+   "sha256": "9b9fec74f17fe4252d1c2db5f43ee798e2656cb4b58d3f0e0e4e8cbc2a442b52",
+   "scroll_y": 5295
+  },
+  {
+   "heading": "Sources",
+   "top_px": 6034,
+   "height_px": 294,
+   "file": "section-09.jpg",
+   "sha256": "9b9fec74f17fe4252d1c2db5f43ee798e2656cb4b58d3f0e0e4e8cbc2a442b52",
+   "scroll_y": 5295
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 6,
+ "visible_text": "← Previous: Goals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Two kinds of orchestration [link: /ai-harness-engineering/talk/slides/#/23]\nNext: Context window and memory → [link: /ai-harness-engineering/sections/11-context-window/]\n\nLast updated 2026-11-09 · Slide: Two kinds of orchestration [link: /ai-harness-engineering/talk/slides/#/23]\n\nHill-climbing and quality ratchets\n\nA sub-topic of goals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html]. Hill-climbing is a loop with a measurement in it:\n\nRun and measure.\nChange one thing.\nKeep the change only if the measure improved.\n\nA quality ratchet applies the same rule to a whole codebase over time: a number may improve, and a change that makes it worse is refused. This page covers the loop, local maxima, choosing a measure, running a climb in Claude Code, and ratchets.\n\nCONTENTS\nThe loop [link: #the-loop]\nThe four rules [link: #the-four-rules]\nLocal maxima [link: #local-maxima]\nWhat makes a good measure [link: #what-makes-a-good-measure]\nWorked example: a prompt’s pass rate [link: #worked-example-a-prompts-pass-rate]\nRunning a climb in Claude Code [link: #running-a-climb-in-claude-code]\nQuality ratchets [link: #quality-ratchets]\nRatchet or target [link: #ratchet-or-target]\nWhere the ratchet runs [link: #where-the-ratchet-runs]\nExamples from my own harness [link: #examples-from-my-own-harness]\nPitfalls and lessons [link: #pitfalls-and-lessons]\nSources [link: #sources]\nThe loop\n\n[figure, alt text: A flow chart of hill-climbing. Once, at the start, the agent measures a baseline, for example 38 of 50. Each round it changes one thing and commits it, measures again on the same tasks with the same check, and asks whether the result is better than the best so far. If yes, it keeps the change, so 42 of 50 becomes the new best. If no, for example 41 of 50, it reverts to the best. Either way it goes back to change one thing for the next round.] Figure: hill-climbing keeps a change only when the measure improves. Made with archify.\n\nThe four rules\nMeasure before changing anything. Without a baseline there is no “better”.\nChange one thing per round, so a result has one cause.\nKeep a change only if the measure improved and nothing else broke.\nStop at a limit: a round count, a target, or a run of rounds with no gain.\nLocal maxima\n\n[figure, alt text: A surface with two peaks: a lower peak near the origin and a higher peak further along. A climb that starts near the lower peak and only accepts improvements stops on top of it.]\n\nFigure: two peaks on one surface. Image by Headlessplatter, released into the public domain. Source: File:Local maximum.png on Wikimedia Commons [link: https://commons.wikimedia.org/wiki/File:Local_maximum.png].\n\nHill-climbing accepts only changes that improve the measure, one small step at a time. Starting near the lower peak, every small step away from its top makes the measure worse, so the loop stops there even though a higher peak exists.\n\nFor agent work this shows up as a run of rounds with no gain, as in the prompt example below. Two ways to respond:\n\nTry a larger change for one round.\nFor a prompt: a different structure, such as asking for the reason before the label, in place of another wording tweak.\nRestart from a different baseline and climb again, then keep the better of the two results.\nWhat makes a good measure\nGood measure\n\tWhy\n\tWeak measure\n\tWhy\n\nTest suite wall time\tObjective, cheap to rerun\t“Code looks cleaner”\tNo number\nPass rate of a prompt on 50 fixed examples\tFixed set, comparable\tPass rate on new examples each round\tA change in score can come from the new examples\nCount of lint warnings\tExact\tLines of code\tFewer lines can be worse code\n\nAn agent can raise a measure without improving the behaviour behind it, for example by special-casing the benchmark’s examples. Pair every measure with a check that the real behaviour still works, such as the full test suite.\n\nWorked example: a prompt’s pass rate\n\nA classification prompt is tested on 50 fixed examples with known answers.\n\nRound\tChange\n\tPass rate\tKept?\n0\tBaseline\t38/50\t \n1\tAdd two labelled examples to the prompt\t42/50\tYes\n2\tReword the category definitions\t41/50\tNo, reverted\n3\tAsk for the reason before the label\t45/50\tYes\n4\tLower temperature\t45/50\tNo gain, reverted\n5\tSplit one ambiguous category in two\t44/50\tNo, reverted\n\nAfter three rounds with no gain, the loop stops at 45/50 and reports the five remaining failures for a person to look at. They turn out to be examples with disputed answers.\n\nRunning a climb in Claude Code\n\nTwo ways to run the loop without driving each round yourself:\n\nWay\n\tHow\n\tBound\n\nA /goal\tCommand A below\tThe turn clause\nA dynamic workflow\tPrompt B below, typed in plain words\tThe no-progress rule, and the 1,000-agent run cap\n# A: a /goal with a turn clause\n/goal tests/test_classify.py pass rate printed after each change reaches\n46/50, keeping only changes that raise it; or stop after 8 turns\n\n# B: a dynamic workflow prompt\nuse a workflow to run the benchmark, change one thing, keep it only if the\nscore rises, and stop when two rounds in a row make no progress\n\n\nThe second phrasing follows an example prompt in the Claude Code workflows docs (“keep fixing the reported errors until the type check passes or two rounds in a row make no progress”).\n\nEXAMPLE: ONE ROUND, STEP BY STEP\nRead the baseline from the last kept commit.\nMake one change and commit it on a branch.\nRun the benchmark and print the score.\nCompare.\nBetter and nothing else broke: keep the commit; it is the new baseline.\nNot better: git revert the commit.\nRecord the round in a results table, so the history survives a compaction.\nQuality ratchets\n\nA ratchet records the current value of a quality number (lint warnings, type errors, test coverage, complexity) and refuses any change that makes it worse. Improvements lower the recorded value, so the bar moves only one way.\n\nquality-baseline.json, committed with the code and lowered automatically when a change improves a number:\n\n{ \"lint_warnings\": 212, \"type_errors\": 37, \"functions_over_complexity_15\": 9 }\n\n\nA check on every commit compares the new counts with the file:\n\nlint_warnings: 212 -> 209   improved, baseline lowered\ntype_errors:    37 -> 38    REFUSED: one new type error in export.py:88\n\nRatchet or target\n \n\tTarget (“zero warnings by June”)\n\tRatchet\n\nAsks of each change\tNothing until the deadline\tLeave the number no worse\nFailure mode\tAll or nothing; gets postponed\tA legitimate regression needs an explicit exception\nProgress\tIn one push near the deadline\tA little with every improving change\nEnforced by\tA person remembering\tA check on every commit\nWhere the ratchet runs\nLayer\tWhere\n\tWhat it catches\n\nPre-commit hook\tOn the developer’s or agent’s machine\tA regression before it is committed\nCI job\tOn every pull request\tA regression from any client, including one that skipped the hook\n\nA minimal ratchet for one number:\n\n#!/usr/bin/env python3\n\"\"\"Fail if lint warnings rose; lower the baseline when they fell.\"\"\"\nimport json\nimport pathlib\nimport subprocess\nimport sys\n\nBASE = pathlib.Path(\"quality-baseline.json\")\nout = subprocess.run([\"ruff\", \"check\", \".\", \"--output-format\", \"json\"],\n                     capture_output=True, text=True)\ncount = len(json.loads(out.stdout or \"[]\"))\ndata = json.loads(BASE.read_text())\nbase = data[\"lint_warnings\"]\nif count > base:\n    sys.exit(f\"lint warnings rose from {base} to {count}: fix the new ones\")\nif count < base:\n    data[\"lint_warnings\"] = count\n    BASE.write_text(json.dumps(data) + \"\\n\")\n    print(f\"lint warnings fell from {base} to {count}: baseline lowered\")\n\n\nThe script does the enforcing; a context-file line asking agents to “keep warnings down” is the second layer.\n\nExamples from my own harness\nA quality ratchet that lets code-quality numbers improve and refuses a change that makes them worse.\nAgent-written changes run the same check as mine.\nAn agent cannot trade a passing feature for a new pile of warnings.\n\nTo start: record one number your linter prints today, and fail any change that raises it.\n\nPitfalls and lessons\nPitfall\n\tWhat helps\n\nTwo changes in one round\tOne change per round, so the result has one cause\nA measure the agent can game\tPair it with the full test suite or a held-out set\nA climb that stalls on a local maximum\tOne larger change, or a restart from another baseline\nA loop with no stop\tA round cap, a target, or a no-progress rule\nA ratchet with no exception path\tReviewed, counted exceptions in the code\nSources\nWorkflow prompt pattern (“until … two rounds in a row make no progress”): Orchestrate subagents at scale with dynamic workflows (Claude Code docs) [link: https://code.claude.com/docs/en/workflows.md], verified 2026-11-09.\n/goal turn clauses: Keep Claude working toward a goal (Claude Code docs) [link: https://code.claude.com/docs/en/goal.md], verified 2026-11-09.\nLocal maximum image: File:Local maximum.png on Wikimedia Commons [link: https://commons.wikimedia.org/wiki/File:Local_maximum.png], public domain, fetched 2026-11-09.\n← Previous: Goals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Two kinds of orchestration [link: /ai-harness-engineering/talk/slides/#/23]\nNext: Context window and memory → [link: /ai-harness-engineering/sections/11-context-window/]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

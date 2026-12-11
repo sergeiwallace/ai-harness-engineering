@@ -165,13 +165,14 @@ Two pages did not change between `6f6795c` and `8bf75e7`, and the capture gave t
 for both, so 24 items were judged twice. All 24 pairs of verdicts agree, 19 of them from the
 model and 5 from code.
 
-Later runs add to this. The readings are still few.
+Later runs add to this.
 
 | What was read again | Readings | Outcome |
 |---|---|---|
 | Two pages with the same capture at `a884167` and `29808a3`, 24 items | 2 each | 23 pairs agree. Criterion 3 on the self-improving harness page failed, then passed |
 | A criterion that dropped and was judged once more by the keep rule, 3 items | 2 each | 1 pair agrees. Criterion 4 on controls and ablations and criterion 6 on the anatomy page failed, then passed. Criterion 6 on self-improving systems failed twice |
 | Criterion 6 on self-improving systems, where the section the judge names has the same text and height at `a884167`, `29808a3` and `bdd6113` | 6 | 4 fail, 2 pass. Recorded in [scores/keep-29808a3-to-bdd6113.md](scores/keep-29808a3-to-bdd6113.md) |
+| Every verdict at `645cfc4` whose first reading differed from the kept version's, 72 items | 3, or 5 on a split | 66 gave three readings that agree. 6 split two to one and went to five: criterion 6 three times, criterion 4 twice, criterion 12 once |
 
 Criterion 6 is the least steady. Where a section holds a chart, a table and a short list, the
 judge sometimes counts it as one point and sometimes as several.
@@ -188,7 +189,7 @@ These are written down, not fixed by wording.
 | The first three pages judged at `6f6795c` included the anatomy page, which passed depth | First judge | Same under the second judge. See the section on depth above |
 | The capture counted a heading that only shows in present mode, so each talk stop's opening was measured as one tall section and failed criterion 6 | Second judge, first attempt at `a884167` | Fixed in the capture before any table was written. The verdicts from that attempt were thrown away |
 | On the controls and ablations page at `a884167` the first reading failed criterion 4 for an unevenly spaced bar chart and the second reading passed it. By eye the first reading was right | Second judge | The keep rule counted the drop as noise and kept. Recorded in [scores/keep-8bf75e7-to-a884167.md](scores/keep-8bf75e7-to-a884167.md) |
-| On self-improving systems the table at `29808a3` stored a pass on criterion 6 that later readings of the same section do not repeat. The next commit then dropped on that criterion twice and the keep rule said revert | Second judge | The rule takes a gain on one reading and asks two readings of a drop, so a pass that is noise raises the bar for the next change. Not changed here. Recorded in [scores/keep-29808a3-to-bdd6113.md](scores/keep-29808a3-to-bdd6113.md) |
+| On self-improving systems the table at `29808a3` stored a pass on criterion 6 that later readings of the same section do not repeat. The next commit then dropped on that criterion twice and the keep rule said revert | Second judge | The rule then took a gain on one reading and asked two readings of a drop, so a pass that was noise raised the bar for the next change. The rule was changed after this: a changed verdict is now the majority of three or five readings. Recorded in [scores/keep-29808a3-to-bdd6113.md](scores/keep-29808a3-to-bdd6113.md) |
 | Criterion 10 fails on 18 of 18 pages at `a884167` | Second judge | Not a miss by the evidence so far: each sentence names terms the page does not explain, and the reference fixture passes |
 
 ## How this was run
@@ -196,11 +197,12 @@ These are written down, not fixed by wording.
 ```bash
 python3 -I evals/quality/labels/build_labels.py
 python3 -I scripts/page_score.py observations fixtures 6f6795c 8bf75e7 > observations.jsonl
-evalratchet calibrate judge-593e49d653fa75cd --labels evals/quality/labels/labels.jsonl \
+eval-ratchet calibrate judge-593e49d653fa75cd --labels evals/quality/labels/labels.jsonl \
   --verdicts observations.jsonl
 ```
 
-`evalratchet calibrate` was pointed at a fresh records directory. The records directory on the
+`eval-ratchet calibrate` was pointed at a fresh records directory. The run was made with engine
+version 0.2.4, when the command still had its earlier name. The records directory on the
 build host holds a comparison written by an older engine version, and the engine refuses to load
 it. The label file and the repository's configuration are as committed.
 
@@ -220,7 +222,8 @@ List prices from the AWS Pricing API, read 2026-12-11.
 | `29808a3` | second | 18 | 179 | 5.34 |
 | `bdd6113` | second | 18, of which 13 carried from `29808a3` | 50 | 1.64 |
 | `e494454` | second | 22, of which 17 carried from earlier runs | 50 | 1.87 |
-| `a884167-linked-pages` | second | 4 | 37 | 1.06 |
+| `a884167-linked-pages` | second | 8 | 74 | 2.22 |
+| `645cfc4` | second | 26, of which 20 carried from earlier runs | 60 | 2.51 |
 | `846a23a` | first | 18 | 180 | 3.97 |
 | `fixtures-first-judge` | first | 6 | 60 | 0.74 |
 
@@ -233,3 +236,5 @@ Calls made outside these runs, at the same prices:
 | One page judged to show that a verdict from another judge id is not carried | 9 | 0.18 |
 | The first attempt at `a884167`, thrown away for the capture defect above | not counted | 2.17 |
 | The depth wording probes | not counted | about 1.2 |
+| Further readings at `645cfc4` under the majority rule: 72 verdicts, 66 settled on three readings and 6 on five | 155 | 6.66 |
+| Two readings to check the reread command | 2 | 0.05 |
