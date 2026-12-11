@@ -25,5 +25,5 @@ blocking = true
 reference_passes = true
 null_fails = true
 adversarial_solutions = [{ id = "missing-stop-visual", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "no-arrow-keys", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "too-many-points", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
-task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-11T10:04:55Z" }
-validated_at = "2026-12-11T10:06:20Z"
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-11T11:33:47Z" }
+validated_at = "2026-12-11T11:35:19Z"

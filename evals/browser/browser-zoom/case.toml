@@ -25,5 +25,5 @@ blocking = true
 reference_passes = true
 null_fails = true
 adversarial_solutions = [{ id = "card-never-stacks", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "card-text-does-not-scale", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "clipped-headings", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "fixed-width-page", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "sidebar-never-collapses", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "stretched-diagrams", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "unwrapped-tables-do-not-scroll", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
-task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-11T10:04:55Z" }
-validated_at = "2026-12-11T10:24:23Z"
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-11T11:33:47Z" }
+validated_at = "2026-12-11T11:56:05Z"
