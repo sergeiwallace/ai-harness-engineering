@@ -15,6 +15,23 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.6] - 2026-12-11T11:02:23Z
+
+[Pull request #49](https://github.com/sergeiwallace/ai-harness-engineering/pull/49): Four linked pages reworked into the skim format: evaluating a change, chat-app habits, self-improving research, pass@k.
+
+### Added
+
+- `assets/images/16-logging-and-evaluation/pass-at-k-two-stories.svg`
+- `assets/images/17-building-a-harness/small-sample-noise.svg`
+- `assets/images/19-chat-and-desktop-clients/who-enforces.svg`
+
+### Changed
+
+- Evaluating a harness change (`sections/16-logging-and-evaluation/evaluating-changes.md`)
+- pass@k and pass^k (`sections/16-logging-and-evaluation/pass-at-k.md`)
+- Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
+- Harness habits in a chat app (`sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.md`)
+
 ## [0.10.5] - 2026-12-11T10:50:10Z
 
 [Pull request #45](https://github.com/sergeiwallace/ai-harness-engineering/pull/45): Graders and the Evaluations overview get a word list and one block per section.
