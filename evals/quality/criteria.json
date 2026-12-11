@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "source": "docs/adr/0009-page-quality-loop.md",
+  "gates": [1, 2],
+  "teaching": [4, 5, 6, 9],
+  "criteria": [
+    {"id": 1, "name": "Renders", "decided_by": "capture", "evidence": "findings",
+     "question": "Renders: every screenshot shows a finished page, with no raw markup, missing image, clipped or overlapping text or figure"},
+    {"id": 2, "name": "Reflows under zoom", "decided_by": "capture", "evidence": "findings",
+     "question": "Reflows under zoom: with the browser zoomed to 150%, 200% and 250%, nothing is clipped or overlapping and nothing needs sideways scrolling"},
+    {"id": 3, "name": "First screen", "decided_by": "judge", "evidence": "first",
+     "question": "First screen: the first 1920x1080 screenshot shows the title, a list of 3 to 5 short key points and at least the top of a diagram, with no paragraph before the list"},
+    {"id": 4, "name": "Visual quality", "decided_by": "judge", "evidence": "all",
+     "question": "Visual quality: each diagram is uniform and undistorted, its arrows are one size, its parts are labelled, and it explains an idea"},
+    {"id": 5, "name": "Block text", "decided_by": "judge", "evidence": "closed",
+     "question": "Block text: with expandable blocks closed, no screenshot shows a paragraph longer than three lines"},
+    {"id": 6, "name": "Skimmable", "decided_by": "judge", "evidence": "closed",
+     "question": "Skimmable: each screen, taken alone as a slide, makes one point that a person gets in a few seconds from its heading and a figure, table or short list"},
+    {"id": 7, "name": "Structure", "decided_by": "judge", "evidence": "closed",
+     "question": "Structure: each section opens with a figure, table or list, and blocks have clear space between them"},
+    {"id": 8, "name": "Detail behind links", "decided_by": "judge", "evidence": "text",
+     "question": "Detail behind links: each section ends with a \"Read more\" line that links a deeper page or a named outside source, and long detail sits behind those links or in an expandable block, never in the page body"},
+    {"id": 9, "name": "Depth", "decided_by": "judge", "evidence": "text",
+     "question": "Depth: the page holds a worked example with concrete numbers, a comparison table and a table of what goes wrong"},
+    {"id": 10, "name": "Audience fit", "decided_by": "judge", "evidence": "text",
+     "question": "Audience fit: a person who uses only a chat app or an editor assistant can follow it, each term is defined at first use, and a \"Try this Monday\" box needs no custom tooling"},
+    {"id": 11, "name": "Source support", "decided_by": "judge", "evidence": "text",
+     "question": "Source support: every number, quotation and named finding from outside the site is tied to a named source in the Sources list"},
+    {"id": 12, "name": "Story order", "decided_by": "judge", "evidence": "text",
+     "question": "Story order: the page runs what it is, why it matters, how it works, what goes wrong, try it, sources"}
+  ]
+}

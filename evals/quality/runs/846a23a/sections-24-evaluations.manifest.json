@@ -1,0 +1,114 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "547b59ff7d9a29f2f55a5746f51e75c5f49bafba1b872eb19906607bf3492454",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "63a962963302298183e12c488214b0456dda6250d815435e4b59a138cc75da7d",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "ad710c526826fbcdff6de36f74a5703e0ed1d3f7ee67b274dab54ff7009bf334",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "4c260cbaede5a3bbcbb65f104fab683404510df89cb50a6c5a68945c1250fd1d",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "680616e27bdf4a8dff6751669210b506d59a97c8439c0545cd69fca0cec2f9b4",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "4e69d3c1af1cddf8b48c71658537fa4a1191834a9543618cdc4ac81b4f52c8ab",
+    "scroll_y": 4905
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "547b59ff7d9a29f2f55a5746f51e75c5f49bafba1b872eb19906607bf3492454",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "63a962963302298183e12c488214b0456dda6250d815435e4b59a138cc75da7d",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "9334f305cec31fcce546df5c2f7d214ee1b280c598e47e06d1976226b0676a9e",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "b616eda6b2ad02145f3a2aa642201b1b1390707a87c07382c44ce8b9874ca1c8",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "14b933372777f5a3dd46387ebaec5501b9053e8ec1e6c32a29cb49d0a857a166",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "5f07d1ba7d1823aa33bdc4c27be49046b629453417805b1eadbe76b57c131471",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "e9cf4e0e3f066b6c0304300000d33d1e2a292157662532a13b3e57788fbc0902",
+    "scroll_y": 5724
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "820df7f72c8915d2713f99baaf6afed2b32c46739f8d14a12d4814fcee761f65",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "359274009a39e81df6f487b49470127a45fdeaab7956745bcae82d6352439ce8",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "150 open": [],
+   "200": [],
+   "200 open": [],
+   "250": [],
+   "250 open": []
+  }
+ },
+ "title": "Evaluations | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "blocks_opened": 3,
+ "screen_count_open": 7,
+ "visible_text": "← Previous: How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Graders: deterministic first → [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n\nLast updated 2026-12-11\n\nEvaluations\n\nAn evaluation, or eval, is a repeatable test that scores what an AI system produced, so a number decides whether a change helped.\n\nKey points\n\nAn eval has three parts: fixed cases, a grader for each case, and a rule that reads the scores.\nGrade with code first, a model judge second and a person at checkpoints.\nRun every case more than once. One pass can be luck.\nHold some cases back. A gain that shows only on cases you tuned on is not a gain.\nA check has to use the product the way a person does.\n\n[figure, alt text: Forty fixed cases: thirty development cases the loop tunes against and ten held-out cases it never sees.]\n\nA case set with held-out cases. Diagram drawn for this page.\n\nThe terms and method follow Anthropic’s Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents] and Hamel Husain’s AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/]. The full list is under Sources [link: #sources].\n\nWhat an eval is\n\n[figure, alt text: Six boxes in a loop: the case set feeds each input to your system, which runs three times and writes outputs. The graders check the outputs and mark pass or fail into a scorecard, which is compared case by case to decide keep or revert.]\n\nOne run of an eval. The graders, box 4, are emphasised: they decide what “good” means, so they decide what the loop climbs toward. Diagram drawn for this page.\n\nPart\tPlain meaning\n\tExample: a prompt that summarizes support tickets\n\nCase\tone input plus a way to judge its output\ta ticket, and the two facts a good summary must contain\nCase set\tthe list of cases, frozen while you tune\t40 real tickets\nGrader\tthe check that turns one output into pass or fail\t“the summary contains the error code”\nScorecard\tthe pass or fail for every case\t26 of 30, with the four failures named\nKeep rule\twhen a new version replaces the old one\tkeep it only if no reliable case broke\n\nRead more: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html], Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents]\n\nWhy it matters\nWithout an eval\n\tWith an eval\n\n“The new prompt feels better”\t21 of 30 became 26 of 30 on the same tickets\nA fix for one ticket quietly breaks another\tthe scorecard names the case that broke\nYou test on whichever example is open\tthe same cases every time\nAn agent loop has no reason to stop or to undo a change\tthe loop keeps a change only when the score holds\n\nAn agent that improves its own work needs this more than a person does. It tries many changes quickly, and each one needs a verdict that is not the agent’s own opinion. Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html] shows where the eval sits in that loop.\n\n[[expandable block, closed until clicked]]\nTwo kinds of eval suite: one to climb, one to guard\n\nAnthropic’s guide separates two suites, and a loop needs both.\n\nSuite\tPass rate when you start\n\tWhat it is for\n\nCapability\tlow, on hard tasks\tgives the loop a hill to climb\nRegression\tclose to 100 percent\tcatches a change that breaks what already worked\nA capability case that passes every time has nothing left to teach. Move it to the regression suite.\nReplace it with a harder case, taken from a real failure.\n[[end of expandable block]]\n\nRead more: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html], AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/]\n\nThis section in six pages\nStep\n\tQuestion it answers\n\tPage\n\n1. Case set\tWhat do I test on?\tthis page\n2. Graders\tWhat decides pass or fail?\tGraders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n3. Model judges\tWhen can a model do the grading?\tModel judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\n4. Repeated runs\tWas that pass luck?\tRepeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\n5. Controls\tCan my graders say no?\tNegative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n6. Benchmarks\tWhy not use a public leaderboard?\tBenchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\n\nRead more: Loop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/]\n\nHow it works: one climb with numbers\n\n[figure, alt text: Paired bars for three versions of a prompt. Version A passes 21 of 30 development cases and 7 of 10 held-out cases. Version B passes 26 and 8. Version C passes 29 development cases and only 6 held-out cases.]\n\nThree versions of a ticket-summary prompt, every case run three times. The outlined bar is the one to watch: version C’s held-out score falls while its development score rises. Illustrative numbers. Diagram drawn for this page.\n\nVersion\tWhat changed\n\tDevelopment, of 30\tHeld out, of 10\tVerdict\nA\tthe starting prompt\t21\t7\tbaseline\nB\tone rule: “always include the error code”\t26\t8\tkeep\nC\tfive example summaries copied from development tickets\t29\t6\trevert\nVersion B gains five development cases, and the held-out score moves the same way. Keep it.\nVersion C scores highest on development and drops on the held-out cases. It learned those 30 tickets, not the task. Revert it.\nThe total alone would have picked C.\n[[expandable block, closed until clicked]]\nWorked example: how each number in the table is counted\nStep\n\tCount\n\nRuns in one round\t40 cases x 3 runs = 120 runs\nA development case passes when\tat least 2 of its 3 runs pass\nA case is reliable when\tall 3 of its 3 runs passed for the last kept version\nVersion A, development\t21 of 30 cases pass, 70 percent\nVersion B, development\t26 of 30, 87 percent, a gain of 5 cases\nVersion B, held out\t8 of 10, up from 7\nVersion C, development\t29 of 30, 97 percent\nVersion C, held out\t6 of 10, down 2 from version B\n\nA one-case move on ten held-out cases can be noise. A two-case drop while the development score rises is the pattern to act on. The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html] covers the keep rule.\n\n[[end of expandable block]]\n\nRead more: The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html], Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\n\nThe case set: tune on some, hold some back\nSplit\tUsed for\n\tWho may see the results\n\nDevelopment\tscoring every round\tthe loop, and whoever is writing the change\nHeld out\tconfirming a kept change\tonly the keep rule; the writer learns keep or revert, nothing more\nFreeze the cases. An edit to a case changes the score for a reason that has nothing to do with your change.\nTake cases from real work, and include the ones that went badly.\nSplit by the thing that could leak. If five tickets came from one customer, they all go on the same side.\n[[expandable block, closed until clicked]]\nCaveat: why the held-out results stay secret, and why the set still wears out\nIf the writer of a change learns which held-out cases failed, the next change gets tuned to them. They stop being held out.\nA held-out set checked every round still leaks a little. Changes that happen to suit it survive, and the rest are reverted.\nRefresh the held-out cases between climbs, with new cases from real work.\n[[end of expandable block]]\n\nRead more: How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html], Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nRun each case more than once\nView of a case\tIt counts when\n\tUsed for\n\nCapability\tat least 2 of its 3 runs pass\tthe development score the climb tries to raise\nReliable\tevery run passed for the last kept version\tthe guard: a change that breaks one is reverted\n\nThe same prompt on the same input gives different outputs on different runs. Three runs per case are enough to flag an unstable case, and they are weak proof that a case is solid. Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html] has the numbers.\n\nRead more: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html], pass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html]\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tDo this instead\n\nThe cases are edited during a climb\tthe score moves and nobody knows why\tfreeze the set and give it a version\nOnly easy cases\teverything passes on day one\tadd cases from real failures\nOne run per case\ta lucky pass is counted as a fix\trun each case three times or more\nEvery case is used for tuning\tthe score climbs and real work does not improve\thold some cases back\nOnly the total is read\ta case that always passed breaks unnoticed\tcompare case by case\nThe checks never use the product\tevery check passes and the page is broken\tcheck it the way a person uses it, as on Graders [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html], Case study: green checks, broken page [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html]\n\nTry it\n\nTRY THIS MONDAY\n\nPick one prompt you reuse in claude.ai, Claude Desktop or Copilot Chat. Collect ten real inputs it has handled, including three it handled badly.\nIn a spreadsheet, write one row per input with the two facts a good answer must contain. That sheet is your case set.\nRun the prompt on all ten, each in a fresh chat, and mark pass or fail. Write the score down before you change anything.\nRelated pages\nStart here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]: the same idea by hand, in a chat app.\nAnatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]: where the evaluation sits in one round of the loop.\nEvaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]: the same ideas applied to a change in your own harness.\nSources\nCases, graders, capability and regression suites, repeated trials and held-out sets: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nStarting from your own real examples and pass or fail labels: Hamel Husain, with contributions from Shreya Shankar, AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], 2026. Verified 2026-12-09.\nAverages hiding per-case regressions, and overfitting to the development cases: Divya Santhanam, LangChain, What Is Eval-Driven Development? How to Improve AI Agents [link: https://www.langchain.com/blog/what-is-eval-driven-development], 2026-11-09. Verified 2026-12-11.\nThe climb table, its counts and the support-ticket example are illustrative and were written for this page.\n← Previous: How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Graders: deterministic first → [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

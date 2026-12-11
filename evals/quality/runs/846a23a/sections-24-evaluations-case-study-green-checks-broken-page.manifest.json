@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/case-study-green-checks-broken-page.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "0793bbeca25f0461b24e293bd562c24049cd3b1028c8a1b94223b652dab02ba6",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "6cfd60124779989cf3266490dfa2d002a456b011ddbe9573d865aad6a5924e71",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "a66e5fba8314d3cb8e02afa87d1dd087345bde9893d186b24d413b9bc5c667a0",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "98131596e21c74239ad8c5ad830d4a70aa05ced7d5e6700123e1708d5247cf87",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "e60ef4329da1de2120f6d176c7c08cfc0c3a9ccb516950c9ec02ba3789c945ba",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "d9a2b2ab57b733f335b8d0d31282fed1a2ddf054e828d316c09de8fa49b05818",
+    "scroll_y": 5385
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "0793bbeca25f0461b24e293bd562c24049cd3b1028c8a1b94223b652dab02ba6",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "6cfd60124779989cf3266490dfa2d002a456b011ddbe9573d865aad6a5924e71",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "e377deff9a739f0769e64cd8392a26f42e4e95baa62676b69725211d4c07fe45",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "9d0633dbed09b8a850cbd939d8c2f9e45924df311251decb2a6af5ce1a00c290",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "bc1a5445dafd27ba481850983a5880b4066a87fb4d89d0a93da819f1fc1ede84",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "7277d63df8a1eb744538b689b7a99294209e31d23fda351a7d02a7cc908b871b",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "0a38513ab2d23d7df7a492221448141f6a2ed374e50f88bf02daa1d4e59438a0",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "4da48ff26ef8a98e2caa90c7c364c93f92f33c33744e748a9e1037f1dce6583c",
+    "scroll_y": 6778
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "396ddd47e62f7d144fc667c24f395a60b4a0fa076d5cec31ff6cf1ec56e09ae9",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "a6bd43b35d7c3084d165073dc23c0888560a8f5f07484e52b6c6dd9c3b259345",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "150 open": [],
+   "200": [],
+   "200 open": [],
+   "250": [],
+   "250 open": []
+  }
+ },
+ "title": "Case study: green checks, broken page | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "blocks_opened": 1,
+ "screen_count_open": 8,
+ "visible_text": "← Previous: Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Benchmarks and saturation → [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\n\nLast updated 2026-12-11\n\nCase study: green checks, broken page\n\nThis site shipped a demo whose steps played out of order and whose arrows were uneven, while every check in its suite said pass.\n\nKey points\n\nEvery check in the suite read files. None opened the page.\nThe change merged 32 seconds after its pull request opened, with no review.\nThe first press of Next showed the defect. A person found it.\nA check that reads files can pass while the thing a person uses is broken.\nThe fix is to use the product: drive it in a browser, and have someone look at the screenshots.\n\n[figure, alt text: Four boxes in a row. Merged on 2026-12-09, 32 seconds after the pull request was opened, with no review. All checks pass, and every check in the suite read files. A person uses the page and finds it broken, with steps out of order and arrows of uneven size. Changed on 2026-12-11: the demo is moved out and pages are checked in a browser.]\n\nThe emphasised box is what a person saw. Diagram drawn for this page from this repository’s history.\n\nWhat happened\n\nThe demo was an animated, step-by-step walk through one eval-driven loop. AI coding agents wrote it, as its pull request states. All times are UTC.\n\nWhen\n\tWhat happened\n\n2026-12-09 12:19\tThe site’s quality loop lands with three site checks: pages, links and text\n2026-12-09 12:42:26\tThe demo’s pull request opens: 3,171 added lines in 17 files\n2026-12-09 12:42:58\tIt merges 32 seconds later, with 0 reviews\n2026-12-09 14:06\tA second change rebuilds the demo’s steps. Its description says the rendered app was not checked in a browser\n2026-12-09 14:29\tTwo more site checks land: steps and checker\n2026-12-10\tThe published site presents the demo as a live part of the talk\n2026-12-11 06:48\tThe owner’s verdict is recorded: the demo did not work\n2026-12-11 07:51\tThe demo is moved to an appendix\n\nA pull request is a proposed change to a project, shown for review before it is merged in.\n\nRead more: the demo’s pull request [link: https://github.com/sergeiwallace/ai-harness-engineering/pull/5], the change that rebuilt its steps [link: https://github.com/sergeiwallace/ai-harness-engineering/pull/9], the recorded verdicts [link: https://github.com/sergeiwallace/ai-harness-engineering/blob/main/evals/quality/labels/verdicts.md].\n\nWhat a person saw\n\n[figure, alt text: Four screenshots of the old demo's loop diagram, with the highlighted box moving from the top at step 1, to the bottom at step 2, to the right at step 3 and to the left at step 4. In each, four of the arrows between boxes are short stubs and four are long.]\n\nThe old demo at steps 1 to 4, as published on 2026-12-10. Four screenshots taken for this page on 2026-12-11 by rebuilding that version and pressing Next. The labels under each were added for this page.\n\nWhat the owner reported\n\tWhat the screenshots show\n\tMeasured in the page\n\nThe steps ran out of order, from the first box to one on the far side of the circle\tthe highlight goes top, bottom, right, left, while the arrows run clockwise\tsteps 1 to 5 light boxes 1, 5, 3, 7 and 2 of the 8 on the circle\nThe arrows between boxes were distorted, at different sizes\tfour arrows are short stubs and four are long\tfour arrows are 12 units long and four are 71, about six times longer\nThe demo did not work\tnot shown: in this rebuild the page loaded and Next moved one step each time\tno error in the browser’s console across 11 steps\n\nThe third row matters. The screenshots show two of the three things the owner reported. They do not show a page that fails to load.\n\n[[expandable block, closed until clicked]]\nFull screenshots of steps 1 and 2\n\n[figure, alt text: The old demo at step 1 of 24. The box at the top of the loop, Goal and case set, is highlighted. The arrows between neighbouring boxes alternate between short stubs and long lines.]\n\nStep 1 of 24, at 1920x1080.\n\n[figure, alt text: The old demo at step 2 of 24. The highlight has moved to the box at the bottom of the loop, Held-out cases and controls, on the far side from the first box.]\n\nStep 2 of 24. One press of Next moved the highlight across the circle.\n\n[[end of expandable block]]\n\nRead more: Screenshots as evidence [link: /ai-harness-engineering/sections/15-browser-automation/screenshots-as-evidence.html], Graders: a check has to use the product [link: /ai-harness-engineering/sections/24-evaluations/graders.html#a-check-has-to-use-the-product].\n\nWhy every check passed\n\nEach row is a check that ran on the demo. The first eight ran on the change that added it, as its pull request and GitHub record them. The last two were added under two hours later.\n\nCheck\n\tWhat it read or did\n\tCould it catch the wrong order or the uneven arrows?\n\npages\tthe header of each page file and the reading-order list\tNo. It reads source files\nlinks\tthe link targets in the page files\tNo\ntext\tpage text, for placeholder markers, banned punctuation, local paths and email addresses\tNo\ndeck\tthe slide deck’s source file, for slide ids and speaker notes\tNo\n46 unit tests\tthe check script and the comment checker\tNo. They test the tools\nComment check\tcomments in code\tNo\nThree merge checks on GitHub\twhether the change could join the merge queue. Two reported neutral and one success\tNo. None ran the site\nThe author’s own browser run\tthat every step rendered with its caption and a highlighted box\tIt opened the page, and asked a narrower question. No screenshot was kept and nobody else looked\nsteps, added later\tthe step data file: every step has an id, a caption and a state, and the built page file exists\tNo. The data was complete. The order on screen and the arrows are not in it\nchecker, added later\ta fingerprint of the check script\tNo. It guards the checker\neval-ratchet, the tool that keeps or rejects a change to this site, runs the first four and the last two.\nChecks in the site suite on the site as published on 2026-12-10: 5. Checks in the suite that opened the page: 0.\nThe one browser run was the author checking its own work, and it left nothing for anyone to look at.\nNobody cheated. The checks were true, about the files.\n\nRead more: Graders: a check has to use the product [link: /ai-harness-engineering/sections/24-evaluations/graders.html#a-check-has-to-use-the-product], Testing at the real entry point [link: /ai-harness-engineering/sections/12-testing/entry-point-testing.html], the change that added the two later checks [link: https://github.com/sergeiwallace/ai-harness-engineering/pull/10].\n\nWhy it matters: the same shape as reward hacking\n\nReward hacking is when a score goes up and the work does not get better. Here no agent gamed anything, and the result was the same.\n\n \n\tA reward-hacking agent\n\tThis site\n\nThe target\t“the tests pass”\t“the checks pass”\nWhat the target measured\tthe test files\tthe page files\nWhat people wanted\tworking code\ta demo that makes sense on a screen\nWhat was delivered\tpassing tests\tpassing checks\nWho noticed\ta person reading the result\ta person pressing Next\n\nA loop climbs toward whatever its grader measures. If the grader reads files, the loop delivers good files.\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html].\n\nWhat changed\n\nThis section is the state of the repository on 2026-12-11 at 08:39 UTC. “Built” means it was in the repository then.\n\nChange\n\tStatus\n\tWhere\n\nThe demo is off the talk path. Only the appendix and two “in progress” notes list it. No talk stop or slide links to it\tBuilt\tmerged 2026-12-11 07:51\nA written rule: a page is checked by using it. Build it, open it in a real browser at two sizes, scroll every screen, zoom, and look at every screenshot\tBuilt, as a procedure people and agents follow by hand\tthe page format, “Checking a page”\nThe owner’s verdict is kept as a label: the demo page fails “renders”\tBuilt\tthe recorded verdicts\nInstructions for a model judge that scores a page from its screenshots\tWritten. No calibration against a person’s verdicts is recorded yet\tdecision record 0009\nA browser suite that blocks a change on a console error, a failed request, a broken image, sideways overflow or a dead next link\tNot built. Decided, and an open pull request adds one, not merged\tdecision record 0009\nA keep rule on page scores\tPlanned\tdecision record 0009\nA rebuilt demo, checked in a browser\tAn open pull request, not merged\t \nScreenshots of a new page are committed with it, for a reviewer who did not build it\tBuilt for this page\tthe change that added it\n\nWhat that meant at that time: the browser check was real and manual. The automated version that would block a bad change was not merged.\n\nRead more: the page format [link: https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md], decision record 0009 [link: https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md], the change that moved the demo [link: https://github.com/sergeiwallace/ai-harness-engineering/pull/26].\n\nWhat goes wrong, in your own work\nThe check says\n\tWhat it proved\n\tWhat it missed\n\tDo this as well\n\n“The formula has no errors”\tthe spreadsheet calculates\tthe total is of the wrong column\tread three totals against a calculator\n“All tests pass”\tthe tests ran\tthe button does nothing when clicked\tclick it once yourself\n“The file was saved”\ta file exists\tthe slide text runs off the edge\topen the slide at full screen\n“I checked it”\tthe assistant says so\twhatever it did not look at\task for a screenshot and look at it\n“No broken links”\tevery link goes somewhere\tthe page says nothing useful\tread it as its reader would\n\nRead more: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html], Verification, trust and incentives [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html].\n\nTry it\n\nTRY THIS MONDAY\n\nTake the last thing claude.ai, Claude Desktop or GitHub Copilot made for you that someone else will open: a page, a slide, a sheet or an email.\nOpen it the way that person will. Click every control once, in order, and take a screenshot of each state.\nGive the screenshots to someone who did not make it, or to a new chat, and ask one question: “what looks wrong?”\n\nWrite down what the screenshots caught that the assistant’s own summary did not. That list is your first set of checks that use the product.\n\nNext\nGraders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]: the rule this case broke.\nNegative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]: how to test a check before you trust it.\nBenchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]: the same problem at the scale of a public test set.\nSources\n\nEvery fact on this page comes from this repository’s own history, read on 2026-12-11.\n\nThe demo’s size, merge time, reviews, merge checks, and the checks its author reported: pull request 5 [link: https://github.com/sergeiwallace/ai-harness-engineering/pull/5], merged 2026-12-09.\nThe rebuilt steps, with no browser check: pull request 9 [link: https://github.com/sergeiwallace/ai-harness-engineering/pull/9], merged 2026-12-09.\nThe steps and checker checks: pull request 10 [link: https://github.com/sergeiwallace/ai-harness-engineering/pull/10], merged 2026-12-09.\nThe owner’s verdict: the recorded verdicts [link: https://github.com/sergeiwallace/ai-harness-engineering/blob/main/evals/quality/labels/verdicts.md], recorded 2026-12-11.\nThe demo moved to an appendix: pull request 26 [link: https://github.com/sergeiwallace/ai-harness-engineering/pull/26], merged 2026-12-11.\nThe rule for checking a page: the page format [link: https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md].\nThe planned browser suite, judge and keep rule: decision record 0009 [link: https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md].\nThe screenshots and the arrow lengths were taken for this page from a rebuild of the site as published on 2026-12-10. The table of everyday checks is illustrative.\n← Previous: Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Benchmarks and saturation → [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}
