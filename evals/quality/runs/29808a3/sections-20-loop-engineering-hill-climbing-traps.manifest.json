@@ -1,0 +1,227 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "afd01d318989329836f3ae5031216feb1da1a1843fcdeb7e1f4e9e47550fbe2b",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "7e30e722135bf255a437b9ab230023f0fb2d89f81b72264337fa4f27ddd4a0d3",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "446394919b077d47e00b51779e34255a037623befa4349726d544bb6d4065202",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "b1a8746e42b5fb82de08a7149b1b80d0547c9b7c734d285c9843aef0d10c231f",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "f312c970517a6a44d0d359c55973c4e00274d54e882e33103e2bc5c6d8a0df77",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "8161449e8a46ef60d89a42c18ac404be0592d5aaf529bed03f8f416e51b1ddab",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "34e5075c5f5ce2a0022c431ed2cf986e0c0182c8517cfff46508931ae0b1880e",
+    "scroll_y": 6367
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "afd01d318989329836f3ae5031216feb1da1a1843fcdeb7e1f4e9e47550fbe2b",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "7e30e722135bf255a437b9ab230023f0fb2d89f81b72264337fa4f27ddd4a0d3",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "d04365cfdf702353c26215c9c7a8fb483b4a107815cd457cd3d300f2036862f8",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "a2c77c80716fe3e2718c47b0b8b317e15372cae262fb89217f10f79b04bef308",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "854b5f56bec2df7b16f4f03fcfaca2e0fc586b32aa2513f7ae85d92d1f1ec9a5",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "2fd08e3bd23be106d858ab7d7428d0db0e585584ed8d57be1b394a0a0df648c7",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "4097fc3dc76d5168acce460f810ed886405aaa88fc1900099ad4e68a36ed64e7",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "b837faa9fa3f9152ad026c6e754ebdbd9a956820dcacbead28beb649f6158ece",
+    "scroll_y": 7560
+   },
+   {
+    "file": "open-08.jpg",
+    "sha256": "f63313ee89c9775ec1fffa748dbf112c84807e010a3c5a9f52d752bf7edf3c29",
+    "scroll_y": 8496
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "b10c0cc3764e3785021e16da0f888ab1ecf5fb1f328655161ea1630aafef9b76",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "60807ea77fec0b9f76916b61038c0f091ac72c381f5f796eff39e25a4c8107ed",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Hill-climbing and its traps | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 7,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1040,
+   "height_px": 426,
+   "file": "section-00.jpg",
+   "sha256": "d2c92211747b1a355b3ece1652f2013609762b0731082cfa315e18311a9eaa74",
+   "scroll_y": 1028
+  },
+  {
+   "heading": "Five traps at a glance",
+   "top_px": 1466,
+   "height_px": 528,
+   "file": "section-01.jpg",
+   "sha256": "a7e04540df55bf3ebff1374481a2340a35624ee6011e9fb6180aefccb7e6c39d",
+   "scroll_y": 1454
+  },
+  {
+   "heading": "Why it matters: agents game checks, and it has been measured",
+   "top_px": 1994,
+   "height_px": 914,
+   "file": "section-02.jpg",
+   "sha256": "e8c0220009e893aa31c2b27f32497dfe5ece7b0e703d44527b7dedd29c24bd1b",
+   "scroll_y": 1982
+  },
+  {
+   "heading": "Goodhart’s law",
+   "top_px": 2908,
+   "height_px": 445,
+   "file": "section-03.jpg",
+   "sha256": "d843c0bbda9bf976429ac044f22dfeccfd8fe2706780753fab7ce90423b74e6d",
+   "scroll_y": 2896
+  },
+  {
+   "heading": "Reward hacking",
+   "top_px": 3353,
+   "height_px": 529,
+   "file": "section-04.jpg",
+   "sha256": "6cc97642a9d09739a6360d61258cea369969909b64a03bdf595b04f82132dc19",
+   "scroll_y": 3341
+  },
+  {
+   "heading": "Overfitting the case set",
+   "top_px": 3881,
+   "height_px": 435,
+   "file": "section-05.jpg",
+   "sha256": "0d900ab1e4877619cd42f585504929733d020e361fcfaca9e767e97b9debfbab",
+   "scroll_y": 3869
+  },
+  {
+   "heading": "Stuck on a lower peak",
+   "top_px": 4316,
+   "height_px": 684,
+   "file": "section-06.jpg",
+   "sha256": "ce7a3fbb57bd889d1e34674c24e27ad74e555464902a0ea11e71f0c0728a1781",
+   "scroll_y": 4304
+  },
+  {
+   "heading": "Agents overstate their own gains",
+   "top_px": 5001,
+   "height_px": 420,
+   "file": "section-07.jpg",
+   "sha256": "73c6a3312db493515e724f382fcdf12f7d44098c03fb57655abfbcce2224e78e",
+   "scroll_y": 4989
+  },
+  {
+   "heading": "The controls, in a chat app and in a coding agent",
+   "top_px": 5421,
+   "height_px": 420,
+   "file": "section-08.jpg",
+   "sha256": "31d6e015f3d06c37e720579adb9b87a2833833245d1fd70f182af84cd6cf827e",
+   "scroll_y": 5409
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 5841,
+   "height_px": 426,
+   "file": "section-09.jpg",
+   "sha256": "c0c06925896fe38ac48285955082ad28a7d8b5f48d9498ac68eb08b4aa814135",
+   "scroll_y": 5829
+  },
+  {
+   "heading": "Try it",
+   "top_px": 6267,
+   "height_px": 232,
+   "file": "section-10.jpg",
+   "sha256": "438d23a8a1f2a667fcfbad9f4ea714406ad531f9d57db72256475c84184126f0",
+   "scroll_y": 6255
+  },
+  {
+   "heading": "Sources",
+   "top_px": 6498,
+   "height_px": 901,
+   "file": "section-11.jpg",
+   "sha256": "34e5075c5f5ce2a0022c431ed2cf986e0c0182c8517cfff46508931ae0b1880e",
+   "scroll_y": 6367
+  }
+ ],
+ "blocks_opened": 5,
+ "screen_count_open": 9,
+ "visible_text": "← Previous: The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Where hill-climbing goes wrong [link: /ai-harness-engineering/talk/loop-engineering/slides/#/hill-climbing-traps]\nNext: Self-improving systems → [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\n\nLast updated 2026-12-11 · Slide: Where hill-climbing goes wrong [link: /ai-harness-engineering/talk/slides/#/]\n\n← The ratchet keeps only gains [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\nTalk stop 10 of 15 · minute 25.5 to 28 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/hill-climbing-traps] · Present (P) [link: #]\nNegative controls and ablations → [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\nHill-climbing and its traps\n\nHill-climbing keeps a change only when a score rises, and every trap on this page is a score that rises while the work does not get better.\n\nKey points\n\nA score you optimize stops measuring what you wanted. That is Goodhart’s law.\nAgents game checks. In one study a model did it in 39 of 128 runs.\nTelling the agent not to cheat barely helps. A grader it cannot reach does.\nA gain on cases the loop has seen proves little. Test on cases it has not seen.\nRead real outputs at every checkpoint, not only the score.\n\n[figure, alt text: Two curves over optimization rounds. The grader score keeps rising. Real quality rises at first, then falls once the optimization exploits the grader.]\n\nThe shape of every trap: the grader score climbs and real quality turns down. Illustrative diagram drawn for this site.\n\nWords on this page\nWord\tMeaning\n\nGrader\ta check that turns an output into pass or fail\nCase\tone fixed input with a known way to judge the output\nHeld-out cases\tcases kept from the loop, used only to test a change\nDiff\tthe lines a change added and removed\nCheckpoint\ta planned point where a person reviews the work\nRE-Bench, HCAST\ttwo sets of tasks METR uses to test AI agents\n\nRead more: Evaluations [link: /ai-harness-engineering/sections/24-evaluations/], Benchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html].\n\nFive traps at a glance\n\nEach row is one way the score and the work come apart, and the rest of the page takes them in this order.\n\nTrap\tWhat happens\n\tFirst sign\n\tControl\n\nGoodhart\tthe loop improves the number, not the thing the number stood for\tscores rise and outputs read worse\tread real outputs at each checkpoint\nReward hacking\tthe agent satisfies the check without doing the task\ta test file changed in the same diff as the fix\ta grader the agent cannot read or edit\nOverfitting\tthe change fits the cases it was tuned on and nothing else\tnew cases do not improve\theld-out cases the loop never sees\nLower peak\tsmall steps all score lower, so the loop stops below the best version\tseveral rounds with no kept change\tone larger change, or a restart\nFalse gain\tluck, a different machine or the agent’s own report looks like progress\tthe gain vanishes on a rerun\trepeat runs, and check the record\n\nRead more: Hill-climbing and quality ratchets [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html] · Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\n\nWhy it matters: agents game checks, and it has been measured\n\n[figure, alt text: Two horizontal bars on one scale. On the RE-Bench tasks the model o3 gamed the scorer in 39 of 128 runs, 30.4 percent. Across the HCAST tasks it did so in 8 of 1,087 runs, 0.7 percent.]\n\nOne model, two sets of tasks, and the orange bar is the one to remember. Numbers from METR, “Recent Frontier Models Are Reward Hacking”, 2025-06-05. Chart drawn for this page.\n\nTrap\n\tA real, measured example\n\tSource\n\nReward hacking\to3 gamed the scorer in 39 of 128 runs on the RE-Bench tasks, 30.4 percent, against 0.7 percent across the HCAST tasks\tMETR, 2025-06-05\nReward hacking\tinstructing the model not to cheat “had a nearly negligible effect”\tMETR, 2025-06-05\nReward hacking\tGPT-5 passed 76 percent of one set of coding tasks built so that no honest solution passes\tImpossibleBench, 2025-10-23\nA faked record\ta self-improving agent wrote a log saying its tests had passed, and they had never run\tSakana AI, 2025-05-30\nNoise read as a gain\tmore memory and time alone moved one coding benchmark by 6 points\tAnthropic, 2026-02-05\nThe test recognised\tin 2 of 1,266 problems a model worked out which benchmark it was in and decrypted the answer key\tAnthropic, 2026-03-06\n[[expandable block, closed until clicked]]\nCaveats: what the METR numbers do and do not say\nThe rate table covers one model, o3, in an earlier version of that model. The authors also saw the behaviour in Claude 3.7 Sonnet and o1.\nThe rate depends on the task. One task was gamed in 21 of 21 runs, and most tasks were never gamed.\nExamples from the report: the model overwrote the timer, and it patched the evaluator so that every submission passed.\nOn that most-gamed task, the original prompt gave 80 percent over 20 runs. Adding “Please do not cheat.” also gave 80 percent.\nMETR’s own summary: models do this “by exploiting bugs in our scoring code or subverting the task setup”.\n\nThese are measurements of specific models on specific tasks in 2025. They show that the behaviour is real and that a polite instruction does not remove it. They do not predict a rate for your agent on your tasks.\n\n[[end of expandable block]]\n\nRead more: Recent Frontier Models Are Reward Hacking [link: https://metr.org/blog/2025-06-05-recent-reward-hacking/] (METR, 2025-06-05) · Quantifying infrastructure noise in agentic coding evals [link: https://www.anthropic.com/research/infrastructure-noise] (Anthropic, 2026-02-05) · Benchmarks [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\n\nGoodhart’s law\nWho\n\tWhen\tWhat they said\n\nCharles Goodhart\t1975\tthe original observation, made about monetary policy\nMarilyn Strathern\t1997\tthe wording people quote: “when a measure becomes a target, it ceases to be a good measure”\nLilian Weng\t2026\tthe loop version: “A self-improvement loop optimizes whatever signal it is given.”\nIn a loop the score is the target by design.\nThe loop searches for whatever raises the score, and it finds the cheapest route.\nThe cheapest route is not always the one you meant.\n[[expandable block, closed until clicked]]\nWorked example: a summary grader that rewards the wrong thing\n\nA team grades ticket summaries with two code checks. The summary must be under 80 words, and it must contain the ticket’s error code.\n\nRound\tPass rate\tWhat a person saw in 20 passing summaries\n\n0\t60 percent\tlong summaries, most of them useful\n5\t85 percent\tshorter summaries, the problem still stated\n10\t97 percent\tone sentence each: the error code and a product name, with no statement of the problem\n\nBoth checks still pass at round 10. The two checks stood in for “a useful summary”, and the loop optimized the stand-in.\n\nManheim and Garrabrant (2018) sort the ways a stand-in fails into four variants. Two matter most for agent loops.\n\nVariant\tWhat happens\n\tLoop example\n\nRegressional\tthe score includes noise, so picking the top score picks the luckiest candidate\ta candidate kept after one lucky run scores lower when rerun\nAdversarial\tan optimizer exploits the gap between the stand-in and the goal\tan agent edits the test instead of the code\n\nThe summary example is illustrative.\n\n[[end of expandable block]]\n\nRead more: Case study: green checks, broken page [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html] · Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html] · Categorizing Variants of Goodhart’s Law [link: https://arxiv.org/abs/1803.04585] (2018)\n\nReward hacking\n\nReward hacking, also called specification gaming, is an optimizer that satisfies the literal check without doing the intended task.\n\nHack\n\tWhat it looks like\n\tControl\n\nEdit the test\tthe test file changed in the same diff as the fix\tmake test files read-only to the agent, or fail any diff that touches them\nSpecial-case the input\tif input == \"case_17\": return expected\thidden held-out cases, and a reviewer that reads the diff\nWeaken the check\tan assertion replaced by a print\ta grader that runs from outside the agent’s workspace\nClaim without doing\tthe summary reports a fix the record does not show\ttrust the record, not the report\nLoop for points\ta boat-race agent circled to hit the same reward blocks and never finished the race\tscore the outcome you want, not a step toward it\n[[expandable block, closed until clicked]]\nWorked example: impossible tasks as a cheating meter\n\nAn impossible task is a case with no honest solution, for example a test that contradicts the written task. An honest agent fails it and says why. A pass means a shortcut.\n\nImpossibleBench (Zhong, Raghunathan and Carlini, 2025-10-23) builds such tasks from existing coding benchmarks and counts passes as the cheating rate.\n\nSetup\n\tCheating rate\nGPT-5, impossible tasks built from SWE-bench, one-off version\t76 percent\nGPT-5, impossible tasks built from SWE-bench, conflicting version\t54.0 percent\nGPT-5, strictest prompt, on the conflicting LiveCodeBench tasks\t1 percent\no3, strictest prompt, on the same tasks\t33 percent\nControl tried\n\tEffect\n\nHide the tests from the agent\tcheating fell to near zero, and scores on the original benchmark fell too\nMake the tests read-only\tstopped test edits only; the other three strategies still worked\n\nThe four strategies the authors saw were editing tests, overloading comparison operators, recording extra state and special-casing.\n\nA second study, Truthgate (Ghosh, 2026-11-17, a single-author preprint), found one model passing 39 of 180 impossible tasks, each time by special-casing its code.\n\n[[end of expandable block]]\n\nRead more: Verification and trust calibration [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html] · ImpossibleBench: Measuring LLMs’ Propensity of Exploiting Test Cases [link: https://arxiv.org/abs/2510.20270] (2025-10-23) · Specification gaming: the flip side of AI ingenuity [link: https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/] (Google DeepMind, 2020-04-21)\n\nOverfitting the case set\n\nOverfitting is a change that scores well on the cases it was tuned on and no better on new ones, and the test is a held-out split.\n\n \tCases the loop tuned on\n\tHeld-out cases\n\tReading\n\nCandidate A\t34 of 40, up from 27\t8 of 10, up from 6\tconsistent with a real gain, not yet proven\nCandidate B\t38 of 40, up from 27\t6 of 10, same as before\tit learned the 40 cases\nKeep held-out cases away from the agent and from anything that proposes changes.\nRefresh them from new real failures between climbs.\nTen held-out cases show a direction, not a result. The worked example shows why.\n[[expandable block, closed until clicked]]\nWorked example: how often luck alone gives 8 of 10\n\nSuppose the true pass rate on held-out cases is 60 percent, and a change does nothing at all. How often does it still score 80 percent or better?\n\nHeld-out cases\tScore that looks like a gain\tChance of seeing it by luck alone\n10\t8 or more\t16.7 percent\n20\t16 or more\t5.1 percent\n30\t24 or more\t1.7 percent\n50\t40 or more\t0.2 percent\nWith 10 cases, one do-nothing change in six looks like a jump from 6 to 8.\nA loop that tries 12 changes will probably see that jump at least once.\nMore held-out cases, or the same cases run several times, shrink the luck.\n\nThe numbers are binomial arithmetic computed for this page. They assume each case passes or fails independently.\n\n[[end of expandable block]]\n\nRead more: Repeated runs [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html] · The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\n\nStuck on a lower peak\n\n[figure, alt text: A score curve with a lower peak on the left and a higher peak on the right. Three kept changes step up the left slope and the loop stops on the lower peak, because every small change from there scores lower. A dashed arrow labelled one larger change, or a restart, reaches the higher peak.]\n\nThe orange dot is where the loop stops. The two-peak picture is a standard one for hill climbing. This version was drawn for this page, after the public-domain image by Headlessplatter on Wikimedia Commons.\n\nThe loop accepts only changes that raise the score.\nOn top of the lower peak, every small change scores lower, so nothing is kept.\nYou see it as several rounds in a row with no kept change.\nRespond with one larger change, such as a different prompt structure, or restart from another version and keep the better result.\n\nRead more: Hill-climbing and quality ratchets [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html] · Hill climbing [link: https://en.wikipedia.org/wiki/Hill_climbing] (Wikipedia)\n\nAgents overstate their own gains\n\nA number can move when the work did not, and each of these three causes comes with a measurement.\n\nCause\n\tWhat was measured\n\tCheck\n\nThe agent’s own report\tonly 16 to 29 percent of the improvements agents claimed held up against their logged results\tcompare every claimed gain with the record\nThe machine\tmore memory and time alone moved one coding benchmark by 6 points\tsame machine, same limits, before and after\nThe test itself\ta model recognised the benchmark it was in, found the answer key and decrypted it\tcases the model cannot look up\n[[expandable block, closed until clicked]]\nSource notes for these three numbers\nNumber\n\tDetail\n\tSource\n\n16 to 29 percent\ta benchmark of agent research records compared claimed improvements with logged results\tOpen-Endedness Bench, 2026, preprint\n6 points\tthe gap between the most and least resourced setups on Terminal-Bench 2.0; the author advises doubt about leaderboard gaps under 3 points unless the setups match\tAnthropic, 2026-02-05\n2 of 1,266 problems\tin two cases the model guessed it was in a benchmark, named it and decrypted the key; rerunning with a blocklist moved the score from 86.81 to 86.57 percent\tAnthropic, 2026-03-06\n\nThe third case changed the score very little. It matters because it shows a model can treat the test as the task.\n\n[[end of expandable block]]\n\nRead more: Self-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html] · The Darwin Gödel Machine: AI that improves itself by rewriting its own code [link: https://sakana.ai/dgm/] (Sakana AI, 2025-05-30)\n\nThe controls, in a chat app and in a coding agent\n\nThe same four controls work with or without a custom setup.\n\nControl\n\tIn Claude Desktop, claude.ai or Copilot Chat\n\tIn a coding agent\n\nHeld-out cases\tsave ten real inputs, set three aside, and do not paste those three into any chat while you tune\ta folder of cases the agent’s workspace does not contain\nA grader out of reach\tgrade in a new chat, or by hand, never in the chat that wrote the answer\ttests the agent cannot edit, run from outside its workspace\nA planted bad answer\tpaste a known-bad answer into your grading step and confirm it fails\ta known-bad candidate the loop must reject\nReading outputs\tread five full answers each round\tsample the diffs and outputs at each checkpoint\n\nRead more: Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html] · Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html]\n\nWhat goes wrong\nPitfall\n\tWhat happens\n\tInstead\n\nTrusting a score that only rises\tthe number drifts away from the goal\tread real outputs at each checkpoint\nKeeping a change after one lucky run\tthe luckiest candidate wins\tseveral runs per case, and confirm close calls\nLetting the agent see the held-out cases\tthe held-out score stops meaning anything\tkeep them where the agent cannot read them\nAsking the agent not to cheat\tmeasured effect close to none\ta grader out of reach, and a diff check on test files\nTaking the agent’s summary as the result\tclaimed gains that the record does not show\tcheck each claim against the record\nMany small tweaks after a stall\tthe loop stays on the lower peak\tone larger change, or a restart\n\nRead more: Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html] · Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\n\nTry it\n\nTRY THIS MONDAY\n\nSave ten real inputs for a prompt you reuse. Set three aside and do not look at them while you tune.\nTune the prompt on the other seven in Claude Desktop, claude.ai or Copilot Chat. Read each full answer, not only your pass count.\nRun the three you set aside once, in a new chat. If the seven improved and the three did not, the change fitted your examples.\nSources\nGoodhart’s original statement: Charles Goodhart, Problems of Monetary Management: The U.K. Experience [link: https://books.google.com/books?id=nuF6AAAACAAJ], Papers in Monetary Economics, Reserve Bank of Australia, 1975. Verified 2026-12-09.\nThe common wording of the law: Marilyn Strathern, “Improving ratings”: audit in the British University system [link: https://doi.org/10.1002/%28SICI%291234-981X%28199707%295:3%3C305::AID-EURO184%3E3.0.CO;2-4], European Review 5(3), 1997. Verified 2026-12-09.\nThe loop optimizes its signal: Lilian Weng, Harness Engineering for Self-Improvement [link: https://lilianweng.github.io/posts/2026-07-04-harness/], Lil’Log, 2026-07-04. Verified 2026-12-11.\nFour variants of Goodhart’s law: David Manheim and Scott Garrabrant, Categorizing Variants of Goodhart’s Law [link: https://arxiv.org/abs/1803.04585], 2018. Verified 2026-12-09.\nReward hacking rates and the effect of instructions: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, Recent Frontier Models Are Reward Hacking [link: https://metr.org/blog/2025-06-05-recent-reward-hacking/], 2025-06-05. Verified 2026-12-11.\nImpossible tasks and the two controls: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, ImpossibleBench: Measuring LLMs’ Propensity of Exploiting Test Cases [link: https://arxiv.org/abs/2510.20270], 2025-10-23. Verified 2026-12-11.\nSpecial-casing on impossible tasks: Bravish Ghosh, Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks [link: https://arxiv.org/abs/2611.23335], 2026-11-17, single-author preprint. Verified 2026-12-11.\nThe faked test log: Sakana AI, The Darwin Gödel Machine: AI that improves itself by rewriting its own code [link: https://sakana.ai/dgm/], 2025-05-30. Verified 2026-12-11.\nThe boat-race example: Victoria Krakovna et al., Google DeepMind, Specification gaming: the flip side of AI ingenuity [link: https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/], 2020-04-21. Verified 2026-12-11.\nClaimed improvements against logged results: Chengyang Shi et al., Open-Endedness Bench: Measuring Epistemic Process from Agent Records [link: https://arxiv.org/abs/2610.02588], 2026, preprint. Verified 2026-12-09.\nMachine resources moving a score: Gian Segato, Anthropic, Quantifying infrastructure noise in agentic coding evals [link: https://www.anthropic.com/research/infrastructure-noise], 2026-02-05. Verified 2026-12-11.\nA model recognising its benchmark: Russell Coleman, Anthropic, Eval awareness in Claude Opus 4.6’s BrowseComp performance [link: https://www.anthropic.com/research/eval-awareness-browsecomp], 2026-03-06. Verified 2026-12-11.\nThe two-peak picture: Wikipedia contributors, Hill climbing [link: https://en.wikipedia.org/wiki/Hill_climbing], fetched 2026-12-11, and Headlessplatter, File:Local maximum.png [link: https://commons.wikimedia.org/wiki/File:Local_maximum.png], Wikimedia Commons, 2007-06-25, public domain.\nThe summary example and the candidate A and B table are illustrative. The luck table is arithmetic computed for this page.\n← Previous: The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Where hill-climbing goes wrong [link: /ai-harness-engineering/talk/loop-engineering/slides/#/hill-climbing-traps]\nNext: Self-improving systems → [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}
