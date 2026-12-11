@@ -295,3 +295,18 @@ Post-build review: the judge runs beside the engine and not as an engine suite, 
 - `evalratchet calibrate` was run with a fresh records directory. The records directory on the
   build host holds a comparison written by an older engine version, and the engine refuses to
   load it. The repository's configuration was not changed.
+
+### Weaknesses the fixtures and labels found, and what was decided
+
+Three findings from the first calibration, in `docs/changelog/judge-calibration.md`.
+
+| Finding | Evidence | Options | Decision |
+|---|---|---|---|
+| A page whose numbers are not tied to sources can reach 3/5 | The sources-untied fixture scores 3/5 (10 of 12). Criterion 11 fails it, but 11 does not set the band | Leave the bands as they are today. Make a criterion 11 fail cap the page at 2/5. Make it a gate at 1/5 | Leave the bands for this climb. Criterion 11 failed on 0 of 18 pages at `a884167`, so a cap would move no score today, and a band change in the middle of a climb breaks the comparison with the baseline. A criterion 11 fail on a talk page is fixed in the next round whatever its band |
+| The depth criterion misses part of what the owner meant | He called ten pages too light. Criterion 9 failed 6 of them and passed 4 | Reword criterion 9 now. Keep it and rely on the other teaching criteria. Wait for his verdict on a current page | Keep it for this climb. The four it passed still scored at most 2/5 because another criterion failed, so the anchor held. A rewording needs a pass label from him to aim at, and none exists |
+| The keep rule can treat a correct fail as noise | From `8bf75e7` to `a884167` the first reading failed an uneven bar chart, the second passed it, and the rule kept. By eye the first reading was right | Count a drop on one reading. Keep the second reading and look at the screenshot when the two disagree | Keep the second reading, because one reading alone reverts good work on judge noise. When the two readings disagree, a person or the coordinator looks at the screenshot and the keep record says what was seen |
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: do not change
+the instrument in the middle of the climb it measures. Confidence: medium.
+Post-build review: the bands still let an untied source reach 3/5, and criterion 9 still passes
+pages the owner may call too light. Both wait for his verdict on a current page.
