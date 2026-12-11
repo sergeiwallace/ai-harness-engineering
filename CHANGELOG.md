@@ -15,6 +15,15 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.9] - 2026-12-11T16:29:45Z
+
+[Pull request #75](https://github.com/sergeiwallace/ai-harness-engineering/pull/75): The sequence diagram on the self-improving harness research page fills the content column, and its labels read at 12 px or more at 1920 wide.
+
+### Changed
+
+- `assets/images/17-building-a-harness/optimizer-round-sequence.svg`
+- Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
+
 ## [0.11.8] - 2026-12-11T16:12:13Z
 
 [Pull request #72](https://github.com/sergeiwallace/ai-harness-engineering/pull/72): The talk page says its key terms in plain words and links to its word list; the self-improving harness research page shows one line per study; the building-a-harness overview log fits its box at 200 percent zoom.
