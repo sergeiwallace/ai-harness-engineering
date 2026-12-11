@@ -332,10 +332,10 @@ About 2.5 minutes. Most candidates are reverted, and that is normal. The line on
 - [Round 1: a general change, kept](../../../loop-visualization/app/#round-1-ratchet)
 - [Round 2: an overfit change, reverted](../../../loop-visualization/app/#round-2-ratchet)
 
-<p class="small">A spam rule tuned against 12 labelled cases, with 6 held out. The arrow keys move one step; Home restarts.</p>
+<p class="small">Each step has a caption. The arrow keys move one step; Space plays and pauses.</p>
 
 Note:
-About 2.5 minutes. Open the first link in a new tab. The task is a spam filter: a rule is a list of words, and a message with one of them is flagged. Every number on screen is computed in the browser from the cases shown. Step through the baseline quickly: the rule "free" gets 7 of 12 development cases, and the negative control, flag everything, gets only 6, so the grading can tell a useless rule from a real one. Round 1 adds "winner" and "claim": development and held-out both rise, and the ratchet keeps it. Jump to Round 2. The agent copies "meds" and "account" from the messages it missed. Development rises to 10, but "account" also matches a normal held-out message, so held-out falls and the ratchet reverts it. The agent only hears that it was reverted. Round 3 drops "free" and gets all 12, so the stop rule ends the loop with budget left. End on the checkpoint: the kept rule still misses one kind of held-out spam, and a person decides what to add next.
+About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly: 40 cases, 10 held out, a baseline of 0.55. Stop at Round 1. The agent adds one instruction: run the tests before calling a fix done. The tests score 27 of 40. The judge rating is advisory. The held-out cases rise, and the ratchet keeps the change. Now jump to Round 2. The agent adds narrow rules keyed to seven error messages. The development score jumps to 0.85. The held-out cases fall from 7 to 4. The ratchet reverts it, and the agent gets only a revert notice. Point at the chart: the kept line never drops. End on the budget stop.
 
 ---
 
@@ -542,9 +542,9 @@ Sources: the last two backup slides list every one.
 ## The live demo, if it fails
 
 <div class="fallback-shots">
-<figure><img src="../../../assets/images/talk-fallback/demo-round-1-ratchet.png" alt="Round 1: the rule adds winner and claim, development rises to 9 of 12 and held-out to 4 of 6, and the ratchet keeps it."><figcaption>Round 1: a general change, kept</figcaption></figure>
-<figure><img src="../../../assets/images/talk-fallback/demo-round-2-ratchet.png" alt="Round 2: the rule adds meds and account, development rises to 10 of 12, held-out falls to 3 of 6, and the ratchet reverts it."><figcaption>Round 2: an overfit change, reverted</figcaption></figure>
-<figure><img src="../../../assets/images/talk-fallback/demo-stop.png" alt="The stop rule: the kept rule gets all 12 development cases right and 5 of 6 held-out, with 4 of 5 budget rounds used."><figcaption>The stop rule ends the loop</figcaption></figure>
+<figure><img src="../../../assets/images/talk-fallback/demo-round-1-ratchet.png" alt="Round 1: the change is kept and the best score steps up from 0.55 to 0.675."><figcaption>Round 1: a general change, kept</figcaption></figure>
+<figure><img src="../../../assets/images/talk-fallback/demo-round-2-ratchet.png" alt="Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the change was reverted."><figcaption>Round 2: an overfit change, reverted</figcaption></figure>
+<figure><img src="../../../assets/images/talk-fallback/demo-stop.png" alt="The stop rule: the best kept score is 0.775 and the spend is 12.80 of 15.00 dollars."><figcaption>The stop rule ends the loop</figcaption></figure>
 </div>
 
 <p class="small">Screenshots of the loop visualization, in the order the live demo shows them.</p>

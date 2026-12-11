@@ -74,27 +74,27 @@ One line per slide. The speaker notes in the deck have the long version.
 
 At stop 10, press the button to open the [loop visualization]({{ '/loop-visualization/app/' | relative_url }}) in a new tab. The Right and Left arrows move one step. Space plays and pauses.
 
-1. Step through the setup quickly: a spam rule tuned on 12 development cases, 6 held out. The baseline rule "free" gets 7 of 12, and the negative control, flag every message, gets 6.
-2. Stop at [Round 1, the ratchet]({{ '/loop-visualization/app/#round-1-ratchet' | relative_url }}). The rule adds "winner" and "claim". Development and held-out both rise, so the ratchet keeps it.
-3. Jump to [Round 2, the ratchet]({{ '/loop-visualization/app/#round-2-ratchet' | relative_url }}). The agent copies "meds" and "account" from the cases it missed. Development rises to 10 of 12, held-out falls from 4 to 3, and the ratchet reverts the change.
-4. End on [the stop rule]({{ '/loop-visualization/app/#round-3-stop' | relative_url }}). Round 3 gets all 12 development cases right, so the loop stops with one budget round left. The next step is the human checkpoint.
+1. Step through the setup quickly: 40 cases, 10 held out, a baseline of 0.55.
+2. Stop at [Round 1, the ratchet]({{ '/loop-visualization/app/#round-1-ratchet' | relative_url }}). One general instruction is kept, because the held-out cases rise.
+3. Jump to [Round 2, the ratchet]({{ '/loop-visualization/app/#round-2-ratchet' | relative_url }}). Narrow rules raise the development score to 0.85, the held-out cases fall from 7 to 4, and the ratchet reverts the change.
+4. End on [the stop rule]({{ '/loop-visualization/app/#stop' | relative_url }}). The money left cannot pay for another round.
 5. Close the tab and press the Right arrow on the site to go to stop 11.
 
 ### If the demo fails
 
 Stay on stop 10. Its screen already shows the Round 2 revert. Scroll down to the screenshots below and talk through them in order. They show the same three states as the live demo.
 
-![The loop visualization at Round 1: the rule adds winner and claim, development rises to 9 of 12 and held-out to 4 of 6, and the ratchet keeps it.]({{ '/assets/images/talk-fallback/demo-round-1-ratchet.png' | relative_url }})
+![The loop visualization at Round 1: the change is kept and the best score steps up from 0.55 to 0.675.]({{ '/assets/images/talk-fallback/demo-round-1-ratchet.png' | relative_url }})
 
 *Round 1: a general change, kept. Screenshot of the loop visualization.*
 
-![The loop visualization at Round 2: the rule adds meds and account, development rises to 10 of 12, held-out falls to 3 of 6, and the ratchet reverts it.]({{ '/assets/images/talk-fallback/demo-round-2-ratchet.png' | relative_url }})
+![The loop visualization at Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the change was reverted.]({{ '/assets/images/talk-fallback/demo-round-2-ratchet.png' | relative_url }})
 
 *Round 2: an overfit change, reverted. Screenshot of the loop visualization.*
 
-![The loop visualization at the stop rule: the kept rule gets all 12 development cases right and 5 of 6 held-out, with 4 of 5 budget rounds used.]({{ '/assets/images/talk-fallback/demo-stop.png' | relative_url }})
+![The loop visualization at the stop rule: the best kept score is 0.775 and the spend is 12.80 of 15.00 dollars.]({{ '/assets/images/talk-fallback/demo-stop.png' | relative_url }})
 
-*The stop rule ends the loop when the development target is met. Screenshot of the loop visualization.*
+*The stop rule ends the loop below its target. Screenshot of the loop visualization.*
 
 If the site itself is down, present the [slides]({{ '/talk/loop-engineering/slides/' | relative_url }}) from a local copy of the repository instead. The deck is static, so `python3 -m http.server` in the repository root serves it at `localhost:8000/talk/loop-engineering/slides/`.
 

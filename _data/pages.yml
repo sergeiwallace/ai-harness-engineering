@@ -10,6 +10,9 @@
 - url: "/talk/loop-engineering/run-sheet.html"
   title: "Presenter run sheet"
   level: 1
+- url: "/loop-visualization/"
+  title: "Loop visualization"
+  level: 0
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
@@ -412,9 +415,6 @@
 - url: "/sections/24-evaluations/benchmarks.html"
   title: "Benchmarks and saturation"
   level: 1
-- url: "/loop-visualization/"
-  title: "Loop visualization"
-  level: 0
 - url: "/sections/21-agent-management-science/"
   title: "Agent management science"
   level: 0

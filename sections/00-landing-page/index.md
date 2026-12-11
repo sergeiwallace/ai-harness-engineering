@@ -25,8 +25,6 @@ last_updated: "2026-12-11"
 Fundamentals & How to Build Your Own
 {: .fs-6 .fw-300 }
 
-The [live demo]({{ '/loop-visualization/' | relative_url }}) tunes a small spam rule against labelled cases in your browser and shows each step of the loop: the score, the held-out check, the ratchet, the budget and the human checkpoint.
-
 ![Illustration: a huge many-eyed monster labelled LLM, held by a harness of straps and reins, with a small agent at its head spraying a stream of code labelled your code]({{ '/assets/images/harness-llm-agent-code.jpg' | relative_url }}){: style="width: 100%" }
 
 This wiki is a guide to working with AI agents such as Claude Code and Codex, and to building a harness around them: the context, tools, checks and helpers that make an agent work the way you want to work.

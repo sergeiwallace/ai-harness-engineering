@@ -1,6 +1,6 @@
 ---
 title: "Loop visualization"
-nav_order: 30.7
+nav_order: 3
 last_updated: "2026-12-11"
 ---
 
