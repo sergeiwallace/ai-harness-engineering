@@ -1,6 +1,6 @@
 schema_version = 1
 case_id = "version"
-summary = "The site's one semantic version is consistent with what it renders: _data/site_version.yml has a MAJOR.MINOR.PATCH version, a UTC released_at and a content_digest equal to the SHA-256 over every file under sections/, talk/, loop-visualization/, _includes/, assets/ and _data/ (except _data/site_version.yml itself) and _config.yml and index.md, each as its path and the SHA-256 of its bytes, skipping __pycache__, node_modules, .scratch, .jekyll-cache, .sass-cache and _site; the newest CHANGELOG.md entry has the same version and time and, unless it is the only entry, lists at least one changed file; entry versions are strictly newest first and every entry time is UTC; and scripts/site_version.py at this commit has the SHA-256 digest written in this case, so a change to a rendered file with no version bump fails here"
+summary = "The site's one semantic version is consistent with what it renders: _data/site_version.yml has a MAJOR.MINOR.PATCH version, a released_at written exactly as YYYY-MM-DDTHH:MM:SSZ and a content_digest, written as sha256:<hex>, equal to the SHA-256 over every file under sections/, talk/, loop-visualization/, _includes/, assets/ and _data/ (except _data/site_version.yml itself) and _config.yml and index.md, taken in lexicographic order of their paths, each as one record of the path, a NUL byte, the lowercase hex SHA-256 of its bytes and a newline, skipping symlinks and __pycache__, node_modules, .scratch, .jekyll-cache, .sass-cache and _site; the newest CHANGELOG.md entry has the same version and time and, unless it is the only entry, lists at least one changed file; entry versions are strictly newest first and every entry time is written as YYYY-MM-DDTHH:MM:SSZ; at least one rendered file exists; and scripts/site_version.py at this commit has the SHA-256 digest written in this case, so a change to a rendered file that leaves the version file untouched fails here"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "CHANGELOG.md" }
@@ -9,7 +9,7 @@ prompt = "Check that the site's version file and changelog match the rendered fi
 workspace = { repo = "@self", commit = "@candidate" }
 
 [command]
-argv = ["python3", "-I", "-c", "import hashlib, runpy, sys; p = 'scripts/site_version.py'; d = hashlib.sha256(open(p, 'rb').read()).hexdigest(); sys.exit('site_version.py has digest ' + d + ', not the reviewed one') if d != 'ba6a45f741f608f827b02b3ad2aeaadfb4d6622374fca51453fe05c3506b3a3a' else None; sys.argv = [p, 'check']; runpy.run_path(p, run_name='__main__')"]
+argv = ["python3", "-I", "-c", "import hashlib, runpy, sys; p = 'scripts/site_version.py'; d = hashlib.sha256(open(p, 'rb').read()).hexdigest(); sys.exit('site_version.py has digest ' + d + ', not the reviewed one') if d != 'adbc96fc64e4e2a594903837efa42eb19117bfd91b1d792c5f01cf7095759aac' else None; sys.argv = [p, 'check']; runpy.run_path(p, run_name='__main__')"]
 requires = ["python3"]
 
 [[graders]]
