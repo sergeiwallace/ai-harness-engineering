@@ -45,6 +45,8 @@ You can run an eval-driven loop today in a chat app, with ten examples, a check 
 
 A chat app runs this same loop when it searches or reads a file before it answers. The model decides when to stop, and nothing in the loop checks that it was right.
 
+Read more: [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-loop.html' | relative_url }}), [Tools and tool calling]({{ '/sections/01-agentic-ai-fundamentals/tools.html' | relative_url }}).
+
 ## The harness: everything around the model
 
 A harness is the set of parts around the model that shape what it does. You pick the model, and you can configure and improve the harness.
@@ -57,7 +59,7 @@ A harness is the set of parts around the model that shape what it does. You pick
 | Checks in code | block or flag a bad action | hooks and scripts | none: you are the check |
 | Tests | decide whether the work is done | a test suite the agent must pass | a checklist you read against |
 
-[Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}) covers which parts carry over to Claude's chat apps.
+Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}).
 
 ## From chat to an eval-driven loop
 
@@ -72,6 +74,8 @@ Each row moves some checking from your eyes into something that runs every time.
 
 - Most people stop at row 1 or 2.
 - Row 4 does not need rows 2 and 3 first. The next section runs it in a chat app, with you as the grader.
+
+Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/from-prompts-to-loops.html' | relative_url }}), [A first-week harness]({{ '/sections/17-building-a-harness/first-week.html' | relative_url }}).
 
 ## A loop by hand, in a chat app
 
@@ -125,6 +129,8 @@ The tickets, prompts and scores are illustrative.
 
 </details>
 
+Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
+
 ## What made it a loop and not a guess
 
 | Without the loop | With the loop |
@@ -142,6 +148,8 @@ The tickets, prompts and scores are illustrative.
 | "higher score, and no pass turned to fail" | a keep rule, or ratchet |
 | "stop after 5 rounds, or 2 with no gain" | a stop rule |
 
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}).
+
 ## Move the check out of your head
 
 You are the grader in the hand-run loop. That works for ten cases and gets tiring at fifty, so the next step is a check that runs without you.
@@ -153,6 +161,8 @@ You are the grader in the hand-run loop. That works for ten cases and gets tirin
 | Model judge | "does this summary state the customer's actual problem?" | a second model, checked against your own marks on a sample | no script can answer the question |
 
 Prefer the first two. [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) explains how to check that a judge agrees with you before you rely on it.
+
+Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
 
 ## The same loop in a coding agent
 
@@ -187,6 +197,8 @@ To keep a session working toward a target over many turns, Claude Code has a `/g
 
 </details>
 
+Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}), [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}).
+
 ## What goes wrong
 
 | Pitfall | What happens | Instead |
@@ -198,6 +210,8 @@ To keep a session working toward a target over many turns, Claude Code has a `/g
 | Trusting the agent's summary | "improved the prompt" with no numbers behind it | read the scores the script printed |
 | Letting the agent edit the scorer | the score rises and the prompt is no better | forbid it in the prompt, then check the diff |
 
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}).
+
 ## Try it
 
 {: .new-title }
@@ -206,6 +220,8 @@ To keep a session working toward a target over many turns, Claude Code has a `/g
 > 1. In Claude Desktop or claude.ai, make a Project and add one file with ten real inputs and the two facts each answer must contain. In Copilot Chat, keep the same file open in your editor.
 > 2. Run your prompt on each input in a new chat. Mark pass or fail in a spreadsheet, one row per input and one column per prompt version.
 > 3. Change one line of the prompt and run all ten again. Keep the change only if the count rose and no pass turned to fail.
+
+Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}).
 
 ## Where to go next
 
