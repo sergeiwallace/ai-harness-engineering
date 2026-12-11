@@ -146,9 +146,9 @@ stops:
     alt: "What improves around a fixed model: memory, prompts, skills as code and the agent's own code, each with its signal."
     caption: "Diagram drawn for this site."
     points:
-      - "None of these retrains the model; they improve what sits around it"
-      - "Memory, prompts, skills as code, the agent's own code"
-      - "Open-ended search works only while the evaluator is sealed off"
+      - "They change the setup, not the model"
+      - "Cheap baselines often match the loop"
+      - "Keep the evaluator outside the loop"
   - url: "/sections/20-loop-engineering/long-running-autonomy.html"
     title: "Long runs with a human in the loop"
     minutes: 1
