@@ -15,6 +15,49 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.1] - 2026-12-11T14:35:50Z
+
+[Pull request #64](https://github.com/sergeiwallace/ai-harness-engineering/pull/64): Two More reading backup slides at the end of the loop talk deck, with four posts and guides and four 2026 papers, each linking to the further reading page.
+
+### Added
+
+- `talk/loop-engineering/slides/screenshots/backup-more-reading-posts.png`
+- `talk/loop-engineering/slides/screenshots/backup-more-reading-research.png`
+
+### Changed
+
+- Self-Improving AI Loops: Hill-Climbing with Evals (`talk/loop-engineering/index.md`)
+- Presenter run sheet (`talk/loop-engineering/run-sheet.md`)
+- `talk/loop-engineering/slides/screenshots/backup-benchmarks.png`
+- `talk/loop-engineering/slides/screenshots/backup-eval-config.png`
+- `talk/loop-engineering/slides/screenshots/backup-sources-2.png`
+- `talk/loop-engineering/slides/screenshots/backup-sources-research.png`
+- `talk/loop-engineering/slides/screenshots/backup-sources.png`
+- `talk/loop-engineering/slides/screenshots/backup-workflows-vs-agents.png`
+- `talk/loop-engineering/slides/screenshots/case-document-generation.png`
+- `talk/loop-engineering/slides/screenshots/case-evalratchet.png`
+- `talk/loop-engineering/slides/screenshots/case-my-harness.png`
+- `talk/loop-engineering/slides/screenshots/case-this-talk.png`
+- `talk/loop-engineering/slides/screenshots/chat-to-harness.png`
+- `talk/loop-engineering/slides/screenshots/evolutionary-search.png`
+- `talk/loop-engineering/slides/screenshots/four-loops-example.png`
+- `talk/loop-engineering/slides/screenshots/graders-deterministic-first.png`
+- `talk/loop-engineering/slides/screenshots/hill-climbing-traps.png`
+- `talk/loop-engineering/slides/screenshots/humans-in-every-loop.png`
+- `talk/loop-engineering/slides/screenshots/long-running-autonomy.png`
+- `talk/loop-engineering/slides/screenshots/manual-loop.png`
+- `talk/loop-engineering/slides/screenshots/model-judges.png`
+- `talk/loop-engineering/slides/screenshots/negative-controls-and-ablations.png`
+- `talk/loop-engineering/slides/screenshots/pass-at-k.png`
+- `talk/loop-engineering/slides/screenshots/prompt-context-loop.png`
+- `talk/loop-engineering/slides/screenshots/self-improving-agents.png`
+- `talk/loop-engineering/slides/screenshots/start-monday.png`
+- `talk/loop-engineering/slides/screenshots/the-ratchet.png`
+- `talk/loop-engineering/slides/screenshots/title.png`
+- `talk/loop-engineering/slides/screenshots/what-a-harness-is.png`
+- `talk/loop-engineering/slides/screenshots/who-this-is-for.png`
+- `talk/loop-engineering/slides/slides.md`
+
 ## [0.11.0] - 2026-12-11T14:03:25Z
 
 [Pull request #58](https://github.com/sergeiwallace/ai-harness-engineering/pull/58): Add a further reading page to Loop Engineering: six themes, 47 verified sources, four of them woven into existing pages, and a stop-rule wording fix.
