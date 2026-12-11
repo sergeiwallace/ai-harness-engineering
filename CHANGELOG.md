@@ -15,15 +15,33 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.10.1] - 2026-12-11T09:26:26Z
+## [0.10.1] - 2026-12-11T09:20:16Z
 
-[Pull request #31](https://github.com/sergeiwallace/ai-harness-engineering/pull/31): Present mode shows each stop's content once and reflows at 100 to 250 percent zoom; slide links name their deck.
+[Pull request #37](https://github.com/sergeiwallace/ai-harness-engineering/pull/37): Twelve more talk slides carry a diagram or a table.
+
+### Added
+
+- `talk/loop-engineering/slides/screenshots/backup-benchmarks.png`
+- `talk/loop-engineering/slides/screenshots/backup-eval-config.png`
+- `talk/loop-engineering/slides/screenshots/backup-sources-research.png`
+- `talk/loop-engineering/slides/screenshots/backup-sources.png`
+- `talk/loop-engineering/slides/screenshots/backup-workflows-vs-agents.png`
+- `talk/loop-engineering/slides/screenshots/case-document-generation.png`
+- `talk/loop-engineering/slides/screenshots/case-evalratchet.png`
+- `talk/loop-engineering/slides/screenshots/case-my-harness.png`
+- `talk/loop-engineering/slides/screenshots/case-this-talk.png`
+- `talk/loop-engineering/slides/screenshots/chat-to-harness.png`
+- `talk/loop-engineering/slides/screenshots/four-loops-example.png`
+- `talk/loop-engineering/slides/screenshots/humans-in-every-loop.png`
+- `talk/loop-engineering/slides/screenshots/prompt-context-loop.png`
+- `talk/loop-engineering/slides/screenshots/start-monday.png`
+- `talk/loop-engineering/slides/screenshots/title.png`
 
 ### Changed
 
-- `_includes/head_custom.html`
-- `_includes/page_meta.html`
-- `_includes/page_nav.html`
+- `talk/loop-engineering/slides/screenshots/evolutionary-search.png`
+- `talk/loop-engineering/slides/screenshots/hill-climbing-traps.png`
+- `talk/loop-engineering/slides/screenshots/self-improving-agents.png`
 - `talk/loop-engineering/slides/slides.md`
 
 ## [0.10.0] - 2026-12-11T09:14:17Z
