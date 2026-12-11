@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/controls-and-ablations.html",
+ "title": "Negative controls and ablations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "533de79e833fbd93e8bee17866998fefb4252ceee2b0d867fc70321d5d34172b",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "3cdad46864335a175793eb44cccc851bde5e4c5dbe370ee2d6a19922bb49b62a",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "430e0857c0d80c8b2ac5b51ea660519d807ec13a1432934972f751da17c890f1",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "2c24f5ff34a59e1e8e4b1b501d71d58628193221c44871fdc78551abb6efe201",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, one short summary line, five short key points, then a labelled diagram of the negative control and null change, with no paragraph."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "c7494322992a49cbe1343b41cd9c83ebe25db82d160039d0f4a7cc2c0d1b0964",
+   "verdict": "fail",
+   "reason": "In the screen 3 bar chart the bars are unevenly spaced: the gap before 'without the rule' is visibly wider than the others, so the chart is not uniform."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "7a13e269d914196078f58a7608615ac25ed1114f27818842784b49f127247292",
+   "verdict": "pass",
+   "reason": "Across all five screens, paragraphs, captions, list items and source entries run at most two lines; the longest is the screen 3 figure caption."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "9f7782c40a4c52d09e825a39b4c57b4202d39513e490ae45be99aceb13471be4",
+   "verdict": "pass",
+   "reason": "Every counted section fits one screen, the largest being 'How it works' at 1039 px, and each makes one point through one table, list or labelled chart."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "5e72fa2987a78603866efa5f33e76c286239e6efa521d1248fa845d1904c8443",
+   "verdict": "fail",
+   "reason": "In the \"Why it matters\" section, two sentences come before the table (\"Agents optimise the score…\" and \"Published measurements show…\"), exceeding the one-sentence limit."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "3f119b764436cbd4613124deb7bb6547b77c64fee3f9994a60399e029bcf1874",
+   "verdict": "pass",
+   "reason": "Every content section ends with a Read more line: controls, why it matters, ablation, checklist and what goes wrong. Longer detail sits in two expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "d771de180ad463ffdb0324afa3757d075707b4538bb40fe48ae9fc720f387911",
+   "verdict": "pass",
+   "reason": "The ablation section works through scores of 27, 34, 28, 35 and 34 of 40, the controls table compares four controls, and a 'What goes wrong' table follows."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "73d863990e99a7fbfc87c9502e536a886506724398089caeeabee4107d3152ca",
+   "verdict": "fail",
+   "reason": "Terms like eval, grader, baseline, held-out split, keep rule, RE-Bench and SWE-bench are never explained, and the first screens carry no word list, though the Try box needs no tooling."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "3b0672d74e539a4226ade74bc30cdd14bfcfbbd072efb6d76899271158cd92f3",
+   "verdict": "pass",
+   "reason": "The METR o3 rates, ImpossibleBench's 76 percent, the hidden or read-only test finding and the four shortcuts each match a named entry in Sources; the ablation numbers are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "2a687f571d38ac35eefcc59eb6e6867d3e901f058d14f2e38abc47f14a114122",
+   "verdict": "pass",
+   "reason": "The sections run in order: What a control is, Why it matters, How it works, a checklist, What goes wrong, Try it, then Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 2921,
+  "cache_read_tokens": 34335,
+  "cache_write_tokens": 23018,
+  "cost_usd": 0.250238
+ }
+}

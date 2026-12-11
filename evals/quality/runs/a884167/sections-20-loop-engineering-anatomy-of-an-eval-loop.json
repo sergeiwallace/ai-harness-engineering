@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
+ "title": "Anatomy of an eval-driven loop | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "07fbd697e1e9d5523e1cc253db429d18c8e7473efef84de55b60d4eef9742813",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "5eaf3a29650669cc9b5f7c2ff0401b8c93e30dc3dd93842cd85666053222fde9",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "b229d2ad5d41ebd1100d0a215dfa17f5dc3148a20449a8ccfea72be5f3e8bad7",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "fb3ba97100bc6a83948af3ff059e76f94e2ba6113827245a3adfbddb3786016c",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary rather than a paragraph, four short key points and the full labelled seven-part loop diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "7d48d33ab51e93995b6c09f3755f129d11fae061694b9b0e20c99246b7436368",
+   "verdict": "pass",
+   "reason": "The single loop diagram on screen 1 has consistently styled boxes and same-size arrows, labels every part, stays undistorted at 200% zoom and shows one round."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "8b1b640e98b5d1103d89a812013d0f7dfc18ac7b5b0d1f6d033d0acaa63d573b",
+   "verdict": "pass",
+   "reason": "Across all six screens, prose is one-line paragraphs, short bullets and table cells; the longest items, in Try it and Sources on screen 5, wrap to two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "8ba93ea6bb08ae6a3918675c5f2f0ea5bab0bf269946f58b7d4fed595f77ddb9",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'The seven parts' to 'Try it', is under 700 px, fitting one screen, and pairs its heading with one table or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "8d521c9f74bf3b8dc69d23decb572f86325e9b764babc8f63752b987caade6c7",
+   "verdict": "fail",
+   "reason": "In the section \"Worked example: five rounds on one prompt\", two sentences (\"The prompt writes test names. There are 40 development cases…\") come before the table, exceeding one sentence."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "5032ec38315e8eacacb730172ff3f5422dc3c603fc9b205af109b79269266759",
+   "verdict": "pass",
+   "reason": "All seven content sections, from The seven parts to What goes wrong, end with a Read more line to deeper pages or named sources, and long detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "6060380fe2cf08c4d2f87e40c58b230af71c2d62ea75cbcf51677d1dbc5b5d3f",
+   "verdict": "pass",
+   "reason": "The worked example section gives five rounds with scores out of 40, the tools section is a by-hand versus agent comparison table, and 'What goes wrong' is a pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "36d1f180e46332d7067b54c177f0bd6d65ca1e423b251eee658ce5d57c525c29",
+   "verdict": "fail",
+   "reason": "Key points use \"candidate\" before it is defined below the seven-parts table, and \"model judge\", \"harness\", \"hill-climbing\" and \"paired comparison\" are never explained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "4397fd695e0dfaba426e1ebae3f3b394c234c36cf44311ca500a9bb09066ab71",
+   "verdict": "pass",
+   "reason": "The Google four-case scores, LangChain's link point, the held-out and statistics claims, and the named tools Inspect and eval-ratchet all appear in Sources; the five-round figures are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "832cf103d32f0828304c8e0b305028a32b2b93f12c0b597714ef2ef1e1280d52",
+   "verdict": "pass",
+   "reason": "The page runs from the definition and the 'Without it' column in The seven parts, through rounds, examples and rules, to What goes wrong, Try it, then Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 2867,
+  "cache_read_tokens": 46648,
+  "cache_write_tokens": 27622,
+  "cost_usd": 0.287931
+ }
+}

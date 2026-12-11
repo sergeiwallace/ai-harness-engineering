@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/case-studies.html",
+ "title": "Case studies | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "df22bdb9421a189c4cd3fd2c49e9301af854f43db48b9cb31dd6113c770ecb6f",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "baa704887366e5d5761299b657e1b4b65a42b2a8391900456a40934f5a2eab58",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "b4eb32b8490101aa08bb34993b5b409b4fe4786ba09857d8b4d4b39c28501ea8",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "9ed6709052282a3130fd97b08c742b55619568d8b46851ed1f4e43f9b6d54b89",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lede, five short key points, and a labelled three-box diagram of the cases, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "c29fbd34a0c1eb48bb4b145824c18545112561164f7f2415a98f8c915a71a063",
+   "verdict": "fail",
+   "reason": "The bar chart on screen 2 is clear, but the screen 1 figure is three unconnected text boxes with no relationships shown, so it explains no idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "b5fd2c7ece6ab4fd04404341b6f161ffc405d214ca388195eca9f9fd3f4d2d95",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest prose runs, such as the screen 1 and screen 2 figure captions and the screen 3 list items, are at most two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "73fb0be2f39e743c9c3a233fc7c991d823d6aa92a5acbac277f0499810321e12",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section stacks a chart, a four-row table of different loops and two bullets, so it carries several points rather than one quick one."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "7ebbf4fdfa94bbe920b4bba91c53e3f8ee133bc584cebd7358283822840d9d5f",
+   "verdict": "fail",
+   "reason": "In the section \"Regulated documents: a case set that already existed\", two sentences come before the table: \"The table describes the loop's design. It reports no results.\""
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "6caadb74942b46043183080d1386c7d1994c63d39bd50bc705e2a10c1ff4eaa9",
+   "verdict": "pass",
+   "reason": "Every content section, from 'The cases at a glance' to 'What goes wrong', ends with a Read more line of links, and the longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "3bbf02b0e5bafb23d8e4110bef43e0c708273abe80c854d7560e7d5ad474c59a",
+   "verdict": "pass",
+   "reason": "Worked example block lists 46 tests, 0 findings and 24 steps; published-loops and eval-ratchet tables compare measured numbers; a 'What goes wrong' table lists breaks."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "b690884f634de86af1cc2d24c637252971fbd983cd777b1ca9fbf43134e30a49",
+   "verdict": "fail",
+   "reason": "Terms such as eval, keep rule, harness, ratchet, pull request, headless browser and hash-chained records go unexplained, and the first two screens have no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "794f81813cd8d492a6e2014ea903213cd08d68fadca7d53bf2895a56493a8820",
+   "verdict": "pass",
+   "reason": "Each outside number, from the tax agents, autoresearch, Deep Agents, Husain and eval-ratchet, traces to a named entry in the Sources list; the quotations come from the site's own repository."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f24f9b1febc00e4a8a9acca9c0dee66bf8e7cd1ab5df38e5d35c0da269e7d009",
+   "verdict": "pass",
+   "reason": "Sections run in order: intro and cases at a glance, 'Why it matters', the case sections on how each loop works, 'What goes wrong', 'Try it', then 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13011,
+  "output_tokens": 3395,
+  "cache_read_tokens": 43259,
+  "cache_write_tokens": 26792,
+  "cost_usd": 0.288811
+ }
+}

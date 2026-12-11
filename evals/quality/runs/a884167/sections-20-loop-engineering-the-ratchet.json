@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/the-ratchet.html",
+ "title": "The ratchet | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "e6847affbc25130a30b1c2e9a1fd2b59efe1ded8b254c151c58216ca086ecc09",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "1baae272e2571eb0a840ad4b461c5ebb515f3dd20339f09532f59b3055e4907b",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "7c5c8b2c8b9606229ef8ef0805b95db213d0e6858c55db10b1c2e1f4a50d6b70",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "46bb0e232608c1fcbd32aa8c7afe0abed3fed9e4e7cc0a217e7ccb78f0cabf4c",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title 'The ratchet', one short definition sentence, four short key points and a fully labelled step chart of kept and reverted rounds."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "a9828c95d45f4925fb13b5add4c04860e6101f1ae11d7ca6956f144e6612f6f4",
+   "verdict": "pass",
+   "reason": "Both step charts (screens 1 and 2) are undistorted, with labelled axes, legends and annotations, matching leader lines, and they show how the best score only rises."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "d970d95cf8c8b54f9686a6a1a58e0ad459d640e65b69c8c979b822caa551004f",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest prose runs, such as the screen 3 chart caption and the screen 5 'Record these settings' paragraph, span two lines at most."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "df1432f8f7e84761ace83c722f4988e421eee84c2270ab7aaf8baf04790e4daf",
+   "verdict": "pass",
+   "reason": "Every section measures 324–762 px, under one screen. Each pairs its heading with one table, figure or short list, and the glossary in the rule section defines the rule's own words."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "789ff7636369777b8ec0ffe0eb300ca18578955a3a1a9b5a477d2405c5f891ff",
+   "verdict": "pass",
+   "reason": "Every section opens with a list, chart or table on its first screen; only \"Compare like with like\" has a one-line sentence first, and blocks are spaced clearly."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "fd9db17b505e9592a150d3068d17ba9bb5f5b8b4e31d4cf29a472cb86c73bcb1",
+   "verdict": "pass",
+   "reason": "Every content section, from 'The rule in three lines' to 'What goes wrong', ends with a Read more line, and the per-round arithmetic, setup costs and derivation sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "160bdc3f3260b50db9136179aa309d6463b00d6d5f70827904c437a5a8306b9a",
+   "verdict": "pass",
+   "reason": "The page has a ten-round worked example with scores, a 'Keep, hold or revert' and 'How published loops write the rule' comparison table, and a 'What goes wrong' pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "cba7cb33afa99799d729c49d7fb392864d2b034a5699f50691f8620f37b55b72",
+   "verdict": "fail",
+   "reason": "The word list defines candidate and split but not harness, proposer or eval. Later sections use grader, temperature, reasoning effort, capability eval and regression eval unexplained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "3c9665ebbe9aed80847238673d47f1ff4ac0a7b3ca89f70b5a3e0f313288f67f",
+   "verdict": "pass",
+   "reason": "Each outside claim is tied to a named entry in Sources: the Google, Self-Harness, autoresearch, Anthropic, LangChain and eval-ratchet rules. The example numbers and arithmetic are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "64ca1d2c1fc7a80d1bd58e526cf6bf9cc5d842f2443885c043175b6e53991c56",
+   "verdict": "fail",
+   "reason": "The page opens with a definition and goes straight into how the rule works, with no why-it-matters part; the only stakes appear midway, in the Round 5 section."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 2933,
+  "cache_read_tokens": 48518,
+  "cache_write_tokens": 29036,
+  "cost_usd": 0.302997
+ }
+}

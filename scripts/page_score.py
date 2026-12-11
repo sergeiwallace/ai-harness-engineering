@@ -164,7 +164,7 @@ def cmd_table(args) -> int:
         "",
         "A score is a band out of 5 and, inside it, the criteria passed out of 12. The judge alone",
         "never gives more than 3/5. Each failed criterion carries the one sentence the judge wrote,",
-        "or for criteria 1 and 2 what the capture measured.",
+        "or, for a criterion decided by measurement, what the capture measured.",
         "",
         "| Page | Score | Failed criteria |",
         "|---|---|---|",
