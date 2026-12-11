@@ -45,6 +45,8 @@ A ratchet is a rule that lets the score move only one way: a change is kept only
 | Reliable case | a case that passed every run for the best version |
 | Hold | do not decide yet; run more trials first |
 
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+
 ## Ten rounds, one at a time
 
 ![A chart of cases passed, out of 40, over a baseline and ten rounds: 20, 24, 22, 28, 25, 30, 33, 29, 31, 36 and 34. Rounds 1, 3, 6 and 9 were kept and step the best-so-far line up. The other six were reverted and leave it flat. Round 5 scored 30, above the best of 28, and was reverted because it broke a reliable case.]({{ '/assets/images/20-loop-engineering/ratchet-rounds.svg' | relative_url }}){: style="width:100%;max-width:60rem"}
@@ -54,6 +56,8 @@ A ratchet is a rule that lets the score move only one way: a change is kept only
 - Rounds 1, 3, 6 and 9 were kept, so the best score went 20, 24, 28, 33, 36.
 - The other six rounds were reverted, and the line stayed flat.
 - Rounds 2 and 8 beat an earlier round. They did not beat the best, so they were reverted.
+
+Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}), [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}).
 
 ## The same ten rounds as a table
 
@@ -112,6 +116,8 @@ All numbers in this example are illustrative.
 
 </details>
 
+Read more: [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
+
 ## Round 5: a higher score, reverted
 
 | Cases | Best so far, round 3 | Candidate, round 5 |
@@ -142,6 +148,8 @@ Suppose the change did nothing to case 17, and the case fails now and then by ch
 
 </details>
 
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals).
+
 ## Keep, hold or revert
 
 | What the comparison shows | Verdict | What happens next |
@@ -150,6 +158,8 @@ Suppose the change did nothing to case 17, and the case fails now and then by ch
 | the score rose and a reliable case failed | hold | run that case more times; revert if it keeps failing |
 | any split fell, or nothing rose | revert | the next round starts from the best version |
 | the two runs differ in more than the candidate | refuse to compare | rerun both on equal terms |
+
+Read more: [evalratchet](https://github.com/sergeiwallace/evalratchet), [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}).
 
 ## How published loops write the rule
 
@@ -163,6 +173,8 @@ Suppose the change did nothing to case 17, and the case fails now and then by ch
 
 - A held-in split is the set of cases the proposer may see, called the development cases on this page. A held-out split is never shown to it.
 - The ten-round example above uses the Self-Harness rule, plus a hold for a broken reliable case.
+
+Read more: [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}), [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}).
 
 ## Compare like with like
 
@@ -179,6 +191,8 @@ Two runs are comparable only when the candidate is the one thing that changed.
 
 Record these settings with every run, and refuse to compare two runs whose settings differ. autoresearch fixes every run at five minutes, which gives about 12 experiments an hour.
 
+Read more: [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}).
+
 ## What goes wrong
 
 | Pitfall | What happens | Instead |
@@ -190,7 +204,7 @@ Record these settings with every run, and refuse to compare two runs whose setti
 | A model upgrade in the middle of a climb | the comparison measures the upgrade | record the settings and start a new baseline |
 | Lowering the bar when the loop is stuck | the ratchet stops meaning anything | stop the loop and fix the cases between climbs |
 
-[Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) covers what a ratchet cannot catch: a score that rises while the real quality falls.
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
 
 ## Try it
 
@@ -200,6 +214,8 @@ Record these settings with every run, and refuse to compare two runs whose setti
 > 1. In your score sheet for a Claude Desktop, claude.ai or Copilot Chat prompt, add a "best so far" column and compare every new version with it, row by row.
 > 2. Mark the rows that have passed every time as reliable. If one of them fails for a new version, run it three more times before you decide.
 > 3. If the new version is not kept, paste the best prompt back before you make the next change.
+
+Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
 
 ## Sources
 
