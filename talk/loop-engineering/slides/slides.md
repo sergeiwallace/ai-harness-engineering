@@ -974,7 +974,7 @@ Backup. The research papers cited in the deck, first author, year, title and arX
 <tr><td>Andrej Karpathy, "autoresearch"<br><a href="https://github.com/karpathy/autoresearch">github.com/karpathy/autoresearch</a></td><td>The keep-or-discard loop in code</td></tr>
 </table>
 
-<p>Full list: <a href="../../../sections/20-loop-engineering/">the Loop Engineering overview</a></p>
+<p>Full list: <a href="../../../sections/20-loop-engineering/further-reading.html">the further reading page</a></p>
 
 Note:
 Backup. Three posts and one repository to read after the talk.
@@ -999,7 +999,7 @@ Backup. Three posts and one repository to read after the talk.
 <tr><td>Víctor Gallego, "Gaming Without an Attacker"<br><a href="https://arxiv.org/abs/2608.08722">arxiv.org/abs/2608.08722</a></td><td>16 of 53 search wins failed on held-out settings</td></tr>
 </table>
 
-<p>Full list: <a href="../../../sections/20-loop-engineering/">the Loop Engineering overview</a></p>
+<p>Full list: <a href="../../../sections/20-loop-engineering/further-reading.html">the further reading page</a></p>
 
 Note:
 Backup. Four 2026 papers that measure loops and harnesses, with one number from each.
