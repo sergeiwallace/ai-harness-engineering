@@ -6,8 +6,9 @@ from the second check follow the first check's rows in the same table. Rows from
 check, for the pages on shipping with agents and on harness subsystems, follow those. The Truthgate title is
 written with a colon where the source uses a dash. A fourth check on 2026-12-11, the source sweep
 for the loop talk, added the rows that follow those, with the Eugene Yan process title written with
-a colon where the source uses a dash. The last seven rows are this repository's own pull requests and
-files, read on 2026-12-11 for the case study page in the Evaluations section.
+a colon where the source uses a dash. Seven rows after those are this repository's own pull requests and
+files, read on 2026-12-11 for the case study page in the Evaluations section. The last six rows come
+from the further reading check on 2026-12-11 and back the two More reading slides in the loop talk.
 
 | Source | Author or organization | Year | URL |
 |---|---|---|---|
@@ -188,6 +189,12 @@ files, read on 2026-12-11 for the case study page in the Evaluations section.
 | ai-harness-engineering: review verdicts behind the label set | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/blob/main/evals/quality/labels/verdicts.md |
 | ai-harness-engineering: page format | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md |
 | ai-harness-engineering: decision record 0009, page quality loop | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md |
+| LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering | Yi Wang et al. | 2026 | https://arxiv.org/abs/2608.28281 |
+| Trial by Trace: Benchmarking AI Agent Harnesses for Reliability and Failure Attribution | Zhiyong Cao et al. | 2026 | https://arxiv.org/abs/2610.32285 |
+| Gaming Without an Attacker: Benchmark Fingerprinting in LLM-Driven Search Under Selection Pressure | Víctor Gallego | 2026 | https://arxiv.org/abs/2608.08722 |
+| Introducing FrontierHarness Eval | Shilin Zhu and Shiqi Mei, Runta | 2026 | https://runta.com/blog/introducing-frontierharness-eval/ |
+| Harness-Delta Attribution: Dissecting Gains From Harness Evolution | Wenxuan Ding et al. | 2026 | https://arxiv.org/abs/2610.22466 |
+| Unhobbling agent harnesses | Lance Martin | 2026 | https://claude.dev/blog/unhobbling-agent-harnesses/ |
 
 The anchor article is organized as four loop levels: the agent's own tool loop, a verification
 loop that grades and revises, an event-driven loop that triggers work, and a hill-climbing loop

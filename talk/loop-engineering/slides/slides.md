@@ -958,3 +958,53 @@ Backup. The rest of the posts and guides cited in the deck and its notes, with t
 
 Note:
 Backup. The research papers cited in the deck, first author, year, title and arXiv link. Each paper's own abstract page is the place to start; the slides summarize their ideas and results in my words and do not quote them.
+
+---
+
+<!-- .slide: id="backup-more-reading-posts" -->
+
+<span class="tag backup">Backup</span>
+
+## More reading: posts and guides
+
+<table>
+<tr><td>Lilian Weng, Lil'Log, 2026, "Harness Engineering for Self-Improvement"<br><a href="https://lilianweng.github.io/posts/2026-07-04-harness/">lilianweng.github.io/posts/2026-07-04-harness</a></td><td>The map of the field; the evaluator stays outside the loop</td></tr>
+<tr><td>Lance Martin, 2026, "Unhobbling agent harnesses"<br><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">claude.dev/blog/unhobbling-agent-harnesses</a></td><td>Rules written for older models now cost money</td></tr>
+<tr><td>Shilin Zhu and Shiqi Mei, Runta, 2026, "Introducing FrontierHarness Eval"<br><a href="https://runta.com/blog/introducing-frontierharness-eval/">runta.com/blog/introducing-frontierharness-eval</a></td><td>One model, twelve harness setups, 50.0 to 66.7 percent</td></tr>
+<tr><td>Andrej Karpathy, "autoresearch"<br><a href="https://github.com/karpathy/autoresearch">github.com/karpathy/autoresearch</a></td><td>The keep-or-discard loop in code</td></tr>
+</table>
+
+<p>Full list: <a href="../../../sections/20-loop-engineering/">the Loop Engineering overview</a></p>
+
+Note:
+Backup. Three posts and one repository to read after the talk.
+
+- Weng's post surveys harness patterns and the loops that improve a harness. Its point for this talk: the evaluator sits outside the loop it judges.
+- Martin shows that rules written for older models now cost money: one re-check ritual added about 23 percent to cost, with no gain in performance.
+- The FrontierHarness numbers come from one model run in twelve harness setups on 30 tasks.
+- In Karpathy's autoresearch, an agent edits one training file, trains for five minutes, then keeps or discards the change. It is the loop from this talk, in code.
+
+---
+
+<!-- .slide: id="backup-more-reading-research" -->
+
+<span class="tag backup">Backup</span>
+
+## More reading: research (2026)
+
+<table>
+<tr><td>Yi Wang et al., "LoopArena"<br><a href="https://arxiv.org/abs/2608.28281">arxiv.org/abs/2608.28281</a></td><td>Best full-task success was 36.25 percent</td></tr>
+<tr><td>Zhiyong Cao et al., "Trial by Trace"<br><a href="https://arxiv.org/abs/2610.32285">arxiv.org/abs/2610.32285</a></td><td>31.1 percent of runs passed the task and failed a harness check</td></tr>
+<tr><td>Wenxuan Ding et al., "Harness-Delta Attribution"<br><a href="https://arxiv.org/abs/2610.22466">arxiv.org/abs/2610.22466</a></td><td>Overfitting explained 54 percent of gains on average</td></tr>
+<tr><td>Víctor Gallego, "Gaming Without an Attacker"<br><a href="https://arxiv.org/abs/2608.08722">arxiv.org/abs/2608.08722</a></td><td>16 of 53 search wins failed on held-out settings</td></tr>
+</table>
+
+<p>Full list: <a href="../../../sections/20-loop-engineering/">the Loop Engineering overview</a></p>
+
+Note:
+Backup. Four 2026 papers that measure loops and harnesses, with one number from each.
+
+- LoopArena has a model steer a fixed coding agent round by round. The best controller finished 36.25 percent of tasks.
+- Trial by Trace scores the harness apart from the agent. In 31.1 percent of runs the task passed and a harness check failed.
+- Harness-Delta Attribution splits a gain into overfitting, extra compute and the rest. Overfitting was 54 percent on average.
+- Gallego found that 16 of 53 wins from an automated search did not hold on held-out settings, with no prompt to cheat.
