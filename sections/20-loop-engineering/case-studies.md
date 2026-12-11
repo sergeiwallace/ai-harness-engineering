@@ -23,6 +23,19 @@ Real eval-driven loops, published and my own, including one where every check pa
 
 *Three of my own cases. The middle box is the failure told in the two "This wiki" sections below. Diagram drawn for this site.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Keep rule | the rule that decides whether a change stays |
+| Ratchet | a keep rule that never lets the score go down |
+| Harness | everything around the model: instructions, tools, checks and settings |
+| Benchmark | a shared public test set, such as Terminal Bench 2.0 |
+| Headless browser | a browser run by a script, with no window |
+| Hash-chained record | a log where each line seals the one before it |
+
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) · [Benchmarks]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
+
 ## The cases at a glance
 
 | Case | What the loop improves | The check | Who decides |
@@ -71,7 +84,7 @@ What happened:
 | They read files | "The checks from 0007 read files. A broken visualization and thin pages passed all of them" |
 | Nothing used the page | "no check used the site the way a presenter does and nothing scored whether a page teaches" |
 
-Read more: [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}) · [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · decision record 0009, `docs/adr/0009-page-quality-loop.md` in this site's repository
+Read more: [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}) · [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [decision record 0009](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md)
 
 ## This wiki: what changed
 
@@ -101,7 +114,7 @@ Every number was true. None of them was about the thing the audience would look 
 - The lesson is the one on [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}): a passing check is evidence only about what it reads.
 - A model judge of the same family as the page's writer stays advisory, so a person's look remains part of the gate.
 
-Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}) · the page format, `docs/procedures/page-format.md` in this site's repository
+Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}) · [the page format](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md)
 
 ## eval-ratchet: an engine that is mostly refusals
 
@@ -136,7 +149,7 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 
 ## Regulated documents: a case set that already existed
 
-The table describes the loop's design. It reports no results.
+The table describes the loop's design and reports no results.
 
 | Part | In this project |
 |---|---|

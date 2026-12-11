@@ -15,17 +15,54 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.10.5] - 2026-12-11T11:26:28Z
+## [0.10.8] - 2026-12-11T11:57:14Z
 
-[Pull request #51](https://github.com/sergeiwallace/ai-harness-engineering/pull/51): The talk page opens with its path as a numbered strip and three one-line definitions, and folds its slide tables and sources.
+[Pull request #31](https://github.com/sergeiwallace/ai-harness-engineering/pull/31): Present mode shows each stop's content once and reflows at 100 to 250 percent zoom; the top bar names the slide's deck and the last-updated line drops its slide link; the title slide fits; two slides drop the hidden loop visualization.
 
 ### Changed
 
 - `_includes/head_custom.html`
 - `_includes/page_meta.html`
 - `_includes/page_nav.html`
-- Self-Improving AI Loops: Hill-Climbing with Evals (`talk/loop-engineering/index.md`)
 - `talk/loop-engineering/slides/slides.md`
+
+## [0.10.7] - 2026-12-11T11:33:24Z
+
+[Pull request #49](https://github.com/sergeiwallace/ai-harness-engineering/pull/49): Four linked pages reworked into the skim format: evaluating a change, chat-app habits, self-improving research, pass@k.
+
+### Added
+
+- `assets/images/16-logging-and-evaluation/pass-at-k-two-stories.svg`
+- `assets/images/17-building-a-harness/small-sample-noise.svg`
+- `assets/images/19-chat-and-desktop-clients/who-enforces.svg`
+
+### Changed
+
+- Evaluating a harness change (`sections/16-logging-and-evaluation/evaluating-changes.md`)
+- pass@k and pass^k (`sections/16-logging-and-evaluation/pass-at-k.md`)
+- Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
+- Harness habits in a chat app (`sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.md`)
+
+## [0.10.6] - 2026-12-11T11:01:04Z
+
+[Pull request #48](https://github.com/sergeiwallace/ai-harness-engineering/pull/48): The last five Loop Engineering pages get word lists and one-sentence section leads.
+
+### Changed
+
+- Case studies (`sections/20-loop-engineering/case-studies.md`)
+- Long-running autonomy with a person in the loop (`sections/20-loop-engineering/long-running-autonomy.md`)
+- The self-improving harness (`sections/20-loop-engineering/self-improving-harness.md`)
+- Self-improving systems (`sections/20-loop-engineering/self-improving-systems.md`)
+- How to start on Monday (`sections/20-loop-engineering/start-monday.md`)
+
+## [0.10.5] - 2026-12-11T10:50:10Z
+
+[Pull request #45](https://github.com/sergeiwallace/ai-harness-engineering/pull/45): Graders and the Evaluations overview get a word list and one block per section.
+
+### Changed
+
+- Graders: deterministic first (`sections/24-evaluations/graders.md`)
+- Evaluations (`sections/24-evaluations/overview.md`)
 
 ## [0.10.4] - 2026-12-11T10:38:01Z
 

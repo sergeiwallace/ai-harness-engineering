@@ -24,15 +24,30 @@ A grader is the check that turns one output into pass or fail, and it decides wh
 
 *Graders, deterministic first. Diagram drawn for this page, after the three grader types in Anthropic's "Demystifying evals for AI agents", listed under Sources.*
 
-## What a grader is
+## Words on this page
 
-Deterministic means the same input always gets the same verdict. This page is part of [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+| Word | Meaning |
+|---|---|
+| Grader | a check that turns one output into pass or fail |
+| Deterministic | the same input always gets the same verdict |
+| Loop | repeated rounds of change, check, then keep or undo |
+| Model judge | a model that reads an output and answers one question |
+| Held-out cases | test inputs set aside and never used for tuning |
+| Clean container | a fresh, isolated copy of a computer for one run |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }})
+
+## What a grader is
 
 | Grader | What it is | Good at | Weak at |
 |---|---|---|---|
 | Code check | a deterministic program: a test, a schema check, a link checker, a comparison with a known answer | same verdict every time, costs almost nothing | sees only what someone wrote a check for |
 | Model judge | a model given the output and one question | meaning, tone, fit for a reader | varies between runs, has known biases |
 | Person | someone who knows the work | catching what no check was written for | slow, and tires |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
+## When each grader runs
 
 | Grader | When it runs |
 |---|---|
@@ -96,11 +111,15 @@ Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle
 
 ## A check has to use the product
 
+It happened here: every check on this site passed while its loop visualization played its steps in the wrong order and drew arrows at uneven sizes.
+
 ![Two rows. The files are read by file checks, which report that every check passes. The page on a screen is used by a person or a browser test, which reports that the page is broken.]({{ '/assets/images/24-evaluations/files-vs-screen.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *What happened to this site. The broken-page result is emphasised: only the row that used the page found it. Diagram drawn for this page.*
 
-It happened here. Every check on this site passed while its loop visualization played its steps in the wrong order and drew arrows at uneven sizes.
+Read more: [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}), [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }})
+
+## What a file check proves, and what it cannot see
 
 | What the check did | What it proved | What it could not see |
 |---|---|---|
@@ -112,6 +131,20 @@ It happened here. Every check on this site passed while its loop visualization p
 A check that only parses a file, counts items or tests that a file exists is a check of the files. Add one that opens the product, clicks through it and looks at the result.
 
 Read more: [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}), [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }}), [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }})
+
+## Tools that do the checking
+
+| You want to check | A tool for it | Use when |
+|---|---|---|
+| an answer contains a fact | a spreadsheet "contains" formula | you work in a chat app and paste answers into a sheet |
+| code still works | the project's own tests | the agent writes or changes code |
+| links resolve | [lychee](https://lychee.cli.rs/) | the output is a set of pages |
+| prose follows style rules | [Vale](https://vale.sh/) | you have a list of banned or required phrases |
+| a page works when used | a browser test with screenshots | the output is something a person clicks |
+| agent tasks, in a sandbox | [Inspect](https://inspect.aisi.org.uk/) | you grade whole agent runs |
+| keep or revert across a whole suite | [eval-ratchet](https://github.com/sergeiwallace/evalratchet) | you compare a change with the last kept version |
+
+Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Logging and observability]({{ '/sections/16-logging-and-evaluation/logging-and-observability.html' | relative_url }})
 
 ## What goes wrong
 
@@ -127,20 +160,6 @@ Read more: [Testing at the real entry point]({{ '/sections/12-testing/entry-poin
 The gaming row is reward hacking, covered on [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}). The agreement row is the finding of the GAUGE study listed under Sources.
 
 Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }})
-
-## Tools that do the checking
-
-| You want to check | A tool for it | Use when |
-|---|---|---|
-| an answer contains a fact | a spreadsheet "contains" formula | you work in a chat app and paste answers into a sheet |
-| code still works | the project's own tests | the agent writes or changes code |
-| links resolve | [lychee](https://lychee.cli.rs/) | the output is a set of pages |
-| prose follows style rules | [Vale](https://vale.sh/) | you have a list of banned or required phrases |
-| a page works when used | a browser test with screenshots | the output is something a person clicks |
-| agent tasks, in a sandbox | [Inspect](https://inspect.aisi.org.uk/) | you grade whole agent runs |
-| keep or revert across a whole suite | [eval-ratchet](https://github.com/sergeiwallace/evalratchet) | you compare a change with the last kept version |
-
-Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Logging and observability]({{ '/sections/16-logging-and-evaluation/logging-and-observability.html' | relative_url }})
 
 ## Try it
 
