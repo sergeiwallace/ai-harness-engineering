@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="430" viewBox="0 0 1200 430" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>How a goal keeps an agent working until its condition is met</title>
+<desc>Four boxes in a row. You set the condition. The agent works one turn and prints its output. The evaluator, the emphasised box, reads only what was printed. If the condition is not yet met, an arrow returns to the agent for another turn, with the reason. If it is met or impossible, the goal clears.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker>
+</defs>
+<rect width="1200" height="430" fill="#ffffff"/>
+<text x="30" y="44" font-size="28" fill="#1f2a44">A goal: work a turn, print the evidence, let a small model judge it</text>
+<rect x="30" y="100" width="220" height="130" rx="12" fill="#f4f5f7" stroke="#5b6474" stroke-width="3"/>
+<text x="140" y="158" text-anchor="middle" font-size="26" fill="#1f2a44">You</text>
+<text x="140" y="194" text-anchor="middle" font-size="22" fill="#5b6474">set the condition</text>
+<rect x="330" y="100" width="260" height="130" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="460" y="148" text-anchor="middle" font-size="26" fill="#1f2a44">The agent</text>
+<text x="460" y="182" text-anchor="middle" font-size="22" fill="#5b6474">works one turn,</text>
+<text x="460" y="210" text-anchor="middle" font-size="22" fill="#5b6474">prints its output</text>
+<rect x="670" y="100" width="260" height="130" rx="12" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="800" y="148" text-anchor="middle" font-size="26" fill="#1f2a44">The evaluator</text>
+<text x="800" y="182" text-anchor="middle" font-size="22" fill="#5b6474">reads only what</text>
+<text x="800" y="210" text-anchor="middle" font-size="22" fill="#5b6474">was printed</text>
+<rect x="1010" y="100" width="160" height="130" rx="12" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="1090" y="158" text-anchor="middle" font-size="26" fill="#1f2a44">Goal clears</text>
+<text x="1090" y="194" text-anchor="middle" font-size="22" fill="#5b6474">and is recorded</text>
+<line x1="250" y1="165" x2="322" y2="165" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="590" y1="165" x2="662" y2="165" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="930" y1="165" x2="1002" y2="165" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="1090" y="264" text-anchor="middle" font-size="22" fill="#1f2a44">met or impossible</text>
+<path d="M800,233 L800,300 L460,300 L460,240" fill="none" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="630" y="332" text-anchor="middle" font-size="22" fill="#1f2a44">not yet met: another turn, with the reason</text>
+<text x="30" y="398" font-size="26" fill="#1f2a44">The evaluator calls no tools and reads no files, so the condition must name printed evidence.</text>
+</svg>

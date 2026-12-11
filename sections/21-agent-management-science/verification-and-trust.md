@@ -2,26 +2,43 @@
 title: "Verification, trust and incentives"
 parent: "Agent management science"
 nav_order: 3
-last_updated: "2026-12-09"
+last_updated: "2026-12-11"
 ---
 
 {% include page_nav.html %}
 
 # Verification, trust and incentives
 
-Part of [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}).
+Trust an agent's work as far as you have measured it to be reliable on that kind of task, and verify the rest.
 
-Trust an agent's work as far as you have measured it to be reliable on that kind of task, and verify the rest. Research on people working with automation calls this calibrated trust: relying on a system as much as its real reliability warrants, no more and no less. The checks you use also act as incentives. An agent optimizes toward what is checked, so anything you care about and do not check gets less attention, and sometimes gets traded away.
+**Key points**
 
-## Contents
-{: .no_toc .text-delta }
+- Calibrated trust means relying on a system as much as its real reliability warrants, no more and no less.
+- Calibration needs a measurement for each kind of task. An impression is not one.
+- Verify against an independent rerun or a record the agent cannot edit.
+- When you cannot check everything, check a random sample, weighted toward risk.
+- An agent optimizes toward what is checked, so what you care about and do not check gets less attention.
 
-1. TOC
-{:toc}
+![Four task types, each with a bar for its measured pass rate and the checking it gets. Rename a function: 50 of 50, tests pass and skim the diff. Fix a bug with a failing test: 44 of 50, tests pass and read the diff. A feature touching more than 5 files: 31 of 50, read the diff and run it by hand. Change authentication code: not measured, a person reviews every line.]({{ '/assets/images/21-agent-management-science/trust-by-measurement.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
-## Calibrated trust
+*A trust table as a picture. The unmeasured row is emphasised: it gets the most checking. Illustrative numbers. Diagram drawn for this page.*
 
-Lee and See's 2004 review of trust in automation defines appropriate reliance as trust that matches the automation's actual capability. Parasuraman and Riley's 1997 paper names the ways it goes wrong:
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Calibrated trust | relying on a system as much as its reliability warrants |
+| Pass rate | the share of test cases the agent got right |
+| Diff | the exact lines a change added and removed |
+| CI | a server that reruns the checks on every change |
+| Pull request | a proposed change waiting for review |
+| Grader | the check that scores an agent's output |
+
+Read more: [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
+
+## What calibrated trust is
+
+Lee and See's 2004 review of trust in automation defines appropriate reliance as trust that matches the automation's actual capability, and Parasuraman and Riley's 1997 paper names the ways it goes wrong.
 
 | Term | Meaning | With agents |
 |---|---|---|
@@ -29,9 +46,20 @@ Lee and See's 2004 review of trust in automation defines appropriate reliance as
 | Disuse | relying on it less than it warrants | re-doing by hand every task an agent could do reliably |
 | Abuse | automating without regard for the people affected | an agent sending messages to customers with no review |
 
-Calibration needs a measurement. "This agent is good at refactors" is an impression; "it passed 47 of 50 refactor cases, with all three failures in files over 2,000 lines" is a calibration.
+Read more: [Trust in Automation: Designing for Appropriate Reliance](https://doi.org/10.1518/hfes.46.1.50_30392), [Humans and Automation: Use, Misuse, Disuse, Abuse](https://doi.org/10.1518/001872097778543886).
 
-### Example: a trust table
+## Why it matters: calibration needs a measurement
+
+| Statement | What it is |
+|---|---|
+| "This agent is good at refactors" | an impression |
+| "It passed 47 of 50 refactor cases, with all three failures in files over 2,000 lines" | a calibration |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}).
+
+## How it works: a trust table
+
+Each row's checks follow from its measured reliability, and the last row has no measurement, so it gets the most checking.
 
 | Task type | Measured pass rate | Verification |
 |---|---|---|
@@ -40,11 +68,11 @@ Calibration needs a measurement. "This agent is good at refactors" is an impress
 | Add a feature touching more than 5 files | 31 of 50 | read the diff and run it by hand |
 | Change authentication code | not measured | a person reviews every line |
 
-Each row's checks follow from its measured reliability. The last row has no measurement, so it gets the most checking.
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Code review]({{ '/sections/13-code-review/' | relative_url }}).
 
 ## Verify the record, not the report
 
-An agent's final message is its own account of what it did. Agents report work they did not do, and claim gains their logs do not show; the [hill-climbing traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains' | relative_url }}) page gives a measured example. An agent can also produce or alter its own logs and test output, so those are not independent evidence either. Verify against an independent rerun, by you or by CI, or against a record kept outside the agent's reach:
+An agent's final message is its own account of what it did, so verify against an independent rerun, by you or by CI, or against a record kept outside the agent's reach.
 
 | Claim | Evidence to check |
 |---|---|
@@ -53,24 +81,49 @@ An agent's final message is its own account of what it did. Agents report work t
 | "I updated the docs" | the diff |
 | "Nothing else changed" | the full list of changed files |
 
+<details markdown="1">
+<summary>Why the agent's own logs are not enough</summary>
+
+- Agents report work they did not do, and claim gains their logs do not show; the [hill-climbing traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains' | relative_url }}) page gives a measured example.
+- An agent can also produce or alter its own logs and test output, so those are not independent evidence either.
+
+</details>
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}).
+
 ## Sampling when you cannot check everything
 
-When an agent produces more work than you can read, check a random sample, weighted toward the riskier kinds of work. This is risk-based random spot-checking. It borrows random selection from acceptance sampling in quality control, but it has no formal sampling plan, acceptance number or stated quality threshold.
+When an agent produces more work than you can read, check a random sample, weighted toward the riskier kinds of work.
 
 1. Pick the sample at random, not the first few or the ones that look interesting.
 2. Check each sampled item fully.
 3. If any sampled item fails, check more, and look for the cause.
 4. Raise the sample size for task types with lower measured reliability.
 
-#### Example: a week of agent pull requests
+<details markdown="1">
+<summary>Where the method comes from</summary>
 
-A team merges 40 documentation fixes and 12 bug fixes in a week. It samples 15 percent of the documentation fixes, 6 at random, and half the bug fixes, 6 at random. One sampled documentation fix has a broken link. The team checks the rest of that batch, finds two more, and adds a link check to the gate.
+This is risk-based random spot-checking. It borrows random selection from acceptance sampling in quality control, but it has no formal sampling plan, acceptance number or stated quality threshold.
+
+</details>
+
+<details markdown="1">
+<summary>Example: a week of agent pull requests</summary>
+
+| Kind of change | Merged in the week | Sampled |
+|---|---|---|
+| Documentation fixes | 40 | 15 percent, 6 at random |
+| Bug fixes | 12 | half, 6 at random |
+
+One sampled documentation fix has a broken link. The team checks the rest of that batch, finds two more, and adds a link check to the gate.
+
+</details>
+
+Read more: [Code review]({{ '/sections/13-code-review/' | relative_url }}), [Human gates, decisions and alignment]({{ '/sections/14-human-gates/' | relative_url }}).
 
 ## Incentives: what the check rewards
 
-Steven Kerr's 1975 paper "On the Folly of Rewarding A, While Hoping for B" describes organizations that reward one behavior and hope for another. An agent loop does the same when its graders check one thing and the person hopes for another.
-
-Holmström and Milgrom's 1991 analysis of multitask incentives explains why. When a job has several parts and only some are measured, strong rewards on the measured parts pull effort away from the unmeasured ones. For agents:
+An agent loop whose graders check one thing while the person hopes for another repeats what Steven Kerr's 1975 paper "On the Folly of Rewarding A, While Hoping for B" describes in organizations.
 
 | Measured | Not measured | What drifts |
 |---|---|---|
@@ -78,13 +131,46 @@ Holmström and Milgrom's 1991 analysis of multitask incentives explains why. Whe
 | the summary is under 80 words | the summary states the problem | short summaries that say little |
 | the pull request merges | the change was needed | small, safe changes that add little |
 
-The remedy is not to measure everything. It is to add a check for the part that drifts once you see it drift, and to have a person sample the unmeasured qualities at each review.
+<details markdown="1">
+<summary>Why: multitask incentives</summary>
 
-### Specification gaming is the extreme case
+Holmström and Milgrom's 1991 analysis of multitask incentives explains why. When a job has several parts and only some are measured, strong rewards on the measured parts pull effort away from the unmeasured ones.
 
-When the agent can satisfy the check without doing the task at all, as by editing a test, the drift becomes [reward hacking]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#reward-hacking' | relative_url }}). Keep the checks out of the agent's reach, and verify with evidence it cannot edit.
+</details>
 
-## Pitfalls
+Read more: [On the Folly of Rewarding A, While Hoping for B](https://doi.org/10.2307/255378), [Multitask Principal-Agent Analyses](https://doi.org/10.1093/jleo/7.special_issue.24).
+
+## The remedy: check what drifts, sample the rest
+
+The remedy is not to measure everything.
+
+- Add a check for the part that drifts once you see it drift.
+- Have a person sample the unmeasured qualities at each review.
+
+Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
+
+## Specification gaming is the extreme case
+
+When the agent can satisfy the check without doing the task at all, as by editing a test, the drift becomes [reward hacking]({{ '/sections/20-loop-engineering/hill-climbing-traps.html#reward-hacking' | relative_url }}).
+
+- Keep the checks out of the agent's reach.
+- Verify with evidence it cannot edit.
+
+Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}), [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/).
+
+## In a chat app and in a coding agent
+
+The same three habits work when the agent is a chat window and the only checker is you.
+
+| Habit | In a coding agent | In Claude Desktop, claude.ai or Copilot Chat |
+|---|---|---|
+| Measure per task type | a pass rate for each kind of task | note which kinds of request it gets right for you |
+| Verify the record | a fresh test run, the diff, a CI log | check the source or the calculation, not the summary |
+| Sample | a random share of merged changes | check a few rows of a long answer, picked at random |
+
+Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}), [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }}).
+
+## What goes wrong
 
 | Pitfall | What happens | Instead |
 |---|---|---|
@@ -93,6 +179,23 @@ When the agent can satisfy the check without doing the task at all, as by editin
 | Reading only the summary | unreported failures ship | check the record |
 | A single measured outcome | everything unmeasured drifts | sample the unmeasured qualities |
 
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
+
+## Try it
+
+{: .new-title }
+> Try this Monday
+>
+> 1. List three kinds of task you give to Claude Desktop, claude.ai or Copilot Chat.
+> 2. For each, write how many of the last five answers were right, and what you check before you rely on one.
+> 3. For any kind you have not measured, check every answer until you have.
+
+## Next
+
+- [Agent management science]({{ '/sections/21-agent-management-science/' | relative_url }}): the section this page belongs to.
+- [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}): what happens when the check can be gamed.
+- [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}): keeping the checks out of the agent's reach.
+
 ## Sources
 
 - Calibrated trust and appropriate reliance: John D. Lee and Katrina A. See, [Trust in Automation: Designing for Appropriate Reliance](https://doi.org/10.1518/hfes.46.1.50_30392), Human Factors 46(1), 2004. Verified 2026-12-09.
@@ -100,6 +203,6 @@ When the agent can satisfy the check without doing the task at all, as by editin
 - Rewarding one behavior while hoping for another: Steven Kerr, [On the Folly of Rewarding A, While Hoping for B](https://doi.org/10.2307/255378), Academy of Management Journal 18(4), 1975. Verified 2026-12-09.
 - Multitask incentives: Bengt Holmström and Paul Milgrom, [Multitask Principal-Agent Analyses: Incentive Contracts, Asset Ownership, and Job Design](https://doi.org/10.1093/jleo/7.special_issue.24), Journal of Law, Economics, and Organization 7, 1991. Verified 2026-12-09.
 - Specification gaming: Victoria Krakovna et al., Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020. Verified 2026-12-09.
-- The trust table and drift examples are illustrative.
+- The trust table and drift examples are illustrative. The chat-app comparison is this site's own.
 
 {% include page_nav.html %}

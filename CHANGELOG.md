@@ -15,23 +15,24 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.10.8] - 2026-12-11T12:19:01Z
+## [0.10.8] - 2026-12-11T12:03:50Z
 
-[Pull request #28](https://github.com/sergeiwallace/ai-harness-engineering/pull/28): The eval engine's new name, eval-ratchet, and its new address on every page and slide.
+[Pull request #54](https://github.com/sergeiwallace/ai-harness-engineering/pull/54): Four more linked pages reworked into the skim format: goals and loops, verification and trust, test tampering, hill-climbing. The case studies page says This site throughout.
+
+### Added
+
+- `assets/images/10-orchestration/climb-rounds.svg`
+- `assets/images/10-orchestration/goal-loop.svg`
+- `assets/images/12-testing/tamper-rates.svg`
+- `assets/images/21-agent-management-science/trust-by-measurement.svg`
 
 ### Changed
 
-- `_config.yml`
-- `_data/loop_talk.yml`
-- Anatomy of an eval-driven loop (`sections/20-loop-engineering/anatomy-of-an-eval-loop.md`)
+- Goals and loops (`sections/10-orchestration/goals-and-loops.md`)
+- Hill-climbing and quality ratchets (`sections/10-orchestration/hill-climbing.md`)
+- Test tampering and oracle integrity (`sections/12-testing/oracle-integrity.md`)
 - Case studies (`sections/20-loop-engineering/case-studies.md`)
-- The ratchet (`sections/20-loop-engineering/the-ratchet.md`)
-- Public packages, private config (`sections/23-harness-subsystems-as-packages/public-packages-private-config.md`)
-- The packages (`sections/23-harness-subsystems-as-packages/the-packages.md`)
-- Graders: deterministic first (`sections/24-evaluations/graders.md`)
-- Self-Improving AI Loops: Hill-Climbing with Evals (`talk/loop-engineering/index.md`)
-- Presenter run sheet (`talk/loop-engineering/run-sheet.md`)
-- `talk/loop-engineering/slides/slides.md`
+- Verification, trust and incentives (`sections/21-agent-management-science/verification-and-trust.md`)
 
 ## [0.10.7] - 2026-12-11T11:33:24Z
 
