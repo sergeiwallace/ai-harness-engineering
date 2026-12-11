@@ -7,8 +7,12 @@ check, for the pages on shipping with agents and on harness subsystems, follow t
 written with a colon where the source uses a dash. A fourth check on 2026-12-11, the source sweep
 for the loop talk, added the rows that follow those, with the Eugene Yan process title written with
 a colon where the source uses a dash. Seven rows after those are this repository's own pull requests and
-files, read on 2026-12-11 for the case study page in the Evaluations section. The last six rows come
-from the further reading check on 2026-12-11 and back the two More reading slides in the loop talk.
+files, read on 2026-12-11 for the case study page in the Evaluations section. A fifth check on
+2026-12-11, for the further reading page, added the last 45 rows: each address was opened that
+day and its title, its authors or organization and its date were read from its own page. For an
+arXiv row that is the abstract page, and the year is that of the first version. A repository row
+gives the repository's name and owner. The OpenAI Developers post shows no author and no date. The
+Pragmatic Engineer article is paywalled after its third section, and only the open part was read.
 
 | Source | Author or organization | Year | URL |
 |---|---|---|---|
@@ -190,10 +194,49 @@ from the further reading check on 2026-12-11 and back the two More reading slide
 | ai-harness-engineering: page format | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md |
 | ai-harness-engineering: decision record 0009, page quality loop | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md |
 | LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering | Yi Wang et al. | 2026 | https://arxiv.org/abs/2608.28281 |
+| Harness-of-Harness: Multi-Day Autonomous Software Development with Continual Improvement | Haoyang Yan et al. | 2026 | https://arxiv.org/abs/2609.01481 |
+| Rethinking Verification in Agent Harnesses | Zhengxin Zhang et al. | 2026 | https://arxiv.org/abs/2610.34577 |
+| VeriHarness: Scaling Agentic Verification for Long-Horizon Tasks | Caiqi Zhang et al. | 2026 | https://arxiv.org/abs/2610.00972 |
+| Agentic Transaction: Towards ACID-Compliant Agent Systems | Zhaoyan Sun, Xiaoxiao Wang and Guoliang Li | 2026 | https://arxiv.org/abs/2608.13900 |
+| create-verification-skill | Cursor | not stated | https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md |
 | Trial by Trace: Benchmarking AI Agent Harnesses for Reliability and Failure Attribution | Zhiyong Cao et al. | 2026 | https://arxiv.org/abs/2610.32285 |
+| Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures | Harsh Raj et al. | 2026 | https://arxiv.org/abs/2607.28802 |
+| Doc2Harness: Benchmarking LLMs on Long-Horizon Harness Engineering of Coding Agents | Yuyao Ge et al. | 2026 | https://arxiv.org/abs/2610.20344 |
+| VerifierBench: Benchmarking the Generation of Executable Verifiers for LLM Agents | Jianing Yin et al. | 2026 | https://arxiv.org/abs/2610.28679 |
+| TestPrism: Rethinking Test Evaluation Beyond a Single Reference | Han Li et al. | 2026 | https://arxiv.org/abs/2610.12289 |
 | Gaming Without an Attacker: Benchmark Fingerprinting in LLM-Driven Search Under Selection Pressure | Víctor Gallego | 2026 | https://arxiv.org/abs/2608.08722 |
 | Introducing FrontierHarness Eval | Shilin Zhu and Shiqi Mei, Runta | 2026 | https://runta.com/blog/introducing-frontierharness-eval/ |
+| Tencent WorkBuddy Bench: A Multi-Domain Coding-Agent Benchmark with Contamination-Resistant Task Construction | Tencent WorkBuddy Bench Team et al. | 2026 | https://arxiv.org/abs/2607.20911 |
+| Harness^2: Recursive Agent Harnessing for an Open World | Ruiyao Xu et al. | 2026 | https://arxiv.org/abs/2610.14224 |
+| Prime Agent: A Self-Improving RLM Harness | Seth Karten et al. | 2026 | https://arxiv.org/abs/2608.23552 |
+| Self-Evolving Agent Harness | Chuyang Wei et al. | 2026 | https://arxiv.org/abs/2610.18813 |
+| TransHarness: From Benchmark Overfitting to Transferable Harness Evolution | Tianze Xia et al. | 2026 | https://arxiv.org/abs/2611.33757 |
+| RRSI: Regularized Recursive Self-Improvement of Agent Harnesses | Peng Xia et al. | 2026 | https://arxiv.org/abs/2609.24972 |
+| EvoUndo: Recoverability-Constrained Self-Evolution for LLM Agent Harnesses | Tanmay Sah et al. | 2026 | https://arxiv.org/abs/2608.28363 |
 | Harness-Delta Attribution: Dissecting Gains From Harness Evolution | Wenxuan Ding et al. | 2026 | https://arxiv.org/abs/2610.22466 |
+| Self-Evolving Coding Agents via Harness-Policy Optimization | Zhepei Wei et al. | 2026 | https://arxiv.org/abs/2610.22791 |
+| Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop | Tanmay Sah et al. | 2026 | https://arxiv.org/abs/2611.39968 |
+| A Closer Look at Agentic BBO: Benchmarking LLM Agents for Black-Box Optimization | Ming Chen et al. | 2026 | https://arxiv.org/abs/2610.12183 |
+| ParetoSaddler: Pareto-Guided Optimization of Agent Harnesses for Quality and Cost | Xingzhi Qian et al. | 2026 | https://arxiv.org/abs/2611.02079 |
+| HarnessPro: Recursive Harness Self-Improvement with Pareto Optimization for Performance-Cost Trade-offs | Zhuoshi Pan et al. | 2026 | https://arxiv.org/abs/2610.26770 |
+| Naive Prompt Optimization: Rethinking the Need for Complex Prompt Search | Yuan Chang and Xiaoqi Chen | 2026 | https://arxiv.org/abs/2608.27266 |
+| FrugalEvo: Towards Cost-Aware LLM-Guided Program Evolution | Hui Chen et al. | 2026 | https://arxiv.org/abs/2610.03675 |
+| Agora: Git as Shared Memory for Collective AutoResearch | Yifan Zhang et al. | 2026 | https://arxiv.org/abs/2609.18094 |
+| AutoResearch at Production Scale: Failure Modes and a Multi-Agent Framework | Aparajith Chandran et al. | 2026 | https://arxiv.org/abs/2609.30541 |
+| Inside OpenAI’s agentic software factory | Gergely Orosz, The Pragmatic Engineer | 2026 | https://newsletter.pragmaticengineer.com/p/openai-software-factory |
+| Harness Engineering for Software Engineering via Modular Executable Dev-Primitives | Haibo Jin et al. | 2026 | https://arxiv.org/abs/2610.07832 |
+| foreman | thruwire | not stated | https://github.com/thruwire/foreman |
+| spec-kit | GitHub | not stated | https://github.com/github/spec-kit |
+| compound-engineering-plugin | EveryInc | not stated | https://github.com/EveryInc/compound-engineering-plugin |
+| mini-swe-agent | SWE-agent | not stated | https://github.com/SWE-agent/mini-swe-agent |
+| Git at any scale | Vicent Martí, Cursor | 2026 | https://cursor.com/blog/git-at-any-scale |
+| HarnessTax: How Much Does the Harness Matter for Coding Agents? | Melissa Z. Pan et al. | 2026 | https://arxiv.org/abs/2612.05657 |
+| An Empirical Study of Harness Design for Coding Agents | Run-Ze Fan et al. | 2026 | https://arxiv.org/abs/2609.20804 |
+| What Compact MoE Models Reveal About Coding Harnesses | Pawel Zarzycki | 2026 | https://arxiv.org/abs/2611.38385 |
+| Letting Models Manage Their Own Context: Where We Stand | Alessio Devoto et al. | 2026 | https://arxiv.org/abs/2611.34147 |
+| Rethinking skills and prompts for GPT-6 Astra | OpenAI Developers | not stated | https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra |
+| More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents | Ruhan Wang, Kishan Panaganti and Dongruo Zhou | 2026 | https://arxiv.org/abs/2610.27406 |
+| agentskills: Specification and documentation for Agent Skills | agentskills | not stated | https://github.com/agentskills/agentskills |
 | Unhobbling agent harnesses | Lance Martin | 2026 | https://claude.dev/blog/unhobbling-agent-harnesses/ |
 
 The anchor article is organized as four loop levels: the agent's own tool loop, a verification
