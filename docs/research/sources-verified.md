@@ -6,7 +6,8 @@ from the second check follow the first check's rows in the same table. Rows from
 check, for the pages on shipping with agents and on harness subsystems, follow those. The Truthgate title is
 written with a colon where the source uses a dash. A fourth check on 2026-12-11, the source sweep
 for the loop talk, added the rows that follow those, with the Eugene Yan process title written with
-a colon where the source uses a dash.
+a colon where the source uses a dash. The last seven rows are this repository's own pull requests and
+files, read on 2026-12-11 for the case study page in the Evaluations section.
 
 | Source | Author or organization | Year | URL |
 |---|---|---|---|
@@ -68,7 +69,7 @@ a colon where the source uses a dash.
 | How we built our multi-agent research system | Anthropic | 2025 | https://www.anthropic.com/research/multi-agent-research-system |
 | Building Strong Safety Evaluations | Anthropic | 2026 | https://www.anthropic.com/research/building-strong-safety-evaluations |
 | A statistical approach to model evaluations | Anthropic | 2024 | https://www.anthropic.com/research/statistical-approach-to-model-evals |
-| What Is Eval-Driven Development? How to Improve AI Agents | Dhruv Santhanam, LangChain | 2026 | https://www.langchain.com/blog/what-is-eval-driven-development |
+| What Is Eval-Driven Development? How to Improve AI Agents | Divya Santhanam, LangChain | 2026 | https://www.langchain.com/blog/what-is-eval-driven-development |
 | Hexagonal architecture | Alistair Cockburn | 2005 | https://alistair.cockburn.us/hexagonal-architecture/ |
 | uv | Astral | not stated | https://docs.astral.sh/uv/ |
 | About self-hosted runners | GitHub | not stated | https://docs.github.com/en/actions/concepts/runners/self-hosted-runners |
@@ -180,6 +181,13 @@ a colon where the source uses a dash.
 | From tasks to goals | Harrison Chase, LangChain | 2026 | https://www.langchain.com/blog/from-tasks-to-goals |
 | File:Hill climb.png (public domain) | Headlessplatter, Wikimedia Commons | 2007 | https://commons.wikimedia.org/wiki/File:Hill_climb.png |
 | File:Ridge.png (CC0 1.0) | Headlessplatter, Wikimedia Commons | 2011 | https://commons.wikimedia.org/wiki/File:Ridge.png |
+| ai-harness-engineering pull request 5: interactive loop visualization and the engine upgrade path | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/pull/5 |
+| ai-harness-engineering pull request 9: rebuild the loop talk around a live demo | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/pull/9 |
+| ai-harness-engineering pull request 10: harden the site case set and admit the reviewed cases | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/pull/10 |
+| ai-harness-engineering pull request 26: move the loop visualization into an appendix | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/pull/26 |
+| ai-harness-engineering: review verdicts behind the label set | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/blob/main/evals/quality/labels/verdicts.md |
+| ai-harness-engineering: page format | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md |
+| ai-harness-engineering: decision record 0009, page quality loop | Sergei Wallace and contributors | 2026 | https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md |
 
 The anchor article is organized as four loop levels: the agent's own tool loop, a verification
 loop that grades and revises, an event-driven loop that triggers work, and a hill-climbing loop

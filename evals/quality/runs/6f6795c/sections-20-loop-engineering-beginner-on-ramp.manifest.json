@@ -1,0 +1,155 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/beginner-on-ramp.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "704f4ec78ea87494689899ff07eeffd542cc577ad775911138f5d33eccef1ab8",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "1c8fd18ed0dfe9fad81f5f4688d419b9bd9d3ee0ead00794a51cc57e013e7008",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "53c1ec643dd121c9843bb19947c937903a2a04c19f96d94ef9cc2b34b0c379d0",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "e4e87b8ff45df129c9522f312bf5936e33ecef95c8d4a4d9527ad57a9a9b8706",
+    "scroll_y": 2303
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "704f4ec78ea87494689899ff07eeffd542cc577ad775911138f5d33eccef1ab8",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "1c8fd18ed0dfe9fad81f5f4688d419b9bd9d3ee0ead00794a51cc57e013e7008",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "53c1ec643dd121c9843bb19947c937903a2a04c19f96d94ef9cc2b34b0c379d0",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "e4e87b8ff45df129c9522f312bf5936e33ecef95c8d4a4d9527ad57a9a9b8706",
+    "scroll_y": 2303
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "f299f6dca91d389d15e32e15b0cbd44b980742aed47c5cdc973f6b6d4b74c7ff",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "1e816501be1a44c1c5cf6a9faea37c88e3c67c8acc3f721ed90989501302320c",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Start here: loops without a custom harness | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 4,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 392,
+   "height_px": 296,
+   "file": "section-00.jpg",
+   "sha256": "8b2736e2fa0bde29db9461dd2128e9ab3725c806ecd0c075fa05702d72a39c5a",
+   "scroll_y": 380
+  },
+  {
+   "heading": "Terms used on this page",
+   "top_px": 688,
+   "height_px": 377,
+   "file": "section-01.jpg",
+   "sha256": "579eccc275d522230888f79c5a86b6a5b29260918fb607e8e02f5f60e76ce48c",
+   "scroll_y": 676
+  },
+  {
+   "heading": "A loop by hand, in a chat app",
+   "top_px": 1065,
+   "height_px": 636,
+   "file": "section-02.jpg",
+   "sha256": "c404849100eafffcfa58d785e8a79cbb89ef5b256d3fdca9d4ff8d60d41460f9",
+   "scroll_y": 1053
+  },
+  {
+   "heading": "Move the check out of your head",
+   "top_px": 1701,
+   "height_px": 359,
+   "file": "section-03.jpg",
+   "sha256": "4827cf6612d3230b416c74f08ea4640ec9bd945dfa05e904426edc774c777af0",
+   "scroll_y": 1689
+  },
+  {
+   "heading": "The same loop in the Claude Code CLI",
+   "top_px": 2060,
+   "height_px": 473,
+   "file": "section-04.jpg",
+   "sha256": "165b607cd20a5abe1016500539e3800781fdc5f7fab313c1cb89fa5e244376ab",
+   "scroll_y": 2048
+  },
+  {
+   "heading": "Where to go next",
+   "top_px": 2533,
+   "height_px": 294,
+   "file": "section-05.jpg",
+   "sha256": "e4e87b8ff45df129c9522f312bf5936e33ecef95c8d4a4d9527ad57a9a9b8706",
+   "scroll_y": 2303
+  },
+  {
+   "heading": "Pitfalls",
+   "top_px": 2827,
+   "height_px": 188,
+   "file": "section-06.jpg",
+   "sha256": "e4e87b8ff45df129c9522f312bf5936e33ecef95c8d4a4d9527ad57a9a9b8706",
+   "scroll_y": 2303
+  },
+  {
+   "heading": "Sources",
+   "top_px": 3016,
+   "height_px": 319,
+   "file": "section-07.jpg",
+   "sha256": "e4e87b8ff45df129c9522f312bf5936e33ecef95c8d4a4d9527ad57a9a9b8706",
+   "scroll_y": 2303
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 4,
+ "visible_text": "← Previous: Loop engineering and eval-driven loops [link: /ai-harness-engineering/sections/20-loop-engineering/]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: A loop you can run by hand [link: /ai-harness-engineering/talk/loop-engineering/slides/#/manual-loop]\nNext: From prompts to context to loops → [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\n\nLast updated 2026-12-09 · Slide: A loop you can run by hand [link: /ai-harness-engineering/talk/slides/#/]\n\nStart here: loops without a custom harness\n\nPart of Loop engineering and eval-driven loops [link: /ai-harness-engineering/sections/20-loop-engineering/].\n\nYou can run an eval-driven loop today in Claude Desktop or in the Claude Code CLI as installed, with no hooks, plugins or scripts of your own. Before you start, write down a set of examples with known good answers and a check you can apply to each answer. Also write the rule for which version to keep. This page builds one by hand, then shows what the CLI adds.\n\nCONTENTS\nTerms used on this page [link: #terms-used-on-this-page]\nA loop by hand, in a chat app [link: #a-loop-by-hand-in-a-chat-app]\nWhat made it a loop and not a guess [link: #what-made-it-a-loop-and-not-a-guess]\nMove the check out of your head [link: #move-the-check-out-of-your-head]\nThe same loop in the Claude Code CLI [link: #the-same-loop-in-the-claude-code-cli]\nWhere to go next [link: #where-to-go-next]\nPitfalls [link: #pitfalls]\nSources [link: #sources]\nTerms used on this page\nTerm\tMeaning\n\tExample\n\nPrompt\tthe instruction you give the model\t“Summarize this support ticket in two sentences”\nCase\tone input with a known good outcome\ta ticket and the two facts a good summary must contain\nCheck, or grader\ta test applied to each output that returns pass or fail\t“the summary names the product and the error code”\nScore\thow many cases passed\t8 of 10\nBaseline\tthe score of the version you start from\tprompt A scores 6 of 10\nKeep rule\twhen a new version replaces the old one\tkeep prompt B only if it scores higher and loses no case A passed\nA loop by hand, in a chat app\n\nThis example improves a prompt that summarizes support tickets.\n\nCollect ten real tickets. For each, write the two facts a good summary must contain. Keep them in a document; this is your case set.\nRun the current prompt on all ten in a fresh chat each time, so earlier answers do not leak into later ones.\nMark each summary pass or fail against its two facts. Write the score down: 6 of 10.\nLook at the four failures. Suppose three of them dropped the error code.\nChange one thing in the prompt: “Always include the error code if the ticket has one.”\nRun all ten again, in fresh chats. Score: 9 of 10, and every ticket that passed before still passes.\nKeep the new prompt. Write down the date, the change and both scores.\n\nSteps 2 to 7 are one round. Each round changes one thing, so the score change has one cause.\n\nWhat made it a loop and not a guess\nWithout the loop\n\tWith the loop\n\n“The new prompt feels better”\t6 of 10 became 9 of 10 on the same tickets\nTesting on whichever ticket is open\tthe same ten tickets every round\nChanging three things at once\tone change per round\nNo record\ta dated list of changes and scores\nMove the check out of your head\n\nIn the chat-app loop you are the grader. That works for ten cases and gets tiring at fifty. The next step is a check that runs without you.\n\nKind of check\tExample\n\tWho or what runs it\n\nExact\tthe output is valid JSON\ta script, or a spreadsheet formula\nContains\tthe summary contains the ticket’s error code\ta script\nModel judge\t“does this summary state the customer’s actual problem?”\ta second model, with your judgment checked against it on a sample\n\nPrefer the first two. A model judge is useful for questions a script cannot answer, and Graders and judges [link: /ai-harness-engineering/sections/20-loop-engineering/graders-and-judges.html] explains how to check that it agrees with you before you rely on it.\n\nThe same loop in the Claude Code CLI\n\nThe CLI can run the whole round in one session, because it can read files, run commands and keep going.\n\nPut the cases in a folder, one file per ticket, with the expected facts in a matching file.\nWrite a small script that runs the prompt on each case and prints a score. You can ask Claude Code to write it.\nAsk for a bounded climb:\nRun score.py and record the baseline. Then, one change per round, edit\nprompt.txt, rerun score.py, and keep the change only if the score rises and\nno case that passed before now fails. Revert otherwise. Stop after 5 rounds\nor 2 rounds in a row with no gain, and print a table of rounds and scores.\nEdit only prompt.txt. Never edit score.py or the cases folder.\n\nRead the table, not only the final message. The agent’s summary of its own work is not evidence; the scores the script printed are. Run git diff --stat to confirm that only prompt.txt changed. An agent that edits the scorer can raise the score without improving the prompt.\n\nTo keep a session working toward a target over many turns, Claude Code has a /goal command; Goals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html] explains it.\n\nWhere to go next\nYou want to\n\tRead\n\nUnderstand the loops a production system runs\tFrom prompts to context to loops [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\nAdd the missing parts: a budget, a stop rule, a ratchet\tAnatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nKnow when a rising score is lying\tHill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\nUse skills, projects and connectors in a chat app\tDesktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/]\nPitfalls\nReusing one chat for every case lets the model see earlier answers. Start each case fresh.\nTen cases chosen because they are easy will score well and teach nothing. Take them from real failures.\nJudging by the overall score alone hides a case that broke. Compare case by case.\nRewriting the cases when the score is low turns the measurement into the thing you are changing. Freeze the cases for the whole climb.\nSources\nStarting a case set from 20 to 50 real failures, and comparing per case: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nBinary pass or fail labels over rating scales: Hamel Husain, with contributions from Shreya Shankar, AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], 2026. Verified 2026-12-09.\nThe ticket example and prompt are illustrative.\n← Previous: Loop engineering and eval-driven loops [link: /ai-harness-engineering/sections/20-loop-engineering/]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: A loop you can run by hand [link: /ai-harness-engineering/talk/loop-engineering/slides/#/manual-loop]\nNext: From prompts to context to loops → [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/beginner-on-ramp.html",
+ "title": "Start here: loops without a custom harness | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "d63627bbfa47e3f464df79b2586086c54a26e4970e93481492c450f2b822e325",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "2ae329853530ec2f0c13f910d62d1cba117bc5194e6cf7fe47d448ef922c32cd",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "97d64bc5ce74a44007238e4b889d4bb3015bcb46fb7a13245f29392515d01dfc",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "a85f0b54cd67bf8f472465af7659fb7ac686579b3de5cd2de53fe0d0520e9d70",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by a paragraph, then a seven-item contents list and a terms table, with no key-point list and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "96e6ba4e302bb4ddf9f5c4079c601e9820ab63702471002a1f239adab60f45e5",
+   "verdict": "fail",
+   "reason": "Across all four screens the page has only tables, lists and a code block; there is no diagram, so no labelled, uniform figure explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "2d3c257a8fdb5ea0ff7a08475efdfe5c061d9357c79c9f90ac66768f8fe68fea",
+   "verdict": "pass",
+   "reason": "The longest paragraph is the three-line introduction on screen 1; every other paragraph and list item on screens 1–4 runs two lines or fewer."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "e0b296f003d16855914e0936f2b830cbe307b2d850c3d8faf3659f657fc6c9f6",
+   "verdict": "fail",
+   "reason": "The Claude Code CLI section stacks a list, a code block, a dense paragraph on agent self-reports and git diff, and a separate /goal point, beyond one quick-read element."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "3e440d352fd4fc554302c8a04d3ed0b4c4a1c530bef959db892c41dbba755253",
+   "verdict": "fail",
+   "reason": "In \"Move the check out of your head\", three sentences come before the table: you are the grader, it gets tiring at fifty, the next step."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "e81ebacbf354d2c90390d7d6f8eafe2e11f143f8b28a60b45d288aba355b5318",
+   "verdict": "fail",
+   "reason": "The sections 'Terms used on this page', 'A loop by hand, in a chat app', 'What made it a loop and not a guess' and 'Pitfalls' end without any 'Read more' link."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "69b65fbfffa1f3711f81ebdb06344fee52218a429245c894f9ae3aaefdd145ed",
+   "verdict": "fail",
+   "reason": "The ticket worked example (6 of 10 to 9 of 10) and the without/with comparison table are present, but the Pitfalls section is a bulleted list, not a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "438a90d4cc20f4077897aaa5f065782bc791f0b13dcd2d1565af546c84002a4b",
+   "verdict": "fail",
+   "reason": "Terms such as \"eval-driven\", \"CLI\", \"JSON\", \"git diff --stat\" and \"ratchet\" appear in the opening, CLI and next-steps sections, and neither the word list nor the text explains them."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "e2f86fdbcc70c6a335fed673411add972f0c120df48fd0d952c1a45340edd724",
+   "verdict": "pass",
+   "reason": "The real-failure case sets, per-case comparison and binary pass/fail claims trace to named Sources entries, and the 6-of-10 and 9-of-10 scores are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "cc1234945181a2a29870c9ad64f39e6e16042e9e38c822803a8d1f6555f3cb7c",
+   "verdict": "fail",
+   "reason": "The 'why it matters' section comes after the hand-run worked example, and Pitfalls sits after 'Where to go next', so the requested order is broken."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2798,
+  "cache_read_tokens": 34292,
+  "cache_write_tokens": 17891,
+  "cost_usd": 0.213899
+ }
+}

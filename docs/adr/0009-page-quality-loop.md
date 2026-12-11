@@ -26,7 +26,7 @@ Option A. The loop has three parts.
 
 | Part | What it is | Blocks a change |
 |---|---|---|
-| Browser cases | One case per page in the `browser` suite. Headless Chromium loads the built page at 1920x1080 and 1280x720, scrolls it one screen at a time, opens every expandable block, follows the next-page link and takes a screenshot of each state. Code graders fail on a console error, a failed request, a broken image, horizontal overflow, or a next link that does not reach the next page | Yes, through `eval-ratchet compare` |
+| Browser cases | One case per page in the `browser` suite. Headless Chromium loads the built page at 1920x1080 and 1280x720, scrolls it one screen at a time, opens every expandable block, follows the next-page link, zooms from 100% to 250% and takes a screenshot of each state. Code graders fail on a console error, a failed request, a broken image, horizontal overflow, or a next link that does not reach the next page | Yes, through `eval-ratchet compare` |
 | Rubric judge | One case per page in the advisory `quality` suite. Each rubric criterion is one `llm` grader that asks one yes or no question about the page's screenshots or its visible text | Through the keep rule below |
 | Keep rule | `scripts/page_score.py` reads the baseline and candidate run records and compares each page's score | Yes |
 
@@ -35,15 +35,15 @@ engine the repo already runs before writing a new one. Confidence: high.
 
 ### The score
 
-A page gets a band from 1 to 5 and, inside the band, the number of criteria it passes out of ten.
-A score is always written with its scale, for example "2/5 (6 of 10)". A reply that is not a clear
-yes or no counts as not passed.
+A page gets a band from 1 to 5 and, inside the band, the number of criteria it passes out of
+twelve. A score is always written with its scale, for example "2/5 (8 of 12)". A reply that is not
+a clear yes or no counts as not passed.
 
 | Band | Meaning | How a page gets it |
 |---|---|---|
-| 1/5 | Not presentable | Criterion 1 or 2 fails. Rendering and legibility are gates, not points |
-| 2/5 | Light | The gates pass and criterion 4, 5 or 7 fails: visual quality, block text or depth |
-| 3/5 | Presentable, not yet reviewed | The gates and the three teaching criteria pass |
+| 1/5 | Not presentable | Criterion 1 or 2 fails. Rendering and reflow under zoom are gates, not points |
+| 2/5 | Light | The gates pass and criterion 4, 5, 6 or 9 fails: visual quality, block text, skimmable or depth |
+| 3/5 | Presentable, not yet reviewed | The gates and the four teaching criteria pass |
 | 4/5 | Good | Only with Sergei's verdict of good on that version |
 | 5/5 | He would present it as is | Only with that verdict from him |
 
@@ -67,20 +67,50 @@ criterion 3 asks whether the title slide states the talk's promise.
 | # | Criterion (one yes or no question each) | Judged from |
 |---|---|---|
 | 1 | Renders: every screenshot shows a finished page, with no raw markup, missing image, clipped or overlapping text or figure | Screenshots |
-| 2 | Legible: no diagram or table holds text visibly smaller than the page's body text, at either viewport | Screenshots |
+| 2 | Reflows under zoom: with the browser zoomed to 150%, 200% and 250%, nothing is clipped or overlapping and nothing needs sideways scrolling | Zoomed screenshots, and the browser case's overflow check at each zoom |
 | 3 | First screen: the first 1920x1080 screenshot shows the title, a list of 3 to 5 short key points and at least the top of a diagram, with no paragraph before the list | Screenshots |
 | 4 | Visual quality: each diagram is uniform and undistorted, its arrows are one size, its parts are labelled, and it explains an idea | Screenshots |
-| 5 | Block text: with expandable blocks closed, no screenshot shows a paragraph longer than five lines | Screenshots |
-| 6 | Structure: each section opens with a figure, table or list, and the page has at least two expandable blocks | Screenshots |
-| 7 | Depth: the page holds a worked example with concrete numbers, a comparison table and a table of what goes wrong | Visible text |
-| 8 | Audience fit: a person who uses only a chat app or an editor assistant can follow it, each term is defined at first use, and a "Try this Monday" box needs no custom tooling | Visible text |
-| 9 | Source support: every number, quotation and named finding from outside the site is tied to a named source in the Sources list | Visible text |
-| 10 | Story order: the page runs what it is, why it matters, how it works, what goes wrong, try it, sources | Visible text |
+| 5 | Block text: with expandable blocks closed, no screenshot shows a paragraph longer than three lines | Screenshots |
+| 6 | Skimmable: each section, seen from its heading at 1920x1080 with expandable blocks closed, fits on one screen and makes one point that a person gets in a few seconds from the heading and one figure, table or short list. The Sources and Next sections are not counted | One screenshot per section, taken with its heading at the top, and each section's measured height |
+| 7 | Structure: each section shows a figure, table or list on its first screen, with at most one sentence of no more than two lines before it, and blocks have clear space between them | The section screenshots |
+| 8 | Detail behind links: each content section ends with a "Read more" line that links a deeper page or a named outside source, and long detail sits behind those links or in an expandable block. The Key points, Try it, Next and Sources sections need no such line | Visible text |
+| 9 | Depth: the page holds a worked example with concrete numbers, a comparison table and a table of what goes wrong | Visible text |
+| 10 | Audience fit: a person who uses only a chat app or an editor assistant can follow it; each term such a person would not know is explained at first use or in a short word list on the first two screens; and a "Try this Monday" box needs no custom tooling | Visible text |
+| 11 | Source support: every number, quotation and named finding from outside the site is tied to a named source in the Sources list | Visible text |
+| 12 | Story order: the page runs what it is, why it matters, how it works, what goes wrong, try it, sources | Visible text |
+
+No criterion scores text size. Sergei ruled on 2026-12-11 that font size matters little because he
+zooms the browser to suit the room, and that what matters is a page that reads as a slide when
+skimmed, with detail moved to linked pages. That ruling replaced a legibility criterion with the
+reflow gate, tightened the block-text line from five lines to three, and added criteria 6 and 8.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: the owner's
+ruling on what a presentable page is. Confidence: high.
+
+Criteria 6, 7, 8 and 10 were reworded on 2026-12-11 after the first judged run, at commit
+`846a23a` (`docs/changelog/scores/846a23a.md`). That run failed criteria 6 and 10 on all 18 pages,
+so neither told one page from another.
+
+| Criterion | What the first wording measured | What changed |
+|---|---|---|
+| 6 Skimmable | Fixed 1080-pixel screens. A section boundary that fell mid-screen failed the page, and an author cannot control where it falls once the reader zooms | Judged per section, from its heading, with its height measured |
+| 7 Structure | Any sentence before a table failed the section | One sentence of two lines may introduce the table |
+| 8 Detail behind links | Key points, Try it, Next and Sources each needed a "Read more" line | Those four sections are exempt |
+| 10 Audience fit | Every term defined at the exact point of first use, key points included | A short word list on the first two screens also counts |
+
+A reworded criterion is a new judge. Scores under the first judge are kept beside the new ones
+and are never compared with them. The reference fixture, written to pass every criterion, is
+judged under the new wording before any page score is trusted.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: a criterion
+has to measure something the page's author controls and the presenter sees. Confidence: medium.
+Post-build review: these four rewordings loosen what the judge first applied, on the
+coordinator's reading of the owner's ruling. They wait for his verdict on a judged page.
 
 Yes or no answers were chosen over asking the judge for a 1 to 5 number. The band is computed
 from the answers, never asked for. Each answer can be checked against
 a person's label, which a scale point cannot, and the site's own page on model judges teaches the
-same rule. The cost is ten calls a page instead of one. It is bounded by sending text-only
+same rule. The cost is twelve calls a page instead of one. It is bounded by sending text-only
 criteria no screenshots and by a spend limit in `[budget]`.
 
 ✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: a verdict
@@ -140,7 +170,7 @@ labels each one as written.
 
 | Label source | Kind | What it gives |
 |---|---|---|
-| Sergei's verdict on a page version | `human-outcome` | The reference. His first verdict, that the pages before this loop were too light on detail, labels criterion 7 as fail for every talk-path page at that commit |
+| Sergei's verdict on a page version | `human-outcome` | The reference. His first verdict, that the pages before this loop were too light on detail, labels criterion 9, depth, as fail for every talk-path page at that commit |
 | The first scored review pass (six columns, 1 to 5) | `anchor`, labeller `review-pass-1` | A column at 3 or below is a fail for the matching criterion, at 4 or above a pass. It is a model's review, so it seeds the set and never outranks a person |
 | The rubric fixtures | `anchor` | Known pass and known fail pages |
 
@@ -196,7 +226,7 @@ scripts/page_score.py <baseline run id> <candidate run id>
 | The loop tunes pages to the judge | Authors never see the instructions or the fixtures, only failed criteria. The browser cases and a person's review are separate signals | A rubric gap stays open until a verdict exposes it |
 | Same model family as the authors | A second model, a blind prompt, protected files | Shared blind spots. A judge from another family is the follow-up |
 | Cost | Text-only criteria send no images, the baseline arm is the last kept run, and `[budget]` holds a hard limit | A full round is still hundreds of calls |
-| A screenshot judge reads size poorly | Criterion 2 compares text sizes within one screenshot and asks for no absolute size | Fine legibility calls stay with a person |
+| A screenshot judge reads size poorly | No criterion asks about text size. Criterion 2 asks only whether a zoomed page clips, overlaps or scrolls sideways, and the browser case measures the overflow | Whether a room can read it stays with the presenter, who sets the zoom |
 
 ## Rejected
 
@@ -206,3 +236,62 @@ scripts/page_score.py <baseline run id> <candidate run id>
 - Letting the judge block alone. With one model family and few labels, a wrong verdict would
   hold good pages back.
 - Judging the Markdown source. The failure this loop answers was invisible in the source.
+
+## Implementation state
+
+As built on 2026-12-11. This section says what runs today and where it differs from the text
+above.
+
+### What runs
+
+| Part | File | State |
+|---|---|---|
+| Capture for the judge | `evals/quality/capture.py` | Runs. Takes the screens, one screenshot per section, section heights, zoom overflow and visible text |
+| Rubric judge | `scripts/page_judge.py run` | Runs. One model call per judged criterion per page |
+| Score table and keep rule | `scripts/page_score.py` | Runs. Exit codes as in Interfaces, plus 2 when the two runs name different judges |
+| Second reading of a drop | `scripts/page_judge.py confirm` | Runs |
+| Fixtures and labels | `evals/quality/fixtures/`, `evals/quality/labels/` | In place. Calibration is in `docs/changelog/judge-calibration.md` |
+| Engine-native `quality` suite | `eval-ratchet.toml` | Not wired. See the fallback below |
+
+### Declared fallback: the judge runs beside the engine, not inside it
+
+The decision above has the engine call the judge through its `llm` grader. Today the two scripts
+run the judge directly and write the verdict files the score rule reads. The reasons:
+
+1. A suite's cases are every subdirectory of `evals/<suite name>/`. A suite named `quality` over
+   `evals/quality/` makes `eval-ratchet validate` stop with `evals/quality/fixtures: no case.toml`,
+   exit 2, because `fixtures/`, `labels/` and `runs/` are not cases. The suite needs its own
+   directory, or those three need a new home.
+2. A trial runs in the engine's sandbox, which has no browser. The screenshots must exist before
+   the trial starts, so each case would carry a capture made outside the engine. That is what the
+   fallback already does.
+
+What is proven for the engine path: `scripts/page_judge.py` with no subcommand is the wrapper the
+`llm` grader expects. Fed the engine's own prompt on standard input in one real call, it printed
+`{"verdict": "pass", "cost_usd": 0.032042}` and wrote the reason to the file named by
+`--reasons`.
+
+What the fallback gives up:
+
+| The engine would give | The fallback does instead |
+|---|---|
+| Protected files restored from the pinned commit before grading | `evals/` is in `[integrity] protected_paths`. The two scripts are not yet, because another open change edits the same line. Add `scripts/page_judge.py` and `scripts/page_score.py` when it lands |
+| A recorded run per trial in the engine's records | Verdict files, the judged manifests and `run.json` committed under `evals/quality/runs/` |
+| `[budget]` with a hard limit | Each run prints its token counts and its cost at the list prices it was given |
+| A refusal to compare across judges | `scripts/page_score.py` exits 2 when the two runs name different judge ids |
+| Verdicts marked `same_family` and advisory | Stated in each table. The score steers the loop and never outranks a person |
+
+Post-build review: the judge runs beside the engine and not as an engine suite, which narrows this record's decision that the engine calls the judge. The coordinator accepted the fallback to get a scored version before the talk. It waits for the owner's review, and the two reasons above are the work needed to undo it.
+
+### Other differences from the text above
+
+- The screenshots and the manifest the judge reads come from `evals/quality/capture.py`, not from
+  `scripts/browser_check.py`.
+- Criteria 1 and 2 are decided in code from the capture's findings. The model is not asked.
+- Criterion 6 fails in code, with no model call, when a counted section is taller than one 1080
+  pixel screen. A heading that is not shown, such as the present-mode card's, starts no section.
+- Part 1 of the keep rule, the `browser` suite, belongs to a separate change. `scripts/page_score.py`
+  applies parts 2 and 3 and the second reading.
+- `eval-ratchet calibrate` was run with a fresh records directory. The records directory on the
+  build host holds a comparison written by an older engine version, and the engine refuses to
+  load it. The repository's configuration was not changed.

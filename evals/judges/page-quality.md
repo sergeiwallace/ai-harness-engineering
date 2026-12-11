@@ -7,15 +7,24 @@ scrolling it, one screen at a time, to a room of people.
 
 - Beginner to intermediate users of AI tools.
 - Many use only a chat app such as Claude Desktop or claude.ai. Some use only GitHub Copilot.
-- They read the projection from the back of a room, so small text and long paragraphs are lost.
+- They skim each screen as it scrolls past, so a long paragraph is lost. The presenter zooms the
+  browser to suit the room, so do not judge the size of text.
 
 ## What you are given
 
 - One criterion. It is a single yes or no question about the page.
-- The page as a person sees it. For a criterion about how the page looks you get screenshots: each
-  screen of the page at 1920x1080 in scrolling order, the first screen at 1280x720, and the page
-  again with its expandable blocks open. For a criterion about what the page says you get the
-  page's visible text in reading order.
+- The page as a person sees it, in one of these forms. Each screenshot comes with a line saying
+  what it shows.
+  - For a criterion about how the page looks: each screen of the page at 1920x1080 in scrolling
+    order with its expandable blocks closed. Some criteria also get the page again with every
+    block opened by a click, and the first two screens with the browser zoomed to 200%.
+  - For a criterion about sections: one 1920x1080 screenshot per section, taken the way the
+    presenter shows it, with the section's heading scrolled to the top of the screen and
+    expandable blocks closed. Each comes with the section's measured height in pixels. A section
+    is everything from one second-level heading to the next. What shows below the end of a short
+    section is the next section, and it is not part of the section you are judging.
+  - For a criterion about what the page says: the page's visible text in reading order, with
+    expandable blocks opened and marked.
 
 ## How to decide
 

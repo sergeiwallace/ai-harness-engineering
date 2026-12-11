@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="380" viewBox="0 0 960 380" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Three studies where the model stayed the same and the setup around it changed</title>
+<desc>Three pairs of bars, one pair per study, each showing a benchmark score before and after changes to the setup around a fixed model. Darwin Godel Machine on SWE-bench: 20.0 to 50.0 percent. Self-Harness on Terminal-Bench 2.0: 42.2 to 53.9 percent. Deep Agents on Terminal Bench 2.0: 52.8 to 66.5 percent.</desc>
+<rect width="960" height="380" fill="#ffffff"/>
+<text x="40" y="36" font-size="22" fill="#5b6474">Same model, changed setup: benchmark score before and after</text>
+<line x1="340" y1="56" x2="340" y2="360" stroke="#1f2a44" stroke-width="2"/>
+<g font-size="23" fill="#1f2a44">
+<text x="40" y="96">Darwin Gödel Machine</text>
+<text x="40" y="196">Self-Harness</text>
+<text x="40" y="296">Deep Agents</text>
+</g>
+<g font-size="18" fill="#5b6474">
+<text x="40" y="122">on SWE-bench</text>
+<text x="40" y="222">on Terminal-Bench 2.0</text>
+<text x="40" y="322">on Terminal Bench 2.0</text>
+</g>
+<g fill="#e6f2f1" stroke="#0f766e" stroke-width="2">
+<rect x="341" y="70" width="112" height="28"/>
+<rect x="341" y="170" width="236" height="28"/>
+<rect x="341" y="270" width="296" height="28"/>
+</g>
+<g fill="#0f766e">
+<rect x="341" y="104" width="280" height="28"/>
+<rect x="341" y="204" width="302" height="28"/>
+<rect x="341" y="304" width="372" height="28"/>
+</g>
+<g font-size="20" fill="#5b6474">
+<text x="465" y="91">20.0% before</text>
+<text x="589" y="191">42.2% before</text>
+<text x="649" y="291">52.8% before</text>
+</g>
+<g font-size="22" font-weight="700" fill="#0f766e">
+<text x="633" y="126">50.0% after</text>
+<text x="655" y="226">53.9% after</text>
+<text x="725" y="326">66.5% after</text>
+</g>
+</svg>

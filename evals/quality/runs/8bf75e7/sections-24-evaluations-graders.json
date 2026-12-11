@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/graders.html",
+ "title": "Graders: deterministic first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "547f690370da3237fefc8646cfee9f10140f22912f05de88814e04a8667cf800",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "b8ce9c58e62dc294a0e13fffe9f60d323c38f92c8c3ee067ff55baa0f70165d8",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "ef27348027e5bba3b7fba12bdfad7e874c6bbdb0d7db341d8a79f41f9669b64c",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 272 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "20363560be74105da1779c192f6ea4a28bdd05aefd220850262d95337022f231",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, a paragraph and the diagram, but no list of key points; the only list is the table of contents below the diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "44f318c1e20b31143a60ba04a13c08ffc1d1da3fe8755c6f238d2f2342d48f0e",
+   "verdict": "pass",
+   "reason": "Screen 1's three-step grader diagram has matching boxes, two same-sized arrows, labels on every box, undistorted text, and clearly shows cheap code checks before judges and people."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "7aaf39ce3a58691e5353b936d88fcec6de7de2af085c6da2dc338fb06b2cbe8f",
+   "verdict": "pass",
+   "reason": "The longest paragraphs, the intro on screen 1 and 'Grade the outcome' on screen 2, run exactly three lines; everything else is two lines or fewer."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "ad7760cc1cc304ca493e56010c8d82e533c5e31af80aa56f43b2264239977e05",
+   "verdict": "fail",
+   "reason": "The Pitfalls section shows only a broken table row of raw pipes, so it makes no point, and Repeated runs and Grade the outcome are prose with no figure, table or list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "84c28e7172c867125af640247c843e40830cfd7114de7f4e6f1fc31b10b83393",
+   "verdict": "fail",
+   "reason": "The sections \"Grade the outcome, not the route\" and \"Repeated runs\" are prose only, and \"Pitfalls\" shows raw table markup instead of a table."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "e1d08de89fd9c6a74344259231439c7e32f59068d2402bca5bacfa8d9a447b66",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line; \"Two kinds of grader\" ends with a bare table, and \"Pitfalls\" holds only a broken table header."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "b2bbac37a17da182bd88977ada3dba1b0234019955f5337caa26914c2a988726",
+   "verdict": "fail",
+   "reason": "The Pitfalls section holds only an unrendered markdown header row with no entries, so the page has no table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "2ce74c0055d64588fd67e8bb68da1c3c5db8d24715cbdf15c3f50d4ad1cb7fcd",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as regex, schema check, YAML front matter, held-out set and \"exits non-zero in a clean container\", appear without explanation or a word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "8a4d88c49ebfe769d5914528ad82e5f367fff8f660f455b49f2660fe91bb236f",
+   "verdict": "pass",
+   "reason": "The Anthropic outcome-grading advice, the GAUGE study, pass@k and pass^k, and judge biases all match named Sources entries. The page-grading table is declared illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f7d09f720f6587da9f68a6d3b4e5522de116ec545cf12b7ddd2e9cce9b236ac4",
+   "verdict": "fail",
+   "reason": "No 'try it' section appears between Pitfalls and Sources, and the Pitfalls section is only an unrendered empty table header, so the story order breaks."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2033,
+  "cache_read_tokens": 32967,
+  "cache_write_tokens": 16611,
+  "cost_usd": 0.189737
+ }
+}

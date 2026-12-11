@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="300" viewBox="0 0 960 300" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Cost and time of one build, by one agent alone and by a three-agent harness</title>
+<desc>Two horizontal bars on one cost scale, for the same prompt. One agent working alone cost 9 dollars and took 20 minutes. A harness with a planner, a generator and a separate evaluator cost 200 dollars and took 6 hours. From Anthropic's post on harness design for long-running application development, 2026.</desc>
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="40" y="36" font-size="22" fill="#5b6474">Same prompt, two setups: what one build cost</text>
+<line x1="40" y1="56" x2="40" y2="280" stroke="#1f2a44" stroke-width="2"/>
+<text x="56" y="90" font-size="24" fill="#1f2a44">One agent working alone</text>
+<rect x="41" y="104" width="27" height="50" fill="#e6f2f1" stroke="#0f766e" stroke-width="2"/>
+<text x="84" y="139" font-size="28" font-weight="700" fill="#0f766e">$9</text>
+<text x="136" y="139" font-size="24" fill="#1f2a44">in 20 minutes</text>
+<text x="56" y="200" font-size="24" fill="#1f2a44">A planner, a generator and a separate evaluator</text>
+<rect x="41" y="214" width="600" height="50" fill="#c2410c"/>
+<text x="657" y="249" font-size="28" font-weight="700" fill="#c2410c">$200</text>
+<text x="737" y="249" font-size="24" fill="#1f2a44">in 6 hours</text>
+</svg>

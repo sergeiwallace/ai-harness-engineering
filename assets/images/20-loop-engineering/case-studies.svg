@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="300" viewBox="0 0 960 300" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
 <title>Three loops in practice</title>
-<desc>Three cards. Regulated documents: the case set is past expert documents, the strongest grader is number traceability, experts review at checkpoints. This site: browser checks drive every slide and page, model judges are advisory, the author reviews daily. eval-ratchet: an open-source engine for the keep-or-revert gate.</desc>
+<desc>Three cards. Regulated documents: the case set is past expert documents, the strongest grader is number traceability, experts review at checkpoints. This site and talk: file checks passed a broken page, a person found it, and pages are now opened in a browser and the screenshots reviewed. eval-ratchet: an open-source engine for the keep-or-revert gate, with repeated trials and append-only records.</desc>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
 <rect width="960" height="300" fill="#ffffff"/>
 <rect x="20" y="20" width="290" height="260" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
@@ -11,10 +11,11 @@
 <text x="165.0" y="221" text-anchor="middle" font-size="22" fill="#5b6474">experts at checkpoints</text>
 <rect x="335" y="20" width="290" height="260" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
 <text x="480.0" y="99" text-anchor="middle" font-size="28" fill="#1f2a44">This site and talk</text>
-<text x="480.0" y="135" text-anchor="middle" font-size="22" fill="#5b6474">browser checks click</text>
-<text x="480.0" y="163" text-anchor="middle" font-size="22" fill="#5b6474">through every slide and</text>
-<text x="480.0" y="192" text-anchor="middle" font-size="22" fill="#5b6474">page; judges advisory;</text>
-<text x="480.0" y="221" text-anchor="middle" font-size="22" fill="#5b6474">a daily human review</text>
+<text x="480.0" y="135" text-anchor="middle" font-size="22" fill="#5b6474">file checks passed a</text>
+<text x="480.0" y="163" text-anchor="middle" font-size="22" fill="#5b6474">broken page; a person</text>
+<text x="480.0" y="192" text-anchor="middle" font-size="22" fill="#5b6474">found it; pages are now</text>
+<text x="480.0" y="221" text-anchor="middle" font-size="22" fill="#5b6474">opened in a browser and</text>
+<text x="480.0" y="250" text-anchor="middle" font-size="22" fill="#5b6474">screenshots reviewed</text>
 <rect x="650" y="20" width="290" height="260" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="3"/>
 <text x="795.0" y="99" text-anchor="middle" font-size="28" fill="#1f2a44">eval-ratchet</text>
 <text x="795.0" y="135" text-anchor="middle" font-size="22" fill="#5b6474">open-source engine for</text>

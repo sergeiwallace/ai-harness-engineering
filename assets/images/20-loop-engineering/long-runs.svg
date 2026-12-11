@@ -1,27 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="400" viewBox="0 0 960 400" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
 <title>A long run with a person in the loop</title>
-<desc>A row of rounds over time. Each round is one small change, kept or reverted. A person reviews on a schedule, not every step. The run stops on its budget or after N rounds without a gain.</desc>
+<desc>A row of twelve rounds over time. Each round is one small change. A legend says a teal dot is a round that was kept and a grey dot is a round that was reverted. Two dashed lines mark where a person reviews, on a schedule and not every step. Three notes under the timeline name what holds the run together: a goal check, a progress file, and a budget with a stop rule.</desc>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
 <rect width="960" height="400" fill="#ffffff"/>
-<line x1="40" y1="200" x2="920" y2="200" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
-<circle cx="70" cy="200" r="14" fill="#b8bfc9"/>
-<circle cx="140" cy="200" r="14" fill="#0f766e"/>
-<circle cx="210" cy="200" r="14" fill="#b8bfc9"/>
-<circle cx="280" cy="200" r="14" fill="#0f766e"/>
-<circle cx="350" cy="200" r="14" fill="#0f766e"/>
-<circle cx="420" cy="200" r="14" fill="#b8bfc9"/>
-<circle cx="490" cy="200" r="14" fill="#b8bfc9"/>
-<circle cx="560" cy="200" r="14" fill="#0f766e"/>
-<circle cx="630" cy="200" r="14" fill="#b8bfc9"/>
-<circle cx="700" cy="200" r="14" fill="#b8bfc9"/>
-<circle cx="770" cy="200" r="14" fill="#0f766e"/>
-<circle cx="840" cy="200" r="14" fill="#b8bfc9"/>
-<line x1="315" y1="120" x2="315" y2="260" stroke="#c2410c" stroke-width="3" stroke-dasharray="6 5"/>
-<text x="315" y="108" text-anchor="middle" font-size="20" fill="#c2410c">person reviews</text>
-<line x1="665" y1="120" x2="665" y2="260" stroke="#c2410c" stroke-width="3" stroke-dasharray="6 5"/>
-<text x="665" y="108" text-anchor="middle" font-size="20" fill="#c2410c">person reviews</text>
-<text x="40" y="60" font-size="24" fill="#1f2a44">One small saved change per round, so a bad round reverts cleanly</text>
-<text x="40" y="310" font-size="21" fill="#1f2a44">Goal check: the session may stop only when it passes, or it names a blocker</text>
-<text x="40" y="345" font-size="21" fill="#1f2a44">Progress file: a fresh session picks up where the last one stopped</text>
+<text x="40" y="40" font-size="24" fill="#1f2a44">One small saved change per round, so a bad round reverts cleanly</text>
+<circle cx="54" cy="76" r="12" fill="#0f766e"/><text x="76" y="84" font-size="21" fill="#1f2a44">a round that was kept</text>
+<circle cx="344" cy="76" r="12" fill="#b8bfc9"/><text x="366" y="84" font-size="21" fill="#1f2a44">a round that was reverted</text>
+<line x1="40" y1="190" x2="920" y2="190" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<circle cx="70" cy="190" r="14" fill="#b8bfc9"/>
+<circle cx="140" cy="190" r="14" fill="#0f766e"/>
+<circle cx="210" cy="190" r="14" fill="#b8bfc9"/>
+<circle cx="280" cy="190" r="14" fill="#0f766e"/>
+<circle cx="350" cy="190" r="14" fill="#0f766e"/>
+<circle cx="420" cy="190" r="14" fill="#b8bfc9"/>
+<circle cx="490" cy="190" r="14" fill="#b8bfc9"/>
+<circle cx="560" cy="190" r="14" fill="#0f766e"/>
+<circle cx="630" cy="190" r="14" fill="#b8bfc9"/>
+<circle cx="700" cy="190" r="14" fill="#b8bfc9"/>
+<circle cx="770" cy="190" r="14" fill="#0f766e"/>
+<circle cx="840" cy="190" r="14" fill="#b8bfc9"/>
+<line x1="315" y1="140" x2="315" y2="232" stroke="#c2410c" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="315" y="130" text-anchor="middle" font-size="20" fill="#c2410c">person reviews</text>
+<line x1="665" y1="140" x2="665" y2="232" stroke="#c2410c" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="665" y="130" text-anchor="middle" font-size="20" fill="#c2410c">person reviews</text>
+<text x="920" y="232" text-anchor="end" font-size="20" fill="#5b6474">time</text>
+<text x="40" y="278" font-size="21" fill="#5b6474">What holds the run together:</text>
+<text x="40" y="312" font-size="21" fill="#1f2a44">Goal check: the session may stop only when it passes, or it names a blocker</text>
+<text x="40" y="346" font-size="21" fill="#1f2a44">Progress file: a fresh session picks up where the last one stopped</text>
 <text x="40" y="380" font-size="21" fill="#1f2a44">Budget and stop rule: rounds, tokens, time, no gain in N rounds</text>
 </svg>

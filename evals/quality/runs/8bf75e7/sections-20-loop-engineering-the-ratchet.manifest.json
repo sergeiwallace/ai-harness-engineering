@@ -1,0 +1,79 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/the-ratchet.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "cf44bf9c5b7103fba91093a632be9b9102e61dbed0d12f8271b56645f794908b",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "b0dd7079bb08e412350fcd9f214ea7a4cf484c71d56bbeaecad9e8c9ddc7afaa",
+    "scroll_y": 1034
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "5a144a9342a9fe4ceed932e83d5e1985126c0813d1c9c80057a8f025e6ab9284",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "b0dd7079bb08e412350fcd9f214ea7a4cf484c71d56bbeaecad9e8c9ddc7afaa",
+    "scroll_y": 1034
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "3d049fb16a399058d99b0ab8af9d162183f2230c73b3c3e5eee7f0a46ebcbdc8",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "faaf5979c5655da036b8d36bb13b8ac118a3b208f25ca3b673e817def65edffb",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "The ratchet | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 2,
+ "sections": [
+  {
+   "heading": "Sources",
+   "top_px": 1526,
+   "height_px": 540,
+   "file": "section-00.jpg",
+   "sha256": "b0dd7079bb08e412350fcd9f214ea7a4cf484c71d56bbeaecad9e8c9ddc7afaa",
+   "scroll_y": 1034
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 2,
+ "visible_text": "← Previous: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: The ratchet keeps only gains [link: /ai-harness-engineering/talk/loop-engineering/slides/#/the-ratchet]\nNext: Hill-climbing and its traps → [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nLast updated 2026-12-11 · Slide: The ratchet keeps only gains [link: /ai-harness-engineering/talk/slides/#/]\n\nThe ratchet\n\nPart of Loop Engineering [link: /ai-harness-engineering/sections/20-loop-engineering/]. The graders that produce its scores are on Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html].\n\n[figure, alt text: Score over ten rounds. Kept candidates step the best-so-far line up; reverted ones leave it flat, so the line never goes down.]\n\nThe ratchet keeps only gains. Illustrative chart drawn for this page.\n\nA ratchet is a rule that lets the measure move only one way. In a loop, it keeps a candidate only when it is better than the best version so far, and otherwise reverts to that best version. The next round starts from the best, never from the last attempt.\n\nCompare per case, not by the average. An average can rise while one important case breaks:\n\nCase\n\tBest so far\tCandidate\n1 to 30\t24 pass\t28 pass\n31, a case that always passed\tpass, 3 of 3\tfail, 0 of 3\nTotal\t25\t28\n\nThe total rose by three, and a reliable case broke. A per-case ratchet reverts this candidate, or holds it for a confirmation run with more trials. A break in a case that never failed before is unlikely to be noise.\n\nCompare like with like\n\nTwo runs are comparable only if they differ in the candidate alone. Record what else could change the score and refuse to compare runs that differ:\n\nthe model and its version\nthe reasoning effort or temperature\nthe case set’s version\nthe grader and its prompt\nthe tools and limits the agent had.\n\nA model upgrade between the baseline and the candidate measures the upgrade.\n\nSources\nThe human checkpoint that a script cannot replace, and the absence of a measured gate in loop 4: Sydney Runkle, The Art of Loop Engineering [link: https://www.langchain.com/blog/the-art-of-loop-engineering], LangChain blog, 2026-06-16. Verified 2026-12-09.\nCapability and regression suites, repeated trials, held-out sets: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nAverages hiding per-example regressions, and overfitting to the development cases: Dhruv Santhanam, LangChain, What Is Eval-Driven Development? How to Improve AI Agents [link: https://www.langchain.com/blog/what-is-eval-driven-development], 2026. Verified 2026-12-09.\nPer-case comparison as the place the climb happens: Google Developers Blog, Hill-Climbing Agent Quality with Agents CLI Evaluation [link: https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation/], 2026. Verified 2026-12-09.\nPaired comparisons and the statistics of eval results: Anthropic, A statistical approach to model evaluations [link: https://www.anthropic.com/research/statistical-approach-to-model-evals], 2024. Verified 2026-12-09.\nThe one-sided 95 percent upper confidence limit with zero failures is the exact binomial bound under independent trials with a fixed failure probability, computed for this page. The worked example is illustrative.\n← Previous: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: The ratchet keeps only gains [link: /ai-harness-engineering/talk/loop-engineering/slides/#/the-ratchet]\nNext: Hill-climbing and its traps → [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n← Previous: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: The ratchet keeps only gains [link: /ai-harness-engineering/talk/loop-engineering/slides/#/the-ratchet]\nNext: Hill-climbing and its traps → [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

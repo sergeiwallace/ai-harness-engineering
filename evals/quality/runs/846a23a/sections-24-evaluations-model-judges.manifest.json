@@ -1,0 +1,109 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/model-judges.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "ad6ca87ef31975ea94ecfbd2c9782967c60cb9b5834d82f515bebd432f84109d",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "edc6ee8a583dcffce518d218e8c8a7cbddbf7b8b416fe582812df454712af3ac",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "af7895f385f1210fd1e735cf96180dcfeb9705db71bd8656bbd642f267bb6b4a",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "fab49bbfb225e8b6eb6258861f26b500e9c21f2759397ede228e84e362fb0a48",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "99c43609b68e7cb211f559aa2ac50715d83986f036b31be08d445bedaeb1b498",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "eb3fb603c5c36f5aa91e21f1cf5c8d73ff7414b384e0dfdb481c1c282150e622",
+    "scroll_y": 4448
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "ad6ca87ef31975ea94ecfbd2c9782967c60cb9b5834d82f515bebd432f84109d",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "edc6ee8a583dcffce518d218e8c8a7cbddbf7b8b416fe582812df454712af3ac",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "b4ceb9ebbd11933314a96a15e012f83396774f59d51fbfee4d4846bd35611e18",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "ecba127942e70705017340dc9a04ac941f6c64b88d8e83b21afb42de1830a201",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "7dce639af5e98f9952a69d722a06b1982de8554d570145c3dcc4174bcc89aac8",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "ac19b9532ea8f0653763747fcd0e181f3c1773eb045843d2021b401a635fdaeb",
+    "scroll_y": 5167
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "b97662dc09df910c518db55698bb9ac3c481fae01cb8c940c5fa13afb03d772c",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "c83c4932bc5f26cc6d0f57701c400be40ca5954e653bf6155b820a63afcd561e",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "150 open": [],
+   "200": [],
+   "200 open": [],
+   "250": [],
+   "250 open": []
+  }
+ },
+ "title": "Model judges and how to trust them | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "blocks_opened": 2,
+ "screen_count_open": 6,
+ "visible_text": "← Previous: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Model judges, and how to trust them [link: /ai-harness-engineering/talk/loop-engineering/slides/#/model-judges]\nNext: Repeated runs: pass@k and pass^k → [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\n\nLast updated 2026-12-11 · Slide: Model judges, and how to trust them [link: /ai-harness-engineering/talk/slides/#/]\n\n← Evaluations: graders, deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\nTalk stop 7 of 15 · minute 18 to 20 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/model-judges] · Present (P) [link: #]\nRepeated runs: pass@k and pass^k → [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\nModel judges and how to trust them\n\nA model judge is a model that reads an output and answers one question about it, for the things a program cannot check.\n\nKey points\n\nUse a judge only for what code cannot check: clarity, tone, fit for a reader.\nAsk one yes-or-no question. A score from 1 to 10 drifts between runs.\nMeasure the judge against a person’s labels before it blocks anything.\nRead two rates: failures caught and good outputs passed. Raw agreement hides the misses.\nJudges favour longer answers, the first option shown and their own writing.\n\n[figure, alt text: A two by two table of 60 labelled outputs: the judge catches 12 of 15 real failures, misses 3, raises 4 false alarms and passes 41 good outputs.]\n\nCalibrating a judge against human labels, with the example numbers from this page. Diagram drawn for this page.\n\nWhere a judge fits\n\nA judge comes after the code checks on Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html], and before a person.\n\nQuestion about a ticket summary\n\tWho answers it\tWhy\n\nIs it under 60 words?\tcode check\ta program can count\nDoes it contain the error code?\tcode check\ta program can search\nDoes it state the customer’s actual problem?\tmodel judge\tneeds reading for meaning\nIs the tone right for an upset customer?\tmodel judge\tno rule captures tone\nIs it safe to send to a regulator?\ta person\tthe cost of a wrong answer is too high\n\nRead more: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html], Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents]\n\nWhy calibration matters\n\n[figure, alt text: Two panels. Judge A passes everything, agrees with the person 95 percent of the time and catches 0 of 5 real failures. Judge B asks one narrow question, agrees 90 percent of the time and catches 4 of 5.]\n\nTwo judges on the same 100 outputs. The emphasised figure is judge A’s catch rate: it agrees most often and catches nothing. Illustrative numbers. Diagram drawn for this page.\n\nCalibrating a judge means measuring how often it agrees with a person who knows the work. When most outputs are good, agreement alone says almost nothing.\n\n[[expandable block, closed until clicked]]\nWorked example: the arithmetic behind the two judges\n\nOne hundred outputs. A person fails 5 and passes 95.\n\n \n\tJudge A: passes everything\tJudge B: one narrow question\nReal failures caught\t0 of 5\t4 of 5\nGood outputs passed\t95 of 95\t86 of 95\nVerdicts that match the person\t0 + 95 = 95 of 100\t4 + 86 = 90 of 100\nShare of failures caught\t0 percent\t80 percent\nShare of good outputs passed\t100 percent\t91 percent\n\nJudge A looks better on agreement and is useless. Always report the last two rows.\n\n[[end of expandable block]]\n\nRead more: AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/]\n\nHow to write one\nAsk one question with a yes-or-no answer. “Does the summary state the customer’s problem?” can be graded. “Rate it from 1 to 10” cannot, because two runs read the scale differently.\nAsk for the reason before the verdict, so you can read why.\nShow it one real pass and one real fail.\nUse a different model family from the one that wrote the output, and do not say which system wrote it.\nTo compare two outputs, run both orders.\nTreat a change to the judge’s prompt or model as a new grader. Old scores no longer compare.\n[[expandable block, closed until clicked]]\nExample: one judge prompt you can copy\nYou are checking a support-ticket summary.\n\nQuestion: does the summary state the customer's actual problem, as written\nin the ticket, in the summary's first sentence?\n\nTicket:\n<ticket text>\n\nSummary:\n<summary text>\n\nFirst write one sentence quoting the problem from the ticket. Then answer\nPASS or FAIL on its own line.\n\n[[end of expandable block]]\n\nRead more: AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], Building Strong Safety Evaluations [link: https://www.anthropic.com/research/building-strong-safety-evaluations]\n\nHow to calibrate one\nA person who knows the work labels 50 to 100 real outputs pass or fail, with a one-line reason each.\nSplit the labels: one part for tuning the judge prompt, one part kept aside.\nRun the judge on the kept-aside part and fill in the four counts.\nReport the two rates. Improve the prompt on the tuning part, then measure again on the kept-aside part.\nOn 60 kept-aside outputs\tPerson: fail (15)\tPerson: pass (45)\nJudge: fail\t12 caught\t4 false alarms\nJudge: pass\t3 missed\t41 passed\nRate\n\tCount\tValue\n\nFailures caught, the true positive rate\t12 of 15\t80 percent\nGood outputs passed, the true negative rate\t41 of 45\t91 percent\nRaw agreement\t53 of 60\t88 percent, and it hides the 3 misses\n\nA judge that misses one failure in five can advise. It should not block a release on its own.\n\nRead more: AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], Who Validates the Validators? [link: https://arxiv.org/abs/2404.12272]\n\nKnown biases and their fixes\nBias\tWhat the judge does\n\tFix\n\nPosition\tfavours the first option shown\trun both orders and keep only verdicts that agree\nLength\tfavours the longer answer\task one narrow question, not “which is better”\nSelf-preference\tfavours text its own model wrote\tjudge with a different model family\nLeniency\tfinds a real problem, then talks itself out of it\ta separate judge with a strict rubric, reason first\nCriteria drift\tyour own standard moves as you read outputs\tlabel some outputs before you fix the rubric\n\nZheng and colleagues measured the first three. Panickssery and colleagues showed that a judge can recognise and favour its own writing. An Anthropic harness study reported the leniency case, and Shankar and colleagues named criteria drift.\n\nRead more: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena [link: https://arxiv.org/abs/2306.05685], LLM Evaluators Recognize and Favor Their Own Generations [link: https://arxiv.org/abs/2404.13076]\n\nWhen a judge may block\nCondition\n\tWhy\n\nIts two rates were measured on outputs it was not tuned on\totherwise you measured the tuning\nThe rates are good enough for the cost of a wrong verdict\ta release gate needs higher rates than a draft flag\nIts prompt and model are pinned\ta silent change makes the old rates meaningless\nA person still reads a sample of its passes\ta judge extends human review and does not replace it\n\nRead more: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tDo this instead\n\nA 1-to-10 scale\tscores drift between runs and reviewers\tyes-or-no answers to narrow questions\nThe writer grades its own work\tit praises what it wrote\ta separate judge from another model family\nAn unmeasured judge blocks a release\tan unknown share of failures ships\tmeasure both rates on kept-aside labels first\nThe judge changes during a climb\tthe score moves because the judge moved\tpin the prompt and the model\nOnly code checks on prose\tthe page is valid and still unclear\tone narrow judge question and a human sample\nAgreement is the only number reported\ta judge that passes everything looks excellent\treport failures caught and good outputs passed\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n\nTry it\n\nTRY THIS MONDAY\n\nTake 20 answers from your own chats in claude.ai, Claude Desktop or Copilot Chat. Mark each pass or fail yourself, with one line saying why.\nOpen a fresh chat. Paste the judge prompt above with one answer at a time, and write its verdict next to yours.\nCount the failures it caught and the good answers it passed. If it misses more than one failure in five, it advises and you decide.\nNext\nRepeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]: a judge’s verdict on one run is one sample.\nNegative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]: plant a known-bad output and confirm the judge fails it.\nSources\nCalibrating model graders against human experts: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nPass or fail labels from one domain expert, kept-aside labels, true positive and true negative rates: Hamel Husain, with contributions from Shreya Shankar, AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], 2026. Verified 2026-12-09.\nCriteria drift: Shreya Shankar, J. D. Zamfirescu-Pereira, Björn Hartmann, Aditya Parameswaran and Ian Arawjo, Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences [link: https://arxiv.org/abs/2404.12272], 2024. Verified 2026-12-09.\nA judge talking itself out of real issues, and separating the worker from the judge: Prithvi Rajasekaran, Anthropic, Harness design for long-running application development [link: https://www.anthropic.com/research/harness-design-long-running-apps], 2026. Verified 2026-12-09.\nJudge biases toward longer and first-shown answers, and narrow yes-or-no criteria: Anthropic, Building Strong Safety Evaluations [link: https://www.anthropic.com/research/building-strong-safety-evaluations], 2026. Verified 2026-12-09.\nPosition, length and self-preference bias measured: Lianmin Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena [link: https://arxiv.org/abs/2306.05685], 2023. Verified 2026-12-09.\nA judge recognising and favouring its own writing: Arjun Panickssery, Samuel R. Bowman and Shi Feng, LLM Evaluators Recognize and Favor Their Own Generations [link: https://arxiv.org/abs/2404.13076], 2024. Verified 2026-12-11.\nThe judge prompt and every count on this page are illustrative.\n← Previous: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Model judges, and how to trust them [link: /ai-harness-engineering/talk/loop-engineering/slides/#/model-judges]\nNext: Repeated runs: pass@k and pass^k → [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

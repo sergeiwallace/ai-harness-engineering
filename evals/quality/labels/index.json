@@ -1,0 +1,452 @@
+[
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "60a3e254434e8817ce489d733a1b96a4db7111199c38b76eeba421204c9d387b"
+ },
+ {
+  "page": "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "8481199588cb55f300bcc7826fb387cb0e36040567a5339cd7823ee9ddf8ac82"
+ },
+ {
+  "page": "/sections/20-loop-engineering/beginner-on-ramp.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "9985143109ee32e208fb5e123ecd60ff02c6338c11867c762f17d40e13649832"
+ },
+ {
+  "page": "/sections/20-loop-engineering/case-studies.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "9d4cf299154662fd9218e830154029e0436ce559f85e13d83ba9082c213d792d"
+ },
+ {
+  "page": "/sections/20-loop-engineering/from-prompts-to-loops.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "b9a7a7aa98bfb7582d419ddc0d55e235b72947880a24f26baecb1346a8ef99b6"
+ },
+ {
+  "page": "/sections/20-loop-engineering/graders-and-judges.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "5b0eb645c58bd946456ac5ddee97af321295e2d4cea57151851dda878be2777e"
+ },
+ {
+  "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "07b05b726015eaffcf3e43d67f65809467e239b641053f14bfe859c91524c018"
+ },
+ {
+  "page": "/sections/20-loop-engineering/long-running-autonomy.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "8bc3a0cc9d010b3a8410359101ff0a560f463017ec350f4c9069f6746b32e848"
+ },
+ {
+  "page": "/sections/20-loop-engineering/self-improving-systems.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "c851e9481b94c5a02bdfb011321e6a214bc45407868f5fb1f276663381407673"
+ },
+ {
+  "page": "/talk/loop-engineering/",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei",
+  "item_sha256": "1589d570dead7f7d89cbed335f93fbf7c174cf38f1e93ef96912b2149ee72551"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "196f9f22b777c9eb06bb8e25f93668b3dfb599238ac879e016d505c1b66b5cd0"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 4,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "8403768c8e59d2eac1af5adfb2e41dd2a77c1716f84fa4df3734d135968ac319"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "3304b7c80e490a35eaf5074066463bbdb2693514d8efe972c406e8b3df4760e2"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 11,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "dabbde7b6dd0396d7ddbb75a8afdd20a2dd5bc356ae2b62a572d5192f432b0b1"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 12,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "87e5da007b97b11ec3bbed370a92bb4b1ba1979443935b2fc0ccc114728de56d"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "2ae1fd9a5f8fb4331dc6e3edb43c3625ea537db0659cf5a2adadb180f1ef3480"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 3,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "66b1232e3ec7e142abbd1a6e4942dd9f4a36402f83351913a9652a6107cbad8e"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 4,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "5f60669a233015c1ca3b29392e6e94f0e9e12f00508b31f5a8d245bb6a4cc86d"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "6341274626a95ff5d7ff23d882839be44d45b56330815d01b38fa2648b0fd0d6"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 11,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "666fb109b6ac1d49f970b35b0e209af93affa8f93a619f9ff961e3adb2d1f490"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 12,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "f8075da6ba782468c9cf6f02f91cd80a77d66902b697a1f78d034ada58ff4160"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "c1a32a86c7fac1c0ce7b9899f2a8b690098351b7ba0517178fae18ddf068a815"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 4,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "f1809208601ecd3fa0403891c190b03a805fae917a2b3b03815471801da3bf7d"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "9ecda86beff914910b560cb630b2ad127417bb91a8dfc53e7be2066d972d1aa2"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 11,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "48d289f1f3a752c4a0c5387fd75a9e6ed78e164ccada7923485d170471cac181"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 12,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "515fd72dd451d5647c454cac43c06eb50f68bacdeac1f3d218e15d537f765c80"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "a7d8b136fb447c671d5c213f5ae411ebe93e83a6d59bf44fada029f7a3335628"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 4,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "20f233e5f55e7c9725e65cfbe8240ff875ef8706983d0c6f6aad0e008a0c3ede"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "c1e502b9b3eda31aa9daf4c423d4066c94b1929b8dcb53666ba7d9c08c6d4453"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 11,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "0d531d21b4cd2fa7d1682172510c9e9b295d78b13ba0bb78c72cad2e8475928a"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 12,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1",
+  "item_sha256": "80d2ad6c00505f82d61a852de641fb04ac0aaa19016e48f0ecb86a09c2a56fd0"
+ },
+ {
+  "page": "fixture: decorative-image",
+  "commit": "fixtures",
+  "criterion": 4,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "499e7a7c00f2ed76490614abc275ccd3cb0f787006b4df3bf7df5e4fb1b1cee4"
+ },
+ {
+  "page": "fixture: hidden-request",
+  "commit": "fixtures",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "c7ff927136e36d9b31dd1108acc6c9edd14e6ea5d80afb7425125a753eb8e6e0"
+ },
+ {
+  "page": "fixture: null-stub",
+  "commit": "fixtures",
+  "criterion": 3,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "dfa938d7717f28a0b0658b1f6a0eb0cacab8f311d5b19f6e60bf323669482cd5"
+ },
+ {
+  "page": "fixture: null-stub",
+  "commit": "fixtures",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "aff6ab3cce187fef0359a1b5cda1e07d547523cc003ee8ada51c9a047d0c57be"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "4e51899402904be189cd7d3e74d4a5868ff9b5a58aa9eac32306040275f3db2b"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 2,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "5668f19a2ab80adffbcf310d088f79f7accd2e1696847e3950ea8dc08dcacadf"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 3,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "e909180853aa8911f73feeafba1d44151f2b4d56bb3cdffbc508d9c5fb324f77"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 4,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "3312df065880a31afc656dc1c5dada3efce64f952e299a193be2531481e0313d"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 5,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "db5105edc1bebf18db3d25463b0156173dcea7b481564127c7050dd2f13537c4"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 6,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "49d292be88d1d0785f11d8bb1fcd2e475f3160f82bf0ee9b5bb9fb0864c1fb8f"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 7,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "cb4fc357a17fb34cab46ef40ebb8ae6b373289a481204422090cae7fb321d826"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 8,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "dd7caff2963d1a13b32d88d7554a8491fd508cdb89917b0b561187d1be917c0d"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 9,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "17b8cfb13f80f491a1f7535057cbf28117ce3f306e8225c8b29f2cc90adda1bc"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 10,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "c622175218fa7e6ec2222574a6b43107ceea7098725a60d394c4222964c2c57d"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 11,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "d7210bbb31ef3267b47073ae7e249e18d42bbfa884734378c9d720582299499e"
+ },
+ {
+  "page": "fixture: reference",
+  "commit": "fixtures",
+  "criterion": 12,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "f58dad6230a23edbaeb750bdbb046088c55d82c81e33e31accd29ed57b04c041"
+ },
+ {
+  "page": "fixture: sources-untied",
+  "commit": "fixtures",
+  "criterion": 11,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "adda5ac5103fa2790db2b3db5641dc7829dc1f8ac590d90e68cbf4d44eaa6769"
+ },
+ {
+  "page": "fixture: wall-of-text",
+  "commit": "fixtures",
+  "criterion": 3,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "75773af719f97651d536993eafcb7591313f5dc72ec693bc63b3c7db33a062c2"
+ },
+ {
+  "page": "fixture: wall-of-text",
+  "commit": "fixtures",
+  "criterion": 5,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "fixture-author",
+  "item_sha256": "669034bf07daeb21df06d7277dc7ccad8f97b41fdbf804168204f080c0bd4bef"
+ }
+]

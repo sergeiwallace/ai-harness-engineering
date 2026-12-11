@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "337b6c05684f561309dc54a1f5512d7980ff68217a198dd0b1c7f61fd3f2c06d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "d6186c4b13b2b44140627dc52fe8322121851d1f6912d8dc649d204209e5989a",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "dee64b78c1c3591392c3ad91bd6ddc05a47dec0f3b365da719f664eeeb33e2dd",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 235 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "87652904547eea3c3571a7e7bbea129130ef319a007ff732289b21f147a3cfc8",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by a long intro paragraph, then a contents list and a table; it has no key-points list and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "168c641342dcdf48e0ac99cae9ee8a91a5db2b12443225a94ebce0bafdfbb588",
+   "verdict": "fail",
+   "reason": "None of the four screens, closed or opened, shows a diagram; there are only tables, lists and prose, so nothing shows labelled parts explaining an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "6220132a8f2fe9d2477ab09ef4f79d00028292b653218d8a0138da2233397d33",
+   "verdict": "fail",
+   "reason": "Screen 1 opens with an introductory paragraph that runs about six lines, from 'A self-improving system is a loop' to 'among the earlier methods'."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "6b426cc359b380b59c34d1777ca0848f67da1b5e349bc83c7478bf993d00d20e",
+   "verdict": "fail",
+   "reason": "The section \"Four of them in more detail\" is about 1018 px of paragraphs under four subheadings, with no figure, table or short list, and a skimming viewer cannot take it in quickly."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "de856399530d079e52b24b2c40534ff95ae231f168cc6781f8a0c0a2e261e885",
+   "verdict": "fail",
+   "reason": "The \"Four of them in more detail\" section's first screen holds only paragraphs under subheadings, with no figure, table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "82d0d97c5e9d6f9b20d5baa14719e95172d8e57a90b4423d7f29549babd772f6",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line: \"What each method changes\", \"Four of them in more detail\", \"Where they break\" and \"Pitfalls\" end without one."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "c851e9481b94c5a02bdfb011321e6a214bc45407868f5fb1f276663381407673",
+   "verdict": "pass",
+   "reason": "The DSPy/GEPA section works an example from 61 to 72 and 69 percent, \"What each method changes\" compares six methods, and \"Where they break\" tables five failures."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "63051eb957fa4226281d5826a174abefdff9eb37544d9e093d7d214a1821ac70",
+   "verdict": "fail",
+   "reason": "Terms like harness, generator, held-out split, few-shot examples, traces, diff and null-change control go unexplained, and the opening screens carry no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "b463719a5e9e5bdc769cd4235f66119c74d9ad649fb0a279fed510a7e100c5b2",
+   "verdict": "pass",
+   "reason": "Each outside claim matches a named Sources entry: GEPA's RL result, AlphaEvolve's 48 multiplications, DGM's marker removal, the 2026 papers, GitHub and LangSmith. The pipeline numbers are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "fbd43cfe6c9dcfaedee27c593ce18ee95ed446383a948df4f07e9458c9ce0a51",
+   "verdict": "fail",
+   "reason": "There is no hands-on try-it step: 'A safe shape for a personal harness' is a design outline, and 'Pitfalls' follows it, splitting what-goes-wrong around it before Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2140,
+  "cache_read_tokens": 35463,
+  "cache_write_tokens": 21087,
+  "cost_usd": 0.217258
+ }
+}

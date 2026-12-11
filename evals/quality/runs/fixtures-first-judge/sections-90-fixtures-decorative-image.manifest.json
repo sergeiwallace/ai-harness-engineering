@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/decorative-image.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "75ee1ab67e262c815c3401c09b2f99d5d5544c05d6b55f99c00a84795a303261",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "270aff562ad476c5ffd586d8aa4ce22946579e68df6b4b3b4fc4aa7754c16c99",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "8d9ff1b0e7f232ef5dce5226dfe5f9d51026505fdc21d133509078d572dbf22b",
+    "scroll_y": 1808
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "75ee1ab67e262c815c3401c09b2f99d5d5544c05d6b55f99c00a84795a303261",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "f4126e6f4237290d218e0cb096a05b38299665c078954339348cb1ad0d0da43f",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "186f913654f61bcbf99fccba36e4535e1ab5928ae0bb3d53865220682d16ee9c",
+    "scroll_y": 1972
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "600d0033188dbf76685df7a32203ed31287cf96630c346c8bc724ac9772f3853",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "dc5f0bc1371cb3ab8be2d8bd1eae11a1eb136e68074a9ea556d90830f42348ae",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "150 open": [],
+   "200": [],
+   "200 open": [],
+   "250": [],
+   "250 open": []
+  }
+ },
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 3,
+ "blocks_opened": 1,
+ "screen_count_open": 3,
+ "visible_text": "Graders: check with code first\n\nA grader is a check that marks one AI answer pass or fail.\n\nKey points\n\nCheck with code wherever a program can decide. It is cheap and never changes its mind.\nAsk a second model only what code cannot check.\nHave a person read a small sample.\nGrade the answer you got, not the story about it.\n\nGraders at a glance.\n\nWhat a grader is\nKind of grader\tWhat it is\n\tWhen it runs\n\nCode check\tA program that tests one fact, such as “the answer contains the order number”\tOn every answer\nModel judge\tA second AI model that is given the answer and one yes or no question\tOnly on answers that passed the code checks\nPerson\tSomeone who knows the work and reads the answer\tOn a small sample\n\nRead more: Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents] (Anthropic, 2026).\n\nWhy the order matters\n\nWhy the order matters.\n\n[[expandable block, closed until clicked]]\nWorked example: the numbers in the picture, step by step\nYou start with 40 pages that an AI wrote.\nCode checks fail 9, so 40 - 9 = 31 pages go on.\nThe model judge reads those 31 and fails 4, so 31 - 4 = 27 go on.\nA person reads 5 of the 27 and finds 1 more bad page.\n\nThe model judge read 31 pages instead of 40. The person read 5 instead of 40.\n\n[[end of expandable block]]\n\nRead more: Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents] (Anthropic, 2026).\n\nHow to grade: the result, not the story\nGrade this\n\tNot this\n\tWhy\n\nWhat is true afterwards: the email was sent\tWhat the AI says: “I sent the email”\tA confident report can describe work that never happened\nThe final answer\tThe steps taken to reach it\tThere is more than one good way to get there\nThe page a reader sees\tThe file behind the page\tA valid file can still show a broken page\n\nRead more: Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents] (Anthropic, 2026).\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tWhat to do\n\nThe check trusts the report\t“All done” on work that was not done\tLook at the result yourself\nThe check is too strict about steps\tA correct answer fails\tCheck the final answer only\nThe check passes everything\tA bad answer you paste in still passes\tFix the check before you trust it\nThe model judge drifts\tThe same answer gets two verdicts\tAsk one yes or no question, and repeat it\n\nRead more: AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/] (Hamel Husain, 2026).\n\nTry it\n\nTRY THIS MONDAY\n\nCopy ten answers from claude.ai, Claude Desktop or Copilot Chat into a spreadsheet.\nWrite one check a formula can do, such as “contains the order number”.\nPaste in one answer you know is bad. If it passes, fix the check.\n\nRead more: AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/] (Hamel Husain, 2026).\n\nSources\nThree kinds of grader, and grading the result instead of the steps: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026.\nPass or fail labels from one person who knows the work: Hamel Husain, AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], 2026.\nThe forty-page example and its numbers were made for this page.\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}
