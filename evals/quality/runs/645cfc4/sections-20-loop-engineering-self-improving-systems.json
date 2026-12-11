@@ -1,0 +1,132 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "a9d460de2712780bb8daf3cf142ce101ec2b0ca4e6f3037a4c5a43917d9eb7e3",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "efd44152fa0c12d6d0cc6d215f091f6ea647951fd5a5039b4f20d01a0881fa5b",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "e03d6b1b302db39ccea3d3e4ca3a49a25e0c4d63ffe3819464013702608f2fd0",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "b66bb45f52017a4d23436b2ec628369186242a4dc02d4456aa996e518c323593",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead sentence rather than a paragraph, five short key points, and the full labelled diagram of four improvement targets."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "6846b6d4903da61adc84556a643e263681630f5efb01104bbaa84be08f12ffd3",
+   "verdict": "pass",
+   "reason": "The four figures on screens 1–4 (row diagram, loop-edits diagram with its single arrow, two bar charts) are consistently styled, undistorted, fully labelled, and each explains one idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "0ea6cdffa5e6c488385e0b59b9826ee30f64290eb921cc2ce3bd2c7b1fd4570b",
+   "verdict": "pass",
+   "reason": "Across all eight screens, prose paragraphs and figure captions run at most two lines, such as the screen 3 caption and the screen 4 intro."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "6c5c5cfd7e114ffd9faba831509198511970fec09bab2c19c60712a93647de37",
+   "verdict": "fail",
+   "reason": "The 'Honest limits' section stacks a chart, a dense three-study table, three bullets and a collapsed block, which is more than one figure, table or list to grasp in seconds.",
+   "confirm": {
+    "verdict": "fail",
+    "reason": "The 'Honest limits' section stacks a chart, a dense three-study table, three bullets and an expandable block, so it cannot be grasped in a few seconds."
+   }
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "598be0eef3f888bf5510038a5322b4ad2501cbc74a4b5e2c7e525ca5858332a5",
+   "verdict": "pass",
+   "reason": "Every section opens on its first screen with a figure, table or list, and at most one sentence comes first (two lines in \"How it works\"); blocks are clearly spaced.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section opens with a table, figure or list; only 'How it works' (two-line sentence) and 'Where the evaluator sits' (one line) have a single lead sentence, and blocks are spaced."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section opens with a table, figure or list on its first screen; only \"How it works\" and \"Where the evaluator sits\" have one short sentence first, and blocks are spaced."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "d763a2871ce0598402b87ddbce5fba46d9918c38c8118248a802800a7ade854e",
+   "verdict": "pass",
+   "reason": "Every content section, from \"What the loop edits\" to \"What goes wrong\", ends with a Read more line, and the long detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "a85cbc3e9f09d5f5bed218f8a2b4a84a24d7413bf28614295dfa52f8edaa8da1",
+   "verdict": "pass",
+   "reason": "The \"How it works\" section has a worked example scoring three candidates (27 of 40, 6 of 10), the page has comparison tables, and \"What goes wrong\" is a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "f2524a05b2161da7663902303fe267012f65e8277457590f20598b290becc53b",
+   "verdict": "fail",
+   "reason": "The word list covers six terms, but the later sections use \"RSI\", \"reinforcement learning\", \"hooks\", \"diff\", \"overfit\" and \"generalized poorly\" without explaining them for a chat-app user."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "55dc16f7ef442c7339c82e7d801b7b9edf3455a18abc9b6726f4f37a1f733730",
+   "verdict": "pass",
+   "reason": "Each figure, quote and finding (GEPA, AlphaEvolve, Darwin Gödel Machine, Self-Harness, RSI Tax, Rethinking, Waiting for Gödel, Lin, Copilot) matches a named entry in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "038d65e20d55bad1bc7b42159686062059efc305765b53c856c8bc5bd34f3cad",
+   "verdict": "pass",
+   "reason": "Sections run in order: opening definition and 'What the loop edits', then 'Why it matters', 'How it works', later 'What goes wrong', 'Try it', and 'Sources' last."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3606,
+  "cache_read_tokens": 60496,
+  "cache_write_tokens": 34769,
+  "cost_usd": 0.357395
+ },
+ "carried_from": "bdd6113"
+}
