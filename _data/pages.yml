@@ -7,6 +7,9 @@
 - url: "/talk/loop-engineering/"
   title: "Self-Improving AI Loops: Hill-Climbing with Evals"
   level: 0
+- url: "/talk/loop-engineering/run-sheet.html"
+  title: "Presenter run sheet"
+  level: 1
 - url: "/loop-visualization/"
   title: "Loop visualization"
   level: 0

@@ -106,3 +106,54 @@
   document.addEventListener('DOMContentLoaded', function () { keepHyphenated(); fit(); });
   var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
 })();</script>
+<script>
+(function () {
+  var KEY = 'loopTalkPresent', root = document.documentElement, q = location.search;
+  if (/[?&]present=0\b/.test(q)) { try { localStorage.removeItem(KEY); } catch (e) {} }
+  else if (/[?&]present\b/.test(q)) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  var on = false; try { on = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (on) root.classList.add('present');
+  function set(v) { root.classList.toggle('present', v); try { if (v) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {} if (v) window.scrollTo(0, 0); }
+  function go(which) { var a = document.querySelector('.talk-bar a[data-talk="' + which + '"]'); if (a) { location.href = a.href; return true; } return false; }
+  document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('a[data-talk="toggle"]'); if (t) { e.preventDefault(); set(!root.classList.contains('present')); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var el = e.target; if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    if (!document.querySelector('.talk-bar')) return;
+    if (e.key === 'p' || e.key === 'P') { e.preventDefault(); set(!root.classList.contains('present')); return; }
+    if (!root.classList.contains('present')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (go('next')) e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (go('prev')) e.preventDefault(); }
+  });
+})();
+</script>
+<style>
+  .talk-card { display: none; }
+  .talk-bar { display: flex; gap: 1rem; justify-content: space-between; margin: 0 0 1rem; padding: 0.4rem 0.75rem; font-size: 0.8125rem; background: #f3f4f8; border-radius: 6px; }
+  .talk-bar > span { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .talk-bar-mid { text-align: center; flex: 2 1 0 !important; }
+  .talk-bar-next { text-align: right; }
+  .talk-off { display: none; }
+  html.present .talk-on { display: none; }
+  html.present .talk-off { display: inline; }
+  html.present .side-bar, html.present .main-header, html.present .page-nav, html.present .page-meta, html.present .site-footer { display: none !important; }
+  html.present .main { margin-left: 0 !important; max-width: none !important; }
+  html.present .main-content-wrap { max-width: 112rem; margin: 0 auto; padding: 0 3rem 5rem; }
+  html.present .talk-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr); gap: 3.5rem; align-items: center; min-height: calc(100vh - 4.5rem); box-sizing: border-box; padding: 2rem 0; }
+  html.present .main-content .talk-card-kicker { font-size: 1.15rem !important; color: #5c5962; margin: 0 0 0.75rem; }
+  html.present .main-content .talk-card-title { font-size: 3.4rem !important; line-height: 1.12; margin: 0 0 2rem; font-weight: 700; color: #1f2a44; }
+  html.present .main-content .talk-card-points { font-size: 2rem !important; line-height: 1.35; margin: 0; padding-left: 1.2em; color: #1f2a44; }
+  html.present .talk-card-points li { margin-bottom: 0.7em; }
+  html.present .talk-card-figure { margin: 0; }
+  html.present .main-content .talk-card-figure img { width: 100%; max-height: 78vh; object-fit: contain; }
+  html.present .main-content .talk-card-figure figcaption { font-size: 1.05rem !important; }
+  html.present .talk-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; margin: 0; border-radius: 0; padding: 0.7rem 2rem; font-size: 1rem; background: #1f2a44; color: #fff; }
+  html.present .talk-bar a { color: #fff; }
+  .talk-entry { margin: 0 0 2rem; padding: 1.5rem 1.75rem; border-radius: 10px; background: #1f2a44; color: #fff; }
+  .main-content .talk-entry p { margin: 0 0 0.5rem; }
+  .main-content .talk-entry .talk-entry-kicker { font-size: 0.9rem; color: #c9d1e0; }
+  .main-content .talk-entry .talk-entry-title { font-size: 2.25rem; line-height: 1.15; font-weight: 700; color: #fff; }
+  .main-content .talk-entry .talk-entry-sub { font-size: 1.2rem; color: #e6f2f1; margin-bottom: 1rem; }
+  .talk-entry .btn:not(.btn-primary) { background: #fff; color: #1f2a44; }
+  @media print { .talk-bar { display: none; } }
+</style>
