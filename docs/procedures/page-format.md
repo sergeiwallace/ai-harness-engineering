@@ -38,10 +38,10 @@ or add `?present` to the address) shows that card as the first screen and the pa
 
 | Rule | Detail |
 |---|---|
-| One `##` section is one screen | It opens with a visual, a table or a list, after at most two sentences of lead text |
+| One `##` section is one screen | With blocks closed it fits on one 1920x1080 screen, about 950 pixels from its heading to the next. It shows a visual, a table or a list after at most one sentence of two lines. A longer section is split in two, cut, or moved into an expandable block or a depth page. Sources and Next are exempt |
 | Tables and lists carry the content | A comparison is a table. A sequence is a numbered list. A set of options is a table with a "use when" column |
 | Short paragraphs only | Outside an expandable block, no paragraph runs longer than three lines at 1920x1080, about 45 words |
-| Detail sits behind a link | Each section ends with a "Read more:" line of one to three links: a deeper page of this site where one exists, otherwise a named outside source |
+| Detail sits behind a link | Each content section ends with a "Read more:" line of one to three links: a deeper page of this site where one exists, otherwise a named outside source. Key points, Try it, Next and Sources need none |
 | An expandable block stays short | A worked example or a caveat of a few lines can sit in an expandable block. Anything longer moves to a depth page |
 | Space between blocks | A blank line before and after every table, list, image and expandable block |
 
@@ -78,15 +78,16 @@ would list it.
 
 ## What every talk-path page carries
 
-The talk path is the Loop Engineering section, the Evaluations section, the loop talk page and the
-loop visualization page.
+The talk path is the Loop Engineering section, the Evaluations section and the loop talk page. The
+loop visualization sits in the appendix until its owner calls it ready, and no talk page links it.
 
 | Part | Rule |
 |---|---|
 | Hero visual | One diagram or chart near the top, in the site's diagram style, with alt text and a caption that says where it came from |
 | Key points | 3 to 5 bullets on the first screen |
 | Depth | More than a definition: at least one worked example with real numbers, one comparison table and one table of what goes wrong |
-| Read more links | Every section ends with a "Read more:" line |
+| Word list | A table headed "Words on this page" on the first two screens: at most six rows, each definition under twelve words, covering every term a person who uses only a chat app would not know |
+| Read more links | Every content section ends with a "Read more:" line |
 | "Try this Monday" box | Two or three steps a person can do in Claude Desktop, claude.ai or GitHub Copilot, with no custom harness |
 | Sources | Every claim that is not the site's own carries a source in the page's Sources list |
 | Order | What it is, why it matters, how it works, what goes wrong, try it, sources |
@@ -122,7 +123,7 @@ and a "Try this Monday" box only where one helps.
 
 ## Words
 
-- Define each term in one sentence where it first appears.
+- Define each term in one sentence where it first appears, or in the page's word list.
 - No em dashes. No private tracker ids, machine names or local paths.
 - No person's name other than Sergei's, except the published author of a cited public source.
 
