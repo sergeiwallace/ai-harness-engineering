@@ -65,12 +65,18 @@ in a checkout of that commit. Admission builds each null and adversarial tree th
 those trees fail on the defect they plant, never on a missing build.
 
 The cache grew by about 1.3 GiB an hour while checks ran, so each `browser_check.py` command
-first prunes it. It keeps 3 site builds, the builds of the trees the command runs on first and
-then the newest others, and the 2 newest screenshot sets per check, and deletes the older ones,
-oldest first. It deletes only directories named like a build or a screenshot set, directly under
+first prunes it. It keeps 8 site builds, the builds of the trees the command runs on first and
+then the most recently used others, and the 2 newest screenshot sets per check, and deletes the
+older ones, oldest first. Eight covers four gates running at once, each with a base and a head
+build. A build counts as used when `build` makes or reuses it and when a check opens it. A build
+used in the last hour is never deleted, nor is one a running check holds: each check takes a
+shared lock on its build directory until it exits, and the prune deletes a build only after
+taking an exclusive lock on it without waiting. Before this, with 3 builds kept, gates running
+at the same time deleted each other's builds and their trials failed for no reason in the
+change. It deletes only directories named like a build or a screenshot set, directly under
 `site-builds/` or `shots/<check>/`, and never follows a link. Inside a trial the build cache is
-read-only, so nothing is deleted there. Build every tree an admission needs in one call,
-`browser_check.py build <tree>...`, so none is pruned before the admission runs.
+read-only, so nothing is deleted there; the lock still holds there, since it is taken on the
+same directory.
 
 The checks replace the site's search index with an empty one. Building the 2 MB index takes
 about four seconds of script time on every page load, which made a full pass of the pages too
