@@ -15,6 +15,34 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.4] - 2026-12-11T10:38:01Z
+
+[Pull request #44](https://github.com/sergeiwallace/ai-harness-engineering/pull/44): Six Loop Engineering pages get word lists, one-screen sections and labelled diagrams.
+
+### Changed
+
+- `assets/images/20-loop-engineering/hill-climb.svg`
+- `assets/images/20-loop-engineering/long-runs.svg`
+- Anatomy of an eval-driven loop (`sections/20-loop-engineering/anatomy-of-an-eval-loop.md`)
+- Start here: loops without a custom harness (`sections/20-loop-engineering/beginner-on-ramp.md`)
+- From prompts to context to loops (`sections/20-loop-engineering/from-prompts-to-loops.md`)
+- Hill-climbing and its traps (`sections/20-loop-engineering/hill-climbing-traps.md`)
+- Loop Engineering (`sections/20-loop-engineering/overview.md`)
+- The ratchet (`sections/20-loop-engineering/the-ratchet.md`)
+
+## [0.10.3] - 2026-12-11T10:22:56Z
+
+[Pull request #43](https://github.com/sergeiwallace/ai-harness-engineering/pull/43): Five Evaluations pages get a word list, one block per section and a reordered case study.
+
+### Changed
+
+- `assets/images/24-evaluations/ablation.svg`
+- Benchmarks and saturation (`sections/24-evaluations/benchmarks.md`)
+- Case study: green checks, broken page (`sections/24-evaluations/case-study-green-checks-broken-page.md`)
+- Negative controls and ablations (`sections/24-evaluations/controls-and-ablations.md`)
+- Model judges and how to trust them (`sections/24-evaluations/model-judges.md`)
+- Repeated runs: pass@k and pass^k (`sections/24-evaluations/repeated-runs.md`)
+
 ## [0.10.2] - 2026-12-11T10:09:18Z
 
 [Pull request #42](https://github.com/sergeiwallace/ai-harness-engineering/pull/42): Three tables fit the page at 200 percent zoom, and skim pages link the two newest depth pages.

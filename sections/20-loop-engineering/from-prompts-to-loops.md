@@ -93,7 +93,7 @@ Read more: [Improving Deep Agents with harness engineering](https://www.langchai
 | a checklist that blocks the agent from stopping before it has verified | loop |
 | loop detection | loop |
 
-The layer labels in the second table are this site's reading of the changes, not the authors' own.
+The layer labels are this site's reading of the changes, not the authors' own.
 
 <details markdown="1">
 <summary>Caveats, and two reasons loops became practical</summary>
