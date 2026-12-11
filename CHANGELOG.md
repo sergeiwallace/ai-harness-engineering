@@ -11,7 +11,28 @@ is a page.
 
 Write an entry with `python3 scripts/site_version.py bump --patch --pr <number> --summary "<one
 line>"` (or `--minor`) after the change is committed. The `site/version` evaluation case refuses a
-change to a rendered file that has no matching version and entry.
+change to a rendered file that has no matching version and entry. Before pushing, run `python3
+scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
+carries no new version.
+
+## [0.9.2] - 2026-12-11T08:14:00Z
+
+[Pull request #23](https://github.com/sergeiwallace/ai-harness-engineering/pull/23): Rework five talk pages as scrolling decks.
+
+### Added
+
+- `assets/images/20-loop-engineering/inner-outer-loops.svg`
+- `assets/images/20-loop-engineering/manual-loop.svg`
+- `assets/images/20-loop-engineering/ratchet-rounds.svg`
+
+### Changed
+
+- `_data/loop_talk.yml`
+- Anatomy of an eval-driven loop (`sections/20-loop-engineering/anatomy-of-an-eval-loop.md`)
+- Start here: loops without a custom harness (`sections/20-loop-engineering/beginner-on-ramp.md`)
+- From prompts to context to loops (`sections/20-loop-engineering/from-prompts-to-loops.md`)
+- Loop Engineering (`sections/20-loop-engineering/overview.md`)
+- The ratchet (`sections/20-loop-engineering/the-ratchet.md`)
 
 ## [0.9.1] - 2026-12-11T07:58:01Z
 
