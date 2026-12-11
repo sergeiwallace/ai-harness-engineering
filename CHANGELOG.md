@@ -15,6 +15,14 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.11] - 2026-12-11T13:15:44Z
+
+[Pull request #59](https://github.com/sergeiwallace/ai-harness-engineering/pull/59): Loop visualization page: the body states the ratchet rule, a change is kept only when it beats the best version kept so far.
+
+### Changed
+
+- Loop visualization (`loop-visualization/index.md`)
+
 ## [0.10.10] - 2026-12-11T12:59:51Z
 
 [Pull request #28](https://github.com/sergeiwallace/ai-harness-engineering/pull/28): The eval engine's new name, eval-ratchet, and its new address on every page and slide.
