@@ -15,9 +15,12 @@ A 42-minute talk, then 3 minutes of questions, on agent loops that score each ch
 
 **Key points**
 
-- The loop: change one thing, run the evals, and keep the change only if the score went up.
-- You leave with a case set, graders and a keep rule you can build on Monday.
+- The loop: change one thing, run the evals (the same tests every time), and keep the change only if the score went up.
+- You leave with a set of test cases, graders (checks that score each answer) and a keep rule you can build on Monday.
 - Every stop has a long version on this site, with sources.
+- A score tells you whether a change helped: see [a worked example]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [what goes wrong]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) and [what to try on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}).
+
+New to these words? [Words on this page](#words-on-this-page)
 
 ![Three boxes in a row, then a choice. Change one thing: a prompt or a setting. Run the evals: the same tests every time. Compare the score with the best so far. If the score went up, keep the change. If it did not, throw the change away. A dashed arrow returns to the first box: the next change starts from the best kept so far.]({{ '/assets/images/talk-loop-engineering/hill-climbing-loop.svg' | relative_url }})
 
@@ -47,14 +50,9 @@ Read more: [Presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | re
 | Ratchet | a keep rule that never lets the score go down |
 | Negative control | a known-bad answer the eval must fail, to prove it can say no |
 | Ablation | removing one part of a change to see which part did the work |
+| Grader | the check that scores an agent's output |
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
-
-## Why it matters
-
-A score tells you whether a change helped, and this loop keeps only the changes it confirms; these three pages hold a worked example, what goes wrong and what to try.
-
-Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}).
 
 ## Presenting from this site
 
