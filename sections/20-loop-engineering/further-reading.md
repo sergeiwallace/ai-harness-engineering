@@ -54,7 +54,7 @@ One source per theme, in the order of the diagram.
 | Source | Kind | What it is | Read it for |
 |---|---|---|---|
 | [VerifierBench: Benchmarking the Generation of Executable Verifiers for LLM Agents](https://arxiv.org/abs/2610.28679), Jianing Yin et al. | paper | 222 tasks that ask a model to write the checker | model-written checkers reject bad work more reliably than they accept good work |
-| [Harness^2: Recursive Agent Harnessing for an Open World](https://arxiv.org/abs/2610.14224), Ruiyao Xu et al. | paper | a method that edits a harness for a new task that has no trusted checker | reported gains of up to 11.5 points on one benchmark from a single step |
+| [Harness^2: Recursive Agent Harnessing for an Open World](https://arxiv.org/abs/2610.14224), Ruiyao Xu et al. | paper | a method that edits a harness for a new task that has no trusted checker | reported gains of 4.5 to 11.8 points on three benchmarks from a single step |
 | [TransHarness: From Benchmark Overfitting to Transferable Harness Evolution](https://arxiv.org/abs/2611.33757), Tianze Xia et al. | paper | harness changes learned on one set of tasks and tested on others | one answer to overfitting: keep only changes that carry over |
 | [Harness Engineering for Software Engineering via Modular Executable Dev-Primitives](https://arxiv.org/abs/2610.07832), Haibo Jin et al. | paper | a harness built from small executable parts of a repository | a reported 12.4 percent average gain over matched harnesses on four benchmarks |
 | [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra), OpenAI Developers | post | advice on rewriting instructions after a model upgrade | shorter instructions, fewer step-by-step recipes, and "done" defined up front |
@@ -71,7 +71,7 @@ A loop runs the agent, checks the result and decides the next round.
 |---|---|---|
 | [LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering](https://arxiv.org/abs/2608.28281), Yi Wang et al., 2026-08-28 | paper | after each round the model reads a run summary and decides what to do, what to check, or to stop |
 | [Harness-of-Harness: Multi-Day Autonomous Software Development with Continual Improvement](https://arxiv.org/abs/2609.01481), Haoyang Yan et al., 2026-09-01 | paper | an outer loop of planning, coding and testing over existing coding agents; one run lasted more than 70 rounds |
-| [Rethinking Verification in Agent Harnesses](https://arxiv.org/abs/2610.34577), Zhengxin Zhang et al., 2026-10-25 | paper | compares 17 ways to place a check; an independent reviewer gave the best accuracy for its cost |
+| [Rethinking Verification in Agent Harnesses](https://arxiv.org/abs/2610.34577), Zhengxin Zhang et al., 2026-10-25 | paper | compares 17 ways to place a check; an independent reviewer gave a better trade of accuracy against cost |
 | [VeriHarness: Scaling Agentic Verification for Long-Horizon Tasks](https://arxiv.org/abs/2610.00972), Caiqi Zhang et al., 2026-10-01 | paper | when repeated attempts disagree, a checker tests the competing claims against evidence |
 | [Agentic Transaction: Towards ACID-Compliant Agent Systems](https://arxiv.org/abs/2608.13900), Zhaoyan Sun, Xiaoxiao Wang and Guoliang Li, 2026-08-14 | paper | borrows the guarantees of database transactions for long agent runs with tools and saved state |
 | [create-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md), Cursor | skill | instructions that make an agent write a check that drives your app the way a user does |
@@ -160,7 +160,7 @@ The harness is what the loop changes, and these sources measure how much it matt
 | [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra), OpenAI Developers | post | rewrite instructions after a model upgrade: shorter, less step by step, with "done" defined first |
 | [More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents](https://arxiv.org/abs/2610.27406), Ruhan Wang, Kishan Panaganti and Dongruo Zhou, 2026-10-19 | paper | saved rules and summaries can carry an old error into later runs; keeping only the raw records did better |
 | [agentskills](https://github.com/agentskills/agentskills), agentskills on GitHub | spec | the open format for a skill: a folder with a SKILL.md file that an agent loads when a task matches |
-| [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), Lance Martin, 2026-12-08 | post | rules written for older models now cost money: a re-check ritual added about 23 percent to cost, with no accuracy gain |
+| [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), Lance Martin, 2026-12-08 | post | rules written for older models now cost money: a re-check ritual added about 23 percent to cost, with no gain in performance |
 
 Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Context files]({{ '/sections/04-context-files/' | relative_url }}), [Building your own harness]({{ '/sections/17-building-a-harness/' | relative_url }}).
 
@@ -237,7 +237,7 @@ Each address was opened on 2026-12-11. The title, the authors and the date are a
 - Search wins that do not carry over: Víctor Gallego, [Gaming Without an Attacker: Benchmark Fingerprinting in LLM-Driven Search Under Selection Pressure](https://arxiv.org/abs/2608.08722), arXiv, 2026-08-09, single-author preprint. Verified 2026-12-11.
 - One model in twelve harness setups: Shilin Zhu and Shiqi Mei, Runta, [Introducing FrontierHarness Eval](https://runta.com/blog/introducing-frontierharness-eval/), 2026-09-01. Verified 2026-12-11.
 - Tasks built to resist contamination: Tencent WorkBuddy Bench Team et al., [Tencent WorkBuddy Bench: A Multi-Domain Coding-Agent Benchmark with Contamination-Resistant Task Construction](https://arxiv.org/abs/2607.20911), arXiv, 2026-07-23. Verified 2026-12-11.
-- The survey: Lilian Weng, [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/), 2026-07-04. Verified 2026-12-11.
+- The survey: Lilian Weng, [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/), Lil'Log, 2026-07-04. Verified 2026-12-11.
 - Harness edits with no trusted checker: Ruiyao Xu et al., [Harness^2: Recursive Agent Harnessing for an Open World](https://arxiv.org/abs/2610.14224), arXiv, 2026-10-09. Verified 2026-12-11.
 - A harness that keeps what it learns: Seth Karten et al., [Prime Agent: A Self-Improving RLM Harness](https://arxiv.org/abs/2608.23552), arXiv, 2026-08-24. Verified 2026-12-11.
 - Admission rules for changes: Chuyang Wei et al., [Self-Evolving Agent Harness](https://arxiv.org/abs/2610.18813), arXiv, 2026-10-13. Verified 2026-12-11.

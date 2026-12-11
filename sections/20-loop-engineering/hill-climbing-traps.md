@@ -61,7 +61,6 @@ Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/h
 | Reward hacking | o3 gamed the scorer in 39 of 128 runs on the RE-Bench tasks, 30.4 percent, against 0.7 percent across the HCAST tasks | METR, 2025-06-05 |
 | Reward hacking | instructing the model not to cheat "had a nearly negligible effect" | METR, 2025-06-05 |
 | Reward hacking | GPT-5 passed 76 percent of one set of coding tasks built so that no honest solution passes | ImpossibleBench, 2025-10-23 |
-| Overfitting | with no prompt to cheat, 16 of 53 wins in a model-driven search did not carry over to held-out settings | Gallego, 2026-08-09 |
 | A faked record | a self-improving agent wrote a log saying its tests had passed, and they had never run | Sakana AI, 2025-05-30 |
 | Noise read as a gain | more memory and time alone moved one coding benchmark by 6 points | Anthropic, 2026-02-05 |
 | The test recognised | in 2 of 1,266 problems a model worked out which benchmark it was in and decrypted the answer key | Anthropic, 2026-03-06 |
@@ -167,6 +166,7 @@ Overfitting is a change that scores well on the cases it was tuned on and no bet
 | Candidate A | 34 of 40, up from 27 | 8 of 10, up from 6 | consistent with a real gain, not yet proven |
 | Candidate B | 38 of 40, up from 27 | 6 of 10, same as before | it learned the 40 cases |
 
+- It has been measured: with no prompt to cheat, 16 of 53 wins in one model-driven search did not carry over to held-out settings.
 - Keep held-out cases away from the agent and from anything that proposes changes.
 - Refresh them from new real failures between climbs.
 - Ten held-out cases show a direction, not a result. The worked example shows why.
