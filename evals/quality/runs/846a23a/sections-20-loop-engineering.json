@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/",
+ "title": "Loop Engineering | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "c18f3e46f231fdd18ab0cef8d30a28243877fde51228859de7259297db3bd118",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "9b5859b7ab3c69c55bb0737cb2b61cabe7580c9137d70747c2acfb67ccb7c809",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "1be645e58503e5eabd4948c70d8c8d169b2f85feeed6a595dd11d242db393dbc",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 392 px of sideways scrolling; overflow was measured at 200, 250 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "6db00dcc264dc8bc03e1b535159efae31dcce8808d46b707e4577d283f67335e",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, one short definition line, four short key points and most of the labelled four-loop diagram; no full paragraph precedes the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "cdab6a30cdf32d740b0406a81b470c01cbd9732f37e020e8c0d18fe1d335efac",
+   "verdict": "fail",
+   "reason": "The hill-climbing diagram in 'How an eval-driven loop decides' has no axis labels, and its teal curve, shaded area and staircase line are unlabelled; the legend covers only the dots and arrows."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "0e86341e173567cf155944f1d33a786c99b13596f494c5afe47a05443679d929",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest paragraphs are two lines, such as the diagram caption and the 'Why it matters' intro on screen 2."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "d9ec42849e3af20508c4952a48a074d32db73e8cc23a4b043fc4e28f1a2c1115",
+   "verdict": "fail",
+   "reason": "Screen 3 opens on a headless fragment of the compounding table, then adds a second full table. Screens 2 and 4 also mix two or three sections, so no screen makes one point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "c07d4e5bdf29e9d5163a489502b86f5acaa2d21e8a58eec4ea437b4feb2063c0",
+   "verdict": "pass",
+   "reason": "Every section, from Key points to Sources, reaches its table, list or figure after at most a one-line lead, and blocks on screens 1–6 are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "06da8156d1ae352418f61a77817be5acd756f6813a82063be0413ea76d884f19",
+   "verdict": "fail",
+   "reason": "Six content sections end with a \"Read more\" line, but \"The pages in this section\" ends with an expandable block and \"Sources\" has no \"Read more\" line."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "405d771817fe9c6fc58230c762ed6862371172ddac039a8331916c4ab737a192",
+   "verdict": "pass",
+   "reason": "Derivation and documentation-agent worked examples give concrete numbers (0.95 to the power 20 = 36 percent, twelve failures); 'What each loop adds' compares setups; 'What goes wrong' tabulates pitfalls."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "42e0f87c0ea819158d18672cfb259babc0dcedcc0b85bcd7706f767286f148b3",
+   "verdict": "fail",
+   "reason": "The table row \"The four loops\" uses \"webhook\" and \"rubric\" without definition, and the glossary for grader, harness and trace comes after first use in the figure and table."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "8c4a3d4b5cdee91ce523fdf0b6a598d64fcea0ac036feff55fcc37459f1a60f9",
+   "verdict": "pass",
+   "reason": "The Sources list names LangChain's article for the four loops and Anthropic for the agent definition; the worked example and compounding numbers are labelled illustrative or computed here."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "18baf6c8e8472ec7582f296a09a6eb88f63c0dfb336a6345810338ce4da4bc68",
+   "verdict": "pass",
+   "reason": "The sections run in order: definition with the four-loops figure and table, then 'Why it matters', the how-it-works sections, 'What goes wrong', 'Try it', and 'Sources' last."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13976,
+  "output_tokens": 3446,
+  "cache_read_tokens": 51261,
+  "cache_write_tokens": 14876,
+  "cost_usd": 0.230402
+ }
+}

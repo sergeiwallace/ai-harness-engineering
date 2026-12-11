@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/",
+ "title": "Evaluations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "384a4e471bddb94a30619e7793b5bc2a6ea3245cbd699e50c44d880f051b17e9",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "75170a9ff129c2dcd62ec6f9809f7f63dc3e298463d69ceb20fa03b5d19aa6b8",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "eaa47cdfd4e87bcffe6b997648e01968bd088f77d49cff93b520b76d83fd9d4e",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "baaf8d2972fb2e2bc1387eb11f0b11b4011bb9bac52f9c2d0c4f4855d161998e",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title 'Evaluations', a one-sentence definition, five short key points and a labelled case-set diagram, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "74a7202bcba9a32466659e21586b872a0cd57f37eb4bd0b7e29761074e21c5da",
+   "verdict": "pass",
+   "reason": "The case-set grid, the six-box eval flow and the version bar chart are evenly drawn and undistorted, with matching arrowheads and labelled parts, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "81cbafbe4fe3183e0a6759ed6c9e4e493d5ea43729b87053ebe80c626d8a69e6",
+   "verdict": "pass",
+   "reason": "With blocks closed, the longest paragraphs are two lines: the agent paragraph on screen 3, the repeated-runs paragraph on screen 5, and the figure captions."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "122ee0f0928a96a92c477828011a7c43f40ec824b74e5c31ebd0aa02f1a1dd83",
+   "verdict": "fail",
+   "reason": "Screen 5 packs three sections (run more than once, what goes wrong, try it), and the climb chart is split between screens 3 and 4, its labels cut off."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "99ad415b1ce5b9b39fbc329636ac6f9a8baf15621a09c37b0b1710bf5541e119",
+   "verdict": "pass",
+   "reason": "Every section opens with a figure, table or list, from the diagram under 'What an eval is' to the tables in 'What goes wrong', and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "a19f67eed815908624081aba1b11626c89d903376098ed0d010ad4473ce30b04",
+   "verdict": "fail",
+   "reason": "Most sections end with a \"Read more\" line, but the \"Try it\" section ends without one. The opening Key points section ends with a source note, not a \"Read more\" line."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "72133fd2acb3f83469dda9cac648b228d49b6d83c6f2c0ef3754add475319271",
+   "verdict": "pass",
+   "reason": "The page has a worked example with counts (40 x 3 = 120 runs, 21/26/29 of 30), a 'Without an eval / With an eval' comparison table and a 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "3e6766ca5be111d2140ae0a429c88470e9c238a77041b0515c4060b94b6fd3b5",
+   "verdict": "fail",
+   "reason": "Key points uses \"grader\" before the table defines it, and uses \"model judge\" with no definition. \"Agent loop\" and \"climb\" also appear in Why it matters without a definition."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "0e7b505da9fe1e17c204b22ccf61f1812717aaebd7a202be3266fd3ec11e5645",
+   "verdict": "pass",
+   "reason": "Outside findings such as capability and regression suites, repeated trials, held-out sets and averages hiding regressions map to named Sources entries; the climb numbers are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "b24a7dbacb40987e47e8fb24c5c5492afbe11bc668e7d6e33816cf85ef20b548",
+   "verdict": "pass",
+   "reason": "Sections run in order: definition and \"What an eval is\", \"Why it matters\", \"How it works\" with case set and repeated runs, \"What goes wrong\", \"Try it\", then \"Sources\"."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13976,
+  "output_tokens": 3155,
+  "cache_read_tokens": 46749,
+  "cache_write_tokens": 13748,
+  "cost_usd": 0.216803
+ }
+}

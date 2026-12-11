@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/from-prompts-to-loops.html",
+ "title": "From prompts to context to loops | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "7fdd4b7f884bc9256eff8b1cda3231c8fbf7369c5c720219dd5167dc8b7cfd5a",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "1f2776a5d0ecfc7449e02cd8ab632346dae28330d1980d23f96893139da3b115",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "3ed74844d0668e24fda310b07fa6e1e35805ee36ca3074c92dc3f41d005a56d1",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 263 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "7aea991ab713b00f88ac95e307263018247d1aa25fa3876d1ec2eaa5397253af",
+   "verdict": "fail",
+   "reason": "Screen 1 has the title, four short key points and the top of the nested diagram, but a two-line intro paragraph sits between the title and the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "8de316d936aa3e0ec64d6efdac6ea52b4fd17f3ac9a08b33f2d17cd9c1507095",
+   "verdict": "pass",
+   "reason": "The nested layers diagram (screen 1) and the outer-loop flow diagram (screen 3) are undistorted and consistently styled, with equal-weight labelled arrows and labelled boxes that explain the idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "cbf5be3dd9d9ae9a604a704d482d2e34fdffe284dc28f04a9632d513b14160d3",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest paragraphs are two lines, for example the intro on screen 1 and the LangChain paragraph on screen 3; others are bullets or tables."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "4279f95487013fc255a643aa9ae564ec9cb9bb5d923e6245e237c6eba96f53d4",
+   "verdict": "fail",
+   "reason": "Screens do not stand alone: screen 2 has two sections, and screen 4 opens on headless rows of the benchmark table before a second section and table."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "f26380b162f22d94cbaf9afa5f6a1305ca18de121d29aac56a5f0a62204e42c7",
+   "verdict": "fail",
+   "reason": "On screen 3, 'Why it matters: same model, better harness' opens with a two-line prose paragraph before its table, and 'The inner loop' also opens with a sentence."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "9f6ad6fd935350bac5793838cbad9da28bac5f2ef6069fbf4ef0e946492f43d8",
+   "verdict": "pass",
+   "reason": "Every content section from \"Three shifts\" to \"Try it\" ends with a Read more line, and worked examples and caveats sit in expandable blocks while body tables stay short."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "2eb4750393a4ed7167b132ee72f46282a463f8f1ceaa6c8692af5c7b2870e9ed",
+   "verdict": "pass",
+   "reason": "The page has a benchmark example with figures (52.8 to 66.5 percent, a 13.7-point gain), a five-step test-fix example, comparison tables and a \"What goes wrong\" pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "22f855c99f1213b58f607f610cba2098890a4d3fb80b4011ee6de8619f63d90a",
+   "verdict": "fail",
+   "reason": "Terms such as harness, grader, budgets and keep-or-revert rules (key points figure and 'Three shifts' table), plus hill-climbing (outer loops table), appear without definitions at first use."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "e47362ad64b4c5deb764daa4df763a07901270b138d1d320216907f726252ce9",
+   "verdict": "pass",
+   "reason": "Outside claims are each tied to a listed source, including the Terminal Bench scores (Trivedy), Weng's ordering and the Anthropic and OpenAI accounts; example figures are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "7acfdd63d52efb9b1eca174344388841896ce781c83b40bde21d1d26eb979517",
+   "verdict": "fail",
+   "reason": "The 'Why it matters' section comes after the how-it-works sections 'The inner loop' and 'The outer loops', so why precedes how only in the criterion, not on the page."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13976,
+  "output_tokens": 3121,
+  "cache_read_tokens": 48005,
+  "cache_write_tokens": 14062,
+  "cost_usd": 0.218058
+ }
+}
