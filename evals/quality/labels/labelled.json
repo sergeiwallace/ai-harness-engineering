@@ -1,0 +1,258 @@
+[
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/sections/20-loop-engineering/beginner-on-ramp.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/sections/20-loop-engineering/case-studies.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/sections/20-loop-engineering/from-prompts-to-loops.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/sections/20-loop-engineering/graders-and-judges.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/sections/20-loop-engineering/long-running-autonomy.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/sections/20-loop-engineering/self-improving-systems.html",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/talk/loop-engineering/",
+  "commit": "6f6795c",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "6f6795c",
+  "criterion": 1,
+  "verdict": "fail",
+  "source_kind": "human-outcome",
+  "labeller_id": "sergei"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 4,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 11,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/",
+  "commit": "8bf75e7",
+  "criterion": 12,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 3,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 4,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 11,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/20-loop-engineering/",
+  "commit": "8bf75e7",
+  "criterion": 12,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 4,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 11,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/sections/24-evaluations/",
+  "commit": "8bf75e7",
+  "criterion": 12,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 1,
+  "verdict": "pass",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 4,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 9,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 11,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ },
+ {
+  "page": "/loop-visualization/",
+  "commit": "8bf75e7",
+  "criterion": 12,
+  "verdict": "fail",
+  "source_kind": "anchor",
+  "labeller_id": "review-pass-1"
+ }
+]

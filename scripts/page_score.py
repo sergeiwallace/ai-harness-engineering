@@ -216,6 +216,7 @@ def cmd_table(args) -> int:
 
 
 def cmd_observations(args) -> int:
+    seen = set()
     for name in args.runs:
         for page in load_run(run_dir(name)).values():
             for row in page["criteria"]:
@@ -225,7 +226,10 @@ def cmd_observations(args) -> int:
                     "item_sha256": row["item_sha256"],
                     "verdict": row["verdict"],
                 }
-                print(json.dumps(line, sort_keys=True))
+                text = json.dumps(line, sort_keys=True)
+                if text not in seen:
+                    seen.add(text)
+                    print(text)
     return 0
 
 
