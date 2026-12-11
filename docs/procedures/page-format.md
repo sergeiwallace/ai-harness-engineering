@@ -8,7 +8,7 @@ scores a page against these rules.
 
 | Reader | What that means for the page |
 |---|---|
-| Someone in a room, reading a 1920x1080 projection from the back | Large visuals, short lines, one idea per screen |
+| Someone in a room, skimming a projected page as it scrolls | One idea per screen, carried by a visual, a table or a short list. The presenter zooms the browser to suit the room, so the page must reflow cleanly from 100% to 250% zoom |
 | A beginner or intermediate user of Claude Desktop, claude.ai or GitHub Copilot | Plain words, every term defined once, no custom harness assumed |
 | The presenter, scrolling | Each screen stands alone and the order tells a story |
 
@@ -40,9 +40,27 @@ or add `?present` to the address) shows that card as the first screen and the pa
 |---|---|
 | One `##` section is one screen | It opens with a visual, a table or a list, after at most two sentences of lead text |
 | Tables and lists carry the content | A comparison is a table. A sequence is a numbered list. A set of options is a table with a "use when" column |
-| Short paragraphs only | Outside an expandable block, no paragraph is longer than three sentences or 60 words |
-| Depth sits behind a click | Worked examples, derivations, caveats and long source notes go in an expandable block |
+| Short paragraphs only | Outside an expandable block, no paragraph runs longer than three lines at 1920x1080, about 45 words |
+| Detail sits behind a link | Each section ends with a "Read more:" line of one to three links: a deeper page of this site where one exists, otherwise a named outside source |
+| An expandable block stays short | A worked example or a caveat of a few lines can sit in an expandable block. Anything longer moves to a depth page |
 | Space between blocks | A blank line before and after every table, list, image and expandable block |
+
+## Skim pages and depth pages
+
+The site works like an encyclopedia. A talk-path page is a skim page: a person takes in each screen
+in a few seconds. The longer explanation lives on a depth page that the skim page links.
+
+| Kind | What it holds | Rules |
+|---|---|---|
+| Skim page | The idea, a picture of it, the numbers that matter, what goes wrong, what to try | Every rule on this page |
+| Depth page | The full explanation, derivations, long source notes, edge cases | The first-screen and later-screen rules. It may run long, and it links back to its skim page |
+
+A "Read more:" line is written as plain links, most useful first:
+
+```markdown
+Read more: [Depth page title]({{ '/sections/17-building-a-harness/example.html' | relative_url }}),
+[Outside source title](https://example.org/post) (Author, 2026).
+```
 
 An expandable block is written like this, and its summary says what is inside:
 
@@ -68,7 +86,7 @@ loop visualization page.
 | Hero visual | One diagram or chart near the top, in the site's diagram style, with alt text and a caption that says where it came from |
 | Key points | 3 to 5 bullets on the first screen |
 | Depth | More than a definition: at least one worked example with real numbers, one comparison table and one table of what goes wrong |
-| Expandable detail | At least two expandable blocks |
+| Read more links | Every section ends with a "Read more:" line |
 | "Try this Monday" box | Two or three steps a person can do in Claude Desktop, claude.ai or GitHub Copilot, with no custom harness |
 | Sources | Every claim that is not the site's own carries a source in the page's Sources list |
 | Order | What it is, why it matters, how it works, what goes wrong, try it, sources |
@@ -89,7 +107,7 @@ and a "Try this Monday" box only where one helps.
 ## Visuals
 
 - Use the colours and line weights of the diagrams in `assets/images/20-loop-engineering/`.
-- Text inside a diagram stays readable when the page is 1280 pixels wide.
+- A diagram scales with the page. It is never wider than its column, at any zoom from 100% to 250%.
 - Nothing is stretched, clipped or overlapping. Arrows have one size.
 - A figure taken from elsewhere needs a licence that allows reuse and a caption naming the author,
   the title, the link and the licence. With no such licence, redraw the idea and say whose idea it is.
@@ -114,6 +132,9 @@ A page is checked by using it, never by reading its source alone.
 
 1. Build the site and open the page in a real browser at 1920x1080 and at 1280x720.
 2. Scroll it one screen at a time, open every expandable block, and take a screenshot of each state.
-3. Look at every screenshot. Ask whether it renders, whether it is readable from the back of a
-   room, whether the visuals are uniform and undistorted, whether the order makes sense, and
-   whether it teaches this audience.
+3. Zoom the browser to 150%, 200% and 250% and take a screenshot at each.
+4. Look at every screenshot. Ask whether it renders, whether it reflows cleanly when zoomed,
+   whether each screen can be taken in at a glance, whether the visuals are uniform and
+   undistorted, whether the order makes sense, and whether it teaches this audience.
+
+Text size is not checked. The presenter sets the zoom.
