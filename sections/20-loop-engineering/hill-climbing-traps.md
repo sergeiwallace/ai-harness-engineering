@@ -33,6 +33,9 @@ Hill-climbing keeps a change only when a score rises, and every trap on this pag
 | Diff | the lines a change added and removed |
 | Checkpoint | a planned point where a person reviews the work |
 | RE-Bench, HCAST | two sets of tasks METR uses to test AI agents |
+| Assertion | one line in a test that states an expected result |
+| SWE-bench, LiveCodeBench | two public sets of coding tasks used as benchmarks |
+| Terminal-Bench 2.0 | a public benchmark of tasks done in a terminal |
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}).
 

@@ -34,6 +34,10 @@ A grader is the check that turns one output into pass or fail, and it decides wh
 | Model judge | a model that reads an output and answers one question |
 | Held-out cases | test inputs set aside and never used for tuning |
 | Clean container | a fresh, isolated copy of a computer for one run |
+| Schema check | a check that data has the required fields and types |
+| Sandbox | a sealed place to run code, where it can harm nothing else |
+| Browser test | a script that opens a page in a browser and uses it |
+| Build | the step that turns source files into the finished site |
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }})
 
