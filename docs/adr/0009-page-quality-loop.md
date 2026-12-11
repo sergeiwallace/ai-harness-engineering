@@ -408,3 +408,60 @@ count made by a script before the judge sees the page.
 measured gain, and never leave a named drop on the site for the talk. Confidence: medium.
 Post-build review: between the round 2 landing and the round 3 score, main held one page that the
 keep rule said to revert. The keep record for this step states the rule's own outcome unchanged.
+
+#### The settled result names four pages, and what was decided for the other two
+
+The section above was written on the readings available at 14:40Z. When every reading had
+settled, four pages scored lower, not two. The full record is
+[keep-645cfc4-to-d4eef2e.md](../changelog/scores/keep-645cfc4-to-d4eef2e.md).
+
+| Page | Before | After | What decides it | Readings, in order |
+|---|---|---|---|---|
+| Hill-climbing and its traps | 3/5 (11 of 12) | 2/5 (10 of 12) | Criterion 6 now fails: "Why it matters" stacks a chart and a six-row table | fail, fail, pass, fail, fail |
+| Verification, trust and incentives | 3/5 (11 of 12) | 3/5 (10 of 12) | Criterion 11 now fails: one finding in an expandable block points to another site page, not to the Sources list | fail, fail, pass, fail, fail |
+
+Round 2 edited neither page. On the traps page the same section has been read ten times across
+the two commits: five pass, five fail. That is a section on the edge of the criterion, and the
+stored pass was the lucky side of it.
+
+Decision: fix forward, as for the first two pages. Neither page has a worse version to remove.
+The traps page's "Why it matters" section is split in two, and the finding on the verification
+page gets its source in the Sources list. Both are a small fourth round. If that round is not
+merged by 16:10Z the pages stay as they are for the talk, and the two fails stay in the table.
+
+The session that launched the loop set time limits on the whole decision: round 3 is merged and
+live by 16:15Z or it does not ship, and the research page's fallback to its `645cfc4` content is
+decided by 16:45Z on the readings available then. It also asked that From prompts to context to
+loops be recorded as a measurement correction, not as a drop caused by round 2, which is how the
+keep record states it.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: a drop on a
+page nobody edited is the judge's noise or an old lucky reading, and the remedy is to fix the
+section the judge names, not to revert text that did not change. Confidence: medium.
+
+### The talk landing page is a hub: criteria 9 and 12 do not apply to it
+
+The talk landing page scored 2/5 (4 of 12) at `d4eef2e`, failing criteria 3, 4, 6, 7, 8, 9, 10
+and 12. It is the page the presenter opens first and scrolls, and its job is to route: 15 stops,
+two buttons, the slide list. Criterion 9 asks for a worked example with numbers and a table of
+what goes wrong. Criterion 12 asks for why-it-matters, what-goes-wrong and try-it sections in
+order. Meeting both on this page would add three or four sections to a page that should stay
+short, and the site's rule is that depth lives in linked pages.
+
+| Option | For | Against |
+|---|---|---|
+| Meet all eight criteria on the landing page | The judge's score can reach 3/5 | The hub grows by several screens, and the presenter scrolls past content that the linked pages already hold |
+| Fix 3, 4, 6, 7, 8 and 10, and declare 9 and 12 as exceptions for a hub page | The page stays short. The first screen gets key points and a diagram, and the terms in the stop list are explained | The judge keeps failing 9 and 12, so the page cannot read higher than 2/5 |
+| Leave the page as it is | No risk before the talk | The first screen has no key points and no diagram |
+
+Decision: the second option. The page gets one "Why it matters" sentence that links to the pages
+that hold the worked example, the traps and the first steps. Its height may grow by about one
+screen at most. The score table keeps the judge's verdicts on 9 and 12 as the judge wrote them,
+and a reader of the table should read this page's score as out of ten criteria.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator), on a ruling from the session that
+launched the loop. Criterion that moved it: the page a presenter scrolls first stays short, and
+depth stays in linked pages. Confidence: high.
+Post-build review: a founding requirement is narrowed here. The talk landing page is exempt from
+criteria 9 and 12, so its judged score stays at 2/5 by design. The judge is not changed to know
+about hub pages; if more hub pages appear, the criteria should name the page kind.
