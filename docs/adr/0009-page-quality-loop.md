@@ -350,3 +350,22 @@ overstate or understate a step because of one judge call. Confidence: medium.
 Post-build review: this record was written before `scripts/page_score.py` applied the rule. The
 scripts apply it from the step that ends at `645cfc4`. A keep record that states no reading counts
 was made under the older rule, and a gain in it rests on one reading.
+
+### The word list limit: ten rows, not six
+
+Criterion 10 failed on 17 of 18 talk pages at `e494454` for one reason: the page used terms its
+word list left out. The page format allowed at most six rows, and many pages use more than six
+terms a chat-app user would not know, so the format and the criterion could not both be met.
+
+| Option | For | Against |
+|---|---|---|
+| Keep six rows and explain every other term where it is first used | The word list stays short | More words inside sentences, on pages already marked down for block text |
+| Ten rows, and first-use explanations beyond ten | Most pages fit all their terms in one table that a viewer can skip | A longer table on the second screen |
+| No limit | Every term in one place | The section grows past one screen and fails criterion 6 |
+
+Decision: ten rows. The cost is a taller second screen, and it is bounded by measurement: the
+word list section must stay under 950 px at 1920 wide. The longest list after round 2 is ten rows
+and 592 px. `docs/procedures/page-format.md` now says ten.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: a page must be
+able to meet the format and the audience criterion at once. Confidence: medium.
