@@ -15,17 +15,14 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.10.5] - 2026-12-11T10:49:04Z
+## [0.10.5] - 2026-12-11T10:50:10Z
 
-[Pull request #48](https://github.com/sergeiwallace/ai-harness-engineering/pull/48): The last five Loop Engineering pages get word lists and one-sentence section leads.
+[Pull request #45](https://github.com/sergeiwallace/ai-harness-engineering/pull/45): Graders and the Evaluations overview get a word list and one block per section.
 
 ### Changed
 
-- Case studies (`sections/20-loop-engineering/case-studies.md`)
-- Long-running autonomy with a person in the loop (`sections/20-loop-engineering/long-running-autonomy.md`)
-- The self-improving harness (`sections/20-loop-engineering/self-improving-harness.md`)
-- Self-improving systems (`sections/20-loop-engineering/self-improving-systems.md`)
-- How to start on Monday (`sections/20-loop-engineering/start-monday.md`)
+- Graders: deterministic first (`sections/24-evaluations/graders.md`)
+- Evaluations (`sections/24-evaluations/overview.md`)
 
 ## [0.10.4] - 2026-12-11T10:38:01Z
 
