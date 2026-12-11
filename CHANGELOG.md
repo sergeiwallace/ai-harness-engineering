@@ -15,6 +15,53 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.9.4] - 2026-12-11T08:51:27Z
+
+[Pull request #33](https://github.com/sergeiwallace/ai-harness-engineering/pull/33): Fill the talk deck's thin slides with diagrams, tables and stepwise notes.
+
+### Added
+
+- `talk/loop-engineering/slides/screenshots/evolutionary-search.png`
+- `talk/loop-engineering/slides/screenshots/graders-deterministic-first.png`
+- `talk/loop-engineering/slides/screenshots/hill-climbing-traps.png`
+- `talk/loop-engineering/slides/screenshots/long-running-autonomy.png`
+- `talk/loop-engineering/slides/screenshots/manual-loop.png`
+- `talk/loop-engineering/slides/screenshots/model-judges.png`
+- `talk/loop-engineering/slides/screenshots/negative-controls-and-ablations.png`
+- `talk/loop-engineering/slides/screenshots/pass-at-k.png`
+- `talk/loop-engineering/slides/screenshots/self-improving-agents.png`
+- `talk/loop-engineering/slides/screenshots/the-ratchet.png`
+- `talk/loop-engineering/slides/screenshots/what-a-harness-is.png`
+- `talk/loop-engineering/slides/screenshots/who-this-is-for.png`
+
+### Changed
+
+- `talk/loop-engineering/slides/slides.md`
+
+## [0.9.3] - 2026-12-11T08:45:51Z
+
+[Pull request #29](https://github.com/sergeiwallace/ai-harness-engineering/pull/29): Rework five Loop Engineering pages as scrolling decks.
+
+### Added
+
+- `assets/images/20-loop-engineering/failure-groups.svg`
+- `assets/images/20-loop-engineering/harness-cost.svg`
+- `assets/images/20-loop-engineering/improvement-cost.svg`
+- `assets/images/20-loop-engineering/lower-peak.svg`
+- `assets/images/20-loop-engineering/reward-hacking-rates.svg`
+- `assets/images/20-loop-engineering/setup-gains.svg`
+- `assets/images/20-loop-engineering/tax-agent-gain.svg`
+- `assets/images/20-loop-engineering/what-the-loop-edits.svg`
+
+### Changed
+
+- `_data/loop_talk.yml`
+- Case studies (`sections/20-loop-engineering/case-studies.md`)
+- Hill-climbing and its traps (`sections/20-loop-engineering/hill-climbing-traps.md`)
+- Long-running autonomy with a person in the loop (`sections/20-loop-engineering/long-running-autonomy.md`)
+- Self-improving systems (`sections/20-loop-engineering/self-improving-systems.md`)
+- How to start on Monday (`sections/20-loop-engineering/start-monday.md`)
+
 ## [0.9.2] - 2026-12-11T08:14:00Z
 
 [Pull request #23](https://github.com/sergeiwallace/ai-harness-engineering/pull/23): Rework five talk pages as scrolling decks.
