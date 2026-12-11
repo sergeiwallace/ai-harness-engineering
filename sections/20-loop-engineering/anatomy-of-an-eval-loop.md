@@ -1,6 +1,6 @@
 ---
 title: "Anatomy of an eval-driven loop"
-parent: "Loop engineering and eval-driven loops"
+parent: "Loop Engineering"
 nav_order: 3
 last_updated: "2026-12-09"
 ---
@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 # Anatomy of an eval-driven loop
 
-Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
 An eval-driven loop has seven parts: a generator, a case set, graders, a ratchet, a budget, a stop rule and human checkpoints. The generator proposes a candidate, and the graders score it on a fixed case set. The ratchet keeps the candidate only if it beats the best version so far. Each part guards against its own failure, named in the last column of the table below.
 
@@ -45,66 +45,11 @@ A generator can be a person, a script or an agent. An agent is the usual choice 
 
 ## The case set
 
-A case is one input plus a way to judge its output. A case set is frozen: nobody edits it during a climb, because a change to the cases changes the score for reasons unrelated to the candidate.
-
-Split it in two:
-
-| Split | Used for | Who may see it |
-|---|---|---|
-| Development | scoring each round | the loop and the generator's failure reports |
-| Held out | confirming a kept candidate, each round or at the end | only the ratchet's check; the generator sees at most a generic revert notice |
-
-A candidate that climbs on the development cases and stays flat on the held-out cases has learned the development cases, not the task.
-
-Tell the generator nothing about the held-out results beyond keep or revert. If it learns which held-out cases failed, it can tune to them, and they stop being held out. A held-out set checked every round still leaks a little through which candidates survive. Refresh it between climbs.
-
-### Run each case more than once
-
-Agents give different results on the same input. One run per case measures luck. Run each case several times, and read the results with [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}). Three runs per case is enough to flag an unstable case during a climb. It is weak evidence that a case is reliable, as the table below shows.
-
-This page uses two views of a case, and keeps them apart:
-
-| View | A case counts when | Used for |
-|---|---|---|
-| Capability | at least 2 of its 3 runs pass | the development score, which the climb tries to raise |
-| Reliable | all k of its k runs passed at baseline, the pass^k view | the regression guard: the ratchet reverts a candidate that breaks one |
-
-A pass count also bounds how reliable a case is. Assume the runs are independent trials with a fixed failure probability. If a case passed all k runs, the one-sided 95 percent upper confidence limit on its failure rate is 1 - 0.05^(1/k). Agent runs that share a cache, a seed or a flaky service are correlated, and then the true limit is higher.
-
-| Passed in a row | One-sided 95 percent upper confidence limit on the failure rate |
-|---|---|
-| 3 of 3 | 63 percent |
-| 10 of 10 | 26 percent |
-| 29 of 29 | 10 percent |
-| 59 of 59 | 5 percent |
-
-Three clean runs is a weak claim. State the bound with the result.
+A case is one input plus a way to judge its output. The case set is frozen for the whole climb and split into development and held-out cases. [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}) covers the split, repeated runs and the bound a pass count gives.
 
 ## The ratchet
 
-A ratchet is a rule that lets the measure move only one way. In a loop, it keeps a candidate only when it is better than the best version so far, and otherwise reverts to that best version. The next round starts from the best, never from the last attempt.
-
-Compare per case, not by the average. An average can rise while one important case breaks:
-
-| Case | Best so far | Candidate |
-|---|---|---|
-| 1 to 30 | 24 pass | 28 pass |
-| 31, a case that always passed | pass, 3 of 3 | fail, 0 of 3 |
-| Total | 25 | 28 |
-
-The total rose by three, and a reliable case broke. A per-case ratchet reverts this candidate, or holds it for a confirmation run with more trials. A break in a case that never failed before is unlikely to be noise.
-
-### Compare like with like
-
-Two runs are comparable only if they differ in the candidate alone. Record what else could change the score and refuse to compare runs that differ:
-
-- the model and its version
-- the reasoning effort or temperature
-- the case set's version
-- the grader and its prompt
-- the tools and limits the agent had.
-
-A model upgrade between the baseline and the candidate measures the upgrade.
+The ratchet keeps a candidate only when it beats the best version so far, case by case, and otherwise reverts. [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) works through a per-case comparison and what makes two runs comparable.
 
 ## The budget
 

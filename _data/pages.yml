@@ -7,6 +7,9 @@
 - url: "/talk/loop-engineering/"
   title: "Self-Improving AI Loops: Hill-Climbing with Evals"
   level: 0
+- url: "/talk/loop-engineering/run-sheet.html"
+  title: "Presenter run sheet"
+  level: 1
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
@@ -362,7 +365,7 @@
   title: "Chat, Projects, Cowork, Code and mobile"
   level: 1
 - url: "/sections/20-loop-engineering/"
-  title: "Loop engineering and eval-driven loops"
+  title: "Loop Engineering"
   level: 0
 - url: "/sections/20-loop-engineering/beginner-on-ramp.html"
   title: "Start here: loops without a custom harness"
@@ -373,8 +376,8 @@
 - url: "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html"
   title: "Anatomy of an eval-driven loop"
   level: 1
-- url: "/sections/20-loop-engineering/graders-and-judges.html"
-  title: "Graders and judges"
+- url: "/sections/20-loop-engineering/the-ratchet.html"
+  title: "The ratchet"
   level: 1
 - url: "/sections/20-loop-engineering/hill-climbing-traps.html"
   title: "Hill-climbing and its traps"
@@ -387,6 +390,27 @@
   level: 1
 - url: "/sections/20-loop-engineering/case-studies.html"
   title: "Case studies"
+  level: 1
+- url: "/sections/20-loop-engineering/start-monday.html"
+  title: "How to start on Monday"
+  level: 1
+- url: "/sections/24-evaluations/"
+  title: "Evaluations"
+  level: 0
+- url: "/sections/24-evaluations/graders.html"
+  title: "Graders: deterministic first"
+  level: 1
+- url: "/sections/24-evaluations/model-judges.html"
+  title: "Model judges and how to trust them"
+  level: 1
+- url: "/sections/24-evaluations/repeated-runs.html"
+  title: "Repeated runs: pass@k and pass^k"
+  level: 1
+- url: "/sections/24-evaluations/controls-and-ablations.html"
+  title: "Negative controls and ablations"
+  level: 1
+- url: "/sections/24-evaluations/benchmarks.html"
+  title: "Benchmarks and saturation"
   level: 1
 - url: "/loop-visualization/"
   title: "Loop visualization"

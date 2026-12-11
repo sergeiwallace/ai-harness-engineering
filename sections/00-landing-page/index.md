@@ -8,10 +8,17 @@ redirect_from:
   - /sections/00-introduction/
   - /sections/00-landing-page/detail.html
   - /sections/00-introduction/detail.html
-last_updated: "2026-11-09"
+last_updated: "2026-12-11"
 ---
 
 {% include page_nav.html %}
+
+<div class="talk-entry">
+<p class="talk-entry-kicker">Talk, 11 December 2026, 42 minutes plus questions</p>
+<p class="talk-entry-title">Self-Improving AI Loops: Hill-Climbing with Evals</p>
+<p class="talk-entry-sub">Eval-driven agent loops that keep only measured gains</p>
+<p><a class="btn btn-primary" href="{{ '/talk/loop-engineering/?present' | relative_url }}">Start the talk path</a> <a class="btn" href="{{ '/talk/loop-engineering/slides/' | relative_url }}" target="_blank" rel="noopener">Slides</a> <a class="btn" href="{{ '/loop-visualization/app/' | relative_url }}" target="_blank" rel="noopener">Live demo</a></p>
+</div>
 
 # Agentic AI Workflows & Harness Engineering
 

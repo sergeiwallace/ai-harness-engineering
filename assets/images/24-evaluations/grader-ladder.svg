@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Graders, deterministic first</title>
+<desc>Three steps from cheapest to costliest. First, deterministic checks: tests, linters, schema and link checks, run every round. Second, model judges for what code cannot check, calibrated against human labels, advisory until calibrated. Third, a person, at checkpoints and where a mistake is costly.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<rect x="30" y="260" width="280" height="130" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="170.0" y="306" text-anchor="middle" font-size="26" fill="#1f2a44">1. Code checks</text>
+<text x="170.0" y="338" text-anchor="middle" font-size="19" fill="#5b6474">tests, linters, schemas,</text>
+<text x="170.0" y="362" text-anchor="middle" font-size="19" fill="#5b6474">links, required sections</text>
+<rect x="340" y="150" width="280" height="130" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="480.0" y="196" text-anchor="middle" font-size="26" fill="#1f2a44">2. Model judges</text>
+<text x="480.0" y="228" text-anchor="middle" font-size="19" fill="#5b6474">clarity, tone, fit;</text>
+<text x="480.0" y="252" text-anchor="middle" font-size="19" fill="#5b6474">calibrated before they block</text>
+<rect x="650" y="40" width="280" height="130" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="3"/>
+<text x="790.0" y="86" text-anchor="middle" font-size="26" fill="#1f2a44">3. A person</text>
+<text x="790.0" y="118" text-anchor="middle" font-size="19" fill="#5b6474">at checkpoints, and where</text>
+<text x="790.0" y="142" text-anchor="middle" font-size="19" fill="#5b6474">a mistake is costly</text>
+<line x1="170" y1="255" x2="330" y2="220" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="480" y1="145" x2="640" y2="110" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="30" y="60" font-size="22" fill="#1f2a44">Run first, every round:</text>
+<text x="30" y="88" font-size="22" fill="#1f2a44">cheap, same answer each run</text>
+<text x="930" y="270" text-anchor="end" font-size="20" fill="#5b6474">each step up costs more</text>
+<text x="930" y="298" text-anchor="end" font-size="20" fill="#5b6474">and runs less often</text>
+</svg>

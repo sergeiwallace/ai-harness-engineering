@@ -1,6 +1,6 @@
 ---
 title: "Start here: loops without a custom harness"
-parent: "Loop engineering and eval-driven loops"
+parent: "Loop Engineering"
 nav_order: 1
 last_updated: "2026-12-09"
 ---
@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 # Start here: loops without a custom harness
 
-Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
 
 You can run an eval-driven loop today in Claude Desktop or in the Claude Code CLI as installed, with no hooks, plugins or scripts of your own. Before you start, write down a set of examples with known good answers and a check you can apply to each answer. Also write the rule for which version to keep. This page builds one by hand, then shows what the CLI adds.
 
@@ -63,7 +63,7 @@ In the chat-app loop you are the grader. That works for ten cases and gets tirin
 | Contains | the summary contains the ticket's error code | a script |
 | Model judge | "does this summary state the customer's actual problem?" | a second model, with your judgment checked against it on a sample |
 
-Prefer the first two. A model judge is useful for questions a script cannot answer, and [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}) explains how to check that it agrees with you before you rely on it.
+Prefer the first two. A model judge is useful for questions a script cannot answer, and [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) explains how to check that it agrees with you before you rely on it.
 
 ## The same loop in the Claude Code CLI
 

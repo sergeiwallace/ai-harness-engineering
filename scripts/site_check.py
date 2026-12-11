@@ -29,6 +29,7 @@ SOURCE_GLOBS = (
     "sections/21-*/**/*.md",
     "sections/22-*/**/*.md",
     "sections/23-*/**/*.md",
+    "sections/24-*/**/*.md",
     "talk/loop-engineering/**/*.md",
 )
 TEXT_GLOBS = (

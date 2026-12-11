@@ -1,5 +1,5 @@
 ---
-title: "Loop engineering and eval-driven loops"
+title: "Loop Engineering"
 permalink: /sections/20-loop-engineering/
 nav_order: 30
 has_children: true
@@ -9,7 +9,7 @@ last_updated: "2026-12-09"
 
 {% include page_nav.html %}
 
-# Loop engineering and eval-driven loops
+# Loop Engineering
 
 Loop engineering is the design of the loops that run around a model. It decides what starts a run, what checks the result, and what happens to a result that fails. It also decides which changes are kept and where a person looks. An eval-driven loop is a loop in which a measured score, not an impression, decides whether a change is kept.
 
@@ -28,7 +28,7 @@ The [loop visualization]({{ '/loop-visualization/' | relative_url }}) animates o
 | Start here | What a loop is, using only Claude Desktop or the Claude Code CLI | [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}) |
 | Inner and outer loops | The agent's tool loop, and the loops you build around it | [From prompts to context to loops]({{ '/sections/20-loop-engineering/from-prompts-to-loops.html' | relative_url }}) |
 | Anatomy | Generator, graders, a keep-best ratchet, a budget, a stop rule, human checkpoints | [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}) |
-| Graders | Deterministic checks first; model judges advisory until calibrated | [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}) |
+| Graders | Deterministic checks first; model judges advisory until calibrated | [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) |
 | Traps | A climbing score that stops tracking the quality you wanted | [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) |
 | Self-improvement | Systems that rewrite their own prompts, code or harness | [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}) |
 | Autonomy | Long runs with goals, budgets and a review cadence | [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}) |
@@ -40,7 +40,7 @@ The [loop visualization]({{ '/loop-visualization/' | relative_url }}) animates o
 2. [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}): for readers who use Claude Desktop or the Claude Code CLI as installed.
 3. [From prompts to context to loops]({{ '/sections/20-loop-engineering/from-prompts-to-loops.html' | relative_url }}): the inner tool loop, the outer loops, and how the focus of the work moved.
 4. [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}): the seven parts every eval-driven loop needs.
-5. [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}): what checks the output, and how far to trust it.
+5. [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}): what checks the output, and how far to trust it.
 6. [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}): Goodhart's law, reward hacking, overfitting, negative controls and ablations.
 7. [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}): prompt optimization, evolutionary search, self-modifying agents, and where they break.
 8. [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}): goals, budgets and review cadence.
@@ -71,7 +71,7 @@ A team runs an agent that answers questions about its product documentation.
 The article names the loops and the human checkpoints. It does not say how to decide whether a change found by the hill-climbing loop is better than what it replaces. That decision needs three things the rest of this section covers:
 
 - A fixed set of cases, run before and after the change, described in [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}).
-- A grader whose own accuracy has been measured, described in [Graders and judges]({{ '/sections/20-loop-engineering/graders-and-judges.html' | relative_url }}).
+- A grader whose own accuracy has been measured, described in [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}).
 - A keep-or-revert rule that refuses a change when any reliable case got worse, also in the anatomy page.
 
 Without them, the person approving a change sees a diff and an argument, and no number.

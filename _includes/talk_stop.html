@@ -1,0 +1,39 @@
+{%- if talk_stop_done != true -%}
+{%- assign talk = site.data.loop_talk -%}
+{%- assign stop = nil -%}
+{%- assign stop_i = nil -%}
+{%- assign start_min = 0 -%}
+{%- for s in talk.stops -%}
+  {%- if s.url == page.url -%}{%- assign stop = s -%}{%- assign stop_i = forloop.index0 -%}{%- break -%}{%- endif -%}
+  {%- assign start_min = start_min | plus: s.minutes -%}
+{%- endfor -%}
+{%- if stop -%}
+{%- assign talk_stop_done = true -%}
+{%- assign n = talk.stops.size -%}
+{%- assign end_min = start_min | plus: stop.minutes -%}
+{%- assign loop_deck = site.data.loop_slides -%}
+<section class="talk-card" aria-label="Talk stop {{ stop_i | plus: 1 }} of {{ n }}">
+  <div class="talk-card-text">
+    <p class="talk-card-kicker">{{ talk.title | escape }} &middot; stop {{ stop_i | plus: 1 }} of {{ n }}</p>
+    <h2 class="talk-card-title">{{ stop.title | escape }}</h2>
+    <ul class="talk-card-points">
+      {%- for p in stop.points %}
+      <li>{{ p | escape }}</li>
+      {%- endfor %}
+    </ul>
+    {%- if stop.demo %}
+    <p><a class="btn btn-primary talk-card-demo" href="{{ stop.demo | relative_url }}" target="_blank" rel="noopener">Open the live demo</a></p>
+    {%- endif %}
+  </div>
+  <figure class="talk-card-figure">
+    <img src="{{ stop.image | relative_url }}" alt="{{ stop.alt | escape }}">
+    <figcaption>{{ stop.caption | escape }}</figcaption>
+  </figure>
+</section>
+<nav class="talk-bar" aria-label="Talk path">
+  <span class="talk-bar-prev">{%- if stop_i > 0 -%}{%- assign pi = stop_i | minus: 1 -%}{%- assign ps = talk.stops[pi] -%}<a href="{{ ps.url | relative_url }}" rel="prev" data-talk="prev">&larr; {{ ps.title | escape }}</a>{%- endif -%}</span>
+  <span class="talk-bar-mid">Talk stop {{ stop_i | plus: 1 }} of {{ n }} &middot; minute {{ start_min | append: "" | remove: ".0" }} to {{ end_min | append: "" | remove: ".0" }} of {{ talk.talk_minutes }} &middot; <a href="{{ loop_deck.url | relative_url }}#/{{ stop.slides[0] }}" target="_blank" rel="noopener">slide{% if stop.slides.size > 1 %}s{% endif %} &#8599;</a> &middot; <a href="#" class="talk-present-toggle" data-talk="toggle"><span class="talk-on">Present (P)</span><span class="talk-off">Exit (P)</span></a></span>
+  <span class="talk-bar-next">{%- assign last = n | minus: 1 -%}{%- if stop_i < last -%}{%- assign ni = stop_i | plus: 1 -%}{%- assign ns = talk.stops[ni] -%}<a href="{{ ns.url | relative_url }}" rel="next" data-talk="next">{{ ns.title | escape }} &rarr;</a>{%- else -%}<span>Questions: {{ talk.questions_minutes }} minutes</span>{%- endif -%}</span>
+</nav>
+{%- endif -%}
+{%- endif -%}

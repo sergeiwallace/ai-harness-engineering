@@ -13,7 +13,8 @@ Live demo: [an eval-driven loop, step by step](https://sergeiwallace.github.io/a
 - [Introduction](https://sergeiwallace.github.io/ai-harness-engineering/)
   - [Introduction in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/00-landing-page/detail.html)
 - [Talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/): the slide list, a link to [present the slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/slides/) and the PDF
-- [Self-Improving AI Loops: Hill-Climbing with Evals](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops
+- [Self-Improving AI Loops: Hill-Climbing with Evals](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops, and the button that presents the talk path from the site
+  - [Presenter run sheet](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/run-sheet.html): the talk path with minute marks, one line to say per slide, the demo steps, a fallback if the demo fails, and pages for likely questions
 - [Agentic AI fundamentals](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/)
   - [Agentic AI fundamentals in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/detail.html)
 - [AI harnesses](https://sergeiwallace.github.io/ai-harness-engineering/sections/02-what-is-a-harness/)
@@ -58,15 +59,22 @@ Live demo: [an eval-driven loop, step by step](https://sergeiwallace.github.io/a
   - [Trends in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/18-trends/detail.html)
 - [Desktop, Web & Mobile Apps](https://sergeiwallace.github.io/ai-harness-engineering/sections/19-chat-and-desktop-clients/)
   - [Desktop, Web & Mobile Apps in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/19-chat-and-desktop-clients/detail.html)
-- [Loop engineering and eval-driven loops](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/)
+- [Loop Engineering](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/)
   - [Start here: loops without a custom harness](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html)
   - [From prompts to context to loops](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html)
   - [Anatomy of an eval-driven loop](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html)
-  - [Graders and judges](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/graders-and-judges.html)
+  - [The ratchet](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html)
   - [Hill-climbing and its traps](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html)
   - [Self-improving systems](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html)
   - [Long-running autonomy with a person in the loop](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html)
   - [Case studies](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/case-studies.html)
+  - [How to start on Monday](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/start-monday.html)
+- [Evaluations](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/)
+  - [Graders: deterministic first](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/graders.html)
+  - [Model judges and how to trust them](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/model-judges.html)
+  - [Repeated runs: pass@k and pass^k](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/repeated-runs.html)
+  - [Negative controls and ablations](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html)
+  - [Benchmarks and saturation](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/benchmarks.html)
 - [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): a live demo that runs a small eval-driven hill-climb in the browser, one step at a time
 - [Agent management science](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/)
   - [Delegation and briefs](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/delegation-and-briefs.html)
@@ -90,7 +98,7 @@ Live demo: [an eval-driven loop, step by step](https://sergeiwallace.github.io/a
 ## Layout
 
 - `sections/00-landing-page/index.md` is the landing page and introduction, served at the site root, with the table of contents. Its `detail.md` holds the story of the talk, the talk path and the credits.
-- `talk/index.md` lists the talk's slides in order, each linked to its slide. `talk/slides/` is the built deck (reveal.js, served as static files; slide N opens at `talk/slides/#/N`, counting from 0), with `THIRD-PARTY-NOTICES.txt` for the libraries and fonts it bundles, and `talk/agentic-ai-workflows-harness-engineering.pdf` is the PDF. `_data/slides.yml` maps each section to its slides, and every page's header and footer link the first one. `_data/loop_slides.yml` maps the loop engineering talk page and each section 20 page to a slide of `talk/loop-engineering/slides/` by slide id; a page listed there links that slide instead, and `site_check.py deck` reports an id the deck lacks.
+- `talk/index.md` lists the talk's slides in order, each linked to its slide. `talk/slides/` is the built deck (reveal.js, served as static files; slide N opens at `talk/slides/#/N`, counting from 0), with `THIRD-PARTY-NOTICES.txt` for the libraries and fonts it bundles, and `talk/agentic-ai-workflows-harness-engineering.pdf` is the PDF. `_data/slides.yml` maps each section to its slides, and every page's header and footer link the first one. `_data/loop_slides.yml` maps the loop engineering talk page and each section 20 page to a slide of `talk/loop-engineering/slides/` by slide id; a page listed there links that slide instead, and `site_check.py deck` reports an id the deck lacks. `_data/loop_talk.yml` lists the stops of the loop talk's path through the site, each with its minutes, slides, diagram and key points; `_includes/talk_stop.html` renders a stop's one-screen card and talk bar, and present mode (key P, or `?present`) shows them in place of the sidebar.
 - `sections/NN-slug/` holds one topic each, numbered from 01: `index.md` is the section page, `detail.md` the detail page, and `advanced.md`, where present, the advanced page.
 - `_data/pages.yml` is the reading order. The table of contents and the previous and next links at the top and bottom of every page are built from it (`_includes/page_toc.html`, `_includes/page_nav.html`).
 - `_config.yml` configures Jekyll and the Just the Docs theme. GitHub Pages builds the site from this repository's default branch.
