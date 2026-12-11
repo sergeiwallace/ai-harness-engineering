@@ -1,0 +1,118 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/case-studies.html",
+ "title": "Case studies | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "25f3b9db9423102ffe05ea05ac5bdb239adbfe51f52df62d0062a1cd5c11de72",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "b6b75dd20c2dfaf87330bc500f897b6350cb563faf04181fa9d38dd40ee80d13",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "4b53d5e3fdce496ebc455f2383f50739038b0448885b8a3b2a3e664248deaf6f",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "d9a821a4196bee698c4970635f6ab1bff6fff30b4837f21bcc9d9ceba7340808",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead rather than a paragraph, five short key points, and a labelled three-box diagram of the case studies."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "ac9fa0b105ddc3262cb2f0720ac9e63cfbdcb090306041b24e7e668578118881",
+   "verdict": "pass",
+   "reason": "Screen 1's three-box case diagram has uniform boxes and clear labels, and screens 2–3's labelled bar chart shows the tax-loop gain; neither is distorted or uses arrows."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "9a53af635c0ea9277096c03d7624ea6e4de324e3642d0303d2bd42c2b2159635",
+   "verdict": "pass",
+   "reason": "Across all six screens, no paragraph, caption, bullet or list item runs past two lines; the longest are the screen 3 chart caption and the screen 6 source entries."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "f16b2acea8f339c804fb24744a3449794c294b419b673ab660738aab4f9bb3d9",
+   "verdict": "fail",
+   "reason": "\"Why it matters\" stacks a chart, a four-row dense table and bullets, and \"eval-ratchet\" pairs a heading about refusals with a table of all-keep verdicts."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "aecc02e7bbd7564974a3a7d044666b72266dda26319e9574cbc283275c86ba5a",
+   "verdict": "pass",
+   "reason": "In every section screenshot, from \"Words on this page\" to \"Sources\", a table, chart or list starts at the heading, with at most one short line before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "c9265c581525640439980c667da6d4e9b65a2877956c67bd2716f0712886595d",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line, and longer detail sits in the expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "ddea4d8ce33c8edccc1c83d0d7d9a856322d92e7a7b3811e9dff9faa1d7c6a2b",
+   "verdict": "pass",
+   "reason": "The page has a numbered worked example (46 passed, 0 findings, 24 steps), the 'cases at a glance' and published-loops comparison tables, and a 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "1bff429254bb3cc33cecfe4fafa9547b9424103583bf863ce707ff8e02aa69d2",
+   "verdict": "fail",
+   "reason": "The word list leaves out eval, pull request, grader, model judge, trace, clone and sealed suite, and these are used unexplained in the tax, wiki and eval-ratchet sections."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "6593448518e6195c6a72e375d4d410147b8b1455ad3b0ce500d0ee4b8977f0d8",
+   "verdict": "pass",
+   "reason": "Every outside number and finding in the published-loops table and chart is tied to a named Sources entry: tax returns, autoresearch rate, Terminal Bench scores and date handling."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "1448a0087ce1a673485a25d2b3c8d45a4f3da71fb2bb62cf0f47985ebf7b1351",
+   "verdict": "pass",
+   "reason": "Sections run intro and cases at a glance, then 'Why it matters', the case sections on how each loop works, 'What goes wrong', 'Try it', then 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 3466,
+  "cache_read_tokens": 45903,
+  "cache_write_tokens": 28395,
+  "cost_usd": 0.305197
+ },
+ "carried_from": "bdd6113"
+}

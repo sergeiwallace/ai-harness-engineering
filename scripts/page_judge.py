@@ -5,11 +5,15 @@ Standalone, on captures made by evals/quality/capture.py (or any capture that wr
 manifest):
 
     page_judge.py run --captures <dir> --out <run dir> [--mode criterion|page] [--jobs 4]
+                      [--carry-from <run dir>]
     page_judge.py confirm --captures <dir> --run <run dir> --needed <file>
 
 `run` writes one verdict file per page and run.json. A page already judged by the same judge
-on the same capture is left as it is, so a run can be resumed. `confirm` judges once more the
-criteria that page_score.py listed as dropped and stores the second verdict beside the first.
+on the same capture is left as it is, so a run can be resumed. With `--carry-from`, a page
+whose capture is byte for byte the one that earlier run judged, by the same judge, takes that
+run's verdict and is not judged again. The verdict names the run it came from and its calls
+stay in that run's cost. `confirm` judges once more the criteria that page_score.py listed as
+dropped and stores the second verdict beside the first.
 
 As the engine's wrapper for an `llm` grader:
 
@@ -411,6 +415,17 @@ def now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def carry(earlier: Path, slug: str, capture: Path, jid: str) -> dict | None:
+    before, found = earlier / f"{slug}.manifest.json", earlier / f"{slug}.json"
+    if not before.is_file() or not found.is_file() or before.read_bytes() != capture.read_bytes():
+        return None
+    verdict = json.loads(found.read_text(encoding="utf-8"))
+    if verdict["judge"]["id"] != jid:
+        return None
+    verdict.setdefault("carried_from", earlier.name)
+    return verdict
+
+
 def cmd_run(args) -> int:
     model = args.model or os.environ.get("PAGE_JUDGE_MODEL")
     if not model:
@@ -426,15 +441,28 @@ def cmd_run(args) -> int:
     jid = judge_id(model, args.mode)
     todo = []
     kept = 0
+    carried = 0
     for path in manifests(Path(args.captures)):
-        done = out / f"{path.parent.name}.json"
+        slug = path.parent.name
+        done = out / f"{slug}.json"
         if done.is_file():
             verdict = json.loads(done.read_text(encoding="utf-8"))
             same = verdict["manifest_sha256"] == sha256_text(path.read_text(encoding="utf-8"))
             if same and verdict["judge"]["id"] == jid:
-                add_usage(total, verdict["usage"])
+                if verdict.get("carried_from"):
+                    carried += 1
+                else:
+                    add_usage(total, verdict["usage"])
                 kept += 1
                 continue
+        verdict = carry(Path(args.carry_from), slug, path, jid) if args.carry_from else None
+        if verdict:
+            done.write_text(json.dumps(verdict, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            (out / f"{slug}.manifest.json").write_bytes(path.read_bytes())
+            print(f"{slug}: carried from {verdict['carried_from']}", flush=True)
+            carried += 1
+            kept += 1
+            continue
         todo.append(path)
     failed = 0
 
@@ -463,6 +491,7 @@ def cmd_run(args) -> int:
         "judge": {"id": judge_id(model, args.mode), "mode": args.mode, "model": model},
         "site_commit": args.commit,
         "pages": kept + len(todo) - failed,
+        "carried": carried,
         "not_judged": failed,
         "started": started,
         "finished": now(),
@@ -555,6 +584,7 @@ def main() -> int:
     run.add_argument("--jobs", type=int, default=4)
     run.add_argument("--commit", default="")
     run.add_argument("--price-source", default="")
+    run.add_argument("--carry-from")
     confirm = sub.add_parser("confirm")
     confirm.add_argument("--captures", required=True)
     confirm.add_argument("--run", required=True)
