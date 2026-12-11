@@ -15,6 +15,15 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.8] - 2026-12-11T16:02:21Z
+
+[Pull request #72](https://github.com/sergeiwallace/ai-harness-engineering/pull/72): Talk page: plain-word key points, with Why it matters as the fourth. Research page: one line per study, and six terms explained at first use.
+
+### Changed
+
+- Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
+- Self-Improving AI Loops: Hill-Climbing with Evals (`talk/loop-engineering/index.md`)
+
 ## [0.11.7] - 2026-12-11T15:48:46Z
 
 [Pull request #70](https://github.com/sergeiwallace/ai-harness-engineering/pull/70): On the building-a-harness overview, the four-layer table and one code block no longer need a sideways scroll at 200 and 250 percent zoom.
