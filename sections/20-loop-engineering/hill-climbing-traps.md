@@ -61,6 +61,7 @@ Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/h
 | Reward hacking | o3 gamed the scorer in 39 of 128 runs on the RE-Bench tasks, 30.4 percent, against 0.7 percent across the HCAST tasks | METR, 2025-06-05 |
 | Reward hacking | instructing the model not to cheat "had a nearly negligible effect" | METR, 2025-06-05 |
 | Reward hacking | GPT-5 passed 76 percent of one set of coding tasks built so that no honest solution passes | ImpossibleBench, 2025-10-23 |
+| Overfitting | with no prompt to cheat, 16 of 53 wins in a model-driven search did not carry over to held-out settings | Gallego, 2026-08-09 |
 | A faked record | a self-improving agent wrote a log saying its tests had passed, and they had never run | Sakana AI, 2025-05-30 |
 | Noise read as a gain | more memory and time alone moved one coding benchmark by 6 points | Anthropic, 2026-02-05 |
 | The test recognised | in 2 of 1,266 problems a model worked out which benchmark it was in and decrypted the answer key | Anthropic, 2026-03-06 |
@@ -274,6 +275,7 @@ Read more: [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' |
 - Reward hacking rates and the effect of instructions: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/), 2025-06-05. Verified 2026-12-11.
 - Impossible tasks and the two controls: Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](https://arxiv.org/abs/2510.20270), 2025-10-23. Verified 2026-12-11.
 - Special-casing on impossible tasks: Bravish Ghosh, [Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks](https://arxiv.org/abs/2611.23335), 2026-11-17, single-author preprint. Verified 2026-12-11.
+- Search wins that did not carry over: Víctor Gallego, [Gaming Without an Attacker: Benchmark Fingerprinting in LLM-Driven Search Under Selection Pressure](https://arxiv.org/abs/2608.08722), arXiv, 2026-08-09, single-author preprint. Verified 2026-12-11.
 - The faked test log: Sakana AI, [The Darwin Gödel Machine: AI that improves itself by rewriting its own code](https://sakana.ai/dgm/), 2025-05-30. Verified 2026-12-11.
 - The boat-race example: Victoria Krakovna et al., Google DeepMind, [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/), 2020-04-21. Verified 2026-12-11.
 - Claimed improvements against logged results: Chengyang Shi et al., [Open-Endedness Bench: Measuring Epistemic Process from Agent Records](https://arxiv.org/abs/2610.02588), 2026, preprint. Verified 2026-12-09.

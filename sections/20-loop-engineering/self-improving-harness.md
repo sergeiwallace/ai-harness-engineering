@@ -194,6 +194,7 @@ The gains above are real measurements, and so are these, which point the other w
 | Rethinking the Evaluation of Harness Evolution, first posted 2026-07-14 | harness evolution against simple baselines that spend the same budget on more attempts, on Terminal-Bench 2.1 | evolution did not beat the simple baselines and carried over poorly to held-out tasks |
 | Waiting for Gödel, 2026-12-03 | whether an evolved editor writes better edits than the editor it started as, on five models | scores rose, but "evolved editors do not consistently produce better edits than their initial counterparts" |
 | Harness Updating Is Not Harness Benefit, 2026-11-04 version | which models write useful edits, and which models gain from them | small and large models wrote similarly useful edits; mid-tier models gained most, weak ones little |
+| Harness-Delta Attribution, 2026-10-15 | what a gain from harness evolution is made of, in 21 settings with a significant gain | on average overfitting explained 54 percent of the gain, and extra compute 14 percent |
 
 What to take from each:
 
@@ -205,7 +206,7 @@ What to take from each:
 <details markdown="1">
 <summary>Caveats on the contrary evidence</summary>
 
-- All four are arXiv preprints, papers posted without peer review. Each is one study.
+- All five are arXiv preprints, papers posted without peer review. Each is one study.
 - The second study was read at its fourth version, dated 2026-10-05.
 - The baseline in the RSI Tax study revises one note of at most 2,048 tokens after failed tasks, with no search over candidates.
 - The third study found one thing in the evolved editors' favour: they used fewer tokens per edit.
@@ -262,6 +263,7 @@ You are the outer loop and the evaluator. Do not read the three held-out answers
 - Evolution against simple baselines at the same budget, and the two games: Yike Wang et al., [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227), arXiv, version 4, 2026-10-05, preprint. Verified 2026-12-11.
 - Evolved editors against their starting versions: Anja Surina, Thomas Foster, Louis Kirsch and Edward Hughes, [Waiting for Gödel: Do Self-Improving Agents Improve at Improving?](https://arxiv.org/abs/2612.06167), arXiv, 2026-12-03, preprint. Verified 2026-12-11.
 - Who writes useful edits and who gains from them: Minhua Lin et al., [Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents](https://arxiv.org/abs/2605.30621), arXiv, version 2, 2026-11-04, preprint. Verified 2026-12-11.
+- What a gain from harness evolution is made of: Wenxuan Ding et al., [Harness-Delta Attribution: Dissecting Gains From Harness Evolution](https://arxiv.org/abs/2610.22466), arXiv, 2026-10-15. Verified 2026-12-11.
 - Proposed changes that wait for review: GitHub, [Copilot Automations now learn from outcomes and self-improve](https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve), 2026-10-28. Verified 2026-12-11.
 - The worked example's candidates and counts are illustrative. The protected paths are this site's own configuration.
 

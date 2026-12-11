@@ -4,7 +4,7 @@ nav_order: 27
 has_children: true
 has_toc: false
 permalink: /sections/17-building-a-harness/
-last_updated: "2026-12-09"
+last_updated: "2026-12-11"
 talk_stop: "12"
 stop_minutes: "5"
 ---
@@ -251,6 +251,8 @@ Harness changes alone can move results a long way. LangChain kept the model fixe
 | Before | gpt-5.2-codex | Original | 52.8% |
 | After | gpt-5.2-codex | Changed, including a verification step before the agent may finish | 66.5% |
 
+A wider comparison points at cost: across eight models in three harnesses, for a fixed model the harness changed the success rate little and the cost a lot.
+
 One study of automatic harness changes found a weaker result: they did no better than simply running the model more.
 
 - Compare any automatic loop against that baseline before trusting it.
@@ -332,6 +334,7 @@ To start: keep a friction log for one week before you build anything.
 - Self-improving harness research (mine failures, propose small bounded edits, keep only changes that do not regress, keep the evaluator outside the thing being changed): sources listed on [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}); not yet verified against the primary sources.
 - Automatic harness changes doing no better than running the model more: [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227), verified 2026-11-09.
 - LangChain's Terminal Bench 2.0 result with the model fixed: [LangChain, Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) (2026-02-17), verified 2026-11-09. Found through [ShipWithAI's Complete Claude Code Harness Engineering Guide](https://dev.to/shipwithaiio/the-complete-claude-code-harness-engineering-guide-5-layers-8-deep-dives-3d4j).
+- Eight models in three harnesses, success against cost: Melissa Z. Pan et al., [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657), arXiv, 2026-12-03. Verified 2026-12-11.
 - Claude Code hooks, including the `Stop` event, `timeout` and exit code 2: [Claude Code docs: Hooks](https://code.claude.com/docs/en/hooks.md), not re-checked for this page.
 
 {% include page_nav.html %}

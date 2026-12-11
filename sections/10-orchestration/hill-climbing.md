@@ -19,7 +19,7 @@ How to run a hill-climb and a quality ratchet yourself: the loop, the measure, t
 - A climb that accepts only improvements can stop on a local maximum.
 - An agent can raise a measure without improving the behaviour behind it, so pair the measure with a check on the real behaviour.
 
-![A classification prompt scored on 50 fixed examples over five rounds. The baseline is 38. Round 1 scores 42 and is kept. Round 2 scores 41 and is reverted. Round 3 scores 45 and is kept. Round 4 scores 45, no gain, and is reverted. Round 5 scores 44 and is reverted. A dashed line shows the best so far stepping from 38 to 42 to 45.]({{ '/assets/images/10-orchestration/climb-rounds.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
+![A classification prompt scored on 50 fixed examples over five rounds. The baseline is 38. Round 1 scores 42 and is kept. Round 2 scores 41 and is reverted. Round 3 scores 45 and is kept. Round 4 scores 45, no gain, and is reverted. Round 5 scores 44 and is reverted. A dashed line shows the best so far stepping from 38 to 42 to 45. After two rounds in a row with no gain the loop stops at 45 of 50.]({{ '/assets/images/10-orchestration/climb-rounds.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *The worked example on this page as a chart. Diagram drawn for this page.*
 
@@ -47,7 +47,7 @@ Read more: [the loop as a flow chart]({{ '/assets/images/diagrams/10-orchestrati
 
 ## Why it matters: one climb, round by round
 
-A classification prompt is tested on 50 fixed examples with known answers, and after three rounds with no gain the loop stops at 45/50.
+A classification prompt is tested on 50 fixed examples with known answers, and after two rounds in a row with no gain the loop stops at 45/50.
 
 | Round | Change | Pass rate | Kept? |
 |---|---|---|---|

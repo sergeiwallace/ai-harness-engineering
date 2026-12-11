@@ -211,7 +211,7 @@ Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-mond
 
 </details>
 
-Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Further reading: loops, evals and self-improving harnesses]({{ '/sections/20-loop-engineering/further-reading.html' | relative_url }}).
 
 ## Sources
 
