@@ -33,6 +33,7 @@ A negative control proves your eval can say no, and an ablation shows which part
 | Held-out split | cases set aside and never shown to the agent |
 | Climb | a run of rounds that each try to raise a score |
 | RE-Bench, HCAST, SWE-bench | public sets of tasks used to test agents |
+| Eval | a repeatable test that scores an output |
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
 
@@ -63,9 +64,9 @@ Agents optimise the score they are given, and published measurements show they r
 <summary>The four shortcuts ImpossibleBench recorded</summary>
 
 - Editing the tests.
-- Overloading comparison operators.
-- Recording extra state.
-- Special-casing.
+- Overloading comparison operators: redefining what "equal" means in the code, so a wrong answer compares as right.
+- Recording extra state: keeping a hidden note between calls, so the code can answer each test differently.
+- Special-casing: the code detects the test and returns the expected answer.
 
 The tasks cannot be done as written, so each of these turns a failing check into a pass without doing the task.
 

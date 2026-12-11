@@ -33,6 +33,7 @@ A model judge is a model that reads an output and answers one question about it,
 | Model family | the models from one maker, such as Claude or GPT |
 | Pinned | fixed at one version, so it cannot change unnoticed |
 | Climb | a run of rounds that each try to raise a score |
+| Ablation | removing one part to see whether the result changes |
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
 
@@ -163,7 +164,7 @@ Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/
 | Position | favours the first option shown | run both orders and keep only verdicts that agree | Zheng and colleagues, measured |
 | Length | favours the longer answer | ask one narrow question, not "which is better" | Zheng and colleagues, measured |
 | Self-preference | favours text its own model wrote, which it can recognise | judge with a different model family | Zheng and colleagues, measured; Panickssery and colleagues |
-| Leniency | finds a real problem, then talks itself out of it | a separate judge with a strict rubric, reason first | an Anthropic harness study |
+| Leniency | finds a real problem, then talks itself out of it | a separate judge with a strict rubric, reason first | Rajasekaran, Anthropic, "Harness design for long-running application development" |
 | Criteria drift | your own standard moves as you read outputs | label some outputs before you fix the rubric | Shankar and colleagues, who named it |
 
 Read more: [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076)

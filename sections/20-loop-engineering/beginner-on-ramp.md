@@ -39,6 +39,7 @@ You can run an eval-driven loop today in a chat app, with ten examples, a check 
 | Agent | a model calling tools in a loop, stopping when it chooses |
 | Case set | the fixed list of real inputs you test on |
 | Grader | a check that turns an output into pass or fail |
+| Eval | a repeatable test that scores an output |
 
 Read more: [Agentic AI fundamentals]({{ '/sections/01-agentic-ai-fundamentals/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 
@@ -186,7 +187,7 @@ A coding agent such as Claude Code or Codex can run the whole round in one sessi
 2. Ask the agent to write a small script, `score.py`, that runs the prompt on each case and prints a score.
 3. Ask for a bounded climb: one change per round, keep or revert, a round limit.
 4. Read the table of rounds the script printed, not only the agent's final message.
-5. Run `git diff --stat` to confirm that only `prompt.txt` changed.
+5. Run `git diff --stat`, a command that lists which files changed, to confirm that only `prompt.txt` changed.
 
 <details markdown="1">
 <summary>The prompt for a bounded climb</summary>

@@ -35,6 +35,10 @@ The reference for pass@k and pass^k: what each one counts, the arithmetic, and h
 | Independent | one attempt's result does not change another's |
 | Pooled | runs from every task counted as one pile |
 | Unattended | running with nobody checking each result |
+| Harness | everything around the model: instructions, tools, checks and settings |
+| Eval | a repeatable test that scores an output |
+| Test suite | the set of automated tests for a piece of code |
+| Patch | one proposed change to code |
 
 Read more: [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}), [Logging, observability and evaluation]({{ '/sections/16-logging-and-evaluation/' | relative_url }}).
 
@@ -92,7 +96,7 @@ Real attempts are not perfectly independent, so estimate from what you observe.
 | Way | How | Good for |
 |---|---|---|
 | From an overall success rate | estimate p as c / n from n runs with c successes, then plug it into the formulas | quick, and good enough for a first reading |
-| Per task, from that task's own runs | count subsets of k runs, then average over tasks | closer to the truth for small samples |
+| Per task, from that task's own runs | count subsets (smaller groups) of k runs, then average over tasks | closer to the truth for small samples |
 
 <details markdown="1">
 <summary>From n runs with c successes: a worked example</summary>
@@ -217,7 +221,7 @@ Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clie
 |---|---|---|
 | Reporting pass@k for an agent that runs unattended | it looks more reliable than it is | use pass^k for that case |
 | Computing pass^k from a pooled success rate | it hides the hard tasks | average per task |
-| Runs that share state, such as a cache or a dirty working tree | they are not independent | start each run from a clean copy |
+| Runs that share state, such as a cache or a dirty working tree (files an earlier run changed and left behind) | they are not independent | start each run from a clean copy |
 | Comparing pass@3 for one version with pass@5 for another | it mixes two values of k | fix k before the runs |
 
 Read more: [Repeated runs: what goes wrong]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}#what-goes-wrong), [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle-integrity.html' | relative_url }}).
