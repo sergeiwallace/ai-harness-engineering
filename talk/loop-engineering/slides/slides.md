@@ -442,7 +442,7 @@ About 1.5 minutes. This project got me building these loops seriously. It genera
 
 ## Case study: this talk
 
-- The slides, the site pages and the loop visualization are built by agents and improved in rounds
+- The slides and the site pages are built by agents and improved in rounds
 - Deterministic graders first: slide ids and notes, verified source URLs, working links, a private-pattern scan
 - Model judges from more than one model family are advisory: clarity, accuracy, fit for the audience
 - I review a new version each day and steer
@@ -504,7 +504,7 @@ About 2 minutes. This is the whole talk as a checklist. You do not need a platfo
 
 # Questions
 
-Slides, the full write-up, the loop visualization and every source:
+Slides, the full write-up and every source:
 
 <p class="lead">sergeiwallace.github.io/ai-harness-engineering</p>
 
