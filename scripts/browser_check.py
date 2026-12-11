@@ -654,11 +654,12 @@ def check_zoom(src: Path) -> int:
 
     s = Session("zoom", src)
     talk = load_yaml(src / "_data/loop_talk.yml") or {}
-    stops = {
-        norm(st["url"])
+    stops = [
+        st["url"]
         for st in (talk.get("stops") or [])
         if isinstance(st, dict) and st.get("url")
-    }
+    ]
+    plan = [(url, "page") for url in ZOOM_PAGES] + [(url, "present") for url in stops]
     slides = len(
         re.findall(
             r'<!--\s*\.slide:\s*id="',
@@ -674,39 +675,37 @@ def check_zoom(src: Path) -> int:
             page = browser.new_page(viewport={"width": w, "height": h})
             state = {"where": f"{zoom}%"}
             s.watch(page, lambda st=state: st["where"])
-            for url in ZOOM_PAGES:
-                modes = ["page"] + (["present"] if norm(url) in stops else [])
-                for mode in modes:
-                    q = "?present" if mode == "present" else "?present=0"
-                    state["where"] = f"{zoom}% {mode} {url}"
-                    page.goto(s.base + url + q)
-                    settle(page)
-                    page.wait_for_timeout(150)
-                    if mode == "present" and not page.evaluate(
-                        "() => document.documentElement.classList.contains('present')"
-                    ):
-                        s.find(state["where"], "present mode did not turn on")
-                        continue
-                    st = page.evaluate(ZOOM_STATE, [MAX_STRETCH, MIN_COLUMN_PX])
-                    for item in st["issues"]:
-                        s.find(state["where"], item)
-                    if st["visual"] is not None and st["visual"] < MIN_VISUAL_SHARE:
-                        s.find(
-                            state["where"],
-                            f"the stop's visual is {st['visual']:.0%} of the window width, under {MIN_VISUAL_SHARE:.0%}",
-                        )
-                    if st["column"] is not None:
-                        s.find(
-                            state["where"],
-                            f"the sidebar squeezes the page to {st['column']}px instead of collapsing",
-                        )
-                    s.broken_images(page, state["where"], ".main-content")
-                    name = url.strip("/").replace("/", "_") or "index"
-                    page.screenshot(
-                        path=str(s.shots / f"{zoom:03d}-{mode}-{name}.png"),
-                        full_page=True,
+            for url, mode in plan:
+                q = "?present" if mode == "present" else "?present=0"
+                state["where"] = f"{zoom}% {mode} {url}"
+                page.goto(s.base + url + q)
+                settle(page)
+                page.wait_for_timeout(150)
+                if mode == "present" and not page.evaluate(
+                    "() => document.documentElement.classList.contains('present')"
+                ):
+                    s.find(state["where"], "present mode did not turn on")
+                    continue
+                st = page.evaluate(ZOOM_STATE, [MAX_STRETCH, MIN_COLUMN_PX])
+                for item in st["issues"]:
+                    s.find(state["where"], item)
+                if st["visual"] is not None and st["visual"] < MIN_VISUAL_SHARE:
+                    s.find(
+                        state["where"],
+                        f"the stop's visual is {st['visual']:.0%} of the window width, under {MIN_VISUAL_SHARE:.0%}",
                     )
-                    views += 1
+                if st["column"] is not None:
+                    s.find(
+                        state["where"],
+                        f"the sidebar squeezes the page to {st['column']}px instead of collapsing",
+                    )
+                s.broken_images(page, state["where"], ".main-content")
+                name = url.strip("/").replace("/", "_") or "index"
+                page.screenshot(
+                    path=str(s.shots / f"{zoom:03d}-{mode}-{name}.png"),
+                    full_page=True,
+                )
+                views += 1
             state["where"] = f"{zoom}% deck"
             page.goto(f"{s.base}/talk/loop-engineering/slides/")
             settle(page)
@@ -734,7 +733,9 @@ def check_zoom(src: Path) -> int:
             views += 1
             page.close()
         browser.close()
-    if views < len(ZOOMS) * (len(ZOOM_PAGES) + 1):
+    if not stops:
+        s.find("zoom", "no talk stops in _data/loop_talk.yml")
+    if views < len(ZOOMS) * (len(plan) + 1):
         s.find("zoom", f"only {views} views checked")
     return s.close(f"browser zoom: {views} views at {len(ZOOMS)} zoom levels")
 
