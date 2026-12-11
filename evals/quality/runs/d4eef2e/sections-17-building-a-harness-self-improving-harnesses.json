@@ -1,0 +1,155 @@
+{
+ "schema": 1,
+ "page": "/sections/17-building-a-harness/self-improving-harnesses.html",
+ "title": "Self-improving harness research | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "3ff2f6957314a5c663aa78c55730393237f45b0350fed247c6aededec0a5f3e2",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "b7478705933fa8c645039b7ad13adfee3315670b5a076ef1ca4691c71171b5f8",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "4484cd1ff1fdf795cd36ed43def026c9882aa3dcaa6476cd5d423d8a23f9cda8",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "d1b758925c05f915b0cdca488a5669ffa86afc9c16153f0447310640d98ab9dc",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title and a one-line subtitle, then five short key points, then a labelled pass-rate diagram. No paragraph comes before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "4ac92e0b2ffd353071b3fdb878b28ffa983c7d65f1e3ae18c5f5d5921d9301b2",
+   "verdict": "fail",
+   "reason": "In the outer-loop diagram on screens 2–3, the note 'the evaluator is outside the loop' is set much smaller than the other labels, so the diagram is not uniform.",
+   "readings": [
+    {
+     "verdict": "fail",
+     "reason": "The loop diagram on screens 2–3 is not uniform: the note \"the evaluator is outside the loop\" is set much smaller than the other labels, and the diagram is split across two screens."
+    },
+    {
+     "verdict": "fail",
+     "reason": "The archify loop diagram across screens 2–3 mixes label sizes; the 'evaluator is outside the loop' note is far smaller than the other labels, so it is not uniform."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "28525cfe0b9bc0ceca41a17710168311ec8ca15df0a57067e7fc6f5e14508ba9",
+   "verdict": "pass",
+   "reason": "Across all eight screens every paragraph, caption and list item runs at most two lines, for example the intro under 'What this page covers' on screen 2."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "085f531c71bcff44eabf65710bd6d153cca7a9dfb3a0f672082907a3dc3edc0e",
+   "verdict": "pass",
+   "reason": "Every counted section is under 1080 px and pairs its heading with one table, figure or short list. Examples: the sequence diagram in 'The common shape' and the table in 'What goes wrong'.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every counted section fits within one screen, under 800 px, and pairs its heading with one table, short list or the labelled loop diagram in 'The common shape'."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section, from Words on this page to Try it, is under 1080 px and carries one point through its heading and one table, list or labelled diagram."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "0de3914b298d0cddd4e22b77ac0960e76f3228346ea196b0332a17951df893db",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, list or figure after at most one two-line sentence, with clear gaps between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "d5ddc2da75f2d8f4e0b85faefcdf305255cd9c4aefcb4ee352fc0ec80f84339a",
+   "verdict": "pass",
+   "reason": "Every content section, from What this page covers through What goes wrong, ends with a Read more line, and the long quotes and computations sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "66a86580fdd6edbc7fd2e67cc9b4383403493ffc1158f2c1458be600d85ae3c3",
+   "verdict": "pass",
+   "reason": "The sample-size section works the formula for p = 0.8 at n = 20, 50 and 100, the chat-app section compares two settings in a table, and a What goes wrong table follows."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "dcb4b7aa8d80abf4248b86a1b4ec8fef73aac86fe86342db0031bb2f314037a6",
+   "verdict": "fail",
+   "reason": "The word list leaves out terms a chat-app user would not know, such as inference cost, resolve rate, diff, merge, repository and revert the commit, used in later sections."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "9e6a3c0b985ec830f621fdd44f152d893f88b2e177bb0beca05cf730264f7ff5",
+   "verdict": "pass",
+   "reason": "Every external study, figure and quotation (TRACE, Instruction Stacking Collapse, AGENTS.md, Probe-and-refine, autoresearch, OpenAI, Rethinking) matches a named Sources entry; sample-size figures are marked site-computed."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "658fc97442abe66415012223e7e813ba83e80d689aa5860c1dec9478034353a2",
+   "verdict": "fail",
+   "reason": "No why-it-matters section comes before how it works; the personal-harness stakes appear only after The common shape, evidence and counter-result sections.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The page moves from key points and coverage, through the common loop, evidence and personal-harness applications, to 'What goes wrong', then 'Try it', then 'Sources', in that order."
+    },
+    {
+     "verdict": "fail",
+     "reason": "After 'What this page covers' the page goes straight to 'The common shape' (how it works); why it matters to a personal harness comes only later, in the evidence sections."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The page opens with key points, the stakes figure and scope, then covers how it works, then 'What goes wrong', 'Try it' and 'Sources', in that order."
+    },
+    {
+     "verdict": "fail",
+     "reason": "After 'What this page covers' the page goes straight to 'The common shape'. Why it matters for a personal harness appears only late, after the research and evidence sections."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 4098,
+  "cache_read_tokens": 62567,
+  "cache_write_tokens": 41326,
+  "cost_usd": 0.404738
+ }
+}

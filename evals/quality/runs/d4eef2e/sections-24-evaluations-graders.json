@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/graders.html",
+ "title": "Graders: deterministic first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "0537c7bad066916bcff62c943d1471a981e50b18bab8864484368887f2ab584d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "7f320c5f2b56f29abc37445a388f152f7264124f582b80dfa806381a3606f7e9",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "5334a0cba7803a5df6140d646275251c889518862c4a86439a9e56c7a8fc58d4",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "d11b6b36f4ea299e6e273c83a7f7cfad176fe47eccb473beaf03c3c8e1a01b6c",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a single one-line summary, four short key points and a labelled three-step grader diagram, with no multi-sentence paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "0ba4e3a6ae1fb3af1924544b44eabee34d56c7accf72922fb9fd84e875822aa0",
+   "verdict": "pass",
+   "reason": "The three diagrams (screen 1 staircase, screen 3 pipeline, screen 4 two-row comparison) are labelled, undistorted, use same-size arrows, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "b91160edac9a213d2f191e20a629e0000a1dd958247636944b276d2ec35d5951",
+   "verdict": "pass",
+   "reason": "Across all seven screens every paragraph, caption and list item runs two lines at most, such as the diagram captions on screens 3 and 4."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "1e1baee6017d2e31cbb84286fc2a2f09ddd4cbdb5d3683f3e09ab57dcebc8d6f",
+   "verdict": "pass",
+   "reason": "Every counted section, from \"Words on this page\" to \"Try it\", is under 1080 px and carries one point through a single table, figure or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "8d0c1c0a67b51834bc021bb2710d9bd93d868e1cf55b618e8b021f7acff2ab53",
+   "verdict": "pass",
+   "reason": "Every section opens with a table, figure or list on its first screen; only 'A check has to use the product' has one two-line sentence first, and spacing is clear."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "b9f2eb021f10e436a9d3c668f6c9c0355bc7861e07754cec9741d7e2ddb8fb4c",
+   "verdict": "pass",
+   "reason": "Every content section, from \"Words on this page\" to \"What goes wrong\", ends with a Read more line, and the worked example and caveat sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "60cc83e3a9d0d6f33b71a93f76081ddf75f6cdaacd6f1ac3cd9e5db98111f83a",
+   "verdict": "pass",
+   "reason": "The worked example has counts (1+5+2+1=9 fails, 31 judged, 27 pass), the 'What a grader is' section compares graders, and 'What goes wrong' lists failures with defences."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "10c3e8f7d6a0a3185a498717f8879f458fc3bc5546701764938d932aae95a3bd",
+   "verdict": "fail",
+   "reason": "Terms such as \"schema check\", \"parses\", \"sandbox\", \"the build\" and \"shell example\" in the grader and tools tables are never explained and are missing from the word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "aabd7bf1dd7ec2b20e49274c4b770980dd0724bb0e473c605ff9a58a54930df6",
+   "verdict": "pass",
+   "reason": "Every outside claim has a Sources entry: Anthropic for grader types and booking, GAUGE for the agreement row, METR for reward hacking, and the tools. The forty-page counts are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "dd7bb700222d81f10d7d7a2cbe7028a0b9d147c4c56b8be8b251f74665efa097",
+   "verdict": "pass",
+   "reason": "The page opens with what a grader is and why it matters, explains how through the grader and order sections, then runs What goes wrong, Try it and Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 3048,
+  "cache_read_tokens": 47308,
+  "cache_write_tokens": 31854,
+  "cost_usd": 0.315334
+ }
+}

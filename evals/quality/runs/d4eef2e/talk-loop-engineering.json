@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "page": "/talk/loop-engineering/",
+ "title": "Self-Improving AI Loops: Hill-Climbing with Evals | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "1988c1b4852ba84632bc13cbe9b96e6fdc9020dda83b8c3b7608ac223e90f0d5",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "c5ff3e765fbd4b496a9020c6978ab5f17243c35d50bbc2811def990e36caed9a",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "7ba333343e351bfa06264cd7d710512952cd42ebd74dfc48238fda208ce1d22f",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "083674a31e6d2594caba8cc268360c3c2bc47b6dc5226a6c33d178bfcf2788ae",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, a 15-card grid of talk stops and a three-row term table, but no 3-to-5 key-point list and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "c944944042f47851cd0eb944e2cb6ff17d3e22027a5bb6d0f38c1b1f4eee5e62",
+   "verdict": "fail",
+   "reason": "No screen shows a diagram; screen 1 has only a grid of numbered talk-stop link cards and tables, which explain no idea with labelled parts or arrows."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "8cf0dc67f74c78897f605c8b81ac263285579587355d2f554812c05883dd992a",
+   "verdict": "pass",
+   "reason": "The longest paragraph, \"Press P...\" on screen 2, runs exactly three lines; every other paragraph on screens 1 and 2 is one or two lines.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The longest paragraph, \"Press P…\" under \"Presenting from this site\" on screen 2, runs exactly three lines; every other paragraph on both screens is shorter."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The longest paragraph, \"Press P...\" under Presenting from this site on screen 2, runs exactly three lines; every other paragraph is one or two lines."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "1a275df6cc4b889b03aad80a636a36d741cdd8c25f13608385416e3a763cdc43",
+   "verdict": "fail",
+   "reason": "The \"Presenting from this site\" section covers three things: site presenter mode in a paragraph, the deck's key table, and stable slide addresses. That is not one quickly grasped point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "790aa598faf355de00093d6fd5a9e06d3570b614655f41502d6be8b8bf587f2b",
+   "verdict": "fail",
+   "reason": "In \"Presenting from this site\", a three-line paragraph of three sentences plus another sentence come before the key table, more than one sentence."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "39d57f33cba89e2d73a1f828f6a1401afed8775e663654f09433505cf1b8c23e",
+   "verdict": "fail",
+   "reason": "The \"Presenting from this site\" and \"Slides\" sections end with a key table and expandable slide lists, and neither has a \"Read more\" line."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "ff8859696a86cd265293671a4327d93fabf0afd0f028c2d61d5ec2b77b3e8093",
+   "verdict": "fail",
+   "reason": "The page is a talk agenda with slide lists, a term table and sources; it has no worked example with concrete numbers and no table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "7a99f702e504308ef74a0accbbbfe6613fb1bca0a08dccf3fed7ee8fe7f7353c",
+   "verdict": "fail",
+   "reason": "The stop list on the first screens uses evals, pass@k and pass^k, ratchet, ablations and negative controls without explanation; the word list defines only harness, loop engineering and hill-climbing."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "435c3391621d292c2bbfd06c085c4e1581f7acb9ca23119ec4f8efd8c662670b",
+   "verdict": "pass",
+   "reason": "The page has no outside statistics or quotations; its numbers are talk timings, and its one outside reference, the LangChain four-loop idea, is in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f32ea3f02519bea3a6dd7989e48ff61c7e675db61fff83b0abb2f87ead423857",
+   "verdict": "fail",
+   "reason": "The page opens with a one-line description, then an agenda, a terms table, presenting keys, slide lists and sources; it has no why-it-matters, what-goes-wrong or try-it section."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2091,
+  "cache_read_tokens": 32370,
+  "cache_write_tokens": 14718,
+  "cost_usd": 0.18047
+ }
+}

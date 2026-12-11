@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/model-judges.html",
+ "title": "Model judges and how to trust them | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "0747c7e0105ac3b98cad043006088eb7753de3874300e7e9f11c67a3a29b5e51",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "64db07c0f2aa9bdc8402ce8ab85d97de0fee9d86f50eea4b482c473cb3353c61",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "ed8e25af5187651abdc939deaaff525f80f430e8d40187d9b0f0653f97a5a2d8",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "0e8e5461652ded0c65aa9fda4d43be0f42d419da1987a3013295017f471ec145",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line definition, five short key points and the full labelled confusion-matrix diagram; no multi-line paragraph precedes the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "c2ac92c6d7bf099308baaf345f7f5f91d654f1885326b71391ce30285f4ba586",
+   "verdict": "pass",
+   "reason": "Both diagrams, the confusion matrix on screen 1 and the two-judge comparison on screens 2–3, are undistorted, consistently styled, fully labelled and each explains calibration."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "68e7825349b895f820ec6ccb3b9439edcb052d54bd14931ddd2adbe631a08a1e",
+   "verdict": "pass",
+   "reason": "Across screens 1 to 6, every paragraph, caption and list item runs one or two lines; the longest are the two-line figure captions on screens 2 and 3."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "6373a3f182e2b2ead5df8c976484b8ee3503f71d8a2537e83f51f40b6a0a0702",
+   "verdict": "pass",
+   "reason": "Every section from \"Words on this page\" to \"Try it\" is under 1080 px and carries one point through a single table, figure or short list under its heading."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "0716c3eb0c585dc47ab7df219ea8021d9e424df85f2f881348845113e54b3b7f",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, figure or list after at most one short sentence, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "256de8d862d4cfa471d472dc26b7986a3fe613c6cbff74e4904712927dba5a92",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Where a judge fits' to 'What goes wrong', ends with a Read more line; worked arithmetic, prompt and counts sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "1e36b8aea75359430920eef4af55b9d1dca502a6d5532dc8a8cf58cd12f57a1a",
+   "verdict": "pass",
+   "reason": "The page has a worked example with concrete counts (95 vs 90 of 100), a Judge A versus Judge B comparison table, and a \"What goes wrong\" table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "c383bffe0993d026dce2e9ead2dadb041a1b4bbcbd02c3b3dab635db4cb22b0e",
+   "verdict": "fail",
+   "reason": "Pipeline terms such as \"grader\", \"block a release\", \"release gate\" and \"draft flag\" are never explained for chat-only users, and the word list leaves them out."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "fbf91834feed21f251b765fbddf804c2d2b5e5c6cf7f0e920ca61923645a4126",
+   "verdict": "pass",
+   "reason": "Each named finding in the biases table and the calibration method maps to a named entry in the Sources list, and the page labels its counts and judge prompt as illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "e1e751723366e114a503a10fea767effffb0f4a71203a7126fd2e16cec67321a",
+   "verdict": "pass",
+   "reason": "The page runs from definition and key points, to the calibration sections on why it matters, to how to write and calibrate, then What goes wrong, Try it and Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 3586,
+  "cache_read_tokens": 47995,
+  "cache_write_tokens": 32070,
+  "cost_usd": 0.32851
+ }
+}

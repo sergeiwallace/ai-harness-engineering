@@ -1,0 +1,145 @@
+{
+ "schema": 1,
+ "page": "/sections/12-testing/oracle-integrity.html",
+ "title": "Test tampering and oracle integrity | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "f9a8a9cf9930447b57d8897153b8cc76d36493efc3b24588b1b4ac63d9520eb8",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "5628a1087b8e15345f8cabf6d23a46cbe5a8adbcb47763407f3a4df7d8cea9af",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "74b5364bbd51e8ae8efe66c0cb90e2cb705dcdd2bea7e6da4502f61b57bc8e26",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "05952eb26fc35d2d7b92aecf8e3b22466bccb60b4ecb8b5946700f2dba04cc38",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence summary rather than a paragraph, five short key points and the labelled bar chart on test tampering across eight models."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "f9b2c9c07971b67aaa337a438ca0f254f5195baf9e8c95bcc99a3de9d00c52e6",
+   "verdict": "pass",
+   "reason": "The screen 1 bar chart is labelled with bars in proportion, and the screen 5 sequence diagram has labelled lifelines, phases and messages with consistent arrows and a legend."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "6c329acb79fc07987788cb8f296b84358f702cf1ebdc304bd391ea1c89e85bf1",
+   "verdict": "fail",
+   "reason": "Screen 4, 'Putting it in a brief': the prompt is a six-line block of continuous prose, shown in a code box but read as one paragraph.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every prose paragraph on screens 1–9 runs one or two lines; the six-line text on screen 4 is a fenced, copyable prompt block, not a paragraph."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Across all nine screens every prose paragraph runs at most two lines, such as the intros on screens 3, 4 and 7; longer blocks are code or tables."
+    },
+    {
+     "verdict": "pass",
+     "reason": "No paragraph on any of the nine screens runs past two lines; the longest, such as the intros on screens 3, 4 and 7, wrap to two lines."
+    },
+    {
+     "verdict": "pass",
+     "reason": "No prose paragraph runs past two lines on any screen; the six-line brief on screen 4 is a code block of prompt text, not a paragraph."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "2e6b7ec21f02336886e7403626ab12df1a3c1f6b6f8cb1aba8e3d1064bf26c06",
+   "verdict": "pass",
+   "reason": "Every counted section fits one screen (tallest is 'Two paths' at 876 px) and pairs its heading with a single table, diagram, code block or short list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section, from 'Words on this page' to 'Examples from my own harness', fits one screen with its heading and one table, code block, figure or short list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section fits within one screen (the tallest, \"Two paths\", is 876 px) and pairs its heading with a single table, short list, code block or labelled diagram."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "0d1c30b2de9c3df769a66b1d49485b8d4bdf66fcf2375b542a2efbcf8395d31b",
+   "verdict": "fail",
+   "reason": "The 'Putting it in a brief' section has no figure, table or list, only a sentence and a six-line paragraph of prose inside a code box."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "c7eb393d987e87dd8a32c2c0d6c1c3668e9ba57772b1bcb162972456cf2f067f",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Words on this page' through 'What goes wrong', ends with a Read more line, and long detail such as hook scripts, caveats and model lists sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "575fd9e75cc7c5f1bebd93e5e5d6dd427a48842943fa484a7d5dd5ef5fe577dd",
+   "verdict": "pass",
+   "reason": "The page has worked examples with concrete numbers (assert count 12 loosened to > 0; 12 rows expected, 9 exported), a chat-versus-coding-agent comparison table and a 'What goes wrong' pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "5d7da35d9d037651ad1b52d8fb57b2d843f2c55c38c453496a973b4f05a5a70d",
+   "verdict": "fail",
+   "reason": "The first-screen word list omits terms a chat-app user would not know, such as escalation channel, spec, fixture, branch, merge gate, PreToolUse hook and commit trailer, and none is explained where it first appears."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "faa68238b394266931248ebd4490650041ed14086c73aa5a5e9027553ed70cbf",
+   "verdict": "fail",
+   "reason": "The 'exploratory approaches' aside cites Consort's quotation and SpecGuard's 72.8% figure, but neither preprint appears in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "b5f566b06fae172b7968018e27699bd0b8a11e57255783f49bef1da1f022ff28",
+   "verdict": "pass",
+   "reason": "Sections run in order: definition and tampering shapes, then \"Why it matters\", \"How it works\" and its controls, then \"What goes wrong\", then \"Try it\", then Sources at the end."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 19176,
+  "output_tokens": 4299,
+  "cache_read_tokens": 48321,
+  "cache_write_tokens": 73808,
+  "cost_usd": 0.595527
+ }
+}

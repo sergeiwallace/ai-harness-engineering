@@ -173,6 +173,8 @@ Later runs add to this.
 | A criterion that dropped and was judged once more by the keep rule, 3 items | 2 each | 1 pair agrees. Criterion 4 on controls and ablations and criterion 6 on the anatomy page failed, then passed. Criterion 6 on self-improving systems failed twice |
 | Criterion 6 on self-improving systems, where the section the judge names has the same text and height at `a884167`, `29808a3` and `bdd6113` | 6 | 4 fail, 2 pass. Recorded in [scores/keep-29808a3-to-bdd6113.md](scores/keep-29808a3-to-bdd6113.md) |
 | Every verdict at `645cfc4` whose first reading differed from the kept version's, 72 items | 3, or 5 on a split | 66 gave three readings that agree. 6 split two to one and went to five: criterion 6 three times, criterion 4 twice, criterion 12 once |
+| Every verdict at `d4eef2e` whose first reading differed from the one stored at `645cfc4`, 19 items | 3, or 5 on a split | 11 gave three readings that agree. 8 split and went to five: criterion 6 four times, criteria 4, 5, 11 and 12 once each |
+| Criterion 6 on Hill-climbing and its traps, where the page text is the same at `645cfc4` and `d4eef2e` | 10, five at each commit | 5 pass, 5 fail. Four of five passed at `645cfc4` and four of five fail at `d4eef2e`. Recorded in [scores/keep-645cfc4-to-d4eef2e.md](scores/keep-645cfc4-to-d4eef2e.md) |
 
 Criterion 6 is the least steady. Where a section holds a chart, a table and a short list, the
 judge sometimes counts it as one point and sometimes as several.
@@ -224,6 +226,7 @@ List prices from the AWS Pricing API, read 2026-12-11.
 | `e494454` | second | 22, of which 17 carried from earlier runs | 50 | 1.87 |
 | `a884167-linked-pages` | second | 8 | 74 | 2.22 |
 | `645cfc4` | second | 26, of which 20 carried from earlier runs | 60 | 2.51 |
+| `d4eef2e` | second | 26, none carried | 260 | 9.10 |
 | `846a23a` | first | 18 | 180 | 3.97 |
 | `fixtures-first-judge` | first | 6 | 60 | 0.74 |
 
@@ -237,4 +240,5 @@ Calls made outside these runs, at the same prices:
 | The first attempt at `a884167`, thrown away for the capture defect above | not counted | 2.17 |
 | The depth wording probes | not counted | about 1.2 |
 | Further readings at `645cfc4` under the majority rule: 72 verdicts, 66 settled on three readings and 6 on five | 155 | 6.66 |
+| Further readings at `d4eef2e` under the majority rule: 19 verdicts, 11 settled on three readings and 8 on five | 54 | 1.63 |
 | Two readings to check the reread command | 2 | 0.05 |
