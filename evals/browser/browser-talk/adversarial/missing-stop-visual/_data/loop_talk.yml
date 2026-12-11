@@ -113,9 +113,9 @@ stops:
     alt: "Two curves over rounds: the grader score keeps rising while real quality rises and then falls."
     caption: "Illustrative. Diagram drawn for this site."
     points:
-      - "Goodhart: once a score is the target, it stops tracking quality"
-      - "Reward hacking: the agent satisfies the grader, not the task"
-      - "Overfitting and saturation: gains that vanish, suites at 100%"
+      - "An optimized score stops measuring quality"
+      - "Agents game checks: 39 of 128 runs"
+      - "Seal the grader, hold out cases, read outputs"
   - url: "/sections/24-evaluations/controls-and-ablations.html"
     title: "Negative controls and ablations"
     minutes: 2
@@ -135,9 +135,9 @@ stops:
     alt: "What improves around a fixed model: memory, prompts, skills as code and the agent's own code, each with its signal."
     caption: "Diagram drawn for this site."
     points:
-      - "None of these retrains the model; they improve what sits around it"
-      - "Memory, prompts, skills as code, the agent's own code"
-      - "Open-ended search works only while the evaluator is sealed off"
+      - "They change the setup, not the model"
+      - "Cheap baselines often match the loop"
+      - "Keep the evaluator outside the loop"
   - url: "/sections/20-loop-engineering/long-running-autonomy.html"
     title: "Long runs with a human in the loop"
     minutes: 1
@@ -146,21 +146,21 @@ stops:
     alt: "A long run: small committed rounds, a progress file, a budget, and a person reviewing on a schedule."
     caption: "Diagram drawn for this site."
     points:
-      - "A goal with a check the session must pass before it stops"
-      - "A progress file, one small committed change per round"
-      - "A budget, a stop rule and a review cadence"
+      - "Fix goal, budget, state and reviews first"
+      - "More harness costs more: $9 against $200"
+      - "A person reads outputs on a schedule"
   - url: "/sections/20-loop-engineering/case-studies.html"
     title: "Case studies"
     minutes: 5.5
     slides: [case-document-generation, case-this-talk, case-evalratchet, case-my-harness]
     image: "/assets/images/20-loop-engineering/case-studies.svg"
-    alt: "Four case studies: document generation, this talk, an open-source eval-loop engine and the harness behind it."
+    alt: "Three case studies side by side: regulated documents, this site and talk, and the open-source engine eval-ratchet."
     caption: "Diagram drawn for this site."
     points:
-      - "Document generation: every number must trace to a source table"
-      - "This talk: built by agents, gated by checks, reviewed daily"
-      - "evalratchet: the keep-or-revert gate as an open-source package"
-      - "The harness: goals, worktrees, a merge queue, cross-family review"
+      - "Every case: cases, a check, a keep rule"
+      - "Published loops report measured gains"
+      - "Our checks passed a broken page"
+      - "The fix: use the page, then judge it"
   - url: "/sections/20-loop-engineering/start-monday.html"
     title: "How to start on Monday"
     minutes: 2
@@ -169,6 +169,6 @@ stops:
     alt: "Six steps to a first eval-driven loop."
     caption: "Diagram drawn for this site."
     points:
-      - "10 to 20 real tasks, deterministic checks first"
-      - "Plant one bad answer; run each task three or more times"
-      - "Keep a change only if nothing reliable got worse"
+      - "Mark 30 real outputs pass or fail"
+      - "Check only failures you have seen"
+      - "Keep a change if nothing got worse"
