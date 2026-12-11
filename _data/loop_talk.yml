@@ -157,9 +157,9 @@ stops:
     alt: "A long run: small committed rounds, a progress file, a budget, and a person reviewing on a schedule."
     caption: "Diagram drawn for this site."
     points:
-      - "A goal with a check the session must pass before it stops"
-      - "A progress file, one small committed change per round"
-      - "A budget, a stop rule and a review cadence"
+      - "Fix goal, budget, state and reviews first"
+      - "More harness costs more: $9 against $200"
+      - "A person reads outputs on a schedule"
   - url: "/sections/20-loop-engineering/case-studies.html"
     title: "Case studies"
     minutes: 5.5
