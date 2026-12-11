@@ -35,6 +35,8 @@ A judge comes after the code checks on [Graders: deterministic first]({{ '/secti
 | Is the tone right for an upset customer? | model judge | no rule captures tone |
 | Is it safe to send to a regulator? | a person | the cost of a wrong answer is too high |
 
+Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
 ## Why calibration matters
 
 ![Two panels. Judge A passes everything, agrees with the person 95 percent of the time and catches 0 of 5 real failures. Judge B asks one narrow question, agrees 90 percent of the time and catches 4 of 5.]({{ '/assets/images/24-evaluations/agreement-trap.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
@@ -59,6 +61,8 @@ One hundred outputs. A person fails 5 and passes 95.
 Judge A looks better on agreement and is useless. Always report the last two rows.
 
 </details>
+
+Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/)
 
 ## How to write one
 
@@ -90,6 +94,8 @@ PASS or FAIL on its own line.
 
 </details>
 
+Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), [Building Strong Safety Evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)
+
 ## How to calibrate one
 
 1. A person who knows the work labels 50 to 100 real outputs pass or fail, with a one-line reason each.
@@ -110,6 +116,8 @@ PASS or FAIL on its own line.
 
 A judge that misses one failure in five can advise. It should not block a release on its own.
 
+Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), [Who Validates the Validators?](https://arxiv.org/abs/2404.12272)
+
 ## Known biases and their fixes
 
 | Bias | What the judge does | Fix |
@@ -122,6 +130,8 @@ A judge that misses one failure in five can advise. It should not block a releas
 
 Zheng and colleagues measured the first three. Panickssery and colleagues showed that a judge can recognise and favour its own writing. An Anthropic harness study reported the leniency case, and Shankar and colleagues named criteria drift.
 
+Read more: [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076)
+
 ## When a judge may block
 
 | Condition | Why |
@@ -130,6 +140,8 @@ Zheng and colleagues measured the first three. Panickssery and colleagues showed
 | The rates are good enough for the cost of a wrong verdict | a release gate needs higher rates than a draft flag |
 | Its prompt and model are pinned | a silent change makes the old rates meaningless |
 | A person still reads a sample of its passes | a judge extends human review and does not replace it |
+
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }})
 
 ## What goes wrong
 
@@ -141,6 +153,8 @@ Zheng and colleagues measured the first three. Panickssery and colleagues showed
 | The judge changes during a climb | the score moves because the judge moved | pin the prompt and the model |
 | Only code checks on prose | the page is valid and still unclear | one narrow judge question and a human sample |
 | Agreement is the only number reported | a judge that passes everything looks excellent | report failures caught and good outputs passed |
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }})
 
 ## Try it
 
