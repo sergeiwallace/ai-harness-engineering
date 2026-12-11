@@ -79,6 +79,7 @@ never outrank a person's verdict.
 | State | Screens |
 |---|---|
 | 1920x1080, expandable blocks closed | Every screen, scrolling one screen at a time |
+| 1920x1080, expandable blocks closed, by section | One screen per second-level heading, with the heading scrolled to the top |
 | 1920x1080, every block opened by a click | Every screen |
 | 200 percent zoom | The first two screens |
 | 150, 200 and 250 percent zoom | No screenshot. Sideways overflow is measured, with blocks closed and open |
@@ -86,18 +87,38 @@ never outrank a person's verdict.
 Screenshots are stored 1280 pixels wide. The capture also records the status code, console
 errors, failed requests, broken images, raw markup and the page's visible text.
 
+A section runs from one second-level heading to the next. The capture measures each section's
+height in pixels and gives it to the judge beside the section's screenshot. A page with no
+second-level heading counts as one section.
+
 ## What each criterion is judged from
 
 | Criterion | Decided by | From |
 |---|---|---|
 | 1 Renders, 2 Reflows under zoom | Code | The capture's findings |
 | 3 First screen | Model | The first closed screen |
-| 5 Block text, 6 Skimmable, 7 Structure | Model | The closed screens |
+| 5 Block text | Model | The closed screens |
 | 4 Visual quality | Model | The closed, open and zoomed screens |
+| 6 Skimmable | Code, then model | The section screenshots and heights, without the Sources and Next sections. A section taller than one 1080 pixel screen fails by measurement and no model call is made |
+| 7 Structure | Model | The section screenshots and heights, every section |
 | 8 to 12 | Model | The visible text, with expandable blocks opened and marked |
 
 In `criterion` mode each judged criterion is one call. In `page` mode all ten are one call. A table
 names the mode in its header, and a judge id covers the mode, so two modes are never compared.
+
+## Judges
+
+A judge id covers the instructions, the wording of the criteria, the evidence each criterion
+gets, the model and the mode. Change any of them and the id changes. Two tables are compared only
+when they name the same judge id, and the keep rule refuses a pair that does not.
+
+| Judge id | What changed | Runs |
+|---|---|---|
+| `judge-a68b56752fb2ef5f` | The first judge. Criteria 6, 7, 8 and 10 as first written, judged from whole-page screens | `846a23a`, `fixtures-first-judge` |
+| `judge-593e49d653fa75cd` | Criteria 6, 7, 8 and 10 reworded. Criteria 6 and 7 judged from one screenshot per section with its measured height | `a884167`, `6f6795c`, `8bf75e7`, `fixtures` |
+
+How well the judge agrees with a person's labels is in
+[judge-calibration.md](../judge-calibration.md).
 
 ## Files
 
