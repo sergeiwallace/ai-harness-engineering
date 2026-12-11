@@ -15,6 +15,18 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.9] - 2026-12-11T12:47:13Z
+
+[Pull request #57](https://github.com/sergeiwallace/ai-harness-engineering/pull/57): Loop visualization page shows a still of the visualization under its button.
+
+### Added
+
+- `assets/images/loop-visualization/round-1-kept.png`
+
+### Changed
+
+- Loop visualization (`loop-visualization/index.md`)
+
 ## [0.10.8] - 2026-12-11T12:03:50Z
 
 [Pull request #54](https://github.com/sergeiwallace/ai-harness-engineering/pull/54): Four more linked pages reworked into the skim format: goals and loops, verification and trust, test tampering, hill-climbing. The case studies page says This site throughout.
