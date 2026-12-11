@@ -233,6 +233,7 @@ List prices from the AWS Pricing API, read 2026-12-11.
 | `b28e65f` | second | 26, of which 4 carried from `d4eef2e` | 220 | 7.56 |
 | `35ee31e` | second | 2 | 20 | 0.73 |
 | `b2311b4` | second | 2 | 20 | 0.65 |
+| `04fe54d` | second | 1 | 10 | 0.42 |
 | `846a23a` | first | 18 | 180 | 3.97 |
 | `fixtures-first-judge` | first | 6 | 60 | 0.74 |
 
