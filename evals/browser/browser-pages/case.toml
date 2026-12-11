@@ -20,3 +20,10 @@ blocking = true
 type = "regex"
 spec = { target = "stdout", pattern = "^browser pages: ([1-9]\\d*) of \\1 pages, 2 sizes, 0 findings$" }
 blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "missing-page-image", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "next-skips-a-page", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "wide-element", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-11T10:24:25Z" }
+validated_at = "2026-12-11T10:34:58Z"
