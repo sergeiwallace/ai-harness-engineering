@@ -15,6 +15,24 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.8] - 2026-12-11T11:56:10Z
+
+[Pull request #54](https://github.com/sergeiwallace/ai-harness-engineering/pull/54): Four more linked pages reworked into the skim format: goals and loops, verification and trust, test tampering, hill-climbing.
+
+### Added
+
+- `assets/images/10-orchestration/climb-rounds.svg`
+- `assets/images/10-orchestration/goal-loop.svg`
+- `assets/images/12-testing/tamper-rates.svg`
+- `assets/images/21-agent-management-science/trust-by-measurement.svg`
+
+### Changed
+
+- Goals and loops (`sections/10-orchestration/goals-and-loops.md`)
+- Hill-climbing and quality ratchets (`sections/10-orchestration/hill-climbing.md`)
+- Test tampering and oracle integrity (`sections/12-testing/oracle-integrity.md`)
+- Verification, trust and incentives (`sections/21-agent-management-science/verification-and-trust.md`)
+
 ## [0.10.7] - 2026-12-11T11:33:24Z
 
 [Pull request #49](https://github.com/sergeiwallace/ai-harness-engineering/pull/49): Four linked pages reworked into the skim format: evaluating a change, chat-app habits, self-improving research, pass@k.
