@@ -412,6 +412,9 @@
 - url: "/sections/24-evaluations/controls-and-ablations.html"
   title: "Negative controls and ablations"
   level: 1
+- url: "/sections/24-evaluations/case-study-green-checks-broken-page.html"
+  title: "Case study: green checks, broken page"
+  level: 1
 - url: "/sections/24-evaluations/benchmarks.html"
   title: "Benchmarks and saturation"
   level: 1
