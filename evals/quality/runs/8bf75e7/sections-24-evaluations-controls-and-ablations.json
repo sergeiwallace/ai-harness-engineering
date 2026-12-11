@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/controls-and-ablations.html",
+ "title": "Negative controls and ablations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "6f707efc43a1fe2ae9c8950f051ff937e200d964ef19b2b50ffec38aa41b6e2e",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "cba0016d753accd2f0350d0d30c491e9b5fb1223fd279654d8b2857acc946d1f",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "22449be8153e711882e63552f752726dee6d6eacd2240b3d58e1edeebd570421",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "d88542378610718af47c4c56e8f52d3d3443a5026635c7ce71e23f5c6c149535",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title and a diagram, but no list of key points; the only list is a four-item table of contents, preceded by two prose sentences."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "48f3015b4f656adbba6200dbe96ec5f15cb01ed2bff30c7cf27abfe2319a7083",
+   "verdict": "pass",
+   "reason": "The single diagram on screen 1 has evenly sized labelled boxes and four matching arrows, is undistorted at 200% zoom, and explains the negative control and null change."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "9794d5dbbf9ac575e2c85d06f73c3fbe182bc85f2e3b1aec190cf9be5b855bee",
+   "verdict": "pass",
+   "reason": "Across all three screens every paragraph, including the Ablations intro and the final-prompt note on screen 2, runs two lines or fewer, and so does each source entry."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "973a2c3bf99294825b31b902ded78c9363eebc92a8dc667f567a1a572fa273b3",
+   "verdict": "pass",
+   "reason": "Each counted section, Contents, Negative controls, Ablations and Checklist, fits one screen with one table or short list, and a heading plus a line or two."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "4c35bbc13d31de47063630c706cf5614f84a513ace5d8f862858e1ca600d4330",
+   "verdict": "fail",
+   "reason": "In the Ablations section, two sentences of prose, an example label and a third sentence come before its table, more than one sentence of lead-in."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "ee8ab38ddb354bc56225ffbcde45661509266853f13df2dc11efd1fd41d9391a",
+   "verdict": "fail",
+   "reason": "None of the content sections ends with a \"Read more\" line linking a deeper page or a named source: Negative controls, Ablations, and A checklist before trusting a climb."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "425aa0f32b3e4cc507e48c5159e05015d5198a1730886ff835705b0bc966f3fc",
+   "verdict": "pass",
+   "reason": "The Ablations section has a worked example scored 27→34 with a variant comparison table, and the Negative controls table lists what the loop's wrong verdict reveals."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "3028ea82ebc207a5de03ba6e4f90cf7b4707fdc1140e485949f9a42f7c6950c9",
+   "verdict": "fail",
+   "reason": "Terms such as keep rule, graders, runs per case, held-out split, generator, harness and climb are never explained, in the Negative controls section, the checklist or any word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "0aa5e8242c69ff50f622ce8385b8d01f4f17b470adbb52e358478c3d89fcd1ac",
+   "verdict": "pass",
+   "reason": "The page quotes no outside numbers or quotations, the ablation scores are marked illustrative, and the checklist's impossible-task and editable-grader findings match named entries in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "21d09d8748169a053e5e1d6c27dddb09d1e25796cff2ede0af09bb8d9fb600b8",
+   "verdict": "fail",
+   "reason": "The page opens with definitions and moves straight to the control and ablation tables, with no section on why it matters; failure modes appear only in a table column."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 9312,
+  "output_tokens": 2420,
+  "cache_read_tokens": 27836,
+  "cache_write_tokens": 12488,
+  "cost_usd": 0.169021
+ }
+}

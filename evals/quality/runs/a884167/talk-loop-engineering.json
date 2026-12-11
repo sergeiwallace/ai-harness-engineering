@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/talk/loop-engineering/",
+ "title": "Self-Improving AI Loops: Hill-Climbing with Evals | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "5fb67f64747db714d20e7e3cdac31ffd6f9b3aae2376701ec56e02e9ad610456",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "cbc99406ee2b69f8fd57febe2d5fdbb4c8f243772ee6f42d82718ef4aa2875ee",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "7a8b905f0337900ab7056f69186791f114aa1135bd1d8f8ffc678b7aafe84d60",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "efcf8a7c6a52ff0c522c4f0f9271bb553fd2816c082a19731860c5606ea2a26b",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by two long paragraphs and a key table, with no list of short key points and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "04e1129201604355ff373a23d3941176f6f92c4685eda0af2b134ff9c5384eff",
+   "verdict": "fail",
+   "reason": "None of the four screens has a diagram, only text, tables and a source list, so there is no labelled, uniform diagram that explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "848bb7e4712c8daacbf6b2f3c0fb7615667dca5d8a6466babb2f440a9c89d1dd",
+   "verdict": "fail",
+   "reason": "On screen 1, the opening paragraph and the paragraph about presenting from the site each run to four lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "02f6f254357c974698177177e1925e2c8169dd864e17f3aeadca7975ad4f9214",
+   "verdict": "fail",
+   "reason": "By measurement the section \"Main slides\" is 1246 px tall, more than one 1080 px screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "95a2419f0c8ac8aeae49e10b99e24ebe1db9cf62f34f3936211921709322b740",
+   "verdict": "fail",
+   "reason": "In \"Sources\", two sentences come before the list, and \"Presenting from this site\" also opens with two sentences before its key table."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "08635ab5e20419cc6c2d8800fe315ce38706959f142907acf0e2bbf63e160316",
+   "verdict": "fail",
+   "reason": "The content sections \"Presenting from this site\", \"Main slides\" and \"Backup slides\" end with a key table or slide lists and have no \"Read more\" line."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "4955a0b0bb992ae223ddfe9820c559812ee377407225a6b97d75b23fb17392ce",
+   "verdict": "fail",
+   "reason": "The page is a talk index with a key table, slide lists and sources; it has no worked example with numbers, no comparison table and no table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "00a1e1f85db480105738a8b6113754030062a40568b686c5a477af8fc496487c",
+   "verdict": "fail",
+   "reason": "The opening screens use 'harness', 'hill-climbing', 'pass@k', 'ablations' and 'graders' without explaining them, and no short word list appears on the first two screens."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "20b2c278d2ddd7161c7ee44ad9fad03aacceed0cce9cc540f0bc8868235f36d5",
+   "verdict": "pass",
+   "reason": "The page's only outside claims, the LangChain four-loop idea and the reveal.js MIT licence, are tied to the listed Runkle post and THIRD-PARTY-NOTICES; its numbers are internal timings."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "b2b674787f1f6c2356160542b8aa39df4065b6e93146d80c32a23acf713597ce",
+   "verdict": "fail",
+   "reason": "The page opens with what the deck is, then gives presenting keys, slide tables and sources, with no sections on why it matters, what goes wrong, or try it."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 10426,
+  "output_tokens": 1571,
+  "cache_read_tokens": 28026,
+  "cache_write_tokens": 17569,
+  "cost_usd": 0.183232
+ }
+}

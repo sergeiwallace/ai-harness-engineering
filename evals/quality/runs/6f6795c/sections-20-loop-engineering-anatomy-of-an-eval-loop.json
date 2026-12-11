@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
+ "title": "Anatomy of an eval-driven loop | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "e817e57cebaf0e9201e5aa5abe9f5a14f1a815dd23e67ff11f52a82e46c64b40",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "b4f2c38affa4203d4604744e2e8b96ecf5ccec783ed13807919f6d9733fa1925",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "528f90f7d0151c67afc7148aaaab9511f085eed7b0211feca4c4ab72a42c1731",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 234 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "882d0ab7d5c63e6fc38709552fc910c58038daabe8ad78cb51292e0536b700a1",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, then a paragraph and the diagram, with no list of 3 to 5 key points; the only list is the contents list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "146d3468d9ac5de0b12e9f6c136c2f108d0472f54936b55d503b3fb38c9e8a46",
+   "verdict": "pass",
+   "reason": "The one diagram, on screen 1, is undistorted at both zoom levels, uses arrows of one size, labels every box and shows how one loop round flows."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "1464233e7136a130e0ccd7a1d2426d5199fbc8e790398ea6f7f60a04e21bb8b7",
+   "verdict": "fail",
+   "reason": "Screen 6 shows the paragraph beginning \"After round 5 the loop runs the round-4 prompt\" wrapping to four lines, which exceeds three."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "8b8b7c965f42df5c63dfd407819662bcd16e8f7dd5b030f8b8119390889ea139",
+   "verdict": "fail",
+   "reason": "By measurement the section \"The case set\" is 1123 px tall, more than one 1080 px screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "d7cc98bb983665d3fd69ee20959a006c5537ab7d8cb37ff3580fa59b54453e43",
+   "verdict": "fail",
+   "reason": "The \"The generator\" and \"The record\" sections hold only paragraphs, with no table, list or figure, and \"The ratchet\" has several sentences before its table."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "a03991d5eacd13d4af091f71810543a15bd65a63ec4f6282da948badb4225bfa",
+   "verdict": "fail",
+   "reason": "No content section ends with a \"Read more\" line, and several such as The ratchet, The stop rule and The record have no link at all."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "8481199588cb55f300bcc7826fb387cb0e36040567a5339cd7823ee9ddf8ac82",
+   "verdict": "pass",
+   "reason": "The 'Worked example: five rounds' table gives concrete scores, the ratchet section compares best-so-far against candidate per case, and the 'Pitfalls' table lists what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "fe4bb68dd27b9abaca23888ea9f740e6a5ecda286a911380048a0ca97624a98f",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as regex, pass@k, pass^k, hill-climbing and one-sided confidence limit, go unexplained at first use, and there is no Try-this-Monday box."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "9fe3137f2752c0d758ea220aca4c687a8131e0d8d7b6471b0b9450298e55ce3a",
+   "verdict": "pass",
+   "reason": "The Sources section ties each outside claim to a named source. The LangChain links example, repeated trials, held-out sets and per-case comparison are covered, and the bound table and worked example are labelled as computed for this page."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "5a33c8901b35d5183a9b7db2766f3fc0ed1240096aabd1b4813a6fefb55f4aa8",
+   "verdict": "fail",
+   "reason": "The only try-it element, the loop visualization link, sits in the opening before the contents list instead of after Pitfalls, and no section covers why it matters."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 14125,
+  "output_tokens": 2357,
+  "cache_read_tokens": 33335,
+  "cache_write_tokens": 31746,
+  "cost_usd": 0.295941
+ }
+}

@@ -4,8 +4,9 @@
         --base http://127.0.0.1:4340/ai-harness-engineering --out <dir> <page path> [<page path> ...]
 
 For each page it writes <dir>/<slug>/manifest.json and the screenshots the manifest names:
-every screen at 1920x1080 with expandable blocks closed, every screen again after each block is
-opened by a click, and the first two screens at 200 percent zoom. It also measures sideways
+every screen at 1920x1080 with expandable blocks closed, one screen per section taken from its
+second-level heading, every screen again after each block is opened by a click, and the first
+two screens at 200 percent zoom. It also measures each section's height, measures sideways
 overflow at 100, 150, 200 and 250 percent zoom and records the visible text.
 
 This is a stand-in until the browser cases write the same manifest. page_judge.py reads only the
@@ -31,6 +32,8 @@ ZOOM_SHOTS = {200: 2}
 MAX_SCREENS = 14
 JPEG_WIDTH = 1280
 SLACK_PX = 4
+HEADING_GAP_PX = 12
+ZOOM_SHOT_SCALE = 2
 
 CONTENT = "document.querySelector('#main-content') || document.querySelector('main') || document.body"
 
@@ -147,6 +150,26 @@ def watch(page, findings: dict, label: str) -> None:
     page.on("response", response)
 
 
+SECTIONS_JS = (
+    """() => {
+  const root = %s;
+  const shown = h => h.getClientRects().length > 0 && h.offsetHeight > 0
+    && getComputedStyle(h).visibility !== 'hidden';
+  const heads = [...root.querySelectorAll('h2')].filter(shown);
+  const top = el => el.getBoundingClientRect().top + window.scrollY;
+  const end = root.getBoundingClientRect().bottom + window.scrollY;
+  if (!heads.length) {
+    return [{heading: '', top_px: 0, height_px: Math.round(end)}];
+  }
+  return heads.map((h, i) => ({
+    heading: h.innerText.trim(),
+    top_px: Math.round(top(h)),
+    height_px: Math.round((i + 1 < heads.length ? top(heads[i + 1]) : end) - top(h)),
+  }));
+}"""
+    % CONTENT
+)
+
 READY_JS = """() => document.readyState === 'complete'
   && [...document.images].every(i => i.complete)
   && [...document.querySelectorAll('.language-mermaid, pre.mermaid')].every(m => m.querySelector('svg'))"""
@@ -201,6 +224,16 @@ def screens(page, out: Path, prefix: str, height: int, limit: int) -> tuple[list
     return shots, count
 
 
+def sections(page, out: Path) -> list[dict]:
+    found = page.evaluate(SECTIONS_JS)
+    for i, section in enumerate(found):
+        page.evaluate("y => window.scrollTo(0, y)", max(0, section["top_px"] - HEADING_GAP_PX))
+        page.wait_for_timeout(120)
+        section.update(shoot(page, out, f"section-{i:02d}.jpg"))
+    page.evaluate("window.scrollTo(0, 0)")
+    return found
+
+
 def open_blocks(page) -> int:
     opened = 0
     for summary in page.query_selector_all("details > summary"):
@@ -226,7 +259,7 @@ def capture(browser, base: str, path: str, out: Path) -> dict:
         "overflow": {},
     }
     manifest: dict = {
-        "schema": 1,
+        "schema": 2,
         "page": path,
         "viewport": list(FULL),
         "jpeg_width": JPEG_WIDTH,
@@ -244,6 +277,7 @@ def capture(browser, base: str, path: str, out: Path) -> dict:
     closed, count = screens(page, out, "closed", FULL[1], MAX_SCREENS)
     manifest["screens"]["closed"] = closed
     manifest["screen_count_closed"] = count
+    manifest["sections"] = sections(page, out)
     findings["overflow"]["100"] = page.evaluate(OVERFLOW_JS)
     findings["broken_images"] = page.evaluate(BROKEN_IMAGES_JS)
     findings["raw_markup"] = page.evaluate(RAW_MARKUP_JS)
@@ -256,21 +290,31 @@ def capture(browser, base: str, path: str, out: Path) -> dict:
     manifest["visible_text"] = page.evaluate(MARKED_TEXT_JS)
     ctx.close()
 
+    sizes = {zoom: (round(FULL[0] * 100 / zoom), round(FULL[1] * 100 / zoom)) for zoom in ZOOMS}
+    first = ZOOMS[0]
+    ctx = browser.new_context(
+        viewport={"width": sizes[first][0], "height": sizes[first][1]}, device_scale_factor=ZOOM_SHOT_SCALE
+    )
+    page = ctx.new_page()
+    watch(page, findings, "zoomed")
+    page.goto(url, wait_until="load", timeout=60000)
+    settle(page)
     for zoom in ZOOMS:
-        w, h = round(FULL[0] * 100 / zoom), round(FULL[1] * 100 / zoom)
-        ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=zoom / 100)
-        page = ctx.new_page()
-        watch(page, findings, f"{zoom}%")
-        page.goto(url, wait_until="load", timeout=60000)
-        settle(page)
+        w, h = sizes[zoom]
+        page.set_viewport_size({"width": w, "height": h})
+        page.wait_for_timeout(250)
         walk(page, h)
         if zoom in ZOOM_SHOTS:
             shots, _ = screens(page, out, f"zoom{zoom}", h, ZOOM_SHOTS[zoom])
             manifest["screens"][f"zoom{zoom}"] = shots
         findings["overflow"][str(zoom)] = page.evaluate(OVERFLOW_JS)
-        open_blocks(page)
+    open_blocks(page)
+    for zoom in ZOOMS:
+        w, h = sizes[zoom]
+        page.set_viewport_size({"width": w, "height": h})
+        page.wait_for_timeout(250)
         findings["overflow"][f"{zoom} open"] = page.evaluate(OVERFLOW_JS)
-        ctx.close()
+    ctx.close()
 
     for key in ("console_errors", "failed_requests"):
         findings[key] = sorted(set(findings[key]))
@@ -292,7 +336,7 @@ def main() -> int:
             over = sum(len(v) for v in f["overflow"].values())
             print(
                 f"{slug(path)}: status {f['status']}, {m['screen_count_closed']} screens closed, "
-                f"{m['screen_count_open']} open, {m['blocks_opened']} blocks, "
+                f"{m['screen_count_open']} open, {len(m['sections'])} sections, {m['blocks_opened']} blocks, "
                 f"{len(f['console_errors'])} console errors, {len(f['failed_requests'])} failed requests, "
                 f"{len(f['broken_images'])} broken images, {len(f['raw_markup'])} raw markup, {over} overflow findings",
                 flush=True,

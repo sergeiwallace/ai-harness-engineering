@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "f4a78cf9e2e83a808c9a39fe1f86ac0c21a5edc626c6c7e599c0815afffd79e9",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "61baf32da92c5848282c96ccac2725d2b7fbda6e194dec50f820a41446535430",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "a48325be4f4fcdaf7fb3ed412ab7f0d51336b18dc3e4b117535cbb382a3b920e",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "78d1534b65e796d1344ce8cc9b8e099d8382b8e2909fc70ba7c8af87b476459b",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lede, five short key points and the full labelled diagram; no multi-sentence paragraph comes before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "bd609005e1d04ed25ba70a6b8f39a3f79424cce2a918cebc18f66668ef3cf705",
+   "verdict": "pass",
+   "reason": "Across screens 1–4, all four diagrams are labelled, proportionate and undistorted, and each explains one idea; the only arrow, in the 'What the loop edits' diagram, is consistent."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "1c74e3fdc1439644f8c1153fa90e64e869ca88682db646bb60135c01654d1d94",
+   "verdict": "pass",
+   "reason": "Across all seven screens, prose runs one or two lines and the longest table cells, on screens 4 and 5, reach three lines, never more."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "551e9ed95e07d3368e7667ccb93c8f094a81ab9a0e5a022281464c23a96af2fa",
+   "verdict": "fail",
+   "reason": "Several sections stack a chart, a dense table and a list. \"Honest limits\" has a chart, a three-study table and three bullets, too much to grasp in seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "bb962008ed772850950ba4d07011d78378944a7434f506e3e2dd699b9c064164",
+   "verdict": "fail",
+   "reason": "In section \"How it works: propose, evaluate, accept\", two sentences come before the numbered list: \"Every system above proposes a change…\" and \"Self-Harness… states its accept rule in full.\""
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "6d73ab9e8ca85a6da752c2a8e0582b87c4e63e85c58809cdf0979e9394094c8b",
+   "verdict": "pass",
+   "reason": "All seven content sections, from 'What the loop edits' to 'What goes wrong', end with a Read more line, and the longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "6358d20e852d465dc54eb90c1902cda803bfb48b8b1d37336c510ebfd92cb46f",
+   "verdict": "pass",
+   "reason": "The 'How it works' section has a worked accept-rule example with pass counts, comparison tables appear throughout (e.g., Honest limits studies), and 'What goes wrong' is a break table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "aa47a242368ed036a1452ec8af9122e1a2cd5989783546c5e6d5356c4214aeb4",
+   "verdict": "fail",
+   "reason": "Terms such as SWE-bench, Terminal-Bench, tokens, traces, baseline, reinforcement learning and diff are never explained, and 'harness' appears in Key points before it is defined."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "4b28be731bf0899b3263e20ecd06230181725b286fcc60e31867cca7c867acb8",
+   "verdict": "pass",
+   "reason": "Every outside number, quote and finding, from GEPA's gains and the RSI Tax token savings to the Weng, Sakana and GitHub quotes, maps to a named Sources entry."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "00716424b6801f542a642c67b249ac74779663e6fb6011c63c1cd968df947ebc",
+   "verdict": "pass",
+   "reason": "Sections run in order: definition and 'What the loop edits', 'Why it matters', 'How it works', limits and evaluator, 'What goes wrong', 'Try it', then 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3548,
+  "cache_read_tokens": 55555,
+  "cache_write_tokens": 30722,
+  "cost_usd": 0.327348
+ }
+}

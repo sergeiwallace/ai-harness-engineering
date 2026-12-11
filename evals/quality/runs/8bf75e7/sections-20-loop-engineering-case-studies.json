@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/case-studies.html",
+ "title": "Case studies | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "09d0eb9f26bf5c1c74ff76de78ff7c7ea008bea1edc82e8e8ee789e78ac584d5",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "3f8ec916503fc44175152625635a6fec80e5be4be9de38357f78338796ae88ce",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "c38f01c2ca50c50c490049d760701ac5a6fbbedb96793caee040bacca923be11",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "36adbf8dd798a92e3fccd721e0c6b29914c4abe1b411e251693daa4475a9ba34",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by a long intro paragraph and a table of contents, with no list of key points and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "c5487f8b96832eae0f458a46b67396603c4f057686208a173b5d32c6db0585a6",
+   "verdict": "fail",
+   "reason": "None of the five screens contains a diagram, only tables and bullet lists, so there is no labelled figure that explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "97c1d00f7d05d849cfac3e36f781bef989f94d257daa67a022dc9e3c8e2158fe",
+   "verdict": "fail",
+   "reason": "On screen 1 the introductory paragraph beginning \"Three eval-driven loops from my own work\" runs to four lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "578d93bf9dc3633953ea5860c28379b1949d7b991252d0eb2c69d0a4ddbc1503",
+   "verdict": "fail",
+   "reason": "Case 3 fits one screen but stacks a dense 11-row table, a negative-controls paragraph and a lessons list, which is several points and not graspable in seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "5c92b7a2f6b6cd5ef7aa2dd33b896038434897445057420752f6001b982eeb1d",
+   "verdict": "fail",
+   "reason": "In the Case 1 section, two paragraphs of several sentences under \"The task\" and another sentence come before the table, well over one two-line sentence."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "ad013fe61a4f2663d28897d3c0eddbf8e6934a62e179ba29290519c951804225",
+   "verdict": "fail",
+   "reason": "None of the content sections (Case 1, Case 2, Case 3, Pitfalls across the three) ends with a \"Read more\" line linking a deeper page or a named source."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "d07f2e6b2735d14ee91fd8c1de3476d8d4e652158eac1917eff57bc47ee64617",
+   "verdict": "fail",
+   "reason": "No case works through concrete numbers, the tables only map parts to each project, and \"Pitfalls across the three\" is a bulleted list rather than a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "349b7c6f16f6d8869898222504939cb84bb5c6fdb8338e6ee28a6dcb22f08e51",
+   "verdict": "fail",
+   "reason": "Case 3's table uses TOML, MCP server, OpenTelemetry, hash-chained records, one-sided 95 percent bound and ablation without explanation, and the first screens have no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "58ac3456bffb8646f39bc2268190e4bb214aa91ee8c58e9e307f37eef2a35a6e",
+   "verdict": "pass",
+   "reason": "The outside claims in Case 3 trace to Sources entries: evalratchet's 95 percent bound, Inspect AI and Claude Code's plugin eval runner. Cases 1 and 2 are marked the author's own."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "b612137029c5d817c071feaf13592f2489db6f51ae606c6d763ec8952db3b1b4",
+   "verdict": "fail",
+   "reason": "The page runs intro, three cases, pitfalls and sources, but has no try-it section and no clear statement of why it matters before the cases."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 2018,
+  "cache_read_tokens": 36953,
+  "cache_write_tokens": 17582,
+  "cost_usd": 0.20105
+ }
+}

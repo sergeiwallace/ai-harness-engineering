@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/model-judges.html",
+ "title": "Model judges and how to trust them | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "d35169a812231e6ee175621b41624434ce700fc49e86c0c111bf2b5ef9940c2a",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "c068775b3b8430a06f61bc771b9845bf3bdc1073ba095e5add5549a5f4e401da",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "85dd5515cf7fa26ef463a727749685ca706b758bd14497806bcb22b8701c8e27",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "b8008392313cc210f7152bfd5a8d53f379bb1b4bf50dacad70e6b89635c0a372",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, a three-line paragraph and then the diagram, with no list of 3 to 5 key points anywhere."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "75f0c527e0f7a07c5379c040441400f02a4d74958490bcce46a5e001ecb06110",
+   "verdict": "pass",
+   "reason": "The one diagram, on screen 1, is a 2x2 grid with labelled rows, columns and cells, undistorted at both zooms, explaining what judge calibration catches and misses."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "8fbade73241a19f7f2ed03b1bae32da638783e8b3f6d1151cf04130feb1861be",
+   "verdict": "pass",
+   "reason": "The longest paragraph is the three-line introduction on screen 1; every other paragraph, list item and source entry on screens 2 to 4 runs two lines or fewer."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "38f7d74d5e9a431df511bf7c7693ebefc7253c426bc5092472cca69f0d328319",
+   "verdict": "fail",
+   "reason": "The \"Calibrate the judge before it blocks anything\" section stacks a step list, a confusion table, a worked-example table, a paragraph and a traps sublist, too much for a few seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "9d236e4cac586f565d7c9d11a0678353e589e27028104a5dac6e39fd974bbf0c",
+   "verdict": "fail",
+   "reason": "In \"Writing a model judge\" and \"Calibrate the judge before it blocks anything\", two sentences of prose come before the first list, which exceeds the one-sentence limit."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "3e182ef4c53917fe343f19c5d31de4f432853d9119ad1ed294b463b367a8b3d3",
+   "verdict": "fail",
+   "reason": "Content sections such as \"Writing a model judge\", \"Calibrate the judge before it blocks anything\" and \"Pitfalls\" end without any \"Read more\" line linking a deeper page or named source."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "92a775be457974506ccf42e30e07d0994dab946b9983ecdd4763ddcfe1c3730e",
+   "verdict": "pass",
+   "reason": "The page has a worked example of 60 outputs with 12 of 15 caught and 41 of 45 passed, a 2x2 judge-versus-person table, and a Pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "31cd01d2e0865cc7a208b80f41f7b7433b9e9e407bbf4e1139f8ab498a5cb4f1",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as generator, pinned, held-out, mid-climb, gate a release and model family, appear in the guidance and Pitfalls sections without explanation."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "7fc5c3ea4186834a70d3ea326a748e0f38effb77c55872b40246804331de4ffa",
+   "verdict": "fail",
+   "reason": "In the calibration section, the '50 to 100 real outputs' figure and the reason-before-verdict rule are not tied to any entry in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "8bc5efc6114c6b669720c45fb3b3cbf750b6ccd4a207f7c0e0757deb8e3f6652",
+   "verdict": "fail",
+   "reason": "The page runs from definition through how-to, calibration traps and Pitfalls straight to Sources, with no try-it section anywhere before Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2691,
+  "cache_read_tokens": 32989,
+  "cache_write_tokens": 15649,
+  "cost_usd": 0.198927
+ }
+}

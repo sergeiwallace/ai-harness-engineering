@@ -1,0 +1,178 @@
+{
+ "schema": 2,
+ "page": "/sections/24-evaluations/repeated-runs.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "7ff612e67705991523fb8196a434360763143f1dbd47bb6f0263926aec925afa",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "351e06046c12db0b6957ba8c59c2d4266f0b13a7dcf91a90eb9cb22064a45327",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "ff30e304fa1fdffdd46c2a58300928d234af4615be6fb0ae2ba411cc241e91c9",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "90a6958c4bbc96253db8dbd2a3d0bf5d12dcab96dadedf4c77dae89cdc100510",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "3a1d9a45977f94e9f6ec10db5915eebccda6ad87b8d19fc5653fd23fefce73b6",
+    "scroll_y": 4093
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "7ff612e67705991523fb8196a434360763143f1dbd47bb6f0263926aec925afa",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "351e06046c12db0b6957ba8c59c2d4266f0b13a7dcf91a90eb9cb22064a45327",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "b7132dea2ff4ad5ffbf34de01d0cd11d0458b8fefef04e2ba73e609e3ed89482",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "ef398b62bf49def80efde93cd4fa58ec8e3b6d363230831ff1e6b3af5aaa4b42",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "946569562437eb36cd3c5073c645c9cbf0cabd918d26251f8e2d93780f46f72a",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "77a7fe0b694f9a0297cc4d974accfbc0277a7e17a068ea6ddea9821eb7c23237",
+    "scroll_y": 4939
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "ec3ada5c8788e1bc91495f4c7de547089d01c2fe2f90d98c17372ae52b742e5f",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "6b8805478e667ef2295eb30422bb9378e7af85bc582df7d6e13a99957cf91a14",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Repeated runs: pass@k and pass^k | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 5,
+ "sections": [
+  {
+   "heading": "Why one run is not enough",
+   "top_px": 1123,
+   "height_px": 914,
+   "file": "section-00.jpg",
+   "sha256": "f832b9a52786c4c71b45a12cd5026df0c195756c9b9036e6b6707f36759b72d4",
+   "scroll_y": 1111
+  },
+  {
+   "heading": "Which number to read",
+   "top_px": 2037,
+   "height_px": 302,
+   "file": "section-01.jpg",
+   "sha256": "1f7965860886a7a2440e5331a71f54e9406237669dac56ec78065205955fc75d",
+   "scroll_y": 2025
+  },
+  {
+   "heading": "How it works: the arithmetic",
+   "top_px": 2339,
+   "height_px": 624,
+   "file": "section-02.jpg",
+   "sha256": "4680d0861049520487ac27cfa2b1e9b355c44b5722a6afd3894c81de3e69c966",
+   "scroll_y": 2327
+  },
+  {
+   "heading": "What published results show",
+   "top_px": 2964,
+   "height_px": 475,
+   "file": "section-03.jpg",
+   "sha256": "595ea2866c187eb57f54d0b91019d0da3369c7e3a85f4ebbd2cdd84c2f765aef",
+   "scroll_y": 2952
+  },
+  {
+   "heading": "Repeated runs inside a loop",
+   "top_px": 3438,
+   "height_px": 496,
+   "file": "section-04.jpg",
+   "sha256": "abd1af885a44f0a37ab8b92865184dba2faa0b7f759ac186bb7926406bacd989",
+   "scroll_y": 3426
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 3934,
+   "height_px": 426,
+   "file": "section-05.jpg",
+   "sha256": "376ae366d920c8ab0c744d7e9ac3bde899e14886158555d37848640228b24519",
+   "scroll_y": 3922
+  },
+  {
+   "heading": "Try it",
+   "top_px": 4360,
+   "height_px": 232,
+   "file": "section-06.jpg",
+   "sha256": "3a1d9a45977f94e9f6ec10db5915eebccda6ad87b8d19fc5653fd23fefce73b6",
+   "scroll_y": 4093
+  },
+  {
+   "heading": "Next",
+   "top_px": 4592,
+   "height_px": 129,
+   "file": "section-07.jpg",
+   "sha256": "3a1d9a45977f94e9f6ec10db5915eebccda6ad87b8d19fc5653fd23fefce73b6",
+   "scroll_y": 4093
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4721,
+   "height_px": 404,
+   "file": "section-08.jpg",
+   "sha256": "3a1d9a45977f94e9f6ec10db5915eebccda6ad87b8d19fc5653fd23fefce73b6",
+   "scroll_y": 4093
+  }
+ ],
+ "blocks_opened": 3,
+ "screen_count_open": 6,
+ "visible_text": "← Previous: Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: pass@k and pass^k [link: /ai-harness-engineering/talk/loop-engineering/slides/#/pass-at-k]\nNext: Negative controls and ablations → [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n\nLast updated 2026-12-11 · Slide: pass@k and pass^k [link: /ai-harness-engineering/talk/slides/#/]\n\n← Model judges, and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\nTalk stop 8 of 15 · minute 20 to 21.5 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/pass-at-k] · Present (P) [link: #]\nThe ratchet keeps only gains → [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\nRepeated runs: pass@k and pass^k\n\nAn agent gives different results on the same input, so one run of a case is one sample.\n\nKey points\n\nRun each case several times. One run is one sample.\npass@k: at least one of k tries succeeds. Read it when a person picks the best draft.\npass^k: all k tries succeed. Read it for work that runs unattended.\nAt 75 percent per try, three passes in a row happen 42 percent of the time.\nDoubt a small gap between two scores until you know how much one setup varies.\n\n[figure, alt text: Bars for k from 1 to 5 tries at 75 percent per try: pass@k rises from 75 to almost 100 percent, pass^k falls from 75 to 24 percent.]\n\npass@k and pass^k at 75 percent per try, computed for this page. Diagram drawn for this page.\n\nWhy one run is not enough\n\n[figure, alt text: A grid of three cases by five runs. Case A passes five of five, case B passes three of five and case C passes none.]\n\nThree cases run five times each. The emphasised row is case B: one run of it says pass or fail by luck. Illustrative. Diagram drawn for this page.\n\nA score from one run per case mixes how good the agent is with how lucky the run was. Three things vary between runs:\n\nWhat varies\tExample\n\tWhat to do\n\nThe model\tthe same prompt gives a different plan or wording\trun each case several times\nThe environment\ta slow service, a time limit, less memory\tsame resources for every run you compare\nThe grader\ta model judge changes its verdict\tpin the judge, as on Model judges [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\n\nRead more: pass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html], Quantifying infrastructure noise in agentic coding evals [link: https://www.anthropic.com/research/infrastructure-noise]\n\nWhich number to read\nQuestion\n\tRead\n\tWhy\n\nCan the agent do this at all?\tpass@k\tone success is enough, as when a person picks the best of several drafts\nCan I rely on it every time?\tpass^k\tevery run must work, as in an unattended job\nDid a change break something?\tpass^k at baseline, per case\ta case that passed every run before and fails now is unlikely to be noise\n\nRead more: pass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html]\n\nHow it works: the arithmetic\npass@k = 1 − (1 − p)^k, where p is the chance that one try succeeds.\npass^k = p^k.\n\nAt p = 75 percent, the numbers in the chart above:\n\nTries (k)\tpass@k: at least one succeeds\tpass^k: all succeed\n1\t75 percent\t75 percent\n2\t94 percent\t56 percent\n3\t98 percent\t42 percent\n4\t99.6 percent\t32 percent\n5\t99.9 percent\t24 percent\n\nThe same agent looks almost perfect on one number and unreliable on the other. Say which one you report.\n\n[[expandable block, closed until clicked]]\nWorked example: how reliable must one try be?\n\npass^k for five and ten tries in a row, at different per-try rates. Computed for this page.\n\nOne try succeeds\tAll of 5 succeed\tAll of 10 succeed\n50 percent\t3 percent\t0.1 percent\n75 percent\t24 percent\t6 percent\n90 percent\t59 percent\t35 percent\n95 percent\t77 percent\t60 percent\n99 percent\t95 percent\t90 percent\n\nA job of ten steps that each work 95 percent of the time finishes clean 60 percent of the time.\n\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nWhat a clean run of passes proves\n\nIf every one of k runs passed, the true failure rate could still be this high. The limit is 1 − 0.05^(1/k), at 95 percent confidence. Computed for this page.\n\nRuns, all passed\tFailure rate could still be up to\n3\t63 percent\n5\t45 percent\n10\t26 percent\n29\t10 percent\n59\t5 percent\n\nThree passes in a row do not show that a fix is reliable.\n\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nCaveat: the arithmetic assumes independent tries\n\nThe formulas assume each try is independent and has the same chance of success. Runs that share a cache, a seed or a flaky service are correlated, and then the numbers are only a guide. Start each run in a fresh session.\n\n[[end of expandable block]]\n\nRead more: pass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html], Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents]\n\nWhat published results show\nSource\n\tResult\n\tWhat it shows\n\nChen and colleagues, Codex on HumanEval, 2021\t28.8 percent of problems solved with one sample, 70.2 percent with 100 samples\tpass@k rises as k grows\nYao and colleagues, τ-bench, 2024\tgpt-4o solved under 50 percent of tasks, and pass^8 fell below 25 percent in the retail domain\tpass^k falls as k grows\nAnthropic, “Demystifying evals for AI agents”, 2026\tat 75 percent per trial, three passes in a row happen about 42 percent of the time\tthe arithmetic on this page\nSegato, Anthropic, 2026\ton Terminal-Bench 2.0 the most and least resourced setups differed by 6 percentage points\tthe environment moves the score too\n\nSegato advises doubt about leaderboard gaps under 3 points unless the setups match.\n\nRead more: Evaluating Large Language Models Trained on Code [link: https://arxiv.org/abs/2107.03374], τ-bench [link: https://arxiv.org/abs/2406.12045]\n\nRepeated runs inside a loop\nRun each case 3 to 5 times before any change. Record passes per case, not only the average.\nMark the cases that passed every run as reliable.\nAfter a change, run each case the same number of times.\nCompare case by case, using the table below.\nBefore you keep a change, run the winner again on fresh runs.\nBefore the change\tAfter the change\tRead it as\n\n5 of 5\t5 of 5\tno change\n5 of 5\t2 of 5\ta regression: revert, or find the cause\n3 of 5\t4 of 5\twithin noise: run more before you claim a gain\n0 of 5\t5 of 5\tfixed\n\nRead more: The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html], Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tDo this instead\n\nOne run per case\tthe score moves when nothing changed\t3 to 5 runs per case\nThe best of several runs is reported as the score\tthe score is higher than what users see\tsay whether it is pass@k or pass^k\nOnly the average is compared\tthe average rose and a reliable case broke\tcompare case by case\nThree passes are taken as proof\tthe failure shows up a week later\tmore runs where a failure is costly\nScores from two setups are compared\tthe gap is the environment\tsame resources and time limits for both\nRuns share a cache or a seed\trepeat runs agree too well\ta fresh session for each run\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nTry it\n\nTRY THIS MONDAY\n\nPick one prompt you use often in claude.ai, Claude Desktop or Copilot Chat. Write one yes-or-no check for its answer.\nRun the prompt five times, each in a new chat. Mark each answer pass or fail.\nCount. Five of five: rely on it. Three or four: use it when you read the result. Fewer: fix the prompt, then count again.\nNext\nNegative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]: prove the eval can fail, and find which part of a change did the work.\npass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html], in the logging and evaluation section, goes through the arithmetic in more detail.\nSources\npass@k, and the HumanEval figures: Mark Chen et al., Evaluating Large Language Models Trained on Code [link: https://arxiv.org/abs/2107.03374], 2021. Verified 2026-12-09.\npass^k, and the τ-bench figures: Shunyu Yao et al., τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains [link: https://arxiv.org/abs/2406.12045], 2024. Verified 2026-12-09.\nRepeated trials for agents, pass^k for agents that must be reliable, and the 75 percent example: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nThe 6-point spread and the advice on gaps under 3 points: Gian Segato, Anthropic, Quantifying infrastructure noise in agentic coding evals [link: https://www.anthropic.com/research/infrastructure-noise], 2026. Verified 2026-12-11.\nThe tables headed “computed for this page” and every count in the loop table are this page’s own arithmetic or illustration.\n← Previous: Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: pass@k and pass^k [link: /ai-harness-engineering/talk/loop-engineering/slides/#/pass-at-k]\nNext: Negative controls and ablations → [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

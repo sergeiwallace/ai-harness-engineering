@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/reference.html",
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "1650da8fdffffbce9c1a65c50ff6a415b62a1bb39bd75a86030b4790e48f09bb",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "0aa17577134ca40a1fea2ad31bec90e4b1d65598c4e64352b3e63504066471a0",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "83497e03cc148a7bdc51df5523ad222034304ea7c79f489ed0d6d0b6b9104c44",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "bc2b90b651af1762f5e56a998c4ff8ea0609f88e5b7122ec2e0a7e65098c1a5e",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line definition, four short key points, then the full three-step grader diagram; no paragraph precedes the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "4b23b4f109425dc2e60778343e873fe162e814924fee11058534a7c50a8bea6d",
+   "verdict": "pass",
+   "reason": "Both diagrams, the three-grader staircase on screen 1 and the forty-page funnel on screen 2, have labelled same-size boxes and matching arrows, are undistorted, and explain the ordering."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "d01782c5ccf44c5a594c208a08054cf888ae28a50997e9cab64621aaf520c9d8",
+   "verdict": "pass",
+   "reason": "Across all three closed-block screens, text sits in bullets, tables, diagrams and short captions; the longest paragraph, the screen 1 diagram caption, runs two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "0644b9257fab7f435f5c3af6659636a40ca122678051baed9a491723b80a35c2",
+   "verdict": "fail",
+   "reason": "Screen 3 packs three separate points, 'What goes wrong', 'Try it' and Sources, and screen 2 opens on a headless table fragment, so neither screen is one point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "17fc5e08a999574ff19c23a76d18ba7f50561dd63484165e3bbe6b083ec3e5c1",
+   "verdict": "pass",
+   "reason": "Every section opens with a figure, table or list: Key points, the grader table, the funnel figure, the tables, the Try it box and Sources. Blocks are well spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "531595ea509c64602896b4ff3eeff111bf3960c699406b3f89304fea6b8d0faf",
+   "verdict": "pass",
+   "reason": "Every content section, from 'What a grader is' to 'Try it', ends with a named-source Read more link, and the worked example sits in an expandable block."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "82c7eba1e47a4a984e1008a6044ed39c446cdc25ef53e0fb5996d9570334cdc0",
+   "verdict": "pass",
+   "reason": "The expandable worked example runs 40 to 31 to 27 pages, 'How to grade' compares grade this with not this, and 'What goes wrong' tables failures and fixes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "216376805c8e8cec683c14d70568c976c6b3aa31b8d4a3df93b162cded54d637",
+   "verdict": "pass",
+   "reason": "Grader, code check, model judge and person are each defined at first use. The Try It box needs only a chat app and a spreadsheet formula, no custom tooling."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "731007ab3bb545a3efb17213a41b0b68d4f64243a48ac6bf593fc8befccbd434",
+   "verdict": "pass",
+   "reason": "Each section ends with a named source that appears in Sources, and Sources says the forty-page example numbers were made for this page; no unsourced outside figures or quotations appear."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "359ebd3ff34b1c6b4875ec20dad0ff15366880c2448e1587ac29bf7f6b080f33",
+   "verdict": "pass",
+   "reason": "Sections run in order: \"What a grader is\", \"Why the order matters\", \"How to grade\", \"What goes wrong\", \"Try it\", then \"Sources\"."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10277,
+  "output_tokens": 2571,
+  "cache_read_tokens": 23510,
+  "cache_write_tokens": 7015,
+  "cost_usd": 0.145536
+ }
+}

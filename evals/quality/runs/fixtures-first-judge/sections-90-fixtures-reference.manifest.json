@@ -1,0 +1,84 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/reference.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "3efa12d3aab9845f788b91d9bd55fcad9cf7b93ee253b2f18c8bd7a4c536dc42",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "f1b9a55e9a81388d5a7171a15ff79266660de73f664380844380d55b86d931b6",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "32d8886d0f16c026cd3fe941452646babb1f709fe72b44f0ef5169a8f00d9653",
+    "scroll_y": 2074
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "3efa12d3aab9845f788b91d9bd55fcad9cf7b93ee253b2f18c8bd7a4c536dc42",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "f316337b926f2856a535f47613cc5fa30e7533c5c2889bf855b525ffcd82d10b",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "a7d2c535626f025d2d1426eb30dd067be92bab64aee81b51c1a0fb37fcc568e2",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "186f913654f61bcbf99fccba36e4535e1ab5928ae0bb3d53865220682d16ee9c",
+    "scroll_y": 2238
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "329538d246ee305047ef2203c3b6a55374785e170c8a616e811f31924e07a2b3",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "7e59f755b4061b12cff30402f5bf727d3a5744b90727e0790ebb53223dd5538a",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "150 open": [],
+   "200": [],
+   "200 open": [],
+   "250": [],
+   "250 open": []
+  }
+ },
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 3,
+ "blocks_opened": 1,
+ "screen_count_open": 4,
+ "visible_text": "Graders: check with code first\n\nA grader is a check that marks one AI answer pass or fail.\n\nKey points\n\nCheck with code wherever a program can decide. It is cheap and never changes its mind.\nAsk a second model only what code cannot check.\nHave a person read a small sample.\nGrade the answer you got, not the story about it.\n\n[figure, alt text: Three steps from cheapest to costliest: code checks every round, model judges for what code cannot check, and a person at checkpoints.]\n\nThree kinds of grader, cheapest first. Diagram drawn for this site, after the three grader types in Anthropic’s “Demystifying evals for AI agents”, listed under Sources.\n\nWhat a grader is\nKind of grader\tWhat it is\n\tWhen it runs\n\nCode check\tA program that tests one fact, such as “the answer contains the order number”\tOn every answer\nModel judge\tA second AI model that is given the answer and one yes or no question\tOnly on answers that passed the code checks\nPerson\tSomeone who knows the work and reads the answer\tOn a small sample\n\nRead more: Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents] (Anthropic, 2026).\n\nWhy the order matters\n\n[figure, alt text: Forty pages go to the code checks, where 9 fail. The 31 that pass go to a model judge, where 4 fail. The 27 that pass go to a person, who reads 5 and finds 1 more.]\n\nForty pages written by an AI go through three kinds of grader. The numbers are an example made for this page.\n\n[[expandable block, closed until clicked]]\nWorked example: the numbers in the picture, step by step\nYou start with 40 pages that an AI wrote.\nCode checks fail 9, so 40 - 9 = 31 pages go on.\nThe model judge reads those 31 and fails 4, so 31 - 4 = 27 go on.\nA person reads 5 of the 27 and finds 1 more bad page.\n\nThe model judge read 31 pages instead of 40. The person read 5 instead of 40.\n\n[[end of expandable block]]\n\nRead more: Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents] (Anthropic, 2026).\n\nHow to grade: the result, not the story\nGrade this\n\tNot this\n\tWhy\n\nWhat is true afterwards: the email was sent\tWhat the AI says: “I sent the email”\tA confident report can describe work that never happened\nThe final answer\tThe steps taken to reach it\tThere is more than one good way to get there\nThe page a reader sees\tThe file behind the page\tA valid file can still show a broken page\n\nRead more: Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents] (Anthropic, 2026).\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tWhat to do\n\nThe check trusts the report\t“All done” on work that was not done\tLook at the result yourself\nThe check is too strict about steps\tA correct answer fails\tCheck the final answer only\nThe check passes everything\tA bad answer you paste in still passes\tFix the check before you trust it\nThe model judge drifts\tThe same answer gets two verdicts\tAsk one yes or no question, and repeat it\n\nRead more: AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/] (Hamel Husain, 2026).\n\nTry it\n\nTRY THIS MONDAY\n\nCopy ten answers from claude.ai, Claude Desktop or Copilot Chat into a spreadsheet.\nWrite one check a formula can do, such as “contains the order number”.\nPaste in one answer you know is bad. If it passes, fix the check.\n\nRead more: AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/] (Hamel Husain, 2026).\n\nSources\nThree kinds of grader, and grading the result instead of the steps: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026.\nPass or fail labels from one person who knows the work: Hamel Husain, AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], 2026.\nThe forty-page example and its numbers were made for this page.\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

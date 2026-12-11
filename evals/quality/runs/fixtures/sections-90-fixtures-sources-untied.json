@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/sources-untied.html",
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "a2bb0baa7f39a31bae4602e55a6a372de7ed6bcad2ef62e63c39f999eb4815c9",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "43e0aaed9ce71867525640afbed8a2001929e70f2b6c000693677a6e39680cfe",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "f0610b35a6f8de39b9cc0d731a54cec2df197dfbcf24ad0573fe663abfb29183",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "7d19222ba5c9f01eb88dea421f428ea06dbe67c9d97fb85f6f2d565d8996c745",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead rather than a paragraph, four short key points, and the full labelled three-step grader diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "815742b9d5a8795c5c3e23a1cce4e27dfc04649dbc4f5ffce9a8833594347b77",
+   "verdict": "pass",
+   "reason": "Both diagrams, the three-step grader ladder on screen 1 and the 40-page funnel on screen 2, have consistent boxes, same-size arrows and labelled parts, and explain the order."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "8acb2674f8eb2a93010715a403ed6fe3903a7427c2f16a88011f53f7205da609",
+   "verdict": "pass",
+   "reason": "Across all three screens the longest paragraphs are the two-line italic caption on screen 2 and the two-line table cells; none exceed three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "b9ef0173e83cf3ae7f3d6ffbf554f226294ba10180f5562d8e45c3645b6b553d",
+   "verdict": "pass",
+   "reason": "Every counted section fits one screen. Each has one point carried by a single table, the labelled pipeline figure in \"Why the order matters\", or the three-step \"Try it\" list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "4c2e7bc04f61a3379c110c646b3488aab38a09e5818930c62088aea2209592ac",
+   "verdict": "pass",
+   "reason": "Every section opens straight onto its table, figure or list with no prose before it: tables, the order diagram, the Try it steps and the Sources list. Blocks are well spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "532cf066a479a67b5097e55484bfcf03e4af70394a6159a308a0ce996a71fffa",
+   "verdict": "fail",
+   "reason": "Every Read more line in the content sections shows only the link text \"Further reading\", so no source is named, and three different sections reuse one Anthropic URL."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "95ef134edb765e59f2e07cfc2b7e6e2bfacf319157126de7dbe3d865db89ae45",
+   "verdict": "pass",
+   "reason": "The 'Why the order matters' worked example gives concrete numbers (40, 31, 27). Comparison tables appear under 'What a grader is' and 'How to grade', and 'What goes wrong' is a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "990162983fb7a73ad949c64c73808c7e40ea9b6d43f003097a46c52ed745045c",
+   "verdict": "pass",
+   "reason": "The opening screens define grader, code check and model judge in plain words, and the Try This Monday box needs only a chat app and a spreadsheet formula."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "adda5ac5103fa2790db2b3db5641dc7829dc1f8ac590d90e68cbf4d44eaa6769",
+   "verdict": "fail",
+   "reason": "Claims such as '83 percent more bad answers', '91 percent' agreement, the 2025 survey's 22 and 60 percent, and '1 in 3' reports name no source in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "1370e2d32830e1eb9f9bfcf9da6f7d1cd713f3ade2822f21f38fb3d2584580a9",
+   "verdict": "pass",
+   "reason": "Sections run in order: 'What a grader is', 'Why the order matters', 'How to grade', 'What goes wrong', 'Try it', then 'Sources', matching the required story order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2551,
+  "cache_read_tokens": 22155,
+  "cache_write_tokens": 15918,
+  "cost_usd": 0.194943
+ }
+}
