@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "page": "/sections/17-building-a-harness/self-improving-harnesses.html",
+ "title": "Self-improving harness research | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "adb66ac3918f5c11a22f0020f3064730ed16e7bd05c33ebe32794c1d380bca8b",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "4ad27d2564dddb4d210585ab217af0cc79f6af9a3dcedf98b16fd17baa999577",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "5f41819586bc8f638d465c24688de58bf817a76f301b5cdbf260dc2ef3babaf5",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "75a76be28660461df047a0dc8b306c3fe393754c63ec50ab6a0548b4e58ce22b",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle, five short key-point bullets and a fully labelled confidence-interval diagram, with no prose paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "d7483ac4ab1d4831c4f95ac2e6b177ed70ac44719be516d2e7eabc0e3b699554",
+   "verdict": "pass",
+   "reason": "The pass-rate interval chart on screen 1 and the outer-loop sequence diagram on screen 3 are both undistorted, consistently drawn and labelled, with uniform arrows and a legend."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "bc90b3cf23a4b2feaf756131c6f010a7245a99455744251e75c4f9b8ba6a00d2",
+   "verdict": "pass",
+   "reason": "Across all eight screens the longest paragraphs, such as 'Promote changes on deterministic checks' on screen 6 and the sources note on screen 8, run two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "ca1efeb7740f0dbfe40af70b4caceaac0fa132fbe23c857ad283c4dc1c41ab16",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', is under 1080 px and carries one point through a single table, the labelled loop diagram, or a short list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from Words on this page to Try it, is under 1080 px and carries one point through a single table, list or the loop diagram."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section measures under 1080 px and pairs its heading with one table, list or diagram, e.g. \"Your sample is small\" with its three-row table."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "70c33d8c198d4590ceaaca4b5faf582a40d64f2a20477618990c4f6427cbcaf6",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, figure or list after at most one two-line sentence, with clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "16ae2a974708898c0b13212269e9a3b3d69f1c045dace00384971658c287fad9",
+   "verdict": "pass",
+   "reason": "Every content section, from Why it matters to What goes wrong, ends with a Read more line, and long detail such as paper quotes and the sample-size calculation sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "bbe6b9103c4f2b3a917cdc57a74a1cf9a1bc64841c8df834a90bf43527080ae1",
+   "verdict": "pass",
+   "reason": "The 'How the table was computed' block works 1.96·√(p(1−p)/n) for p=0.8 at 20, 50 and 100 tasks; the chat-app comparison table and 'What goes wrong' table also appear."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "2fb3fa7780c136e5767d2def636c1bac3d7ea41f19e476b9f41685c49a2d851e",
+   "verdict": "fail",
+   "reason": "The 'Protect the evaluator' section uses 'repository', and other sections use 'merge' and 'benchmark', none explained at first use or in the word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "da94991f9ab37f1233375cfb1c734772ba4908125cbac67c298b1d69c385a15b",
+   "verdict": "pass",
+   "reason": "Every outside figure (57.5%, 0.96 to 0.201, 5.6%, over 20%, 33.0% vs 28.3%) and every quotation and named study matches a named entry in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f320283fb1179170f3aa08c54df69bcdf72edc649b59ad5c6547e4f8be58fc32",
+   "verdict": "pass",
+   "reason": "The page runs key points, Why it matters, the common shape and the evidence sections, then What goes wrong, Try it and Sources, in the required order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 17943,
+  "output_tokens": 3999,
+  "cache_read_tokens": 65699,
+  "cache_write_tokens": 43051,
+  "cost_usd": 0.418161
+ }
+}
