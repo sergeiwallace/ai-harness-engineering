@@ -15,6 +15,25 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.2] - 2026-12-11T14:51:54Z
+
+[Pull request #63](https://github.com/sergeiwallace/ai-harness-engineering/pull/63): Twelve talk pages explain the terms a chat-app user would not know, in the word list or where the term first appears.
+
+### Changed
+
+- Evaluating a harness change (`sections/16-logging-and-evaluation/evaluating-changes.md`)
+- pass@k and pass^k (`sections/16-logging-and-evaluation/pass-at-k.md`)
+- Anatomy of an eval-driven loop (`sections/20-loop-engineering/anatomy-of-an-eval-loop.md`)
+- Start here: loops without a custom harness (`sections/20-loop-engineering/beginner-on-ramp.md`)
+- From prompts to context to loops (`sections/20-loop-engineering/from-prompts-to-loops.md`)
+- Hill-climbing and its traps (`sections/20-loop-engineering/hill-climbing-traps.md`)
+- The ratchet (`sections/20-loop-engineering/the-ratchet.md`)
+- Case study: green checks, broken page (`sections/24-evaluations/case-study-green-checks-broken-page.md`)
+- Negative controls and ablations (`sections/24-evaluations/controls-and-ablations.md`)
+- Graders: deterministic first (`sections/24-evaluations/graders.md`)
+- Model judges and how to trust them (`sections/24-evaluations/model-judges.md`)
+- Repeated runs: pass@k and pass^k (`sections/24-evaluations/repeated-runs.md`)
+
 ## [0.11.1] - 2026-12-11T14:35:50Z
 
 [Pull request #64](https://github.com/sergeiwallace/ai-harness-engineering/pull/64): Two More reading backup slides at the end of the loop talk deck, with four posts and guides and four 2026 papers, each linking to the further reading page.
