@@ -168,6 +168,6 @@ stops:
     alt: "Six steps to a first eval-driven loop."
     caption: "Diagram drawn for this site."
     points:
-      - "10 to 20 real tasks, deterministic checks first"
-      - "Plant one bad answer; run each task three or more times"
-      - "Keep a change only if nothing reliable got worse"
+      - "Mark 30 real outputs pass or fail"
+      - "Check only failures you have seen"
+      - "Keep a change if nothing got worse"
