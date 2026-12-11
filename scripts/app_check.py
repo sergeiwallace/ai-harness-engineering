@@ -453,7 +453,7 @@ def check_story(rep: Report, snaps: list[dict]) -> None:
     if "reverted" not in verdicts:
         rep.add("story", "no round is reverted, so the held-out cases never catch anything")
     seen = {n for s in snaps for n in active(s)}
-    for node in ("goal", "propose", "dev", "held", "ratchet", "budget", "stop", "human"):
+    for node in sorted({n["id"] for s in snaps for n in s["nodes"]}):
         if node not in seen:
             rep.add("story", f"the walk never reaches the {node} step")
     if active(last) != ["human"]:
