@@ -1,0 +1,29 @@
+schema_version = 1
+case_id = "browser-pages"
+summary = "Opened in headless Chromium at 1920x1080 and at 1280x720 from the site built from this tree, starting at the first url in _data/pages.yml and clicking each page's Next link in the page navigation, every page arrives at the next url of _data/pages.yml in order through the last one; on every page there is a heading in the main content, the page is no wider than the window, every image in the main content has loaded, and the page logs no script error and no console error other than the browser's failed-resource message, and no request to the site fails or returns HTTP 400 or above (requests to other hosts are not graded, and the site search index is served empty); at 1920x1080, clicking the Table of contents link on the last page arrives at a page with a #contents element; at least 100 pages are reached; a screenshot of every page is saved"
+kind = "regression"
+runner = "command"
+origin = { type = "lesson", ref = "docs/adr/0010-browser-checks-on-the-built-site.md" }
+author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
+prompt = "Run browser_check.py pages on the site built from this commit."
+workspace = { repo = "@self", commit = "@candidate" }
+
+[command]
+argv = ["site-browser-python", "-I", "scripts/browser_check.py", "pages"]
+
+[[graders]]
+type = "exit_code"
+spec = { equals = 0 }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^browser pages: ([1-9]\\d*) of \\1 pages, 2 sizes, 0 findings$" }
+blocking = true
+
+[validation]
+reference_passes = true
+null_fails = true
+adversarial_solutions = [{ id = "missing-page-image", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "next-skips-a-page", expected_failure = "exit_code", observed_failure = "exit_code,regex" }, { id = "wide-element", expected_failure = "exit_code", observed_failure = "exit_code,regex" }]
+task_validity_review = { reviewer = "gpt-5.6-sol", reviewer_kind = "agent", reviewer_family = "codex", rubric_version = "1", no_unstated_requirements = true, reviewed_at = "2026-12-11T11:00:44Z" }
+validated_at = "2026-12-11T11:14:39Z"

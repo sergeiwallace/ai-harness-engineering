@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/17-building-a-harness/self-improving-harnesses.html",
+ "title": "Self-improving harness research | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "cea7e14b361b3e50295bdcbfe67766ab275181b792790b0b914e70c4aedbf9f0",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "7f08037596424321bbf86e935e4e0fba3e90d8748f735b986af2c420c96adc30",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "915a256689fb7f85c176632f41e3f00394591cbe73437fa8e48edc0550b20b5e",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "a31274703f0db4635f70be0c10fff9ec7d3901704b3c23f9033ac9625620f6d5",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, three key points and the diagram top, but a two-sentence paragraph about the improvement loop comes before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "74a1eb0cee8a017062194593fd4ada56431a5cd60506f527e9f6ab2468bd253f",
+   "verdict": "fail",
+   "reason": "In Figure 1 (screens 1–2), the green main-step arrows have visibly larger arrowheads than the grey and dashed arrows, so the arrows are not one size."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "15fa34800af42a39f48fe6edc5259b1a05b54d973fc18b931dd6237ff4f10abc",
+   "verdict": "pass",
+   "reason": "Every prose paragraph on screens 1 to 6 runs two lines or fewer, such as the intro on screen 1 and 'So promote changes' on screen 5."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "ca3614c6bb211c190792445e0a6ce7dc6f240cf80ce946f6bc13cc51a6cc4b5a",
+   "verdict": "fail",
+   "reason": "By measurement the section \"The common shape\" is 1451 px tall, more than one 1080 px screen, and 1 more section(s) are also taller than a screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "e18c253eb038960b9e7a6f04321cd1ab93a692c50d4362a643caa09fad699a28",
+   "verdict": "pass",
+   "reason": "Each section's first screen opens with at most one sentence of up to two lines, then a figure, table or list, with clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "82a4be685d27bfbe5a4e04d74a34e386c55c362a7a1d99c133e8eb8eb272e37e",
+   "verdict": "fail",
+   "reason": "Only the opening section has a \"Read more\" line; \"The common shape\", \"Representative work\", \"Evidence for enforcing over instructing\" and \"What this means for a personal harness\" end without one."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "c99bc3baa0a2e29507ed39ddeecb561e483389a69fe140260879253143c1835b",
+   "verdict": "pass",
+   "reason": "'Your sample is small' works confidence intervals with numbers; 'The counter-result' compares automatic loop with baseline; 'The common shape' lists the failure each step protects against."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "f4e57416bbcd6aa773e4e592c6992a2eee0156fadd60c3478436a8066c3bb322",
+   "verdict": "fail",
+   "reason": "From the opening screen, terms such as traces, harness, hook, skill, regressions, lineage and out-of-distribution are used without explanation, and no word list appears on the first two screens."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "d048cd22cd226937089b73b23e870598744c3deb10eea283c7cfbceda54c6718",
+   "verdict": "pass",
+   "reason": "Each external figure and quotation, including the TRACE, stacking, configuration-file, AGENTS.md, probe-and-refine and counter-result studies, maps to a named entry in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "c9072e082c6b25438176a0df9b8b2ad8e88a5c8bdea77c8b9e89168001c99d78",
+   "verdict": "fail",
+   "reason": "No 'why it matters' comes before 'The common shape'. Failure material is split between 'The counter-result' and the personal-harness section, and no hands-on 'try it' step comes before 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 12892,
+  "output_tokens": 2731,
+  "cache_read_tokens": 28004,
+  "cache_write_tokens": 20676,
+  "cost_usd": 0.236686
+ }
+}

@@ -104,7 +104,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
 
 ## Quality loop
 
-Every change to the site is checked by a loop that runs on [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet), an open-source eval-loop engine. [Decision record 0007](docs/adr/0007-site-quality-loop-on-eval-ratchet.md) explains the design. `eval-ratchet.toml` configures it, the cases live in `evals/`, and each case runs one subcommand of `scripts/site_check.py` on a fresh clone of one commit. The `site` and `deck` suites block a change; `sources` and `measures` report without blocking.
+Every change to the site is checked by a loop that runs on [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet), an open-source eval-loop engine. [Decision record 0007](docs/adr/0007-site-quality-loop-on-eval-ratchet.md) explains the design. `eval-ratchet.toml` configures it, the cases live in `evals/`, and each case runs one subcommand of `scripts/site_check.py` on a fresh clone of one commit. The `site`, `deck` and `browser` suites block a change; `sources` and `measures` report without blocking. The `browser` suite runs `scripts/browser_check.py` on the built site instead.
 
 Install the engine with uv:
 
@@ -128,6 +128,18 @@ eval-ratchet run --suite site --arm baseline --commit <base sha>
 eval-ratchet run --suite site --arm candidate --candidate-dimension harness_commit --commit <head sha>
 eval-ratchet compare <baseline run id> <candidate run id> --json
 ```
+
+The `browser` suite opens the built site in headless Chromium and uses it the way a visitor does: it steps through the deck with the arrow keys, clicks every page's Next link, walks the talk path in present mode and opens the talk pages and the deck at 100 to 250 percent browser zoom, failing on a console error, a failed request, a broken image, overflow or navigation that does not arrive, and saving a screenshot of every step. [Decision record 0010](docs/adr/0010-browser-checks-on-the-built-site.md) explains it. It needs a one-time setup on each machine, and a site build of the commit under test before each run, because Jekyll does not run inside the sandbox:
+
+```sh
+scripts/browser_setup.sh
+site-browser-python scripts/browser_check.py build .
+eval-ratchet run --suite browser
+```
+
+`scripts/site-ratchet.sh` builds both commits itself before it runs the `browser` suite.
+
+The builds and screenshots go to `~/.cache/ai-harness-engineering`. Each `browser_check.py` command first keeps the 3 newest site builds and the 2 newest screenshot sets per check there, and deletes older ones.
 
 Read a run's report:
 

@@ -1,0 +1,118 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/controls-and-ablations.html",
+ "title": "Negative controls and ablations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "0f192f751a0fd611b1ac1e2046a37b4f461a42a3de31db9a0d4d0f8441a8c8a1",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "afb2f4e4feb7eb0985dacf9596051a3eff66ac48767ef0307794ccb3eb8b9ff4",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "b16f74265e0782b384ebc2c240e973229578ad4fb1843bb6536a3547153e290f",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "0f0c764da96a0cd4c85ceaf794c3bcba7d718882f59c06b9097b40152fee088a",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary rather than a paragraph, five short key points, and the full labelled negative-control and null-change diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "e5abe052339e9feb74917fb2b06f6c76da8747533610528a7b90e3e0d55a1c40",
+   "verdict": "pass",
+   "reason": "The flow diagram on screen 1 and the bar chart on screen 3 have even boxes, matching arrows and labelled parts, render undistorted, and each explains controls or ablation."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "f5e336bc501b2596bf1d621c2ac451f42ad52d8b380d3b2296c1cc1baa8f1247",
+   "verdict": "pass",
+   "reason": "No paragraph runs past three lines on any of the five screens; the longest are two-line items such as the screen 3 caption and the screen 5 sources."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "a715c3ad2a1e867bbfdec87653759dacca8372f5b37d53f7d2fa5953cd992b59",
+   "verdict": "pass",
+   "reason": "Every counted section, from Words on this page to Try it, is under 1080 px and gives one point through a one-line lead and a single table, chart or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "1d1a1d45ad20fc7471cc58dc85cd48ff072759f71520c3e17df4f777ec7b942d",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, figure or list after at most one one-line sentence, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "b91bf4cf2ba1e6d2f274b0e0de31353ca61f5da958dbd327a5859f6aa175fcc9",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line, and the step and shortcut detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "adab6adc4f41d053eeca60d62a8ae536865d757228330f9e8b793b4180372ae1",
+   "verdict": "pass",
+   "reason": "The 'How it works' ablation gives scores of 27, 34, 28, 35 and 34 of 40, with a comparison table under 'Reading the ablation' and a 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "b0248ed70930fbf3a1cc4ae007b0b11c8331de2f5a7e8c2d824c15ce91d75305",
+   "verdict": "fail",
+   "reason": "In the 'Why it matters' expandable block, 'overloading comparison operators', 'recording extra state' and 'special-casing' are unexplained; 'eval' is never defined in the word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "3e015c2c43d88da135693406de5f13cff870bbe402e1df48fb564f42633e38ea",
+   "verdict": "pass",
+   "reason": "In 'Why it matters', the METR o3 rates and the ImpossibleBench 76 percent, shortcuts and hidden-test findings map to named Sources entries. Ablation and control numbers are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "ba1b526ad5ae14dad7662bb6fcc672defe9ed1eabf536fc54a810d1c4048e9dc",
+   "verdict": "pass",
+   "reason": "Sections run in order: What a control is, Why it matters, How it works with the ablation and checklist, What goes wrong, Try it, then Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13011,
+  "output_tokens": 3193,
+  "cache_read_tokens": 41341,
+  "cache_write_tokens": 22773,
+  "cost_usd": 0.261841
+ },
+ "carried_from": "29808a3"
+}
