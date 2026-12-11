@@ -539,13 +539,28 @@ About 1 minute.
 
 ## Case study: document generation in a regulated industry
 
-- Goal: generated documents that match or exceed historical ones written by subject-matter experts
-- Deterministic graders: every number traces to a source table, required sections, cross-references, terminology
-- Model judges, calibrated against expert review, for content accuracy and clarity
-- The loop changes prompts, templates and retrieval; experts review at checkpoints
+| Part of the loop | In this project |
+|---|---|
+| Goal | Generated documents match or exceed the ones subject-matter experts wrote |
+| Case set | Historical documents, with the expert version as the reference answer |
+| Code checks | Every number traces to a source table; required sections; cross-references; terminology |
+| Model judges | Content accuracy and clarity, calibrated against expert review |
+| What the loop changes | Prompts, templates and retrieval |
+| Human checkpoints | Experts review, and nothing ships without them |
+
+<p class="lead">The anatomy slide, filled in for one real project.</p>
 
 Note:
-About 1.5 minutes. This project got me building these loops seriously. It generates documents in a regulated industry, matching examples experts wrote by hand. The historical documents become the case set and the reference answers. The strongest check is traceability. A number that traces to no source table fails, whatever a judge thinks of the prose. Content quality goes to model judges, checked against expert review first. Experts review at checkpoints, and nothing ships without them. Details stay general on purpose; the pattern transfers.
+About 1.5 minutes.
+
+- This project got me building these loops seriously. It generates documents in a regulated industry, matching ones experts wrote by hand.
+- Read the table as the anatomy slide, filled in for one project.
+- The historical documents are the case set and the reference answers.
+- The strongest check is traceability. A number that traces to no source table fails, whatever a judge thinks of the prose.
+- Content quality goes to model judges, checked against expert review first.
+- Experts review at checkpoints, and nothing ships without them.
+- Number: none I can share. The details stay general on purpose, and the pattern transfers.
+- Next: a case where every check passed and the product was broken.
 
 ---
 
@@ -554,12 +569,23 @@ About 1.5 minutes. This project got me building these loops seriously. It genera
 ## Case study: this talk
 
 - The slides, the site pages and the loop visualization are built by agents and improved in rounds
-- Deterministic graders first: slide ids and notes, verified source URLs, working links, a private-pattern scan
-- Model judges from more than one model family are advisory: clarity, accuracy, fit for the audience
-- I review a new version each day and steer
+
+<p align="center"><img src="../../../assets/images/24-evaluations/files-vs-screen.svg" alt="Two rows, the same product on the same day. The files are read by file checks, which parse, count and test that a file exists, and report that every check passes. The page on a screen is used by a person or a browser test, which opens it, clicks and looks, and reports that the page is broken: steps out of order and arrows of uneven size." width="760"></p>
+
+<p class="lead">A check has to use the product the way a person does.</p>
 
 Note:
-About 1.5 minutes. I wanted the talk to practice what it describes. Every slide has a stable id, so a grader can address it. The first graders are plain checks that run in seconds. A scan finds only the patterns it was written for. My own review stays the real check for private details and uncited ideas. Judges from different model families review the prose, and their findings feed the next round. A person decides. If you spot something wrong here, that is a missing grader; please tell me.
+About 1.5 minutes.
+
+- I wanted this talk to practice what it describes. Agents build it in rounds, and I review each new version.
+- Here is what went wrong. This site shipped an interactive demo of the loop.
+- Top row: its checks all read files. The page header parses, every step has an id and a caption, the built file exists, every link resolves.
+- Number: four kinds of check, all green, and none of them opened the demo. Source: this site's Graders page.
+- Bottom row: a person opened it. The steps played out of order and the arrows were drawn at distorted sizes.
+- The lesson is the line on the slide. A check that parses, counts or confirms a file exists is a check of the files.
+- The fix: checks now drive the built slides and pages in a browser and take screenshots, and someone who did not build the change looks at them.
+- If you spot something wrong here, that is a missing grader. Please tell me.
+- Next: the engine that makes the keep-or-revert decision.
 
 ---
 
@@ -567,16 +593,28 @@ About 1.5 minutes. I wanted the talk to practice what it describes. Every slide 
 
 ## Case study: an open-source eval-loop engine
 
-- evalratchet: a config-driven Python library, CLI and MCP server
-- It sits at the loop 4 gate: between a proposed harness change and its deployment
-- It runs a fixed case set several times, before and after a change
-- It keeps the change only if no reliable case got worse, and states a bound on the failure rate
-- It refuses to compare runs that differ in more than the change under test
+<p class="small">eval-ratchet is a Python library, CLI and MCP server. It sits at the loop 4 gate, between a proposed harness change and its deployment. It runs a fixed case set several times, before and after the change, and returns one of these:</p>
+
+| Result | When | What happens next |
+|---|---|---|
+| keep | No score fell, at least one rose, and no reliable case broke | The change becomes the best version |
+| hold | The score rose and a reliable case failed | That case runs more times before a decision |
+| revert | A score fell, or nothing rose | The next round starts from the best version |
+| refused | The two runs differ in more than the change under test | Both rerun on equal terms |
 
 <p class="small">github.com/sergeiwallace/evalratchet · Apache 2.0 · early development</p>
 
 Note:
-About 1 minute. This is my loop generalized into its own open-source package. Go back to the four-loop picture: it sits on the arrow where loop 4 changes the harness. It does not run agents itself. It hands trials to existing runners, such as a plain command, a headless agent CLI or Inspect AI. It adds the keep-or-revert decision, with repeated trials and a stated failure-rate bound. It reserves budget before any paid call and keeps append-only records. It is early, and the formats may change.
+About 1 minute.
+
+- This is my loop, generalized into its own open-source package, eval-ratchet.
+- Go back to the four-loop picture. It sits on the arrow where loop 4 changes the harness.
+- It does not run agents itself. It hands trials to existing runners: a plain command, a headless agent CLI or Inspect AI.
+- It adds the decision: repeated trials before and after, compared case by case, with a stated bound on the failure rate.
+- Number: three verdicts, keep, hold or revert, and one refusal when two runs differ in more than the change. Source: the eval-ratchet repository.
+- This deck goes through it. Four suites run on every change, and each must say keep.
+- It is early, and the formats may change.
+- Next: the harness all of this runs in.
 
 ---
 
@@ -584,14 +622,28 @@ About 1 minute. This is my loop generalized into its own open-source package. Go
 
 ## Case study: the harness behind all of this
 
-- Goals keep a session working until its check passes or it names a blocker
-- A coordinator session splits work and hands pieces to worker sessions
-- Each session works in its own git worktree (an isolated branch checkout), so no session overwrites another's files
-- Changes land through pull requests and a merge queue, with tests as the gate
-- A model from a different family reviews each change
+| Loop | In my harness |
+|---|---|
+| Verification | A goal keeps a session working until its check passes or it names a blocker |
+| Event-driven | A coordinator session splits work and hands pieces to worker sessions, each in its own git worktree (an isolated branch checkout) |
+| The gate | Changes land through pull requests and a merge queue, with tests run on top of the latest main |
+| Review | A model from a different family reviews each change |
+| Hill-climbing | A repeated mistake becomes a hook, a test or a rule |
+
+<p class="lead">The same loops as this talk, at the scale of a whole working setup.</p>
 
 Note:
-About 1.5 minutes. These are the loops at the scale of a whole working setup. Goals are the verification loop for a session. The coordinator and workers are an event-driven loop: issues arrive and get routed. Worktrees let many agents run at once. Their changes can still conflict. The merge queue tests each change on top of the latest main before it lands. Cross-family review is a local practice; I have not measured how much more it catches. The harness is hill-climbed too. A repeated mistake becomes a hook, a test or a rule. Section 21 of the site covers the management side: delegation, span of control and flow.
+About 1.5 minutes.
+
+- These are the same loops at the scale of a whole working setup.
+- A goal is the verification loop for one session. The session cannot stop until its check passes or it names a blocker.
+- The coordinator and its workers are an event-driven loop: issues arrive and get routed.
+- Worktrees let many agents run at once. Their changes can still conflict, so the merge queue tests each change on top of the latest main before it lands.
+- Review by a different model family is a local practice.
+- Number: none. I have not measured how much more cross-family review catches, and I say so.
+- The harness is hill-climbed too. A repeated mistake becomes a hook, a test or a rule.
+- Section 21 of the site covers the management side: delegation, span of control and flow.
+- Next: the whole talk as a checklist you can start on Monday.
 
 ---
 
@@ -599,15 +651,26 @@ About 1.5 minutes. These are the loops at the scale of a whole working setup. Go
 
 ## How to start on Monday
 
-1. Collect 10 to 20 real tasks with known good outcomes
-2. Write the deterministic checks first; add a model judge only where code cannot check
-3. Plant one bad answer and confirm your graders fail it
-4. Run each task three or more times, before and after each change
-5. Keep a change only if nothing reliable got worse
-6. Set a budget and a review time, then let it run
+<p align="center"><img src="../../../assets/images/20-loop-engineering/start-monday.svg" alt="Six numbered steps in two rows. 1: collect 10 to 20 real tasks. 2: write code checks first. 3: plant one bad answer, highlighted. 4: run each task three or more times. 5: keep a change if nothing got worse. 6: set a budget and a review time." width="960"></p>
+
+<ul class="small">
+<li>In Claude Desktop, claude.ai or Copilot Chat: ten real inputs, a new chat for each, and pass or fail in a spreadsheet.</li>
+<li>A script that runs the cases and a spreadsheet of results is enough for the first month.</li>
+</ul>
 
 Note:
-About 2 minutes. This is the whole talk as a checklist. You do not need a platform to start. A script that runs the cases and a spreadsheet of results is enough for the first month. People skip step 3, and it tells you whether your graders can be trusted. When the loop works by hand, automate what you repeat. Or adopt a tool such as Inspect AI, LangSmith or evalratchet for the bookkeeping.
+About 2 minutes.
+
+- This is the whole talk as a checklist. Read the six boxes in order.
+- One: collect 10 to 20 real tasks with known good outcomes. Include the ones that went badly.
+- Two: write the code checks first. Add a model judge only where code cannot check.
+- Three is highlighted because people skip it. Plant one bad answer and confirm your graders fail it. It tells you whether your graders can be trusted.
+- Four: run each task three or more times, before and after each change.
+- Five: keep a change only if nothing reliable got worse.
+- Six: set a budget and a review time, then let it run.
+- Number: 10 to 20 real tasks, three or more runs each. Source: this site's page "How to start on Monday".
+- You do not need a platform to start. When the loop works by hand, automate what you repeat, or adopt a tool such as Inspect AI, LangSmith or eval-ratchet for the bookkeeping.
+- Next: questions.
 
 ---
 
