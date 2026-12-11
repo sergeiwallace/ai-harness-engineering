@@ -80,9 +80,9 @@ stops:
     alt: "Judge calibration on 60 labeled outputs: 12 failures caught, 3 missed, 4 good outputs failed, 41 passed."
     caption: "The worked example from this page. Diagram drawn for this site."
     points:
-      - "Use a judge where quality is real but not codeable"
-      - "Measure it like a classifier against human labels"
-      - "Watch position, length and self-preference bias"
+      - "Use a judge only where code cannot check"
+      - "Ask one yes-or-no question; scales drift"
+      - "Count misses against a person's labels"
   - url: "/sections/24-evaluations/repeated-runs.html"
     title: "Repeated runs: pass@k and pass^k"
     minutes: 1.5

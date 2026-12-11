@@ -9,32 +9,68 @@ last_updated: "2026-12-11"
 
 # Model judges and how to trust them
 
-Part of [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
+A model judge is a model that reads an output and answers one question about it, for the things a program cannot check.
 
-A model judge is a model given an output and a rubric and asked for a verdict. Use one only for what a program cannot check, such as clarity, tone or fit for an audience. Treat it as advisory until you have measured how often it agrees with a person on cases you labeled yourself.
+**Key points**
 
-![A two by two table of 60 labelled outputs: the judge catches 12 of 15 real failures, misses 3, raises 4 false alarms and passes 41 good outputs.]({{ '/assets/images/24-evaluations/judge-calibration.svg' | relative_url }}){: style="width:100%"}
+- Use a judge only for what code cannot check: clarity, tone, fit for a reader.
+- Ask one yes-or-no question. A score from 1 to 10 drifts between runs.
+- Measure the judge against a person's labels before it blocks anything.
+- Read two rates: failures caught and good outputs passed. Raw agreement hides the misses.
+- Judges favour longer answers, the first option shown and their own writing.
+
+![A two by two table of 60 labelled outputs: the judge catches 12 of 15 real failures, misses 3, raises 4 false alarms and passes 41 good outputs.]({{ '/assets/images/24-evaluations/judge-calibration.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *Calibrating a judge against human labels, with the example numbers from this page. Diagram drawn for this page.*
 
-## Contents
-{: .no_toc .text-delta }
+## Where a judge fits
 
-1. TOC
-{:toc}
+A judge comes after the code checks on [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}), and before a person.
 
-## Writing a model judge
+| Question about a ticket summary | Who answers it | Why |
+|---|---|---|
+| Is it under 60 words? | code check | a program can count |
+| Does it contain the error code? | code check | a program can search |
+| Does it state the customer's actual problem? | model judge | needs reading for meaning |
+| Is the tone right for an upset customer? | model judge | no rule captures tone |
+| Is it safe to send to a regulator? | a person | the cost of a wrong answer is too high |
 
-A judge is a prompt, and the same care applies as for any prompt. These rules come up across the practitioner and lab guidance:
+## Why calibration matters
 
-1. Ask one atomic question with a binary answer. "Does the summary state the customer's problem? yes or no" is gradable. "Rate the summary from 1 to 10" is not, because two people, or two judge runs, read the scale differently.
-2. Ask for the reason before the verdict, so the verdict follows from something you can read.
-3. Give it the rubric and examples of a pass and a fail, taken from real outputs.
-4. Keep the judge from a different model family than the generator where you can, and do not tell it which system produced the output. Judges tend to favor outputs like their own.
-5. For a comparison of two outputs, run it in both orders. Judges tend to favor the first option shown.
-6. Treat a change to the judge's prompt or model as a new grader. Scores from before and after are not comparable.
+![Two panels. Judge A passes everything, agrees with the person 95 percent of the time and catches 0 of 5 real failures. Judge B asks one narrow question, agrees 90 percent of the time and catches 4 of 5.]({{ '/assets/images/24-evaluations/agreement-trap.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
-### Example: one judge prompt
+*Two judges on the same 100 outputs. The emphasised figure is judge A's catch rate: it agrees most often and catches nothing. Illustrative numbers. Diagram drawn for this page.*
+
+Calibrating a judge means measuring how often it agrees with a person who knows the work. When most outputs are good, agreement alone says almost nothing.
+
+<details markdown="1">
+<summary>Worked example: the arithmetic behind the two judges</summary>
+
+One hundred outputs. A person fails 5 and passes 95.
+
+| | Judge A: passes everything | Judge B: one narrow question |
+|---|---|---|
+| Real failures caught | 0 of 5 | 4 of 5 |
+| Good outputs passed | 95 of 95 | 86 of 95 |
+| Verdicts that match the person | 0 + 95 = 95 of 100 | 4 + 86 = 90 of 100 |
+| Share of failures caught | 0 percent | 80 percent |
+| Share of good outputs passed | 100 percent | 91 percent |
+
+Judge A looks better on agreement and is useless. Always report the last two rows.
+
+</details>
+
+## How to write one
+
+1. Ask one question with a yes-or-no answer. "Does the summary state the customer's problem?" can be graded. "Rate it from 1 to 10" cannot, because two runs read the scale differently.
+2. Ask for the reason before the verdict, so you can read why.
+3. Show it one real pass and one real fail.
+4. Use a different model family from the one that wrote the output, and do not say which system wrote it.
+5. To compare two outputs, run both orders.
+6. Treat a change to the judge's prompt or model as a new grader. Old scores no longer compare.
+
+<details markdown="1">
+<summary>Example: one judge prompt you can copy</summary>
 
 ```text
 You are checking a support-ticket summary.
@@ -52,66 +88,83 @@ First write one sentence quoting the problem from the ticket. Then answer
 PASS or FAIL on its own line.
 ```
 
-## Calibrate the judge before it blocks anything
+</details>
 
-Calibrating a judge means measuring how often it agrees with a person who knows the domain. Until you have, its verdicts are suggestions.
+## How to calibrate one
 
-1. Take 50 to 100 real outputs. A person who knows the domain labels each pass or fail and writes a one-line reason.
-2. Split the labeled outputs: one part for writing and tuning the judge prompt, one part kept aside for measuring it.
-3. Run the judge on the kept-aside part.
-4. Count four numbers:
+1. A person who knows the work labels 50 to 100 real outputs pass or fail, with a one-line reason each.
+2. Split the labels: one part for tuning the judge prompt, one part kept aside.
+3. Run the judge on the kept-aside part and fill in the four counts.
+4. Report the two rates. Improve the prompt on the tuning part, then measure again on the kept-aside part.
 
-| | Person: pass | Person: fail |
+| On 60 kept-aside outputs | Person: fail (15) | Person: pass (45) |
 |---|---|---|
-| Judge: pass | true pass | missed failure |
-| Judge: fail | false alarm | caught failure |
+| Judge: fail | 12 caught | 4 false alarms |
+| Judge: pass | 3 missed | 41 passed |
 
-5. Report two rates. Here a caught failure counts as the positive event, as in a defect detector. The true positive rate is the share of real failures the judge catches. The true negative rate is the share of good outputs it passes.
+| Rate | Count | Value |
+|---|---|---|
+| Failures caught, the true positive rate | 12 of 15 | 80 percent |
+| Good outputs passed, the true negative rate | 41 of 45 | 91 percent |
+| Raw agreement | 53 of 60 | 88 percent, and it hides the 3 misses |
 
-#### Example: a judge for summaries
+A judge that misses one failure in five can advise. It should not block a release on its own.
 
-The kept-aside set has 60 outputs, of which the person failed 15.
+## Known biases and their fixes
 
-| Count | Value |
-|---|---|
-| Caught failures | 12 of 15, a true positive rate of 80 percent |
-| Good outputs passed | 41 of 45, a true negative rate of 91 percent |
+| Bias | What the judge does | Fix |
+|---|---|---|
+| Position | favours the first option shown | run both orders and keep only verdicts that agree |
+| Length | favours the longer answer | ask one narrow question, not "which is better" |
+| Self-preference | favours text its own model wrote | judge with a different model family |
+| Leniency | finds a real problem, then talks itself out of it | a separate judge with a strict rubric, reason first |
+| Criteria drift | your own standard moves as you read outputs | label some outputs before you fix the rubric |
 
-A judge that misses one failure in five can advise but should not gate a release on its own. Improve the prompt on the tuning part and measure again on the kept-aside part.
+Zheng and colleagues measured the first three. Panickssery and colleagues showed that a judge can recognise and favour its own writing. An Anthropic harness study reported the leniency case, and Shankar and colleagues named criteria drift.
 
-### Two calibration traps
-
-- Your criteria change as you read outputs. Shankar and colleagues call this criteria drift: you need criteria to grade, and grading is how you discover them. Label some outputs before you fix the rubric.
-- High agreement can hide a weak judge. If 95 percent of outputs pass, a judge that passes everything agrees with the person 95 percent of the time and catches nothing. Read the two rates, not raw agreement.
-
-## When a model judge may block
+## When a judge may block
 
 | Condition | Why |
 |---|---|
-| its true positive and true negative rates are measured on outputs it was not tuned on | otherwise you are measuring the tuning |
-| the rates are good enough for the cost of a wrong verdict | a judge on a release gate needs higher rates than one that flags drafts |
-| its prompt and model are pinned | a silent change to either makes old rates meaningless |
-| a person samples its passes | a judge can agree with your labels and still miss what matters, as the next section shows |
+| Its two rates were measured on outputs it was not tuned on | otherwise you measured the tuning |
+| The rates are good enough for the cost of a wrong verdict | a release gate needs higher rates than a draft flag |
+| Its prompt and model are pinned | a silent change makes the old rates meaningless |
+| A person still reads a sample of its passes | a judge extends human review and does not replace it |
 
-## Pitfalls
+## What goes wrong
 
-| Pitfall | What happens | Instead |
+| What goes wrong | How it shows up | Do this instead |
 |---|---|---|
-| A 1-to-10 judge scale | scores drift between runs and reviewers | binary verdicts on atomic questions |
-| The generator grading its own work | it praises what it wrote | a separate grader, ideally from another model family |
-| A judge with no calibration gating a release | an unknown share of failures ships | measure its rates on held-out human labels first |
-| Changing the judge mid-climb | the score moves because the judge changed | pin it for the climb |
-| Only deterministic checks on prose | the page is valid and still unclear | add one narrow judge question and a human sample |
+| A 1-to-10 scale | scores drift between runs and reviewers | yes-or-no answers to narrow questions |
+| The writer grades its own work | it praises what it wrote | a separate judge from another model family |
+| An unmeasured judge blocks a release | an unknown share of failures ships | measure both rates on kept-aside labels first |
+| The judge changes during a climb | the score moves because the judge moved | pin the prompt and the model |
+| Only code checks on prose | the page is valid and still unclear | one narrow judge question and a human sample |
+| Agreement is the only number reported | a judge that passes everything looks excellent | report failures caught and good outputs passed |
+
+## Try it
+
+{: .new-title }
+> Try this Monday
+>
+> 1. Take 20 answers from your own chats in claude.ai, Claude Desktop or Copilot Chat. Mark each pass or fail yourself, with one line saying why.
+> 2. Open a fresh chat. Paste the judge prompt above with one answer at a time, and write its verdict next to yours.
+> 3. Count the failures it caught and the good answers it passed. If it misses more than one failure in five, it advises and you decide.
+
+## Next
+
+- [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}): a judge's verdict on one run is one sample.
+- [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}): plant a known-bad output and confirm the judge fails it.
 
 ## Sources
 
-- Grade outcomes not paths; calibrate model graders against human experts; pass@k and pass^k: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
-- Binary labels from one domain expert, train and test splits, true positive and true negative rates: Hamel Husain, with contributions from Shreya Shankar, [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), 2026. Verified 2026-12-09.
+- Calibrating model graders against human experts: Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), 2026-01-09. Verified 2026-12-09.
+- Pass or fail labels from one domain expert, kept-aside labels, true positive and true negative rates: Hamel Husain, with contributions from Shreya Shankar, [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/), 2026. Verified 2026-12-09.
 - Criteria drift: Shreya Shankar, J. D. Zamfirescu-Pereira, Björn Hartmann, Aditya Parameswaran and Ian Arawjo, [Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences](https://arxiv.org/abs/2404.12272), 2024. Verified 2026-12-09.
-- Separating the worker from the judge, and a judge talking itself out of real issues: Prithvi Rajasekaran, Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps), 2026. Verified 2026-12-09.
-- Judge biases toward longer and first-shown answers, and atomic binary criteria: Anthropic, [Building Strong Safety Evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations), 2026. Verified 2026-12-09.
-- A human-validated judge measuring the wrong construct: Umesh Bodhwani, Thanh Tran and Kai Wei, [GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents](https://arxiv.org/abs/2609.12191), 2026, preprint. Verified 2026-12-09.
-- Judges favoring answers from their own model: Lianmin Zheng et al., [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), 2023. Verified 2026-12-09.
-- The page-grading table, judge prompt and calibration numbers are illustrative.
+- A judge talking itself out of real issues, and separating the worker from the judge: Prithvi Rajasekaran, Anthropic, [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps), 2026. Verified 2026-12-09.
+- Judge biases toward longer and first-shown answers, and narrow yes-or-no criteria: Anthropic, [Building Strong Safety Evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations), 2026. Verified 2026-12-09.
+- Position, length and self-preference bias measured: Lianmin Zheng et al., [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), 2023. Verified 2026-12-09.
+- A judge recognising and favouring its own writing: Arjun Panickssery, Samuel R. Bowman and Shi Feng, [LLM Evaluators Recognize and Favor Their Own Generations](https://arxiv.org/abs/2404.13076), 2024. Verified 2026-12-11.
+- The judge prompt and every count on this page are illustrative.
 
 {% include page_nav.html %}
