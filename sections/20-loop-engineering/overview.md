@@ -107,7 +107,7 @@ Most people start with one prompt and one answer. Each row adds one loop to that
 | An agent with a grader and a trigger | loops 1 to 3: runs start on a schedule or an event | the same grader, on every run | improve the setup |
 | All four loops | changes to the setup are proposed from traces and scored | an eval on a fixed set of cases | approve what is promoted |
 
-[Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}) runs the last row by hand in a chat app, with you as the grader.
+The next page runs the last row by hand in a chat app, with you as the grader.
 
 Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}), [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}).
 
