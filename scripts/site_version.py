@@ -39,7 +39,9 @@ is a page.
 
 Write an entry with `python3 scripts/site_version.py bump --patch --pr <number> --summary "<one
 line>"` (or `--minor`) after the change is committed. The `site/version` evaluation case refuses a
-change to a rendered file that has no matching version and entry.
+change to a rendered file that has no matching version and entry. Before pushing, run `python3
+scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
+carries no new version.
 """
 
 
@@ -308,7 +310,17 @@ def seed(root: Path, ref: str) -> str:
     return f"seeded {len(entries)} versions from {ref}, current {entries[0].version}"
 
 
-def check(root: Path) -> tuple[list[str], str]:
+def base_findings(root: Path, base: str, version: str) -> list[str]:
+    merge_base = git(root, "merge-base", base, "HEAD").strip()
+    base_version = read_version_file(file_text(root, merge_base, VERSION_FILE)).get("version")
+    if not base_version or not changed_files(root, merge_base, None):
+        return []
+    if not SEMVER.match(version) or semver_key(version) <= semver_key(base_version):
+        return [f"{VERSION_FILE}: rendered files changed since {base} but the version is still {version}"]
+    return []
+
+
+def check(root: Path, base: str | None = None) -> tuple[list[str], str]:
     findings = []
     digest, count = content_digest(root)
     values = read_version_file(file_text(root, None, VERSION_FILE))
@@ -343,6 +355,8 @@ def check(root: Path) -> tuple[list[str], str]:
         for entry in entries:
             if not UTC_STAMP.match(entry.released_at):
                 findings.append(f"{CHANGELOG}: entry {entry.version} time {entry.released_at!r} is not UTC")
+    if base:
+        findings += base_findings(root, base, version)
     summary = f"version: {version or 'none'}, {count} rendered files, {len(findings)} findings"
     return findings, summary
 
@@ -351,7 +365,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="site_version.py")
     parser.add_argument("--root", type=Path, default=REPO)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("check")
+    checker = commands.add_parser("check")
+    checker.add_argument("--base")
     bumper = commands.add_parser("bump")
     level = bumper.add_mutually_exclusive_group(required=True)
     level.add_argument("--patch", dest="level", action="store_const", const="patch")
@@ -366,7 +381,7 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     try:
         if args.command == "check":
-            findings, summary = check(root)
+            findings, summary = check(root, args.base)
             for finding in findings:
                 print(finding)
             print(summary)
