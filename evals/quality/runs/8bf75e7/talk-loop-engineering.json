@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/talk/loop-engineering/",
+ "title": "Self-Improving AI Loops: Hill-Climbing with Evals | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "5d42aab9fedbd57eb364fde845560ebbcb4a1d79c5e5d3d9e6b6dd8add751c65",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "8ff58fe932105e52a442726d067992fd2b202f35d2e5a93e4e3d7613f359fb29",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "e174b149a578ee5498a7675e0ddbc71a0ffcd6c9002dd2cdf0d8f621b4dc2a27",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "945e3efa62a6ca05ce785f697b5fe09b3362e4390e0cba2090ae58f7219554a6",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed directly by a long paragraph, with no list of key points and no diagram, only a key table."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "61187063fdf15a26528137e954ab86673860f24962323b1b883487dfc6824027",
+   "verdict": "fail",
+   "reason": "None of the four screens contains a diagram, only tables, links and prose, so there is no labelled figure that explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "17ac8a356f62ea5364cdccd0fd16ea4fe73d5bdab536d5380952cd7fe6b1176a",
+   "verdict": "fail",
+   "reason": "On screen 1, the opening paragraph under the page title wraps to four lines at 1920x1080, which is longer than the three-line limit."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "c4d88696ec3b560a6b00e95c0bbac7d1b3bc4293fa7cdfb598348289923eed50",
+   "verdict": "fail",
+   "reason": "By measurement the section \"Main slides\" is 1287 px tall, more than one 1080 px screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "bcaf936ba9c738a3ab9ef95d6692f5217707eaec8b916c089a001ba7a6221f22",
+   "verdict": "fail",
+   "reason": "Two sentences come before the first block in both \"Presenting from this site\" and \"Sources\". Each criterion allows at most one sentence."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "886034b5e785c1262d80fe3aaebb696461652864eaaa8edafae1aba819ffc351",
+   "verdict": "fail",
+   "reason": "The \"Presenting from this site\" section ends with the backup slides table and has no \"Read more\" line linking a deeper page or named outside source."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "1589d570dead7f7d89cbed335f93fbf7c174cf38f1e93ef96912b2149ee72551",
+   "verdict": "fail",
+   "reason": "The page holds only a key table, slide lists with minutes and a source list; it has no worked example, comparison table or table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "fdbc6c996139be468be0361f66b8f7df625b1a3b03acb128946964d28c13e8c2",
+   "verdict": "fail",
+   "reason": "The opening section uses \"harness\", \"ratchet\", \"hill-climbing\" and \"Round 2 revert\" without explaining them, and the only glossary is a backup slide link, not on the page."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "f0485582a4c7c3760608bdda28644b3d324421ffc76129cd3617ae2da90c2a1c",
+   "verdict": "pass",
+   "reason": "The page's only numbers are its own talk timings. Its one outside claim, the four-loop idea from the LangChain post, matches the Runkle entry in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "23e49a9c18f26c36afffa36f7200e90585214878fbbbdc3cefbbe75699d59917",
+   "verdict": "fail",
+   "reason": "The page runs intro, presenting keys, slide lists, then sources, with no section on why it matters, what goes wrong, or trying it."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 10426,
+  "output_tokens": 1725,
+  "cache_read_tokens": 30747,
+  "cache_write_tokens": 14368,
+  "cost_usd": 0.169613
+ }
+}

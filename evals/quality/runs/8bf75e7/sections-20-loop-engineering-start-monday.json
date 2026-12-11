@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/start-monday.html",
+ "title": "How to start on Monday | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "580e44bd0e1423482e5e0d2f2fd7c9bd418af7983a60b2cec0f07f05e2cd3bc3",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "58cb969585ef2df7680c6a6fd9ffbd74a94be7d54d1711d6f0969b5a34c47dae",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "25d041b9d98d50064dff1d46a17d823a7f9be424217d1ebed6a9e67c72954daa",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "cf89b463e38c0911bc306ee0a3d4235af51f38c98ebd03e2f2ec2c8aa15ab006",
+   "verdict": "fail",
+   "reason": "On screen 1 a paragraph comes before the list, and the list below the diagram has six numbered steps rather than three to five short key points."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "b9d37abfdc8349ec97217dd3719a8fdd2a05a6e3c764085c0e039b4ad291af38",
+   "verdict": "pass",
+   "reason": "Screen 1 has one six-step diagram with equal, undistorted boxes, same-size arrows and numbered, labelled steps showing the eval-loop sequence; box 3's orange colour deliberately marks the often-skipped step."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "995c38ab2e372ae9c88475414514c42d0c68ee831f152b80fe65b1e09910aedc",
+   "verdict": "pass",
+   "reason": "On screens 1 and 2, the intro paragraph is two lines, list items are at most two lines and the closing sentence is one line, so no paragraph exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "581493a77b425784f0b63f13e4bf736bfde8d341b5197156ae16a95c743ebee7",
+   "verdict": "fail",
+   "reason": "No section screenshots or measured heights were provided, so there is no evidence that any section fits one screen or makes one quick point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "7a3c754f82cfd2f9dc0e4af8021a48fc8e10d7caa6477fe20c42f3fa6c623b1a",
+   "verdict": "pass",
+   "reason": "In the Sources section, a bulleted list of two references follows the heading directly with no prose before it, and the blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "793ed983282515c99c5fe440a9bacb3588dddb08372faef05d370074bcb048d1",
+   "verdict": "fail",
+   "reason": "The main content section ends with the sentence about automating or adopting Inspect AI, LangSmith or evalratchet, not with a \"Read more\" line; its links sit only inline."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "9668825f73a1e2729124b1c067d4a6753594e09cfb57ff9caf85d7fba88393a9",
+   "verdict": "fail",
+   "reason": "The page is a six-step checklist with a figure; it has no worked example with numbers, no comparison table and no table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "6fd28014a2ebfd932f08a30ccf696472ee434823500463cb63ad6c316fd9c802",
+   "verdict": "fail",
+   "reason": "The checklist uses \"deterministic checks\", \"model judge\", \"graders\" and \"eval-driven loop\" without explaining them, has no word list, and assumes a script runs the cases."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "ddc04d5f7e85b71dcf491f86c37e2e78c7e90fca41d3a8914178255c400efbae",
+   "verdict": "fail",
+   "reason": "In the checklist, the specific figure '10 to 20 real tasks' is not clearly attributed: neither Sources entry names that number, and 'starting small' is too vague to tie it."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "4f171c30d518b714cd74cbd3242aca6ca0a622b666d6f628357313b67ae8c7a1",
+   "verdict": "fail",
+   "reason": "The page goes from a one-line intro straight to the six-step checklist and sources, with no why-it-matters, what-goes-wrong or try-it part in that order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 8078,
+  "output_tokens": 2036,
+  "cache_read_tokens": 17048,
+  "cache_write_tokens": 5068,
+  "cost_usd": 0.11196
+ }
+}

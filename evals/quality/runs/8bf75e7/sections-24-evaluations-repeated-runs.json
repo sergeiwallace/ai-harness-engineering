@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/repeated-runs.html",
+ "title": "Repeated runs: pass@k and pass^k | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "7fd7dfa88f87f1cde44338d07f2cdee25c87b2c8bdd1b58d7f4197c740a90eee",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "f7bbf1cce69ddf2bce72e092b76cb2875ebaabad9a6066d4e52db12759f93f5f",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "5228a07aa75f7d629aac940fe63f59d24bfd85d365e49dfc4fdcac2d184ce7b5",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "61ef1dc93a31c8155f5c616dff1dbf5c81a681d1040812d5f2e7cf269a668bf6",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title, then an intro paragraph and the bar chart, with no list of 3 to 5 key points."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "cfba8dce1711705165f478d4ac37d25c702a6d188a912078c2b8dcf0c110ea47",
+   "verdict": "pass",
+   "reason": "Screen 1 has the page's only diagram, a bar chart. Bars are uniform and undistorted, labelled with percentages and k values, a legend explains them, and it shows pass@k diverging from pass^k."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "8d7b67133496fc7597684048a2350c0170aba63a4b133ff4177c882de45c0458",
+   "verdict": "pass",
+   "reason": "No paragraph runs past three lines: the intro on screen 1 and the arithmetic paragraph on screen 2 are two lines each, and other text is shorter."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "eb6632108f8c8e4a7b53df8453bbf7011b8e6f3e2d825ca9788211dfbd349527",
+   "verdict": "pass",
+   "reason": "The 'Which one to read' section is 369 px, fits on one screen, and its three-row table maps each question to pass@k or pass^k with a short caveat."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "11cde7320f402f916d7f2ba9bc4714c49e9f8740f12186521fef3dce76d61fa0",
+   "verdict": "pass",
+   "reason": "\"Which one to read\" opens directly with a table and \"Sources\" opens directly with a bulleted list, and both have clear space between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "3f2061ea1febbc21c580ebb15bab6706ebaed38a8ce52cb308744c0b38f114b0",
+   "verdict": "pass",
+   "reason": "The one content section, \"Which one to read\", ends with a line linking a deeper pass@k page for the arithmetic. Long detail sits behind that link and Sources."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "d591bf6069fdc1dc34860541dfaeea2464711354f22f26940911fe7566cc6f43",
+   "verdict": "fail",
+   "reason": "The page has one comparison table, \"Which one to read\", but no table of what goes wrong, and it sends the arithmetic to another page instead of working an example."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "8bee69ce09248029821cd6615d78bc0fa057f31456556d205f93d40331b2c198",
+   "verdict": "fail",
+   "reason": "The paragraph after the table uses \"seed\", \"cache\", \"flaky service\" and \"baseline\" with no explanation, and the page has no word list for a chat-app user."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "1ce154d21651cd18ddab50a6ed8d28516e134077cfc335c001543de91e1bce20",
+   "verdict": "pass",
+   "reason": "pass@k and pass^k are tied to Chen et al. and Yao et al. in Sources, and the figure's 75 and 24 percent figures are computed on the page."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "5c848c64517273d6d5415bdd096f51117d1c65a82aff2204b1848c1708acfade",
+   "verdict": "fail",
+   "reason": "The page moves from definition to figure, table and the correlation caveat, then straight to Sources, with no 'try it' step anywhere in the text."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 8079,
+  "output_tokens": 2369,
+  "cache_read_tokens": 18371,
+  "cache_write_tokens": 6368,
+  "cost_usd": 0.126731
+ }
+}

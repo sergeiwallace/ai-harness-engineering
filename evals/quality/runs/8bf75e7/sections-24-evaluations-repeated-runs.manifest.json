@@ -1,0 +1,87 @@
+{
+ "schema": 2,
+ "page": "/sections/24-evaluations/repeated-runs.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "7b46876dde809ea974c869b51a0077d9a26ad8508700143f8270c511b0b1c31f",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "3daf8318e999dbc0986e079d8bbe747e4bb7fd96b2f5cd9ca50f9b261c065cfe",
+    "scroll_y": 571
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "264223d6ff00386670da94bc0a08291dc2c552c323b8a9cf8851025d17fdbe1a",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "3daf8318e999dbc0986e079d8bbe747e4bb7fd96b2f5cd9ca50f9b261c065cfe",
+    "scroll_y": 571
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "169f97b813958c8cf96742c8c7e781437e1d50c68a8f64f0768fbe91d64af107",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "9ba0b9c51342893d742e8afad52a026b03bbf6a9b97804a2ea746bae1b064d57",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Repeated runs: pass@k and pass^k | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 2,
+ "sections": [
+  {
+   "heading": "Which one to read",
+   "top_px": 939,
+   "height_px": 369,
+   "file": "section-00.jpg",
+   "sha256": "3daf8318e999dbc0986e079d8bbe747e4bb7fd96b2f5cd9ca50f9b261c065cfe",
+   "scroll_y": 571
+  },
+  {
+   "heading": "Sources",
+   "top_px": 1309,
+   "height_px": 294,
+   "file": "section-01.jpg",
+   "sha256": "3daf8318e999dbc0986e079d8bbe747e4bb7fd96b2f5cd9ca50f9b261c065cfe",
+   "scroll_y": 571
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 2,
+ "visible_text": "← Previous: Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: pass@k and pass^k [link: /ai-harness-engineering/talk/loop-engineering/slides/#/pass-at-k]\nNext: Negative controls and ablations → [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n\nLast updated 2026-12-11 · Slide: pass@k and pass^k [link: /ai-harness-engineering/talk/slides/#/]\n\nRepeated runs: pass@k and pass^k\n\nPart of Evaluations [link: /ai-harness-engineering/sections/24-evaluations/].\n\nAn agent gives different results on the same input, so one run of a case is one sample. Run each case several times and report two numbers. pass@k is the chance that at least one of k tries succeeds. pass^k is the chance that all k tries succeed.\n\n[figure, alt text: Bars for k from 1 to 5 tries at 75 percent per try: pass@k rises from 75 to almost 100 percent, pass^k falls from 75 to 24 percent.]\n\npass@k and pass^k at 75 percent per try, computed for this page. Diagram drawn for this page.\n\nWhich one to read\nQuestion\n\tRead\n\tWhy\n\nCan the agent do this at all?\tpass@k\tone success is enough, as when a person picks the best of several drafts\nCan I rely on it every time?\tpass^k\tevery run must work, as in an unattended job\nDid a change break something?\tpass^k at baseline, per case\ta case that passed every run before and fails now is unlikely to be noise\n\nThe arithmetic assumes independent tries at a fixed success rate. Runs that share a cache, a seed or a flaky service are correlated, and then the numbers are only a guide. For a keep-or-revert decision, reliability matters most: a task that passes once in five tries is not fixed.\n\npass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html], in the logging and evaluation section, works through the arithmetic and the bound a run of passes gives.\n\nSources\npass@k: Mark Chen et al., Evaluating Large Language Models Trained on Code [link: https://arxiv.org/abs/2107.03374], 2021. Verified 2026-12-09.\npass^k: Shunyu Yao et al., τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains [link: https://arxiv.org/abs/2406.12045], 2024. Verified 2026-12-09.\nRepeated trials for agents, and pass^k for agents that must be reliable: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\n← Previous: Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: pass@k and pass^k [link: /ai-harness-engineering/talk/loop-engineering/slides/#/pass-at-k]\nNext: Negative controls and ablations → [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

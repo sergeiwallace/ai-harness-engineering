@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/",
+ "title": "Evaluations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "89c8e2cef99a7f6aabe975ca55cff54bca0770ad9e38b2daeed787a0ad1f65c2",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "c1a32a86c7fac1c0ce7b9899f2a8b690098351b7ba0517178fae18ddf068a815",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "92bb6c1a05ba74afaa2285be8e7afe96fbf7fbdb006d321597e3076c4313f303",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "aa889ba61147f625c1560a06c0ff4a70b08bdcaeb01181afa75228bc4383706b",
+   "verdict": "fail",
+   "reason": "Screen 1 opens with an intro paragraph under the title, and there is no list of 3 to 5 key points, only a diagram and a table."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "f1809208601ecd3fa0403891c190b03a805fae917a2b3b03815471801da3bf7d",
+   "verdict": "pass",
+   "reason": "The single diagram on screen 1 has uniform, undistorted case boxes and no arrows. A legend labels development and held-out cases, so it clearly explains the case-set split."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "063397fca5581aeeecd9ea5cd2c73b03695283f575a0957c92829a705b2e1d37",
+   "verdict": "pass",
+   "reason": "The longest paragraphs on all three screens, the intro on screen 1 and the 'Agents give…' and 'A pass count…' paragraphs on screens 2–3, are three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "fbc972920ab78b5baf2db092e73fab996666e5668e9d5641666c48dd4d4c8590",
+   "verdict": "fail",
+   "reason": "\"Run each case more than once\" makes two points, the capability and reliable views and the failure-rate confidence bound, using two tables and dense paragraphs with a formula."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "2e86becb4435d3bcc2a188a42d8f48a1ca04094335284f8b387483ad7f9cdd74",
+   "verdict": "fail",
+   "reason": "In \"The case set\", two sentences plus \"Split it in two:\" come before the first table. In \"Run each case more than once\", four sentences come before its table."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "a52a91925004cc839efd9072570d275b3f74c71e5cac82d20c03600e39a4d630",
+   "verdict": "fail",
+   "reason": "Neither \"The case set\" nor \"Run each case more than once\" ends with a \"Read more\" line; the first ends \"Refresh it between climbs\", the second \"State the bound with the result\"."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "9ecda86beff914910b560cb630b2ad127417bb91a8dfc53e7be2066d972d1aa2",
+   "verdict": "fail",
+   "reason": "Comparison tables (development vs held-out, capability vs reliable) and a confidence-limit numbers table appear, but no section has a table of what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "2d3d4c19cd27adfca591e52c615c54bd0a4246a26983b9378ab452a15846b1c2",
+   "verdict": "fail",
+   "reason": "In the case set section, terms like \"climb\", \"ratchet\", \"generator\", \"candidate\" and \"one-sided 95 percent upper confidence limit\" appear without explanation, and there is no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "48d289f1f3a752c4a0c5387fd75a9e6ed78e164ccada7923485d170471cac181",
+   "verdict": "fail",
+   "reason": "The page has no Sources list, and the At a glance table states outside findings such as \"public suites saturate\" with no named source."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "515fd72dd451d5647c454cac43c06eb50f68bacdeac1f3d218e15d537f765c80",
+   "verdict": "fail",
+   "reason": "The page covers what an eval is and how case sets and repeated runs work, but has no try-it section and no sources; it ends with Related pages."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 9312,
+  "output_tokens": 2097,
+  "cache_read_tokens": 25556,
+  "cache_write_tokens": 10649,
+  "cost_usd": 0.151299
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/reference.html",
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "e09a60a5877872f5cda393a2a81c3af250aa5210c7acbfa5e5a731a1b683e65f",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "4e51899402904be189cd7d3e74d4a5868ff9b5a58aa9eac32306040275f3db2b",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "5668f19a2ab80adffbcf310d088f79f7accd2e1696847e3950ea8dc08dcacadf",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "e909180853aa8911f73feeafba1d44151f2b4d56bb3cdffbc508d9c5fb324f77",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line definition (not a paragraph), four short key points, then the full labelled three-step grader diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "3312df065880a31afc656dc1c5dada3efce64f952e299a193be2531481e0313d",
+   "verdict": "pass",
+   "reason": "Both diagrams, the grader ladder on screen 1 and the forty-page funnel on screen 2, have uniform labelled boxes, matching arrows, no distortion, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "db5105edc1bebf18db3d25463b0156173dcea7b481564127c7050dd2f13537c4",
+   "verdict": "pass",
+   "reason": "Across screens 1–3 every paragraph, caption, bullet and table cell runs one or two lines; the longest is the two-line diagram caption on screen 1."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "49d292be88d1d0785f11d8bb1fcd2e475f3160f82bf0ee9b5bb9fb0864c1fb8f",
+   "verdict": "pass",
+   "reason": "Every counted section is under 1080 px and carries one point through a single table, labelled diagram or three-step list, for example the 694 px 'Why the order matters' diagram."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "cb4fc357a17fb34cab46ef40ebb8ae6b373289a481204422090cae7fb321d826",
+   "verdict": "pass",
+   "reason": "Every section's first screen opens directly with a table, labelled figure or list, with no prose before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "dd7caff2963d1a13b32d88d7554a8491fd508cdb89917b0b561187d1be917c0d",
+   "verdict": "pass",
+   "reason": "Four content sections each end with a named 'Read more' link: What a grader is, Why the order matters, How to grade and What goes wrong. The worked example sits in an expandable block."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "17b8cfb13f80f491a1f7535057cbf28117ce3f306e8225c8b29f2cc90adda1bc",
+   "verdict": "pass",
+   "reason": "The 'Why the order matters' block works through 40 - 9 = 31 and 31 - 4 = 27, the 'How to grade' section compares in a table, and 'What goes wrong' is a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "c622175218fa7e6ec2222574a6b43107ceea7098725a60d394c4222964c2c57d",
+   "verdict": "pass",
+   "reason": "Grader and its three kinds are defined in the opening line and table; later terms like drift are shown by example; the Try This Monday box uses only a spreadsheet formula."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "d7210bbb31ef3267b47073ae7e249e18d42bbfa884734378c9d720582299499e",
+   "verdict": "pass",
+   "reason": "Grader types and result-over-steps cite Anthropic, the failure table cites Husain, both in Sources, and Sources says the forty-page numbers were made for this page."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f58dad6230a23edbaeb750bdbb046088c55d82c81e33e31accd29ed57b04c041",
+   "verdict": "pass",
+   "reason": "Sections run in order: What a grader is, Why the order matters, How to grade, What goes wrong, Try it, Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2531,
+  "cache_read_tokens": 22687,
+  "cache_write_tokens": 16051,
+  "cost_usd": 0.195352
+ }
+}

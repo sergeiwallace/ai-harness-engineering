@@ -17,8 +17,9 @@ As the engine's wrapper for an `llm` grader:
         stdin: the engine's prompt (instructions, criterion, response); the response is a manifest
         stdout: {"verdict": "pass" | "fail", "cost_usd": <number>}
 
-Criteria 1 and 2 are decided from the capture's findings in code. The model judges the rest and
-sees only the judge's instructions, one criterion and the page's screenshots or visible text.
+Criteria 1 and 2 are decided from the capture's findings in code, and so is criterion 6 when a
+counted section is measured taller than one screen. The model judges the rest and sees only the
+judge's instructions, one criterion and the page's screenshots or visible text.
 
 The model id comes from --model or PAGE_JUDGE_MODEL. Region and credentials come from the
 environment. Prices come from PAGE_JUDGE_PRICES, a JSON object of US dollars per million tokens
@@ -32,7 +33,6 @@ import concurrent.futures
 import hashlib
 import json
 import os
-import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 INSTRUCTIONS = ROOT / "evals" / "judges" / "page-quality.md"
 CRITERIA = ROOT / "evals" / "quality" / "criteria.json"
 MODES = ("criterion", "page")
-ORDER = (5, 6, 7, 4, 3, 8, 9, 10, 11, 12)
+ORDER = (5, 4, 6, 7, 3, 8, 9, 10, 11, 12)
 MAX_TOKENS = {"criterion": 4000, "page": 12000}
 ASK_ONE = (
     "Criterion: {question}\n\nDoes the page meet the criterion? "
@@ -173,11 +173,50 @@ def shots(manifest: dict, base: Path, group: str, label: str) -> list[dict]:
     return blocks
 
 
-def evidence(manifest: dict, base: Path, kind: str) -> list[dict]:
+def counted_sections(manifest: dict, skip: list[str]) -> tuple[list[dict], list[dict]]:
+    names = {name.lower() for name in skip}
+    counted, rest = [], []
+    for section in manifest.get("sections", []):
+        (rest if section["heading"].strip().lower() in names else counted).append(section)
+    return counted, rest
+
+
+def section_blocks(manifest: dict, base: Path, found: list[dict]) -> list[dict]:
+    height = manifest["viewport"][1]
+    blocks = []
+    for section in found:
+        name = f'the section "{section["heading"]}"' if section["heading"] else "the page, which has no sections"
+        down = section["top_px"] - section["scroll_y"]
+        where = ""
+        if down > height * 0.05:
+            where = (
+                f" The page ends before this heading can reach the top, so the heading sits about "
+                f"{round(100 * down / height)} percent of the way down this screenshot."
+            )
+        blocks.append({
+            "text": f"1920x1080, expandable blocks closed, {name} seen from its heading. "
+            f"Measured height of this section: {section['height_px']} px. One screen is {height} px tall.{where}"
+        })
+        blocks.append(image_block(base / section["file"]))
+    return blocks
+
+
+def too_tall(manifest: dict, skip: list[str]) -> list[dict]:
+    counted, _ = counted_sections(manifest, skip)
+    return [s for s in counted if s["height_px"] > manifest["viewport"][1]]
+
+
+def evidence(manifest: dict, base: Path, kind: str, skip: list[str] | None = None) -> list[dict]:
     closed = shots(manifest, base, "closed", "1920x1080, expandable blocks closed")
     cache = {"cachePoint": {"type": "default"}}
     if kind == "first":
         return closed[:2]
+    if kind in ("sections", "sections_all"):
+        counted, rest = counted_sections(manifest, skip or [])
+        blocks = [*section_blocks(manifest, base, counted), cache]
+        if kind == "sections_all":
+            blocks += section_blocks(manifest, base, rest)
+        return blocks
     if kind == "closed":
         return [*closed, cache]
     if kind == "all":
@@ -264,8 +303,28 @@ def read_verdict(obj) -> tuple[str, str, bool]:
     return "fail", "The judge's reply was not a clear pass or fail, which counts as not passed.", False
 
 
+def measured(manifest: dict, criterion: dict, skip: list[str]) -> dict | None:
+    if criterion["evidence"] != "sections":
+        return None
+    tall = too_tall(manifest, skip)
+    if not tall:
+        return None
+    worst = max(tall, key=lambda s: s["height_px"])
+    more = f", and {len(tall) - 1} more section(s) are also taller than a screen" if len(tall) > 1 else ""
+    return {
+        "verdict": "fail",
+        "reason": f'By measurement the section "{worst["heading"]}" is {worst["height_px"]} px tall, more than one '
+        f'{manifest["viewport"][1]} px screen{more}.',
+        "decided_by": "capture",
+    }
+
+
 def judge_one(bedrock, model: str, instructions: str, manifest: dict, base: Path, criterion: dict) -> tuple[dict, dict]:
-    blocks = evidence(manifest, base, criterion["evidence"])
+    skip = load_rubric().get("uncounted_sections", {}).get(str(criterion["id"]), [])
+    by_measure = measured(manifest, criterion, skip)
+    if by_measure is not None:
+        return by_measure, empty_usage()
+    blocks = evidence(manifest, base, criterion["evidence"], skip)
     reply, usage = ask(bedrock, model, instructions, blocks, ASK_ONE.format(question=criterion["question"]), MAX_TOKENS["criterion"])
     verdict, reason, clear = read_verdict(first_object(reply))
     found = {"verdict": verdict, "reason": reason}
@@ -276,6 +335,7 @@ def judge_one(bedrock, model: str, instructions: str, manifest: dict, base: Path
 
 def judge_all(bedrock, model: str, instructions: str, manifest: dict, base: Path, judged: list[dict]) -> tuple[dict[int, dict], dict]:
     blocks = [b for b in evidence(manifest, base, "all") if "cachePoint" not in b]
+    blocks += [b for b in evidence(manifest, base, "sections_all") if "cachePoint" not in b]
     blocks += [b for b in evidence(manifest, base, "text") if "cachePoint" not in b]
     questions = "\n".join(f"{c['id']}. {c['question']}" for c in judged)
     reply, usage = ask(bedrock, model, instructions, blocks, ASK_ALL.format(questions=questions), MAX_TOKENS["page"])
@@ -308,6 +368,11 @@ def judge_page(bedrock, model: str, mode: str, manifest_path: Path) -> dict:
         found, part = judge_all(bedrock, model, instructions, manifest, base, judged)
         add_usage(usage, part)
         results.update(found)
+        for c in judged:
+            skip = rubric.get("uncounted_sections", {}).get(str(c["id"]), [])
+            by_measure = measured(manifest, c, skip)
+            if by_measure is not None:
+                results[c["id"]] = by_measure
     else:
         for c in judged:
             found, part = judge_one(bedrock, model, instructions, manifest, base, c)

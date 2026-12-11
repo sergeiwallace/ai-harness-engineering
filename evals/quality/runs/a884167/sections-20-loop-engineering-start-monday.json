@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/start-monday.html",
+ "title": "How to start on Monday | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "ee3c78f12abecf3c1115078a8e1b72951ebe9dd6c60ff527ea96d29c1a8d3639",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "73e20e8ce61589e9bb530f842cb7aad80d31be8531649e921de9068f96f911ab",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "94f0f61daa4b7127024f8769b466789d970dbab42b6ac5c9b7ec65794e6107ac",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "147a3183957c3551903c2b314484611362530f23f0ef88f95c51165e83a711fd",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lead rather than a paragraph, four short key points, and the full labelled six-step diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "875270fed550f70c5cdfefdfad42721e0ee2fa1a91c276c81480086252a64d2b",
+   "verdict": "pass",
+   "reason": "Screen 1's six-step flow uses equal boxes and equal arrows with numbered labels, and screen 2's bar chart is labelled and proportioned; neither is distorted at 200%."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "5b1f71111136f03047540574e3c82477ee39c79a8c72f03dcb1e9c2c8d0e84d8",
+   "verdict": "pass",
+   "reason": "Across all four screens the longest text blocks are the two-line chart caption and Read-more line on screen 2 and the two-line source bullets on screen 4."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "43794e8981e3f11171b76063e037d5539f9b93ec323d2c49627c5ea758b0105e",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section stacks a chart, a five-row advice table and two bullets, so it carries several points rather than one point readable in seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "f914bf81dff5a1e8e96dab5d88436b1e650bfec077738704aeb16c8bb242a57f",
+   "verdict": "pass",
+   "reason": "Every section, from \"What you need\" to \"Sources\", opens straight onto a table, chart or list with no lead-in prose, and the blocks are clearly separated."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "c822f20f1df47ec50722934a2af090e159239186972aecd7a9b40799b0e5f3bb",
+   "verdict": "pass",
+   "reason": "Every content section (What you need, Why it matters, How it works, Which route fits you, What goes wrong) ends with a Read more line, and the worked example sits in an expandable block."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "8da08bbca737084e15818bfd53cc2f4a10a070d8351b14468ba081e4087bf2e2",
+   "verdict": "pass",
+   "reason": "The expandable worked example shows 6, 8 and 8 of 10 reliable cases, 'Which route fits you' compares routes, and 'What goes wrong' tabulates six mistakes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "75fd1a7e46869210536d372af410550ee6fd4cd27105b91f90e450f15cafc2bf",
+   "verdict": "fail",
+   "reason": "The opening line uses \"eval-driven loop\" and the What you need table uses \"model judge\" and \"code checks\", none of them explained or listed in a word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "e0eee4dc9e4c9816a4695bf23295d4b9dffdaaee48284f863c2c544d2e82e40b",
+   "verdict": "pass",
+   "reason": "Each outside number and the quotation is attributed in the text to Husain, Husain and Shankar, LangChain or GitHub, and each named source appears in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "9b9bf195b61da6f7904acc6143c9008a2584f308e551397b71a962c5f72d1f00",
+   "verdict": "pass",
+   "reason": "The page opens with what it is (lead, key points, what you need), then runs why it matters, how it works, what goes wrong, try it, and sources in order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 3072,
+  "cache_read_tokens": 34084,
+  "cache_write_tokens": 20743,
+  "cost_usd": 0.240992
+ }
+}

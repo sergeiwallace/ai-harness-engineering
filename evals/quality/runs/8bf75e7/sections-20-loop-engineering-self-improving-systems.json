@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/self-improving-systems.html",
+ "title": "Self-improving systems | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "9c745835f05b43948d4f680befa2361109de3d310a0627bc0f271dce1bc8e366",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "ef7f37f9b3fec48fe14816dbbb424dfaa405d38e24b53610db9e164f73b2c9e3",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "49fefbb0eb21ab9b40dc098b856dfc886dfe886a589fa905f91964a643ec19f0",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 235 px of sideways scrolling; overflow was measured at 200 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "d36a10a4b0860b4ea04d68aefc739cba296ce6bdb5ad321932f8393d959b58b2",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by a long paragraph, then a contents list and a table, with no key-point list and no diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "02d9da1eb5ade541007a4109ea1cbd4f680dbe410d5a64c58c1d695c4b2218b6",
+   "verdict": "fail",
+   "reason": "None of the four screens has a diagram, only tables, numbered lists and prose, so nothing shows labelled parts, uniform arrows or a pictured idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "388e9e40e747a92e19c5e5d61b46230d95afa58572441222118b212b3dd46bff",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the opening paragraph under the title running to about six lines, from 'A self-improving system is a loop' to 'earlier methods.'"
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "14d74b0fcc4833d41f47ef38a85835cba2c1003d6b06725adbffd7f79979c922",
+   "verdict": "fail",
+   "reason": "The section \"Four of them in more detail\" is four subsections of prose paragraphs with no figure, table or short list, so it cannot be grasped in a few seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "6d725652344a22356bd60430936338eb754d2d3f24b8f4527307468ab6262350",
+   "verdict": "fail",
+   "reason": "The section \"Four of them in more detail\" fills its first screen with paragraphs under subheadings and shows no figure, table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "fe505ca0d4e1765bbdb63a60bcb137d48d5857dd285aa7b068a2958398c4cd8c",
+   "verdict": "fail",
+   "reason": "Sections such as \"What each method changes\", \"Four of them in more detail\" and \"Where they break\" end with tables or prose and have no \"Read more\" line."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "821bc20216b5832540ea2857fd52b70f251cf40bd152e0676439c67fa47f2fee",
+   "verdict": "pass",
+   "reason": "The DSPy and GEPA section has a worked example (61 to 72 and 69 percent), \"What each method changes\" is a comparison table, and \"Where they break\" tabulates failures."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "e35986d616f538948e63d11e26e6dccc75fa5c2dee60ee9cfc307cbd05fa2d7f",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as harness, held-out split, few-shot examples, traces, reinforcement-learning baseline and null-change control, appear unexplained, with no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "090958b9940b2f918cc529a23aa6d66ab2ef0815bfec097ecac1b21839645a02",
+   "verdict": "pass",
+   "reason": "Every outside number or finding maps to a named entry in Sources, including the 48 multiplications, marker removal, the 2026 papers, Copilot and LangSmith; the 61/72/69 pipeline figures are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "3fd93a8716a8c11ea507e3111b8da5b25a53dfa29ae416225a5285ca230000da",
+   "verdict": "fail",
+   "reason": "The 'Pitfalls' section, more what-goes-wrong material, comes after the 'safe shape' section. That safe shape is a design outline, not a hands-on try-it step."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2218,
+  "cache_read_tokens": 38540,
+  "cache_write_tokens": 17975,
+  "cost_usd": 0.202535
+ }
+}

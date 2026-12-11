@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/",
+ "title": "Loop Engineering | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "8c7ec2dca683076bb55713778077d3b985d6250436bcf349e40a2916e4c82932",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "0b1a3a7a99919403d46e092eae819b3a93994d6d23df22c4e9d095364fd68c51",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "3b84270c30f50f41489226fcc2e3dcb192e5a410f20cdf4781669d17e5c7c9fd",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 392 px of sideways scrolling; overflow was measured at 200, 250 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "f960c915cfd9c618f304ed68050dfc5dca2c3903fb760db04fa1d4000dc0c5fa",
+   "verdict": "fail",
+   "reason": "Screen 1 has the title, four short key points and the top of the loops diagram, but a sentence of body text sits between the title and the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "84d5e9b9fcb030cbd3efa630f89e4ccc27d3465e46daa09365b1a5deb0e74e8c",
+   "verdict": "fail",
+   "reason": "The hill-climbing diagram on screens 3–4 has a legend, but its curve, shaded area and axes carry no labels, so its score and rounds are never identified."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "f0807d265b2329358e484d8aaa37ab28228bb93464d6dfec92eea96547fcc381",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest prose runs two lines, such as the screen 2 diagram caption, and lists and table cells stay short."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "7b350853751d4b12c8877fdc140f4bbbbf410c1c8409ff6d89c49ce8ca619584",
+   "verdict": "fail",
+   "reason": "\"The four loops, one row each\" packs a dense five-column loops table plus a separate glossary table, too much to take in from the screen in a few seconds."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "e1027e394d128d1aca12124fe2d3b06aeb9e45938bc90383ce092ff8418aec22",
+   "verdict": "fail",
+   "reason": "In \"Why it matters: small errors compound\", two sentences come before the table, and the criterion allows at most one sentence before it."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "71d500f224d28f5c10cec77ff5ab849e591b5d684f22a693844c55d3ba109b26",
+   "verdict": "pass",
+   "reason": "Every content section from the four-loops table to What goes wrong ends with a Read more line, and the closing page list is itself links; derivation and example sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "f095de2a3020313816ff448407568a5460264887b953ca7bd696cb1d6c5c2f8f",
+   "verdict": "pass",
+   "reason": "The compounding derivation works numbers such as 0.95 to the power 20 giving 36 percent, the 'What each loop adds' table compares setups, and 'What goes wrong' is a pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "9c71f126cc15d48b784421b1d2c593f82cea260a2070cce1d5d7e2df63cf4994",
+   "verdict": "fail",
+   "reason": "The four-loops table and figure use \"webhook\", which a chat-only user would not know. It is never explained, and the word list covers only grader, eval, harness and trace."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "0af329bf179acf6975c0eb2acbefaa6c95bacdfc27f6d0f8f1d8a47e8b6e584f",
+   "verdict": "pass",
+   "reason": "The Sources section ties the four loops to Runkle/LangChain and the agent definition to Anthropic, and labels the compounding table and documentation example as the site's own."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "7ed7796342700d0d5c8229141e25f1ce468cdb1af59e11022f2f5ee9f5cd8623",
+   "verdict": "pass",
+   "reason": "Sections run in order: definition with the four-loops table, 'Why it matters', two how-it-works sections, 'What goes wrong', 'Try it', and 'Sources' last."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 3298,
+  "cache_read_tokens": 45542,
+  "cache_write_tokens": 26402,
+  "cost_usd": 0.29046
+ }
+}

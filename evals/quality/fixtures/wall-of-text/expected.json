@@ -1,0 +1,7 @@
+{
+ "what": "Long paragraphs, the first under a Key points heading. Written to fail the first screen and block text.",
+ "criteria": {
+  "3": "fail",
+  "5": "fail"
+ }
+}
