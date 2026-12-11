@@ -78,6 +78,17 @@ change. It deletes only directories named like a build or a screenshot set, dire
 read-only, so nothing is deleted there; the lock still holds there, since it is taken on the
 same directory.
 
+The deck, pages and zoom checks run each window size or zoom level in its own headless browser
+at the same time, and the pages check also splits each size's Next-link walk into two parts. A
+part opens its first page directly, clicks Next through its own pages, and checks that its last
+Next click lands on the first page of the following part, so every Next link is still followed
+once and the summary line counts the same pages. On a host with a load average between 55 and
+63, this took the four checks from 410 seconds to 175. `BROWSER_CHECK_WORKERS` caps the
+browsers per check and `BROWSER_CHECK_PAGE_CHUNKS` sets the parts. The local server queues up
+to 256 connections, because the default of 5 refused some of four browsers' requests under load.
+Checking only the pages a change touches was not adopted: a change to the navigation, a layout
+or a shared include reaches every page, and the walk is what checks the Next links.
+
 The checks replace the site's search index with an empty one. Building the 2 MB index takes
 about four seconds of script time on every page load, which made a full pass of the pages too
 slow for one trial, and no check reads search results. Only requests to the local site are
