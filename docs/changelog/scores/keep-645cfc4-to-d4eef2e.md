@@ -14,55 +14,57 @@ or five readings.
 
 | Page | Before | After | Criterion | Readings, in order | Stored at `645cfc4` |
 |---|---|---|---|---|---|
-| Self-improving harnesses (research page) | 2/5 (10 of 12) | 2/5 (9 of 12) | 4 Visual quality, now fails | fail, fail, fail | pass, pass, pass |
+| Self-improving harness research | 2/5 (10 of 12) | 2/5 (9 of 12) | 4 Visual quality, now fails | fail, fail, fail | pass, pass, pass |
 | | | | 12 Story order, now fails | fail, pass, fail, pass, fail | pass, fail, pass, fail, pass |
-| From prompts to loops | 3/5 (11 of 12) | 2/5 (10 of 12) | 6 Skimmable, now fails | fail, fail, pass, fail, fail | pass, one reading |
+| From prompts to context to loops | 3/5 (11 of 12) | 2/5 (10 of 12) | 6 Skimmable, now fails | fail, fail, pass, fail, fail | pass, one reading |
 | Hill-climbing and its traps | 3/5 (11 of 12) | 2/5 (10 of 12) | 6 Skimmable, now fails | fail, fail, pass, fail, fail | pass, fail, pass, pass, pass |
-| Verification and trust | 3/5 (11 of 12) | 3/5 (10 of 12) | 11 Source support, now fails | fail, fail, pass, fail, fail | pass, one reading |
+| Verification, trust and incentives | 3/5 (11 of 12) | 3/5 (10 of 12) | 11 Source support, now fails | fail, fail, pass, fail, fail | pass, one reading |
 
 Round 2 edited the first of these four pages. It did not edit the other three. Their text is the
 same at both commits. What changed on them is shared by every page: the includes for the page
 head, the line under the title and the page navigation. On the one page compared section by
-section, the beginner on-ramp, every section moved by 50 to 80 px.
+section, Start here: loops without a custom harness, every section moved by 50 to 80 px.
 
 The judge's sentences for the verdicts above:
 
 | Page | Criterion | Sentence |
 |---|---|---|
-| Self-improving harnesses (research page) | 4 | In the outer-loop diagram on screens 2–3, the note 'the evaluator is outside the loop' is set much smaller than the other labels, so the diagram is not uniform. |
-| Self-improving harnesses (research page) | 12 | No why-it-matters section comes before how it works; the personal-harness stakes appear only after The common shape, evidence and counter-result sections. |
-| From prompts to loops | 6 | The section "The inner loop: one task" makes two points: a four-step list of how the loop runs and a separate table of when it ends. |
+| Self-improving harness research | 4 | In the outer-loop diagram on screens 2–3, the note 'the evaluator is outside the loop' is set much smaller than the other labels, so the diagram is not uniform. |
+| Self-improving harness research | 12 | No why-it-matters section comes before how it works; the personal-harness stakes appear only after The common shape, evidence and counter-result sections. |
+| From prompts to context to loops | 6 | The section "The inner loop: one task" makes two points: a four-step list of how the loop runs and a separate table of when it ends. |
 | Hill-climbing and its traps | 6 | The "Why it matters" section stacks a chart and a six-row table covering several different traps, so it makes more than one point to absorb in seconds. |
-| Verification and trust | 11 | In the 'Verify the record' section's expandable block, the finding that agents report work they did not do points to another site page, not the Sources list. |
+| Verification, trust and incentives | 11 | In the 'Verify the record' section's expandable block, the finding that agents report work they did not do points to another site page, not the Sources list. |
 
 ## What was decided
 
 These are the coordinator's decisions on the pages that decide the outcome. The outcome above
 stays as the script printed it.
 
-1. From prompts to loops, and Hill-climbing and its traps: no revert. The text of each page is
-   the same as in the kept version, so there is no worse version to remove. For From prompts to
-   loops the stored pass was one reading, and four of five readings of the same section now fail.
-   The section the judge names is split in round 3.
-2. Self-improving harnesses (research page): fixed forward, with a deadline. Criterion 6, the
-   target of the round 2 edit, now passes on three of three readings. The two new fails are
-   fixed in round 3. If the page read after round 3 does not reach at least 10 of 12, the page
-   goes back to its content at `645cfc4`.
+1. From prompts to context to loops: a measurement correction, not a regression caused by
+   round 2. Round 2 did not edit the page. The pass stored at `645cfc4` was one reading, and the
+   majority of five readings of the same section says fail. There is no worse version to remove,
+   so nothing is reverted. The section the judge names is split in round 3.
+2. Hill-climbing and its traps: no revert, for the same reason. Its text is the same as in the
+   kept version.
+3. Self-improving harness research: fixed forward, with a deadline. Criterion 6, the target of
+   the round 2 edit, now passes on three of three readings. The two new fails are fixed in
+   round 3. If the page read after round 3 does not reach at least 10 of 12, the page goes back
+   to its content at `645cfc4`.
 
-Verification and trust settled after those decisions were made. No decision on it is recorded
-here.
+Verification, trust and incentives settled after those decisions were made. No decision on it is
+recorded here.
 
 ## The eight pages round 2 edited
 
 | Page | Before | After | Criteria whose settled verdict changed |
 |---|---|---|---|
 | Case studies | 2/5 (10 of 12) | 2/5 (10 of 12) | none. 6 and 10 still fail, one reading each |
-| Long-running autonomy | 2/5 (10 of 12) | 2/5 (10 of 12) | none. 6 read pass, fail, fail, fail, pass and still fails |
-| A self-improving harness | 2/5 (10 of 12) | 2/5 (10 of 12) | none. 6 and 10 still fail, one reading each |
+| Long-running autonomy with a person in the loop | 2/5 (10 of 12) | 2/5 (10 of 12) | none. 6 read pass, fail, fail, fail, pass and still fails |
+| The self-improving harness | 2/5 (10 of 12) | 2/5 (10 of 12) | none. 6 and 10 still fail, one reading each |
 | Self-improving systems | 2/5 (10 of 12) | 2/5 (10 of 12) | none. 6 and 10 still fail, one reading each |
-| Start Monday | 2/5 (10 of 12) | 3/5 (12 of 12) | 6 and 10 now pass, three of three each |
-| Loop Engineering overview | 3/5 (10 of 12) | 3/5 (11 of 12) | 12 now passes, three of three. 4 read fail, pass, pass, pass, pass and still passes |
-| Self-improving harnesses (research page) | 2/5 (10 of 12) | 2/5 (9 of 12) | 6 now passes, three of three. 4 and 12 now fail |
+| How to start on Monday | 2/5 (10 of 12) | 3/5 (12 of 12) | 6 and 10 now pass, three of three each |
+| Loop Engineering | 3/5 (10 of 12) | 3/5 (11 of 12) | 12 now passes, three of three. 4 read fail, pass, pass, pass, pass and still passes |
+| Self-improving harness research | 2/5 (10 of 12) | 2/5 (9 of 12) | 6 now passes, three of three. 4 and 12 now fail |
 | Harness habits in a chat app | 2/5 (8 of 12) | 3/5 (12 of 12) | 9, 10, 11 and 12 now pass, three of three each |
 
 The talk landing page, edited by two other changes since `645cfc4`, goes from 2/5 (3 of 12) to
@@ -79,9 +81,9 @@ The talk landing page, edited by two other changes since `645cfc4`, goes from 2/
 | All 26 pages at 2/5 | 11 | 10 |
 | All 26 pages at 3/5 | 15 | 16 |
 
-Among the 18, Start Monday rose to 3/5, and From prompts to loops and Hill-climbing and its traps
-fell to 2/5. Among the eight linked pages, Harness habits in a chat app and Oracle integrity rose
-to 3/5.
+Among the 18, How to start on Monday rose to 3/5. From prompts to context to loops and
+Hill-climbing and its traps fell to 2/5, on pages round 2 did not edit. Among the eight linked
+pages, Harness habits in a chat app and Test tampering and oracle integrity rose to 3/5.
 
 ## What the readings showed
 
