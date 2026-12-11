@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/16-logging-and-evaluation/evaluating-changes.html",
+ "title": "Evaluating a harness change | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "e69923c9ce988ab5805e73773dffbcdecc2527e7f7cd38e6de17b10ace512125",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "e04ffa118551639ff589e89209e443097b289a18a6471da982f85d5d08fa475a",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "f9344004fcdcc24c1c9e6830986d20dd45e9c762c2f2990b58c0a77e80bf4775",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "9715b660278d7d68d40f4a9595c4b853ca8bdd0c2b00376954fe5c5b3f025a08",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle, five short key-point bullets and the full labelled evaluation-loop diagram, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "0c178d7b43367e084d6afe734341129c220248a3972194e552351d275b53342d",
+   "verdict": "pass",
+   "reason": "Screen 1's evaluation-loop flowchart and the expanded sequence diagram on screen 4 have uniform boxes, same-size arrows and labels on every part, and each explains the loop."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "9b5f43b904623de5d1f2dc447ea898151d6ed22d6e4c8f5ea61063222b61df36",
+   "verdict": "pass",
+   "reason": "Across all nine screens the prose runs at most two lines, and the longest item, the LangChain source bullet on screen 9, is exactly three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "183cea522372e5ff33e9d43003d27c007bca233262f122df1ec8ec50a2e2a287",
+   "verdict": "pass",
+   "reason": "Every counted section is under 1080 px tall. Each pairs its heading with one table or short list, from \"Words on this page\" through \"Examples from my own harness\", and none has a long paragraph."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "53949013370e6192beea6035486df0d3ded52f087170c33f691e51cc2f7bbc25",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table or list after at most one sentence of two lines or fewer, with clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "33e3c3e7b649ccb3832026520d1b84bfc62efd25917c1b27abfcd5ef91a5463b",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line, and the longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "85f5006e5287af69ce322f3f918feeb63e915b087fed3a064afbd1aca6c069f6",
+   "verdict": "pass",
+   "reason": "The page has a worked evaluation of 58 versus 71 passes with time and cost, chat-app versus coding-agent and LangChain comparison tables, and a 'What goes wrong' pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "15547babb220a9297b68fe7257b00084fe043aaa2766614e3ee35f30041b2fff",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as hook (Key points), reasoning effort (Why it matters) and friction log (task set section), are never explained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "2fcbe3c17593558d64cb8dc97bc4525d163b8732fdb364cb1199c22a3a137dbe",
+   "verdict": "pass",
+   "reason": "The Sources list names a source for the Anthropic quote and 20-to-50 tasks, LangChain's four scores, OpenAI's 30-percent figure and plugin eval; the remaining figures are labelled the site's own."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "abce1c9652bf3bcc413693d5026c3a5de6a7dd1099ec7c219e1ab07c0e026558",
+   "verdict": "pass",
+   "reason": "The page runs intro and key points, then 'Why it matters', then the loop, task set, graders and worked evaluation, then 'What goes wrong', 'Try it' and 'Sources', in that order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 19176,
+  "output_tokens": 3607,
+  "cache_read_tokens": 70602,
+  "cache_write_tokens": 49937,
+  "cost_usd": 0.453914
+ }
+}

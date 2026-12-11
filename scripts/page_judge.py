@@ -436,8 +436,11 @@ def cmd_run(args) -> int:
     out.mkdir(parents=True, exist_ok=True)
     started = now()
     earlier = out / "run.json"
+    rereads = None
     if earlier.is_file():
-        started = json.loads(earlier.read_text(encoding="utf-8")).get("started", started)
+        before = json.loads(earlier.read_text(encoding="utf-8"))
+        started = before.get("started", started)
+        rereads = before.get("rereads")
     total = empty_usage()
     jid = judge_id(model, args.mode)
     todo = []
@@ -500,6 +503,8 @@ def cmd_run(args) -> int:
         "prices_usd_per_million_tokens": price,
         "price_source": args.price_source if price else "not priced",
     }
+    if rereads:
+        run["rereads"] = rereads
     (out / "run.json").write_text(json.dumps(run, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(run["usage"]))
     return 1 if failed else 0

@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
+ "title": "Anatomy of an eval-driven loop | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "f7a3506c07b847f2ebbaa65ad5768309db612629d890b55b2f175657c7c3989b",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "83baf200b10b9840238f25398caf8853ada54a125a1ede212862a3e81aa9d7a3",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "5158674696b7d657da0460d6996c7bf9c1f926b1ca2e7ae6514749f5f7fd0637",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "99378542cf62f418810b69cb57491e463809641525b92a1c1cf151dff6cd41ad",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, four short key points, then the full labelled loop diagram. No multi-sentence paragraph comes before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "a88e65f591d7a4022e295eb8b8953f98a8ea47811a6a125ee7fae844aaf52d99",
+   "verdict": "pass",
+   "reason": "The single loop diagram on screen 1 has consistent box styling, same-sized arrowheads, a labelled part in every box, no distortion at 200%, and shows the round's flow."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "1483f16da296082ce8efab503701221c3efec7b478d0e4f20c4019c70a74f6ac",
+   "verdict": "pass",
+   "reason": "Across all six screens, prose runs one or two lines; the longest items, the Try it steps on screen 5 and the source bullets on screen 6, are two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "b8409546e2a76fc97e2be7dcf74d8a4d6b189b185075d212533859f4afde8e32",
+   "verdict": "pass",
+   "reason": "Every section fits within one screen (289 to 690 px) and pairs its heading with one table or short list making a single point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "0f2f08739b44fcb076b7ef3e59f15f82792d07f8a38767952674387bb00a123d",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens on a table or list, with at most a one-line sentence before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "d291154d9e552ab2cb9a496fd323d244cffcdc2d7bfab694c9c88894e21a417c",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page to What goes wrong, ends with a Read more line. Setup, held-out check, cost and checkpoint detail sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "3a59b0b7594ac61648f0b0beca483039551194ace52352e8a7a156ea488460d7",
+   "verdict": "pass",
+   "reason": "The page has a five-round worked example with scores, comparison tables (seven parts, tools by hand versus agent, before/after four cases) and a \"What goes wrong\" pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "0e09faa9e13ac125dae179c64aa4824542cea06eaa4ccd2a4c48b81349120874",
+   "verdict": "fail",
+   "reason": "Terms such as \"hill-climbing\" in the published-example section and \"paired comparison\" in the held-out check block are never explained, and neither appears in the word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "7d08f9c2dd545762e5e25408bd035e3a35d5d98f642a870f16606dc72a33648f",
+   "verdict": "pass",
+   "reason": "The Google four-case scores, the LangChain links point and the Anthropic statistics claims each match a Sources entry, and the five-round and cost numbers are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "404091d32a1d6c6022b03999339072811dd04afde94d038d08b17931490a0b8f",
+   "verdict": "pass",
+   "reason": "Order runs definition and key points, then the seven-parts table with its 'Without it' column, then round steps and examples, then 'What goes wrong', 'Try it', 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3220,
+  "cache_read_tokens": 48596,
+  "cache_write_tokens": 29051,
+  "cost_usd": 0.30941
+ }
+}

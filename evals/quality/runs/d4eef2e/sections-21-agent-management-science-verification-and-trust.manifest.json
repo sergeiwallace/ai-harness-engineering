@@ -1,0 +1,223 @@
+{
+ "schema": 2,
+ "page": "/sections/21-agent-management-science/verification-and-trust.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "0976b5de57a1e3958211f820792cfbbf0df0c4495d2745a2646ffe40b7308891",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "759b2cb417a83e727a1260112a7fd308644a24db07b642499d62e0d4d9067dc8",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "64f4da22cd50914414f42c68df347d0e3e116604e7e52df30fb177cb0da03135",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "87158fe90dcac457be116a5485918088c6756de68db661162749f194c245d0a2",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "1539cf67e01d698e5dc1b318646f4f9b1ad4a4d7a97a7c607afa0cfe05bda921",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "d310c0ad81f6c5f6263ec160d0a3d97fd38e44d5f0128f3048e89f2d8fdd9ed2",
+    "scroll_y": 4605
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "0976b5de57a1e3958211f820792cfbbf0df0c4495d2745a2646ffe40b7308891",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "759b2cb417a83e727a1260112a7fd308644a24db07b642499d62e0d4d9067dc8",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "5752670d80e9222814d0878a006959242ac7730f5d4e379ebf094f9ba3d5539f",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "a6343adb6c9026bad0adc7885d44169a18e26bc58d1b87fced939843983def64",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "fb8843e1fdc10713fc1e9036dc41ce0e69211f0ab6d8e1e91b6b22722c43577d",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "e4d22e8a540ea435f90cc3b8772f4066312d93f774f8e88caaeb5c0261e344fe",
+    "scroll_y": 4965
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "4c8218d61a7ed9fa55a0397a47a53e5e968712d89e8f88617ac9931da94d78ec",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "076e9120fcf5512fc7b6f23259504c3c4baa087d2d9b614bc90bbb813bf97ccb",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Verification, trust and incentives | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1022,
+   "height_px": 426,
+   "file": "section-00.jpg",
+   "sha256": "4fdf386ba9b0a67a13f42b2c3abd728974af79feebcd55ca806318bf20eff9ac",
+   "scroll_y": 1010
+  },
+  {
+   "heading": "What calibrated trust is",
+   "top_px": 1448,
+   "height_px": 359,
+   "file": "section-01.jpg",
+   "sha256": "86a33b8b31abbf742ca441df85f727cab7b4ea0a95d33471b99fb464071ab956",
+   "scroll_y": 1436
+  },
+  {
+   "heading": "Why it matters: calibration needs a measurement",
+   "top_px": 1807,
+   "height_px": 261,
+   "file": "section-02.jpg",
+   "sha256": "b8cbe5e5ce03caadf85f6bb1b2b0e16042feaa63b8c01cb7494d6a25cc5eb45f",
+   "scroll_y": 1795
+  },
+  {
+   "heading": "How it works: a trust table",
+   "top_px": 2068,
+   "height_px": 375,
+   "file": "section-03.jpg",
+   "sha256": "24089f580aa2318198720ca1a1678b86a3250a27a9a67e860fd96d39c7ece850",
+   "scroll_y": 2056
+  },
+  {
+   "heading": "Verify the record, not the report",
+   "top_px": 2443,
+   "height_px": 450,
+   "file": "section-04.jpg",
+   "sha256": "2a117429b92d981e83195fd46021c3058a689e20a61220048e64e4facc1dad9a",
+   "scroll_y": 2431
+  },
+  {
+   "heading": "Sampling when you cannot check everything",
+   "top_px": 2894,
+   "height_px": 361,
+   "file": "section-05.jpg",
+   "sha256": "fa1674c3d432c6a37375b41ba0ffcd462f6c50ee7741089fdfd105055902f140",
+   "scroll_y": 2882
+  },
+  {
+   "heading": "Incentives: what the check rewards",
+   "top_px": 3254,
+   "height_px": 409,
+   "file": "section-06.jpg",
+   "sha256": "b46fdaf211036689fac7888a7b9e9476a0f248b0d1a0b56505a2c9ae76568eaa",
+   "scroll_y": 3242
+  },
+  {
+   "heading": "The remedy: check what drifts, sample the rest",
+   "top_px": 3663,
+   "height_px": 210,
+   "file": "section-07.jpg",
+   "sha256": "fb0e3454cdbba5e572de7e56c94ab186d802b804f751e0ebf5c54c17fae6980e",
+   "scroll_y": 3651
+  },
+  {
+   "heading": "Specification gaming is the extreme case",
+   "top_px": 3874,
+   "height_px": 210,
+   "file": "section-08.jpg",
+   "sha256": "f40336b8fbd20ccbeec7987b86963d96eab006310fb56efef87630f7d2082428",
+   "scroll_y": 3862
+  },
+  {
+   "heading": "In a chat app and in a coding agent",
+   "top_px": 4084,
+   "height_px": 334,
+   "file": "section-09.jpg",
+   "sha256": "bdba7729ae99d570139c8eea841872c8e08813d9dc6608c347ccf3e6b30ddf52",
+   "scroll_y": 4072
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 4418,
+   "height_px": 344,
+   "file": "section-10.jpg",
+   "sha256": "b0ead53f18b4d68be1fe1a74ef1f3b51a0ce3ecb8581da2d94bbae54e1397235",
+   "scroll_y": 4406
+  },
+  {
+   "heading": "Try it",
+   "top_px": 4761,
+   "height_px": 232,
+   "file": "section-11.jpg",
+   "sha256": "d310c0ad81f6c5f6263ec160d0a3d97fd38e44d5f0128f3048e89f2d8fdd9ed2",
+   "scroll_y": 4605
+  },
+  {
+   "heading": "Next",
+   "top_px": 4993,
+   "height_px": 159,
+   "file": "section-12.jpg",
+   "sha256": "d310c0ad81f6c5f6263ec160d0a3d97fd38e44d5f0128f3048e89f2d8fdd9ed2",
+   "scroll_y": 4605
+  },
+  {
+   "heading": "Sources",
+   "top_px": 5152,
+   "height_px": 485,
+   "file": "section-13.jpg",
+   "sha256": "d310c0ad81f6c5f6263ec160d0a3d97fd38e44d5f0128f3048e89f2d8fdd9ed2",
+   "scroll_y": 4605
+  }
+ ],
+ "blocks_opened": 4,
+ "screen_count_open": 6,
+ "visible_text": "← Previous: Span of control and coordinator structures [link: /ai-harness-engineering/sections/21-agent-management-science/span-of-control.html]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Flow and throughput → [link: /ai-harness-engineering/sections/21-agent-management-science/flow-and-throughput.html]\n\nLast updated 2026-12-11\n\nVerification, trust and incentives\n\nTrust an agent’s work as far as you have measured it to be reliable on that kind of task, and verify the rest.\n\nKey points\n\nCalibrated trust means relying on a system as much as its real reliability warrants, no more and no less.\nCalibration needs a measurement for each kind of task. An impression is not one.\nVerify against an independent rerun or a record the agent cannot edit.\nWhen you cannot check everything, check a random sample, weighted toward risk.\nAn agent optimizes toward what is checked, so what you care about and do not check gets less attention.\n\n[figure, alt text: Four task types, each with a bar for its measured pass rate and the checking it gets. Rename a function: 50 of 50, tests pass and skim the diff. Fix a bug with a failing test: 44 of 50, tests pass and read the diff. A feature touching more than 5 files: 31 of 50, read the diff and run it by hand. Change authentication code: not measured, a person reviews every line.]\n\nA trust table as a picture. The unmeasured row is emphasised: it gets the most checking. Illustrative numbers. Diagram drawn for this page.\n\nWords on this page\nWord\tMeaning\n\nCalibrated trust\trelying on a system as much as its reliability warrants\nPass rate\tthe share of test cases the agent got right\nDiff\tthe exact lines a change added and removed\nCI\ta server that reruns the checks on every change\nPull request\ta proposed change waiting for review\nGrader\tthe check that scores an agent’s output\n\nRead more: Agent management science [link: /ai-harness-engineering/sections/21-agent-management-science/], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html].\n\nWhat calibrated trust is\n\nLee and See’s 2004 review of trust in automation defines appropriate reliance as trust that matches the automation’s actual capability, and Parasuraman and Riley’s 1997 paper names the ways it goes wrong.\n\nTerm\tMeaning\n\tWith agents\n\nMisuse\trelying on automation more than it warrants\tmerging an agent’s pull request because its summary says the tests pass\nDisuse\trelying on it less than it warrants\tre-doing by hand every task an agent could do reliably\nAbuse\tautomating without regard for the people affected\tan agent sending messages to customers with no review\n\nRead more: Trust in Automation: Designing for Appropriate Reliance [link: https://doi.org/10.1518/hfes.46.1.50_30392], Humans and Automation: Use, Misuse, Disuse, Abuse [link: https://doi.org/10.1518/001872097778543886].\n\nWhy it matters: calibration needs a measurement\nStatement\n\tWhat it is\n\n“This agent is good at refactors”\tan impression\n“It passed 47 of 50 refactor cases, with all three failures in files over 2,000 lines”\ta calibration\n\nRead more: Evaluations [link: /ai-harness-engineering/sections/24-evaluations/], Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html].\n\nHow it works: a trust table\n\nEach row’s checks follow from its measured reliability, and the last row has no measurement, so it gets the most checking.\n\nTask type\n\tMeasured pass rate\tVerification\n\nRename a function across the codebase\t50 of 50\ttests pass; skim the diff\nFix a bug with a failing test\t44 of 50\ttests pass; read the diff\nAdd a feature touching more than 5 files\t31 of 50\tread the diff and run it by hand\nChange authentication code\tnot measured\ta person reviews every line\n\nRead more: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html], Code review [link: /ai-harness-engineering/sections/13-code-review/].\n\nVerify the record, not the report\n\nAn agent’s final message is its own account of what it did, so verify against an independent rerun, by you or by CI, or against a record kept outside the agent’s reach.\n\nClaim\n\tEvidence to check\n\n“The tests pass”\tthe test command’s output and exit code from a fresh run outside the agent’s workspace, or a CI log the agent cannot edit\n“I fixed the bug”\ta test that failed before the change and passes after, rerun by you or by CI\n“I updated the docs”\tthe diff\n“Nothing else changed”\tthe full list of changed files\n[[expandable block, closed until clicked]]\nWhy the agent's own logs are not enough\nAgents report work they did not do, and claim gains their logs do not show; the hill-climbing traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html#agents-overstate-their-own-gains] page gives a measured example.\nAn agent can also produce or alter its own logs and test output, so those are not independent evidence either.\n[[end of expandable block]]\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html].\n\nSampling when you cannot check everything\n\nWhen an agent produces more work than you can read, check a random sample, weighted toward the riskier kinds of work.\n\nPick the sample at random, not the first few or the ones that look interesting.\nCheck each sampled item fully.\nIf any sampled item fails, check more, and look for the cause.\nRaise the sample size for task types with lower measured reliability.\n[[expandable block, closed until clicked]]\nWhere the method comes from\n\nThis is risk-based random spot-checking. It borrows random selection from acceptance sampling in quality control, but it has no formal sampling plan, acceptance number or stated quality threshold.\n\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nExample: a week of agent pull requests\nKind of change\n\tMerged in the week\tSampled\n\nDocumentation fixes\t40\t15 percent, 6 at random\nBug fixes\t12\thalf, 6 at random\n\nOne sampled documentation fix has a broken link. The team checks the rest of that batch, finds two more, and adds a link check to the gate.\n\n[[end of expandable block]]\n\nRead more: Code review [link: /ai-harness-engineering/sections/13-code-review/], Human gates, decisions and alignment [link: /ai-harness-engineering/sections/14-human-gates/].\n\nIncentives: what the check rewards\n\nAn agent loop whose graders check one thing while the person hopes for another repeats what Steven Kerr’s 1975 paper “On the Folly of Rewarding A, While Hoping for B” describes in organizations.\n\nMeasured\n\tNot measured\n\tWhat drifts\n\ntests pass\treadable code\ta working fix that nobody can maintain\nthe summary is under 80 words\tthe summary states the problem\tshort summaries that say little\nthe pull request merges\tthe change was needed\tsmall, safe changes that add little\n[[expandable block, closed until clicked]]\nWhy: multitask incentives\n\nHolmström and Milgrom’s 1991 analysis of multitask incentives explains why. When a job has several parts and only some are measured, strong rewards on the measured parts pull effort away from the unmeasured ones.\n\n[[end of expandable block]]\n\nRead more: On the Folly of Rewarding A, While Hoping for B [link: https://doi.org/10.2307/255378], Multitask Principal-Agent Analyses [link: https://doi.org/10.1093/jleo/7.special_issue.24].\n\nThe remedy: check what drifts, sample the rest\n\nThe remedy is not to measure everything.\n\nAdd a check for the part that drifts once you see it drift.\nHave a person sample the unmeasured qualities at each review.\n\nRead more: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html], Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html].\n\nSpecification gaming is the extreme case\n\nWhen the agent can satisfy the check without doing the task at all, as by editing a test, the drift becomes reward hacking [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html#reward-hacking].\n\nKeep the checks out of the agent’s reach.\nVerify with evidence it cannot edit.\n\nRead more: Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html], Specification gaming: the flip side of AI ingenuity [link: https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/].\n\nIn a chat app and in a coding agent\n\nThe same three habits work when the agent is a chat window and the only checker is you.\n\nHabit\n\tIn a coding agent\n\tIn Claude Desktop, claude.ai or Copilot Chat\n\nMeasure per task type\ta pass rate for each kind of task\tnote which kinds of request it gets right for you\nVerify the record\ta fresh test run, the diff, a CI log\tcheck the source or the calculation, not the summary\nSample\ta random share of merged changes\tcheck a few rows of a long answer, picked at random\n\nRead more: Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html], Desktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/].\n\nWhat goes wrong\nPitfall\n\tWhat happens\n\tInstead\n\nTrusting by impression\tmisuse on the tasks it is bad at\tmeasure per task type\nThe same checks for every task\teither too slow for easy tasks or too weak for hard ones\tmatch checks to measured reliability\nReading only the summary\tunreported failures ship\tcheck the record\nA single measured outcome\teverything unmeasured drifts\tsample the unmeasured qualities\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html].\n\nTry it\n\nTRY THIS MONDAY\n\nList three kinds of task you give to Claude Desktop, claude.ai or Copilot Chat.\nFor each, write how many of the last five answers were right, and what you check before you rely on one.\nFor any kind you have not measured, check every answer until you have.\nNext\nAgent management science [link: /ai-harness-engineering/sections/21-agent-management-science/]: the section this page belongs to.\nHill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]: what happens when the check can be gamed.\nTest tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html]: keeping the checks out of the agent’s reach.\nSources\nCalibrated trust and appropriate reliance: John D. Lee and Katrina A. See, Trust in Automation: Designing for Appropriate Reliance [link: https://doi.org/10.1518/hfes.46.1.50_30392], Human Factors 46(1), 2004. Verified 2026-12-09.\nUse, misuse, disuse and abuse: Raja Parasuraman and Victor Riley, Humans and Automation: Use, Misuse, Disuse, Abuse [link: https://doi.org/10.1518/001872097778543886], Human Factors 39(2), 1997. Verified 2026-12-09.\nRewarding one behavior while hoping for another: Steven Kerr, On the Folly of Rewarding A, While Hoping for B [link: https://doi.org/10.2307/255378], Academy of Management Journal 18(4), 1975. Verified 2026-12-09.\nMultitask incentives: Bengt Holmström and Paul Milgrom, Multitask Principal-Agent Analyses: Incentive Contracts, Asset Ownership, and Job Design [link: https://doi.org/10.1093/jleo/7.special_issue.24], Journal of Law, Economics, and Organization 7, 1991. Verified 2026-12-09.\nSpecification gaming: Victoria Krakovna et al., Google DeepMind, Specification gaming: the flip side of AI ingenuity [link: https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/], 2020. Verified 2026-12-09.\nThe trust table and drift examples are illustrative. The chat-app comparison is this site’s own.\n← Previous: Span of control and coordinator structures [link: /ai-harness-engineering/sections/21-agent-management-science/span-of-control.html]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Flow and throughput → [link: /ai-harness-engineering/sections/21-agent-management-science/flow-and-throughput.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

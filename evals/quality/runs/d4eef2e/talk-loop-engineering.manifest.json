@@ -1,0 +1,105 @@
+{
+ "schema": 2,
+ "page": "/talk/loop-engineering/",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "67ade438b96f40f9eec1198304e6df58e37ec2ffe5ebc57801152b1f0ac360ff",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "70fcbf338c1288717024812ce6c6e0507e92836e7cef31fd518eebe316ef7b44",
+    "scroll_y": 911
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "8aa9e583195c8c1a28240ce70f99c3e5e16df44c10b77116e8027b8e9991996d",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "9e799562fb618d6d4f480538e7d669c0a972d01740c53f877c45cffa06323eb3",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "99160e3cd38594361d140c9310ff8b54853ce84b748b187d8deebfe1baf2463a",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "48f83753f97d52ff5f345aaa0071ddf359a2f4fc83f2882f1364c95cff78e5a5",
+    "scroll_y": 3171
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "99e5c28329a19c12d831057bb23d373231eaa5f3cff46baa37282236f85efe71",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "87115ff21dfcd46a502c6fde3e77248944f628f40277d51f9b864f72640064d9",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Self-Improving AI Loops: Hill-Climbing with Evals | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 2,
+ "sections": [
+  {
+   "heading": "Presenting from this site",
+   "top_px": 1016,
+   "height_px": 509,
+   "file": "section-00.jpg",
+   "sha256": "70fcbf338c1288717024812ce6c6e0507e92836e7cef31fd518eebe316ef7b44",
+   "scroll_y": 911
+  },
+  {
+   "heading": "Slides",
+   "top_px": 1525,
+   "height_px": 149,
+   "file": "section-01.jpg",
+   "sha256": "70fcbf338c1288717024812ce6c6e0507e92836e7cef31fd518eebe316ef7b44",
+   "scroll_y": 911
+  },
+  {
+   "heading": "Sources",
+   "top_px": 1674,
+   "height_px": 269,
+   "file": "section-02.jpg",
+   "sha256": "70fcbf338c1288717024812ce6c6e0507e92836e7cef31fd518eebe316ef7b44",
+   "scroll_y": 911
+  }
+ ],
+ "blocks_opened": 3,
+ "screen_count_open": 4,
+ "visible_text": "← Previous: Talk slides [link: /ai-harness-engineering/talk/]\nTable of contents [link: /ai-harness-engineering/#contents]\nNext: Presenter run sheet → [link: /ai-harness-engineering/talk/loop-engineering/run-sheet.html]\n\nLast updated 2026-12-11\n\nTalk stop 1 of 15 · minute 0 to 2 of 42 · slides ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/title] · Present (P) [link: #]\nStart here: the agent loop and its harness → [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\nSelf-Improving AI Loops: Hill-Climbing with Evals\n\nA 42-minute talk, then 3 minutes of questions, on agent loops that score each change and keep only measured gains.\n\nSelf-Improving AI Loops: Hill-Climbing with Evals [link: /ai-harness-engineering/talk/loop-engineering/]\n2 min\nStart here: the agent loop and its harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\n5.5 min\nPrompt, context, loop [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\n2 min\nFour loops, stacked [link: /ai-harness-engineering/sections/20-loop-engineering/]\n5 min\nAnatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\n2 min\nEvaluations: graders, deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n1.5 min\nModel judges, and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\n2 min\nRepeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]\n1.5 min\nThe ratchet keeps only gains [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\n4 min\nWhere hill-climbing goes wrong [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n2.5 min\nNegative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n2 min\nSelf-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\n3.5 min\nLong runs with a human in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\n1 min\nCase studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\n5.5 min\nHow to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\n2 min\nTerm\tIn one line\n\nHarness\tEverything around the model that lets it work on your task: instructions, tools, permissions and checks\nLoop engineering\tDesigning the loops around an agent: what it gets, what checks its output and what happens next\nHill-climbing\tMake one change, score it, and keep it only if the score went up\n\nPresent from this site [link: /ai-harness-engineering/talk/loop-engineering/?present] Present the slides [link: /ai-harness-engineering/talk/loop-engineering/slides/]\n\nPresenting from this site\n\nPress P, or use the first button, and each stop above opens as one screen with a large heading, a diagram and its key points. The arrow keys and Page Up and Page Down move between stops, and P returns to the normal page. The bar at the bottom shows the stop, the minute mark and a link to the matching slides. The presenter run sheet [link: /ai-harness-engineering/talk/loop-engineering/run-sheet.html] lists every stop with what to say.\n\nThe slides open in a new tab. These keys work in the deck:\n\nKey\tWhat it does\n\nF\tFull screen; Esc leaves it\nRight arrow, Space\tNext slide\nLeft arrow\tPrevious slide\nEsc or O\tOverview of every slide; click one to jump to it\nS\tSpeaker notes in a separate window, with a timer and the next slide\n\nEvery slide has a stable address made from its id, such as talk/loop-engineering/slides/#/the-ratchet. The lists below link every slide this way.\n\nSlides\n[[expandable block, closed until clicked]]\nThe 26 main slides, with minutes\n#\tSlide\n\tMinutes\n1\tSelf-Improving AI Loops: Hill-Climbing with Evals [link: /ai-harness-engineering/talk/loop-engineering/slides/#/title]\t1\n2\tWho this is for [link: /ai-harness-engineering/talk/loop-engineering/slides/#/who-this-is-for]\t1\n3\tThe agent loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/the-agent-loop]\t1.5\n4\tWhat a harness is [link: /ai-harness-engineering/talk/loop-engineering/slides/#/what-a-harness-is]\t1.5\n5\tFrom chat to a customized harness [link: /ai-harness-engineering/talk/loop-engineering/slides/#/chat-to-harness]\t1.5\n6\tA loop you can run by hand [link: /ai-harness-engineering/talk/loop-engineering/slides/#/manual-loop]\t1\n7\tPrompt, context, loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/prompt-context-loop]\t2\n8\tFour loops, stacked [link: /ai-harness-engineering/talk/loop-engineering/slides/#/four-loops]\t1.5\n9\tOne bug-fix agent, four loops [link: /ai-harness-engineering/talk/loop-engineering/slides/#/four-loops-example]\t2\n10\tA human belongs in every loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/humans-in-every-loop]\t1.5\n11\tAnatomy of an eval-driven loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/eval-loop-anatomy]\t2\n12\tGraders: deterministic first [link: /ai-harness-engineering/talk/loop-engineering/slides/#/graders-deterministic-first]\t1.5\n13\tModel judges, and how to trust them [link: /ai-harness-engineering/talk/loop-engineering/slides/#/model-judges]\t2\n14\tpass@k and pass^k [link: /ai-harness-engineering/talk/loop-engineering/slides/#/pass-at-k]\t1.5\n15\tThe ratchet keeps only gains [link: /ai-harness-engineering/talk/loop-engineering/slides/#/the-ratchet]\t4\n16\tWhere hill-climbing goes wrong [link: /ai-harness-engineering/talk/loop-engineering/slides/#/hill-climbing-traps]\t2.5\n17\tNegative controls and ablations [link: /ai-harness-engineering/talk/loop-engineering/slides/#/negative-controls-and-ablations]\t2\n18\tWhat self-improving systems change [link: /ai-harness-engineering/talk/loop-engineering/slides/#/self-improving-agents]\t1.5\n19\tOpen-ended search needs a sealed evaluator [link: /ai-harness-engineering/talk/loop-engineering/slides/#/evolutionary-search]\t2\n20\tLong runs with a human in the loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/long-running-autonomy]\t1\n21\tCase study: document generation in a regulated industry [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-document-generation]\t1.5\n22\tCase study: this talk [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-this-talk]\t1.5\n23\tCase study: an open-source eval-loop engine [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-eval-ratchet]\t1\n24\tCase study: the harness behind all of this [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-my-harness]\t1.5\n25\tHow to start on Monday [link: /ai-harness-engineering/talk/loop-engineering/slides/#/start-monday]\t2\n26\tQuestions [link: /ai-harness-engineering/talk/loop-engineering/slides/#/questions]\t3\n \tTotal\t45\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nThe 8 backup slides\n#\tSlide\n\n27\tGlossary [link: /ai-harness-engineering/talk/loop-engineering/slides/#/backup-glossary]\n28\tA sample eval config [link: /ai-harness-engineering/talk/loop-engineering/slides/#/backup-eval-config]\n29\tWorkflows versus agents [link: /ai-harness-engineering/talk/loop-engineering/slides/#/backup-workflows-vs-agents]\n30\tBenchmarks and saturation [link: /ai-harness-engineering/talk/loop-engineering/slides/#/backup-benchmarks]\n31\tJudge biases and fixes [link: /ai-harness-engineering/talk/loop-engineering/slides/#/backup-judge-biases]\n32\tSources: posts and guides (1 of 2) [link: /ai-harness-engineering/talk/loop-engineering/slides/#/backup-sources]\n33\tSources: posts and guides (2 of 2) [link: /ai-harness-engineering/talk/loop-engineering/slides/#/backup-sources-2]\n34\tSources: research papers [link: /ai-harness-engineering/talk/loop-engineering/slides/#/backup-sources-research]\n[[end of expandable block]]\nSources\n\nThe deck cites these sources. Its diagrams are drawn for this talk; the four-loop diagram redraws the idea from the LangChain post, which states no license for its own figures.\n\n[[expandable block, closed until clicked]]\nThe 23 sources the deck cites\nSydney Runkle, LangChain, 2026, The Art of Loop Engineering [link: https://www.langchain.com/blog/the-art-of-loop-engineering]\nErik Schluntz and Barry Zhang, Anthropic, 2024, Building effective agents [link: https://www.anthropic.com/research/building-effective-agents]\nAnthropic, 2025, Effective context engineering for AI agents [link: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents]\nJustin Young, Anthropic, 2025, Effective harnesses for long-running agents [link: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents]\nAnthropic, 2026, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents]\nHamel Husain, 2024, Your AI Product Needs Evals [link: https://hamel.dev/blog/posts/evals/index.html]\nEugene Yan, 2024, Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge) [link: https://eugeneyan.com/writing/llm-evaluators/]\nVictoria Krakovna et al., Google DeepMind, 2020, Specification gaming: the flip side of AI ingenuity [link: https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/]\nOpenAI, 2024, Introducing SWE-bench Verified [link: https://openai.com/index/introducing-swe-bench-verified/]\nSergei Wallace and contributors, eval-ratchet: eval-driven hill climbing for coding-agent harnesses [link: https://github.com/sergeiwallace/eval-ratchet]\nShunyu Yao et al., 2022, ReAct: Synergizing Reasoning and Acting in Language Models [link: https://arxiv.org/abs/2210.03629]\nShunyu Yao et al., 2024, τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains [link: https://arxiv.org/abs/2406.12045]\nNoah Shinn et al., 2023, Reflexion: Language Agents with Verbal Reinforcement Learning [link: https://arxiv.org/abs/2303.11366]\nAman Madaan et al., 2023, Self-Refine: Iterative Refinement with Self-Feedback [link: https://arxiv.org/abs/2303.17651]\nGuanzhi Wang et al., 2023, Voyager: An Open-Ended Embodied Agent with Large Language Models [link: https://arxiv.org/abs/2305.16291]\nOmar Khattab et al., 2023, DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines [link: https://arxiv.org/abs/2310.03714]\nLakshya Agrawal et al., 2025, GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning [link: https://arxiv.org/abs/2507.19457]\nAlexander Novikov et al., Google DeepMind, 2025, AlphaEvolve: A Coding Agent for Scientific and Algorithmic Discovery [link: https://arxiv.org/abs/2506.13131]\nJenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune, 2025, Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents [link: https://arxiv.org/abs/2505.22954]\nCarlos E. Jimenez et al., 2023, SWE-bench: Can Language Models Resolve Real-World GitHub Issues? [link: https://arxiv.org/abs/2310.06770]\nMark Chen et al., 2021, Evaluating Large Language Models Trained on Code [link: https://arxiv.org/abs/2107.03374]\nLianmin Zheng et al., 2023, Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena [link: https://arxiv.org/abs/2306.05685]\nDavid Manheim and Scott Garrabrant, 2018, Categorizing Variants of Goodhart’s Law [link: https://arxiv.org/abs/1803.04585]\n[[end of expandable block]]\n\nThe deck’s own license and the third-party software it bundles, reveal.js under MIT, are listed in THIRD-PARTY-NOTICES.txt [link: /ai-harness-engineering/talk/loop-engineering/slides/THIRD-PARTY-NOTICES.txt].\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

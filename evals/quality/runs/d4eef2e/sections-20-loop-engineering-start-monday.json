@@ -1,0 +1,137 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/start-monday.html",
+ "title": "How to start on Monday | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "7f1d00a01950c177872d1ebc0085720ada5421bc449ef2685bf1ae235f8f3582",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "bd29005442c619698b0d9836a0f17f66cbcac93896097f45890e51cbcbb37cf3",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "1e690f82baa684947004caf9b477dae11ccf8f1a7d730fa287d02c8685a22b8f",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "bfe0c7f0ec279f962794d1f94ff33de1cf78700eb92e9960f1cdff3f6a2a57d2",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a single one-line lede rather than a paragraph, four short key points, and a fully labelled six-step diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "69d4eff3955d78ee2622e03b3a2a80cff474f462ae29a15658e4129b321b8ceb",
+   "verdict": "pass",
+   "reason": "The six-step diagram on screen 1 has uniform labelled boxes and same-size arrows, and the screen 2 bar chart is labelled, proportional and explains failure groups."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "9e5f5c50998df902023f6d5bff4c443c197d10a593761e9b3356c09df86c78fd",
+   "verdict": "pass",
+   "reason": "Across all five screens, text sits in tables, bullets and captions of at most two lines; no paragraph runs longer than three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "63e0e430fb0236dacbd8b34ddfe8fa1cd0bd58ddf3504ec13fa95d695330d39d",
+   "verdict": "pass",
+   "reason": "Every section, from Words on this page to Try it, is under 1080 px and pairs a clear heading with one table, chart or short list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from 'Words on this page' to 'Try it', is under 1080 px and carries one table, labelled chart or short list under a clear heading."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section is under 1080 px, and each pairs its heading with one table, the labelled bar chart, or the short Try it list."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "5424987f87046f8c61bfb553b8c7a880e77cb180e4d5b4136feca3fbd7afb8e9",
+   "verdict": "pass",
+   "reason": "Every section opens directly on a table, a labelled chart (Why it matters) or a list (Try it, Sources), with no prose before it and clear spacing."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "0d29f6881e1cd71485b8e5b516978afbe3ec87d8bedd4278e76610c403ea0363",
+   "verdict": "pass",
+   "reason": "Every content section, from \"What you need\" through \"What goes wrong\", ends with a Read more line. The worked example, extra quotes and GitHub Models note sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "7b4383d03794cc7e77fa6f1303502361b1c62dedca779675a9a04db828ebebef",
+   "verdict": "pass",
+   "reason": "The six-steps section holds a numbered worked example (6, 8, 8 of 10), the 'Which route fits you' table compares routes, and 'What goes wrong' tabulates mistakes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "ec6cc08ceca64794b3a77bc61cf65a909c0e917128be8a0e70181ead659f87d9",
+   "verdict": "pass",
+   "reason": "A word list right after the key points and figure defines the loop terms, the table gives a chat-app column, and the Try It box needs only a chat app.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The word list near the top defines eval-driven loop, case, check, model judge and coding agent; chat-app routes are given throughout; the Try box needs only past answers."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The word list near the top defines the key terms, the tables give chat-app routes, and the Try this Monday box needs only past answers and notes."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "73901a468bd45af2ef3cd6cffa07552cb70deb4c392055e1cddf13a9ccfa77b7",
+   "verdict": "pass",
+   "reason": "Each outside number and quote, including 60 percent, 33 to 95 percent, 30 outputs, 60-80% and the GitHub retirement, is attributed to an author listed in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "0462ff55bae2c3aad493f40bfee8e78a1a0dbb2de732104e80179195f04b1cbd",
+   "verdict": "pass",
+   "reason": "Sections run in order: opening summary and 'What you need', 'Why it matters', 'How it works: six steps' and routes, 'What goes wrong', 'Try it', then 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 11778,
+  "output_tokens": 3432,
+  "cache_read_tokens": 39195,
+  "cache_write_tokens": 24834,
+  "cost_usd": 0.272537
+ }
+}
