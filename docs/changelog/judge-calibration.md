@@ -177,6 +177,7 @@ Later runs add to this.
 | Criterion 6 on Hill-climbing and its traps, where the page text is the same at `645cfc4` and `d4eef2e` | 10, five at each commit | 5 pass, 5 fail. Four of five passed at `645cfc4` and four of five fail at `d4eef2e`. Recorded in [scores/keep-645cfc4-to-d4eef2e.md](scores/keep-645cfc4-to-d4eef2e.md) |
 | Every verdict at `b28e65f` whose first reading differed from the one stored at `d4eef2e`, 17 items | 3, or 5 on a split | 9 gave three readings that agree. 8 split and went to five: criterion 6 four times, criterion 4 twice, criterion 10 twice |
 | The two changed verdicts on the two pages read at `35ee31e` | 3 each | Both gave three readings that agree |
+| The one changed verdict on the two pages read at `b2311b4` | 3 | Three readings that agree |
 
 Criterion 6 is the least steady. Where a section holds a chart, a table and a short list, the
 judge sometimes counts it as one point and sometimes as several.
@@ -231,6 +232,7 @@ List prices from the AWS Pricing API, read 2026-12-11.
 | `d4eef2e` | second | 26, none carried | 260 | 9.10 |
 | `b28e65f` | second | 26, of which 4 carried from `d4eef2e` | 220 | 7.56 |
 | `35ee31e` | second | 2 | 20 | 0.73 |
+| `b2311b4` | second | 2 | 20 | 0.65 |
 | `846a23a` | first | 18 | 180 | 3.97 |
 | `fixtures-first-judge` | first | 6 | 60 | 0.74 |
 
@@ -247,4 +249,5 @@ Calls made outside these runs, at the same prices:
 | Further readings at `d4eef2e` under the majority rule: 19 verdicts, 11 settled on three readings and 8 on five | 54 | 1.63 |
 | Further readings at `b28e65f` under the majority rule: 17 verdicts, 9 settled on three readings and 8 on five | 50 | 1.71 |
 | Further readings at `35ee31e`: 2 verdicts, both settled on three readings | 4 | 0.05 |
+| Further readings at `b2311b4`: 1 verdict, settled on three readings | 2 | 0.04 |
 | Two readings to check the reread command | 2 | 0.05 |
