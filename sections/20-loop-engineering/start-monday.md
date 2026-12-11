@@ -32,6 +32,7 @@ You can start an eval-driven loop this week with a chat app, about 30 real outpu
 | Model judge | a second model asked one question about an answer |
 | Keep rule | the rule that decides whether a change stays |
 | Reliable case | a case that passes on every run |
+| Coding agent | a model that edits files and runs commands, such as Claude Code |
 
 Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}) · [Evaluations]({{ '/sections/24-evaluations/' | relative_url }})
 
@@ -53,6 +54,10 @@ Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-en
 
 *The orange part is three failure groups. From Hamel Husain, "A Field Guide to Rapidly Improving AI Products", 2025-03-24. Chart drawn for this page.*
 
+Read more: [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/) (Husain, 2025-03-24) · [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }})
+
+## What practitioners advise, with the numbers
+
 | Advice | Who says it | The number |
 |---|---|---|
 | Read outputs yourself before asking a model to | Husain and Shankar, 2026-09-18 | at least 30, from a pool of about 100 |
@@ -61,10 +66,15 @@ Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-en
 | Then fix the biggest group | Husain, 2025-03-24 | one team's date handling went from 33 to 95 percent |
 | Let a subject expert own "good" | LangChain, 2026-12-04 | the expert need not be an engineer |
 
-- Husain and Shankar on where the time goes: "we've spent 60-80% of our development time on error analysis and evaluation".
+<details markdown="1">
+<summary>Two more points from Husain and Shankar</summary>
+
+- On where the time goes: "we've spent 60-80% of our development time on error analysis and evaluation".
 - They also advise against writing a check for a failure nobody has seen yet.
 
-Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/) (Husain and Shankar, 2026-09-18) · [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/) (Husain, 2025-03-24)
+</details>
+
+Read more: [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/) (Husain and Shankar, 2026-09-18) · [The Citizen Evaluator](https://www.langchain.com/blog/citizen-evaluator-developer) (LangChain, 2026-12-04)
 
 ## How it works: six steps
 
@@ -106,7 +116,7 @@ Read more: [Graders: deterministic first]({{ '/sections/24-evaluations/graders.h
 | Claude Desktop or claude.ai | a Project, your saved inputs and a spreadsheet | you want to improve instructions you reuse |
 | GitHub Copilot Chat | the same saved inputs, each in a new chat | your work is already in the editor |
 | A coding agent | a script that runs the cases and prints a table | you can run commands |
-| A team with a working loop | Inspect AI, LangSmith or eval-ratchet for the bookkeeping | the loop already works by hand |
+| A team with a working loop | Inspect AI, LangSmith or eval-ratchet, three tools that run cases and record scores | the loop already works by hand |
 
 <details markdown="1">
 <summary>One route that is closed: GitHub Models</summary>
