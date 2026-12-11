@@ -66,14 +66,14 @@ Read more: [Self-improving systems]({{ '/sections/20-loop-engineering/self-impro
 
 Each family answers two questions: what does the outer loop edit, and how does it look for a better version?
 
-| Family | Example | What the outer loop edits | How it searches | One measured result |
-|---|---|---|---|---|
-| Prompt optimizers | DSPy, 2023 | the prompts inside a chain of model calls | builds and picks worked examples that raise a metric you choose | beat standard few-shot prompting, generally by over 25 percent with GPT-3.5 |
-| Prompt optimizers | GEPA, 2025 | the prompts | reads its failed runs in plain language, then proposes a rewrite | beat a reinforcement learning method by 6 percent on average, with up to 35 times fewer runs |
-| Evolutionary search | AlphaEvolve, 2025 | a program | keeps many versions, changes the best, scores each with automated evaluators | a scheduling rule that recovers, on average, 0.7 percent of Google's worldwide compute |
-| Agents that rewrite their own code | Darwin Gödel Machine, 2025 | the agent's own source code | keeps an archive of agent versions, each proposing a change to itself | SWE-bench from 20.0 to 50.0 percent |
-| Harness search | Meta-Harness, 2026 | the code that decides what the model sees | a coding agent reads the code, scores and traces of every earlier attempt | 7.7 points over a leading context-management system on text classification, with 4 times fewer context tokens |
-| Harness search | Agentic Harness Engineering, 2026 | seven harness parts, each a file | every edit carries a prediction that the next round checks | Terminal-Bench 2 from 69.7 to 77.0 percent in ten rounds |
+| Family and example | What the outer loop edits, and how it searches | One measured result |
+|---|---|---|
+| Prompt optimizers: DSPy, 2023 | Edits the prompts inside a chain of model calls. Builds and picks worked examples that raise a metric you choose | beat standard few-shot prompting, generally by over 25 percent with GPT-3.5 |
+| Prompt optimizers: GEPA, 2025 | Edits the prompts. Reads its failed runs in plain language, then proposes a rewrite | beat a reinforcement learning method by 6 percent on average, with up to 35 times fewer runs |
+| Evolutionary search: AlphaEvolve, 2025 | Edits a program. Keeps many versions, changes the best, scores each with automated evaluators | a scheduling rule that recovers, on average, 0.7 percent of Google's worldwide compute |
+| Agents that rewrite their own code: Darwin Gödel Machine, 2025 | Edits the agent's own source code. Keeps an archive of agent versions, each proposing a change to itself | SWE-bench from 20.0 to 50.0 percent |
+| Harness search: Meta-Harness, 2026 | Edits the code that decides what the model sees. A coding agent reads the code, scores and traces of every earlier attempt | 7.7 points over a leading context-management system on text classification, with 4 times fewer context tokens |
+| Harness search: Agentic Harness Engineering, 2026 | Edits seven harness parts, each a file. Every edit carries a prediction that the next round checks | Terminal-Bench 2 from 69.7 to 77.0 percent in ten rounds |
 
 A trace is the record of what the agent did in one run. Few-shot prompting means showing the model a handful of worked examples.
 

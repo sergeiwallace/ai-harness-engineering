@@ -113,7 +113,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 
 ## What changed
 
-This section is the state of the repository on 2026-12-11. "Built" means it is in the repository now.
+This section is the state of the repository on 2026-12-11 at 08:39 UTC. "Built" means it was in the repository then.
 
 | Change | Status | Where |
 |---|---|---|
@@ -121,12 +121,12 @@ This section is the state of the repository on 2026-12-11. "Built" means it is i
 | A written rule: a page is checked by using it. Build it, open it in a real browser at two sizes, scroll every screen, zoom, and look at every screenshot | Built, as a procedure people and agents follow by hand | the page format, "Checking a page" |
 | The owner's verdict is kept as a label: the demo page fails "renders" | Built | the recorded verdicts |
 | Instructions for a model judge that scores a page from its screenshots | Written. No calibration against a person's verdicts is recorded yet | decision record 0009 |
-| A browser suite that blocks a change on a console error, a failed request, a broken image, sideways overflow or a dead next link | Planned. Decided, not in the repository yet | decision record 0009 |
+| A browser suite that blocks a change on a console error, a failed request, a broken image, sideways overflow or a dead next link | Not built. Decided, and an open pull request adds one, not merged | decision record 0009 |
 | A keep rule on page scores | Planned | decision record 0009 |
 | A rebuilt demo, checked in a browser | An open pull request, not merged | |
 | Screenshots of a new page are committed with it, for a reviewer who did not build it | Built for this page | the change that added it |
 
-What that means today: the browser check is real and manual. The automated version that would block a bad change does not exist yet.
+What that meant at that time: the browser check was real and manual. The automated version that would block a bad change was not merged.
 
 Read more: [the page format](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/procedures/page-format.md), [decision record 0009](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/docs/adr/0009-page-quality-loop.md), [the change that moved the demo](https://github.com/sergeiwallace/ai-harness-engineering/pull/26).
 
