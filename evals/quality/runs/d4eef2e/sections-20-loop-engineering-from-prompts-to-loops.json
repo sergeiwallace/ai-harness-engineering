@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/from-prompts-to-loops.html",
+ "title": "From prompts to context to loops | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "b5cdb778decd96fbce8b7d8a83f9a2a4dc545e88f4d6d80037439cc9eea15c28",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "1583498040599e9df531574c7c7b3f179e13cd5b99e936221018d533e1e4fd5e",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "674916123b5a04a5bf40998aafbddc6dd41d85d3b67fb2d23499f99aa7769298",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "88e3c7d063f6b1a5cee1e3e643655a2a5c54317bd4a73b523781aa1320208084",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lede rather than a paragraph, four short key points, and the full labelled nested-layers diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "175d274352d9269b5ffc3a37ff32ce6bea7e132abb6d76466f007beece04c063",
+   "verdict": "pass",
+   "reason": "The nested layers diagram on screen 1 and the outer-loops diagram on screen 4 are undistorted and fully labelled, use matching arrows, and each explains one idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "9326012620d56cf8b7258a8c28fac9107136774e9b5bcc93d79d3497cdf7da15",
+   "verdict": "pass",
+   "reason": "Across all six screens, the longest prose is two lines: the LangChain intro on screens 2–3 and the diagram caption on screen 4. Everything else is bullets, tables or short lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "ffc0146775d260462e7ebd3b69fe467e2898304f05e9a683f8b5e0728da9ea37",
+   "verdict": "fail",
+   "reason": "The section \"The inner loop: one task\" makes two points: a four-step list of how the loop runs and a separate table of when it ends.",
+   "readings": [
+    {
+     "verdict": "fail",
+     "reason": "\"The outer loops\" section pairs a diagram with a caption and a long-text table, and \"The inner loop\" pairs a numbered list with a table: two elements each, not one quick point."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from Words on this page through Try it, is under 1080 px and carries one point through a single table, list or labelled diagram."
+    },
+    {
+     "verdict": "fail",
+     "reason": "Every section fits one screen, but \"The inner loop: one task\" pairs a four-step list with a separate table of end conditions, so it makes two points, not one."
+    },
+    {
+     "verdict": "fail",
+     "reason": "\"The outer loops\" pairs a large diagram with a separate examples table, and \"The inner loop\" pairs a steps list with an ending table, so each makes two points."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "b08085a69d5052bbf759bcf278339de7229f2b9a809905bbfcf17fdd90660e63",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, list or labelled diagram, with at most one two-line sentence before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "0c18ebb436f2b07d246a8c01ab506529f9431f13848b063d7629a7cd2808eca9",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line, and the worked examples and caveats sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "2d3f7d70209d34ec57bd243379e90bb6bb3000b5eb49807814a11c9921ae5509",
+   "verdict": "pass",
+   "reason": "The benchmark section works 52.8 to 66.5 percent into a 13.7-point gain; the three-shifts and tools sections compare layers in tables; 'What goes wrong' is a pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "dfc57af595798685fc2b4a150d801e9c8fc16502dc051e14c7b9e706ebd2e3b5",
+   "verdict": "fail",
+   "reason": "Several terms a chat-only user would not know go unexplained, such as 'context map' and 'loop detection' in the four-changes section and 'hooks' in the tools table."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "373472f165e097c53222dbb53a80ff01f0e578e1d0a8948eeb3394e8141dc314",
+   "verdict": "pass",
+   "reason": "The Terminal Bench figures, the four changes, the overfitting warning, and the Weng, Anthropic and OpenAI findings each map to named Sources entries; the remaining examples are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "dfdb353bebb3e8d496a70aa7d24fe3c48fb596653a4e985938cfcc445aab2657",
+   "verdict": "pass",
+   "reason": "Sections run in order: definition and three shifts, then 'Why it matters', inner and outer loops and tools, 'What goes wrong', 'Try it', and 'Sources' last."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 3229,
+  "cache_read_tokens": 46116,
+  "cache_write_tokens": 28437,
+  "cost_usd": 0.300261
+ }
+}
