@@ -10,33 +10,44 @@ last_updated: "2026-12-11"
 
 {% assign app_url = "/loop-visualization/app/" | relative_url %}
 
+A small hill-climb runs in your browser, so you can watch each step of an eval-driven loop and check every number.
+
+### Key points
+
+- An agent tunes a spam rule, a list of words, against labelled messages.
+- 12 development cases teach the agent; 6 held-out cases are hidden from it.
+- Keep a rule only if development rises and held-out does not fall.
+- Every number on screen is computed from the cases shown.
+
 [Present the visualization]({{ app_url }}){: .btn .btn-primary target="_blank" rel="noopener" }
 
 [![The loop visualization at round 2: the rule adds meds and account, development rises to 10 of 12, held-out falls to 3 of 6, and the ratchet reverts it]({{ '/assets/images/loop-visualization/round-2-reverted.png' | relative_url }}){: style="width: 100%" }]({{ app_url }}){: target="_blank" rel="noopener" }
-*Round 2: development rises, held-out falls, and the ratchet reverts the rule.*
+*Round 2: development rises, held-out falls, and the ratchet reverts the rule. Screenshot of this site's loop visualization.*
 
-- A small hill-climb runs in your browser: an agent tunes a spam rule, a list of words, against labelled cases.
-- 12 development cases teach the agent; 6 held-out cases are kept from it.
-- The ratchet keeps a rule only when development rises and held-out does not fall.
-- Every number on screen is computed from the cases shown, so any count can be checked by eye.
-- Arrow keys step, Home restarts, Space plays.
+## Why the held-out cases matter
 
-<details markdown="1">
-<summary>The four rounds</summary>
+A development case is one the agent sees while it tunes the rule. A held-out case is one it never sees, so it shows whether a gain carries over to new messages.
 
-| Round | What the rule does | What the loop does |
+| Round 2 rule: free, winner, claim, meds, account | Judged on development cases only | Judged on development and held-out cases |
 |---|---|---|
-| Baseline | flags messages with "free" | measures the starting point, and runs a negative control, a rule that flags every message, to show the grading can tell a useless rule from a real one |
-| 1 | adds "winner" and "claim" | keeps it: development and held-out both improve |
-| 2 | adds "meds" and "account", copied from the missed messages | reverts it: development rises but held-out falls, because the new words also match normal messages |
-| 3 | drops "free" and adds "cheap" and "urgent" | keeps it: all development cases pass, so the stop rule ends the loop |
+| Development cases right | 10 of 12, up from 9 | 10 of 12, up from 9 |
+| Held-out cases right | not looked at | 3 of 6, down from 4 |
+| Verdict | kept | reverted |
+| Why | "account" matched the missed spam | "account" also matches a normal message |
 
-Each round spends one round of a five-round budget. The last step is the human checkpoint: the kept rule still misses one held-out spam message, and a person decides whether that is good enough and which cases to add next.
+## The four rounds
 
-</details>
+Each round, the agent proposes a rule, the loop grades it on both case sets, and the ratchet keeps it or goes back to the best kept rule.
+
+| Round | What the rule does | Development | Held-out | Ratchet |
+|---|---|---|---|---|
+| Baseline | flags messages with "free" | 7 of 12 | 3 of 6 | kept, as the starting point |
+| 1 | adds "winner" and "claim" | 9 of 12 | 4 of 6 | kept: both rise |
+| 2 | adds "meds" and "account", copied from the misses | 10 of 12 | 3 of 6 | reverted: held-out falls |
+| 3 | drops "free", adds "cheap" and "urgent" | 12 of 12 | 5 of 6 | kept: both rise |
 
 <details markdown="1">
-<summary>Controls and links</summary>
+<summary>Controls and links for presenting</summary>
 
 | Control | What it does |
 |---|---|
@@ -50,19 +61,35 @@ Each step has its own address, such as `loop-visualization/app/#round-2-ratchet`
 
 </details>
 
+## What goes wrong, and what catches it
+
+| What goes wrong | Where the demo shows it | What catches it |
+|---|---|---|
+| The rule fits the cases it was tuned on, not new messages | Round 2 | The held-out cases and the ratchet |
+| The grading cannot tell a useless rule from a real one | The baseline step | A negative control: "flag every message" gets 6 of 12, below the baseline's 7 |
+| The loop never stops | Every round | A budget of five rounds and a stop rule: stop when all 12 development cases pass |
+| A rule that passes every check still misses something | The last step | A person: the kept rule still misses "Lowest loan rates, apply now" |
+
 <details markdown="1">
-<summary>How it is built and checked</summary>
+<summary>How the demo is built and checked</summary>
 
-The source is in the `viz/loop/` folder of the [repository](https://github.com/sergeiwallace/ai-harness-engineering). The cases and the rules are in `viz/loop/src/problem.js`, and the loop that scores them is in `viz/loop/src/loop.js`.
+The source is in the `viz/loop/` folder of the [repository](https://github.com/sergeiwallace/ai-harness-engineering). The cases and the rules are in `viz/loop/src/problem.js`, and the loop that grades them is in `viz/loop/src/loop.js`.
 
-The site's quality loop drives this page in a headless browser on every change. It clicks and keys through every step at 1920x1080 and 1280x720 and checks four things:
+The site's quality loop drives the demo in a headless browser on every change. It clicks and keys through every step at 1920x1080 and 1280x720 and checks that:
 
 - each move follows a drawn arrow
 - the arrows and boxes are uniform, and no label overlaps a line or another label
-- nothing is cut off or too small to read
+- nothing is hidden, cut off, too small or too faint to read
 - every number matches the cases and the rule shown
 
 </details>
+
+{: .new-title }
+> Try this Monday
+>
+> 1. Write ten short examples of a task with the answer you want, for example emails marked "reply today" or "can wait". Set three aside.
+> 2. Ask Claude, ChatGPT or Copilot for an instruction that sorts them. Count how many of the seven it gets right, then try the three it never saw.
+> 3. Change the instruction once. Keep the change only if the seven do better and the three do no worse, and write down both counts each round.
 
 ## Sources
 

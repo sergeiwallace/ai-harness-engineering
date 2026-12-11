@@ -113,9 +113,10 @@ stops:
     alt: "The loop visualization at Round 2: the rule adds meds and account, development rises to 10 of 12, held-out falls to 3 of 6, and the ratchet reverts it."
     caption: "Screenshot of the loop visualization at Round 2, the fallback if the live demo fails. The demo opens in a new tab."
     points:
-      - "Round 1: two new spam words, kept when held-out cases rise"
-      - "Round 2: words copied from misses overfit, held-out falls from 4 to 3, reverted"
-      - "Round 3 meets the target, the stop rule ends the loop, a person checks"
+      - "An agent tunes a spam rule against labelled messages"
+      - "12 development cases teach it; 6 held-out cases are hidden"
+      - "Keep a rule only if development rises and held-out does not fall"
+      - "Every number on screen is computed from the cases shown"
   - url: "/sections/20-loop-engineering/hill-climbing-traps.html"
     title: "Where hill-climbing goes wrong"
     minutes: 1.5
