@@ -214,7 +214,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 
 Weng's summary of the risk: "A self-improvement loop optimizes whatever signal it is given."
 
-Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}), [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}).
 
 ## Try it
 
@@ -231,6 +231,7 @@ You are the outer loop and the evaluator. Do not read the three held-out answers
 
 - [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}): the skim page this one sits behind.
 - [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}): the keep rule in general.
+- [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}): this site's own checks passing on a broken page.
 
 ## Sources
 

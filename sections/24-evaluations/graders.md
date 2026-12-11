@@ -105,7 +105,7 @@ It happened here. Every check on this site passed while its loop visualization p
 
 A check that only parses a file, counts items or tests that a file exists is a check of the files. Add one that opens the product, clicks through it and looks at the result.
 
-Read more: [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}), [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }})
+Read more: [Testing at the real entry point]({{ '/sections/12-testing/entry-point-testing.html' | relative_url }}), [Screenshots as evidence]({{ '/sections/15-browser-automation/screenshots-as-evidence.html' | relative_url }}), [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }})
 
 ## What goes wrong
 
@@ -132,7 +132,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 | prose follows style rules | [Vale](https://vale.sh/) | you have a list of banned or required phrases |
 | a page works when used | a browser test with screenshots | the output is something a person clicks |
 | agent tasks, in a sandbox | [Inspect](https://inspect.aisi.org.uk/) | you grade whole agent runs |
-| keep or revert across a whole suite | [evalratchet](https://github.com/sergeiwallace/evalratchet) | you compare a change with the last kept version |
+| keep or revert across a whole suite | [eval-ratchet](https://github.com/sergeiwallace/evalratchet) | you compare a change with the last kept version |
 
 Read more: [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}), [Logging and observability]({{ '/sections/16-logging-and-evaluation/logging-and-observability.html' | relative_url }})
 
