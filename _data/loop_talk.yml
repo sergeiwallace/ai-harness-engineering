@@ -101,9 +101,10 @@ stops:
     alt: "Score over ten rounds: kept candidates step the best-so-far line up, reverted ones leave it flat."
     caption: "Illustrative. Diagram drawn for this site."
     points:
-      - "Most candidates are reverted, and that is normal"
-      - "Compare per case: a higher average that breaks a reliable case is reverted"
-      - "Compare against the best kept version, confirmed on fresh runs"
+      - "Most candidates are reverted"
+      - "Compare case by case"
+      - "Start from the best kept version"
+      - "Hold when unsure"
   - url: "/loop-visualization/"
     title: "Live demo: one loop, round by round"
     minutes: 2.5
