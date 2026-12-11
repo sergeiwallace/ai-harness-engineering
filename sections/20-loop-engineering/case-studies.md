@@ -19,9 +19,9 @@ Real eval-driven loops, published and my own, including one where every check pa
 - The checks read files. Nobody used the page in a browser.
 - The fix is a check that uses the page, and a person who looks.
 
-![Three boxes side by side, one per case. Regulated documents: past expert documents as the case set, every number traced to a source. This site and talk: browser checks, advisory judges, a daily human review. eval-ratchet: an open-source engine for the keep-or-revert gate.]({{ '/assets/images/20-loop-engineering/case-studies.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
+![Three boxes side by side, one per case. Regulated documents: past expert documents as the case set, every number traced to a source. This site and talk: file checks passed a broken page, a person found it, and pages are now opened in a browser and the screenshots reviewed. eval-ratchet: an open-source engine for the keep-or-revert gate.]({{ '/assets/images/20-loop-engineering/case-studies.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
 
-*Three of my own cases. The middle box names browser checks, which are still being built, as the section below says. Diagram drawn for this site.*
+*Three of my own cases. The middle box is the failure told in the two "This wiki" sections below. Diagram drawn for this site.*
 
 ## The cases at a glance
 
@@ -71,7 +71,7 @@ What happened:
 | They read files | "The checks from 0007 read files. A broken visualization and thin pages passed all of them" |
 | Nothing used the page | "no check used the site the way a presenter does and nothing scored whether a page teaches" |
 
-Read more: [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · decision record 0009, `docs/adr/0009-page-quality-loop.md` in this site's repository
+Read more: [Case study: green checks, broken page]({{ '/sections/24-evaluations/case-study-green-checks-broken-page.html' | relative_url }}) · [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · decision record 0009, `docs/adr/0009-page-quality-loop.md` in this site's repository
 
 ## This wiki: what changed
 

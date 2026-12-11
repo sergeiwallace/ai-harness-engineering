@@ -23,13 +23,32 @@ An agent gives different results on the same input, so one run of a case is one 
 
 *pass@k and pass^k at 75 percent per try, computed for this page. Diagram drawn for this page.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Case | one fixed input with a known way to judge the output |
+| Sample | one result out of many that could have come out |
+| Baseline | the scores before a change, kept for comparison |
+| Pinned | fixed at one version, so it cannot change unnoticed |
+| Seed | a number that fixes a program's random choices |
+| Cache | saved results that a program reuses instead of redoing work |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
+
 ## Why one run is not enough
+
+A score from one run per case mixes how good the agent is with how lucky the run was.
 
 ![A grid of three cases by five runs. Case A passes five of five, case B passes three of five and case C passes none.]({{ '/assets/images/24-evaluations/five-runs.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *Three cases run five times each. The emphasised row is case B: one run of it says pass or fail by luck. Illustrative. Diagram drawn for this page.*
 
-A score from one run per case mixes how good the agent is with how lucky the run was. Three things vary between runs:
+Read more: [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }})
+
+## What varies between runs
+
+Three things vary between runs of the same case.
 
 | What varies | Example | What to do |
 |---|---|---|
@@ -51,12 +70,9 @@ Read more: [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k
 
 ## How it works: the arithmetic
 
-- pass@k = 1 − (1 − p)^k, where p is the chance that one try succeeds.
-- pass^k = p^k.
+Here p is the chance that one try succeeds, set to 75 percent as in the chart at the top.
 
-At p = 75 percent, the numbers in the chart above:
-
-| Tries (k) | pass@k: at least one succeeds | pass^k: all succeed |
+| Tries (k) | pass@k = 1 − (1 − p)^k: at least one succeeds | pass^k = p^k: all succeed |
 |---|---|---|
 | 1 | 75 percent | 75 percent |
 | 2 | 94 percent | 56 percent |
@@ -116,9 +132,7 @@ Read more: [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k
 | Chen and colleagues, Codex on HumanEval, 2021 | 28.8 percent of problems solved with one sample, 70.2 percent with 100 samples | pass@k rises as k grows |
 | Yao and colleagues, τ-bench, 2024 | gpt-4o solved under 50 percent of tasks, and pass^8 fell below 25 percent in the retail domain | pass^k falls as k grows |
 | Anthropic, "Demystifying evals for AI agents", 2026 | at 75 percent per trial, three passes in a row happen about 42 percent of the time | the arithmetic on this page |
-| Segato, Anthropic, 2026 | on Terminal-Bench 2.0 the most and least resourced setups differed by 6 percentage points | the environment moves the score too |
-
-Segato advises doubt about leaderboard gaps under 3 points unless the setups match.
+| Segato, Anthropic, 2026 | on Terminal-Bench 2.0 the most and least resourced setups differed by 6 percentage points | the environment moves the score too; Segato advises doubt about leaderboard gaps under 3 points unless the setups match |
 
 Read more: [Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374), [τ-bench](https://arxiv.org/abs/2406.12045)
 
@@ -127,8 +141,14 @@ Read more: [Evaluating Large Language Models Trained on Code](https://arxiv.org/
 1. Run each case 3 to 5 times before any change. Record passes per case, not only the average.
 2. Mark the cases that passed every run as reliable.
 3. After a change, run each case the same number of times.
-4. Compare case by case, using the table below.
+4. Compare case by case, using the table in the next section.
 5. Before you keep a change, run the winner again on fresh runs.
+
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }})
+
+## Reading one case, before and after
+
+Each row is one case, run five times before a change and five times after.
 
 | Before the change | After the change | Read it as |
 |---|---|---|
