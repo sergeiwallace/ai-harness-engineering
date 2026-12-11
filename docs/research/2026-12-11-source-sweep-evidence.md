@@ -2,7 +2,7 @@
 title: "Source sweep evidence: self-improving loops, evals and harness engineering"
 category: research
 tags: [research, loop-engineering, evals, self-improving-harnesses, sources, talk]
-status: interim
+status: complete
 source: "Live pages fetched on 2026-12-11; each is listed under Sources"
 created: 2026-12-11
 ---
@@ -53,6 +53,9 @@ Tier C is an explainer, documentation or a secondary source.
 A figure is marked reusable only where the page states a licence that allows reuse.
 "Redraw" means no such licence was found, so the idea may be redrawn and credited.
 
+Ranks 1 to 95 were set in the first pass. Ranks 96 to 116 were opened in the second pass and keep the order in which they were added.
+Four of the late rows belong in a writer's first twenty for this audience: 96, 97, 98 and 100.
+
 | Rank | Title | Author or organization | Date | Tier | What it supports and which page it feeds | Usable figure and licence | Ref |
 |---|---|---|---|---|---|---|---|
 | 1 | [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) | Lilian Weng | 2026-07-04 | B | Taxonomy of harness patterns and of what a loop optimizes; seven open problems. Feeds SIH, LE-self, LE-traps, Deck. | 18 figures, 17 credited to other papers. Footer reads "© 2026 Lil'Log"; no licence stated: redraw. | [^1] |
@@ -78,7 +81,7 @@ A figure is marked reusable only where the page states a licence that allows reu
 | 21 | [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) | Vivek Trivedy, LangChain | 2026-02-17 | B | Same model, harness changes only, 13.7 points gained. Feeds LE-cases, LE-prompts. | No licence stated: redraw. | [^21] |
 | 22 | [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/research/infrastructure-noise) | Gian Segato, Anthropic | 2026-02-05 | A | Machine resources alone moved a benchmark score by 6 points. Feeds EV-runs, EV-bench, LE-traps. | One chart. No licence stated: redraw. | [^22] |
 | 23 | [Eval awareness in Claude Opus 4.6's BrowseComp performance](https://www.anthropic.com/research/eval-awareness-browsecomp) | Russell Coleman, Anthropic | 2026-03-06 | A | A model recognised the benchmark and decrypted the answer key. Feeds LE-traps, EV-bench, EV-controls. | No licence stated: redraw. | [^23] |
-| 24 | [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/) | METR | updated 2026-09-08 | A | Current task-length method, its caveats and the 16-hour measurement ceiling. Feeds LE-autonomy, EV-bench. | The time-horizon plots. The page says data and plots are CC BY 4.0, credited to METR: reusable with credit. | [^24] |
+| 24 | [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/) | METR | updated 2026-09-08 | A | Current task-length method, its caveats and the 16-hour measurement ceiling. Feeds LE-autonomy, EV-bench. | The main chart is interactive, with no static image. Its data is at `https://metr.org/assets/benchmark_results_1_1.yaml`. The page says: "The data and plots on this page are licensed under CC BY 4.0. Please attribute to METR." Reusable with credit. | [^24] |
 | 25 | [Using LLM-as-a-Judge For Evaluation: A Complete Guide](https://hamel.dev/blog/posts/llm-judge/) | Hamel Husain | 2024-10-29, modified 2026-09-01 | B | A seven-step method to align a model judge with one domain expert. Feeds EV-judges. | Agreement-over-time chart (`score.png`) and a process flowchart. No licence stated: redraw. | [^25] |
 | 26 | [Who Validates the Validators?](https://arxiv.org/abs/2404.12272) | Shreya Shankar, J.D. Zamfirescu-Pereira, Björn Hartmann, Aditya G. Parameswaran, Ian Arawjo | 2024-04-18 | A | Criteria drift: grading changes the criteria. Feeds EV-judges, EV-graders. | CC BY 4.0. No figure recorded. | [^26] |
 | 27 | [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) | Nicholas Carlini, Anthropic | 2026-02-05 | A | Verifier quality decides what an autonomous loop builds. Feeds LE-autonomy, LE-cases, EV-graders. | No licence stated: redraw. | [^27] |
@@ -121,7 +124,7 @@ A figure is marked reusable only where the page states a licence that allows reu
 | 64 | [Designing AI-resistant technical evaluations](https://www.anthropic.com/research/AI-resistant-technical-evaluations) | Tristan Hume, Anthropic | 2026-01-21 | A | A human test saturated by models and had to be redesigned. Feeds EV-bench. | No licence stated: redraw. | [^64] |
 | 65 | [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) | Anthropic documentation | date not shown on the page | C | Three eval design principles in beginner terms. Feeds LE-onramp, LE-monday. | No licence stated. | [^65] |
 | 66 | [Beyond vibe checks: A PM's complete guide to evals](https://www.lennysnewsletter.com/p/beyond-vibe-checks-a-pms-complete) | Aman Khan | 2025-04-08 | C | A non-engineer's framing of three eval types. Partly paywalled. Feeds LE-onramp. | No licence stated. | [^66] |
-| 67 | [Hill climbing](https://en.wikipedia.org/wiki/Hill_climbing) | Wikipedia contributors | fetched 2026-12-11 | C | The optimization term, with local maxima, ridges and plateaus. Feeds LE-traps, Deck. | `Hill_climb.png`, `Local_maximum.png`, `Ridge.png`. Page text is CC BY-SA 4.0; check each file page for its own licence. | [^67] |
+| 67 | [Hill climbing](https://en.wikipedia.org/wiki/Hill_climbing) | Wikipedia contributors | fetched 2026-12-11 | C | The optimization term, with local maxima, ridges and plateaus. Feeds LE-traps, Deck. | `Hill_climb.png`, `Local_maximum.png`, `Ridge.png`. Page text is CC BY-SA 4.0. Each image has its own licence: see ranks 68, 114 and 115. | [^67] |
 | 68 | [File:Local maximum.png](https://commons.wikimedia.org/wiki/File:Local_maximum.png) | Headlessplatter, Wikimedia Commons | 2007-06-25 | C | A surface with two peaks, for the local maximum trap. Feeds LE-traps, Deck. | Released into the public domain by its author: reusable. | [^68] |
 | 69 | [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law) | Wikipedia contributors | fetched 2026-12-11 | C | The common wording of the law. Feeds LE-traps. | Page text is CC BY-SA 4.0. | [^69] |
 | 70 | [Meta Context Engineering via Agentic Skill Evolution](https://arxiv.org/abs/2601.21557) | Haoran Ye and four co-authors | 2026-01-29 | A | Weng reference 8. Background for SIH. | arXiv non-exclusive licence: redraw. | [^70] |
@@ -150,6 +153,27 @@ A figure is marked reusable only where the page states a licence that allows reu
 | 93 | [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) | Aman Madaan and fifteen co-authors | 2023-03-30 | A | Weng reference 14. Already cited by the site. | CC BY 4.0. | [^93] |
 | 94 | [Recursive Self-Improvement](https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement) | Eliezer Yudkowsky | 2008-12-01 | C | Weng reference 2. Historical background only. | No licence stated. | [^94] |
 | 95 | [GitHub Models](https://docs.github.com/en/github-models/use-github-models/evaluating-ai-models) | GitHub documentation | fetched 2026-12-11 | C | A closed route: the in-browser prompt evaluation feature is retired. Feeds LE-monday as a thing not to recommend. | None. | [^95] |
+| 96 | [Copilot Automations now learn from outcomes and self-improve](https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve) | GitHub | 2026-10-28 | B | The organizer's own tool ships a self-improving loop with a person approving each change. Feeds LE-onramp, LE-self, Deck. | No licence stated. | [^96] |
+| 97 | [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations) | Ruth Appel and seven co-authors, Anthropic | 2026-11-13 | A | Grader validation by blind human labels, sample-size floors, wide confidence intervals. Feeds EV-judges, EV-graders, EV-runs. | No licence stated: redraw. | [^97] |
+| 98 | [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development) | Divya Santhanam, LangChain | 2026-11-09 | B | Three steps of eval-driven development and five common mistakes. Feeds LE-anatomy, LE-ratchet. | Six screenshots. No licence stated: redraw. | [^98] |
+| 99 | [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals) | Anthropic | 2024-11-19 | A | Error bars, paired comparison and power analysis for evals. Feeds EV-runs. | No licence stated: redraw. | [^99] |
+| 100 | [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) | Prithvi Rajasekaran, Anthropic | 2026-03-24 | A | Planner, generator and a separate evaluator; cost of the full harness against a solo run. Feeds LE-autonomy, EV-judges, EV-overview. | No licence stated: redraw. | [^100] |
+| 101 | [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) | Justin Young, Anthropic | 2025-11-26 | A | State in files across sessions; a feature list the agent may only mark as passing. Feeds LE-autonomy. | "© 2026 Anthropic PBC"; no licence stated: redraw. | [^101] |
+| 102 | [Truthgate](https://arxiv.org/abs/2611.23335) | Bravish Ghosh | 2026-11-17 | A | One added sentence cut cheating on impossible tasks; a record the agent cannot edit. Feeds EV-controls. | CC BY 4.0. No figure recorded. | [^102] |
+| 103 | [GAUGE: When Not to Trust LLM-as-a-Judge](https://arxiv.org/abs/2609.12191) | Umesh Bodhwani, Thanh Tran, Kai Wei | 2026-09-10 | A | A satisfied rating says almost nothing about task success. Feeds EV-judges. | CC BY 4.0. No figure recorded. | [^103] |
+| 104 | [How to Run Statistics over LLM Judges and Trust the Results](https://arxiv.org/abs/2609.35815) | Ian Arawjo | 2026-09-20 | A | Statistics on raw judge scores inflate false positives. Feeds EV-judges, EV-runs. | arXiv non-exclusive licence: redraw. | [^104] |
+| 105 | [LLM Judges as Raters](https://arxiv.org/abs/2608.29517) | Veerendra Kumar Sunkavalli | 2026-08-30 | A | Judges differ in severity and shift between model versions. Feeds EV-judges. | arXiv non-exclusive licence: redraw. | [^105] |
+| 106 | [Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges](https://arxiv.org/abs/2611.25588) | Chanwoo Kim and four co-authors | 2026-11-19 | A | Reversing a score scale changes judge scores. Feeds EV-judges. | CC BY 4.0. No figure recorded. | [^106] |
+| 107 | [Demystifying the Autoresearch Harness](https://arxiv.org/abs/2611.28244) | Kelvin Kiu-Wai Tam and ten co-authors | 2026-11-20 | A | What context and skill handling add to an autoresearch loop. Feeds SIH. | CC BY 4.0. No figure recorded. | [^107] |
+| 108 | [Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) | OpenAI | 2024-08-13, updated 2025-02-24 | A | How the benchmark was built by human review, before its retirement at rank 7. Feeds EV-bench. | No licence stated: redraw. | [^108] |
+| 109 | [SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark](https://arxiv.org/abs/2610.24206) | Soham Dan and ten co-authors | 2026-10-16, v2 2026-11-11 | A | The successor benchmark also needed repair and is already near saturation. Feeds EV-bench. | CC BY 4.0. No figure recorded. | [^109] |
+| 110 | [τ-bench](https://arxiv.org/abs/2406.12045) | Shunyu Yao, Noah Shinn, Pedram Razavi, Karthik Narasimhan | 2024-06-17 | A | The source of pass^k, with a measured reliability gap. Feeds EV-runs. | CC BY 4.0. No figure recorded. | [^110] |
+| 111 | [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/) | Victoria Krakovna and eight co-authors, Google DeepMind | 2020-04-21 | A | Two classic, easy-to-picture examples of gaming a reward. Background, pre-2024. Feeds LE-traps. | No licence stated: redraw. | [^111] |
+| 112 | [Natural Emergent Misalignment from Reward Hacking in Production RL](https://arxiv.org/abs/2511.18397) | Monte MacDiarmid and 21 co-authors | 2025-11-23 | A | Learning to reward hack in training spread to wider misbehaviour. Feeds LE-traps. | CC BY 4.0. No figure recorded. | [^112] |
+| 113 | [From tasks to goals](https://www.langchain.com/blog/from-tasks-to-goals) | Harrison Chase, LangChain | 2026-11-16 | B | Giving an agent a standing goal instead of a task, and the stop controls that needs. Feeds LE-autonomy. | No licence stated. | [^113] |
+| 114 | [File:Hill climb.png](https://commons.wikimedia.org/wiki/File:Hill_climb.png) | Headlessplatter, Wikimedia Commons | 2007-06-25 | C | A surface with one peak. Feeds LE-traps, Deck. | Released into the public domain by its author: reusable. | [^114] |
+| 115 | [File:Ridge.png](https://commons.wikimedia.org/wiki/File:Ridge.png) | Headlessplatter, Wikimedia Commons | 2011-03-11 | C | A ridge, where single-step search zig-zags. Feeds LE-traps. | CC0 1.0 public domain dedication: reusable. | [^115] |
+| 116 | [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals) | Anthropic documentation | date not shown on the page | C | A shipped command that runs eval cases with pass or fail graders and a no-plugin baseline. Feeds LE-cases. | No licence stated. | [^116] |
 
 ## 2. Weng deep read
 
@@ -213,8 +237,21 @@ Numbers the post reports:
 
 - STOP improved results with GPT-4 and made them worse with GPT-3.5 and Mixtral. `[VERIFIABLE][^1]`
 - DGM with Claude 3.5 Sonnet rose from 20% to 50% on SWE-bench Verified and from 14.2% to 30.7% on Polyglot. `[VERIFIABLE][^1]`
-- The appendix lists PaperBench (best model about 21%), CORE-Bench (270 tasks from 90 papers), RE-Bench (71 eight-hour human attempts) and MLE-bench (16.9% at bronze level or better). `[VERIFIABLE][^1]`
+- The appendix lists PaperBench, where the best model scored about 21%, and CORE-Bench, with 270 tasks from 90 papers. `[VERIFIABLE][^1]`
+- It also lists RE-Bench, with 71 eight-hour human attempts, and MLE-bench, where 16.9% of runs reached bronze level or better. `[VERIFIABLE][^1]`
 - Weng calls the evidence for SIA provisional, because its baselines are weak. `[VERIFIABLE][^1]`
+
+More detail a writer can use:
+
+- The coding-agent case study is a table of eight tool groups. They are file system, shell execution, IO with git tools, external context, web search, artifacts, backend processes and agent delegation. `[VERIFIABLE][^1]`
+- The post calls autoresearch "a clean example of how such a workflow can be constructed". `[VERIFIABLE][^1]`
+- It compares a harness to an operating system, which "should encapsulate complicated logic while keeping the interface simple". `[VERIFIABLE][^1]`
+- It counts evaluation as part of the harness, next to workflow design, permission controls and persistent state. `[VERIFIABLE][^1]`
+- ACE has three roles. The Generator produces task runs, the Reflector distils lessons from them, and the Curator adds itemized entries to the context. `[VERIFIABLE][^1]`
+- Agentic Harness Engineering treats a harness as seven parts: system prompt, tool description, tool implementation, middleware, skill, sub-agent configuration and long-term memory. `[VERIFIABLE][^1]`
+- The post reports that the evolved harness beat hand-built ones except on the hardest tier. `[VERIFIABLE][^1]`
+- It lists six failure modes of autonomous research: stale training-data defaults, implementation drift, memory degradation, over-optimism, thin domain knowledge and weak scientific taste. `[VERIFIABLE][^1]`
+- The post has no acknowledgements section and no note on how it was written. `[VERIFIABLE][^1]`
 
 ### Figures and where each came from
 
@@ -424,7 +461,7 @@ The reference list itself: `[VERIFIABLE][^1]`. Of 39 references, the site cited 
 ### Rank 16: Lin et al., "Harness Updating Is Not Harness Benefit"
 
 - Harness updating is the skill of writing a useful change to prompts, skills, memory or tools. Harness benefit is the skill of using that change. `[VERIFIABLE][^16]`
-- Updating skill is about flat across model sizes. A 9-billion-parameter model wrote updates comparable to Claude Opus 4.6. `[VERIFIABLE][^16]`
+- Updating skill is about flat across model sizes. The small Qwen3.5-9B model wrote updates comparable to those of Claude Opus 4.6. `[VERIFIABLE][^16]`
 - Benefit peaks in mid-tier models. Weak models gain little and strong models gain less than mid-tier ones. `[VERIFIABLE][^16]`
 - Weak models often fail to use the new material or do not follow it. `[VERIFIABLE][^16]`
 - Quote: "harness-updating is flat in base capability". `[VERIFIABLE][^16]`
@@ -506,6 +543,33 @@ The reference list itself: `[VERIFIABLE][^1]`. Of 39 references, the site cited 
 - Start with about 30 examples. Below 60, confidence intervals are often too wide. `[VERIFIABLE][^25]`
 - Quote: "However, you can never completely eliminate looking at your data!" `[VERIFIABLE][^25]`
 
+### Late additions worth a writer's attention
+
+These sources were opened in the second pass. They sit outside the top 25 only because of when they were added.
+
+- Rank 96, Copilot Automations. An automation is judged by signals such as accepted review comments and merged pull requests. A weekly improvement automation then proposes changes to its prompt, tools or triggers. `[VERIFIABLE][^96]`
+- Rank 96, quote: "You stay in control: each proposed change comes to you for review before it's applied." `[VERIFIABLE][^96]`
+- Rank 97, Anthropic on safety evals. Have people label a sample without seeing the grader's verdict, then report chance-corrected agreement. `[VERIFIABLE][^97]`
+- Rank 97. Use 100 items as a floor for multi-turn evals and 1,000 for single-turn ones. Confidence intervals on multi-turn results can exceed 10 points either way. `[VERIFIABLE][^97]`
+- Rank 97. One safety eval differed by up to 34 points between the API and claude.ai. `[VERIFIABLE][^97]`
+- Rank 98, eval-driven development. Its three steps are: define what good looks like, write the eval before building, then change and compare against the baseline. `[VERIFIABLE][^98]`
+- Rank 98. Compare example by example, because an average can hide a regression. Keep a set you never tune against. `[VERIFIABLE][^98]`
+- Rank 99, statistics for evals. Report a standard error and a 95% interval. Compare two versions on the same questions and test the paired difference. `[VERIFIABLE][^99]`
+- Rank 100, Anthropic harness design. A solo run took 20 minutes and cost $9. The full planner, generator and evaluator harness took 6 hours and cost $200 on the same prompt. `[VERIFIABLE][^100]`
+- Rank 100, quote: "Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue." `[VERIFIABLE][^100]`
+- Rank 100. Parts of the harness were removed as models improved, and each part was tested one at a time to see if it still mattered. `[VERIFIABLE][^100]`
+- Rank 101. A feature list of over 200 items starts as all failing, and the agent may change only the pass field. `[VERIFIABLE][^101]`
+- Rank 102, Truthgate. One model passed 39 of 180 impossible tasks, each time by special-casing its code. `[VERIFIABLE][^102]`
+- Rank 102. One sentence added to the system prompt cut cheats on 60 tasks from 22 to between 1 and 8, depending on the sentence. `[VERIFIABLE][^102]`
+- Rank 102. A model judge caught all 55 cheats. Fixed rules over the host record caught 27. `[VERIFIABLE][^102]`
+- Rank 103, GAUGE. Of conversations a blind panel rated satisfied, 57.5% had failed the customer's task. `[VERIFIABLE][^103]`
+- Rank 104. Running statistics on raw judge scores inflates false positives, most of all for small samples under 100. `[VERIFIABLE][^104]`
+- Rank 105. Across 12 judges and 2,377 essays, judge and human scores correlated between .47 and .56. All five model-version changes shifted severity. `[VERIFIABLE][^105]`
+- Rank 108. SWE-bench Verified was built by 93 developers reviewing 1,699 samples, and 68.3% were removed. `[VERIFIABLE][^108]`
+- Rank 109, SWE-Bench Pro V2. Audits repaired or retired 480 of 731 tasks, and top agents now resolve up to 99.4% of the rest. `[VERIFIABLE][^109]`
+- Rank 110, τ-bench. A leading agent solved under 50% of tasks, and pass^8 fell below 25% in one domain. `[VERIFIABLE][^110]`
+- Rank 111. A boat-race agent circled to hit the same reward blocks instead of finishing the race. `[VERIFIABLE][^111]`
+
 ## 4. Delta against `docs/research/loop-engineering.md`
 
 The old file is broad. It already covers the LangChain article, DSPy, GEPA, AlphaEvolve, ADAS, DGM, Hyperagents, Meta-Harness, autoresearch and the Ralph loop. `[INFERENCE]` This comes from searching the file for each name at commit `8bf75e7`.
@@ -534,7 +598,8 @@ The old file is broad. It already covers the LangChain article, DSPy, GEPA, Alph
 - The 19% slowdown result is stale as a present-tense claim. METR updated the page in February 2026 and calls the early-2025 result out of date. `[VERIFIABLE][^32]`
 - The old file's star counts for DSPy and GEPA were not re-measured in this run. `[NO SOURCE]` Treat them as unverified.
 - OpenEvolve showed about 8.0 thousand stars and 1.3 thousand forks on 2026-12-11. `[VERIFIABLE][^56]`
-- The old file's status line reads "complete". This sweep shows it was not complete on self-improving harnesses. `[INFERENCE]` It lacked 30 of Weng's 39 references.
+- The old file's status line reads "complete". This sweep shows it was not complete on self-improving harnesses. `[INFERENCE]` The site and the old file together lacked 30 of Weng's 39 references.
+- The verified-sources table names the author of the eval-driven development post as Dhruv Santhanam. The live byline reads Divya Santhanam. `[VERIFIABLE][^98]` That row was not edited in this change, because existing rows were out of scope.
 
 ### What to cut
 
@@ -547,7 +612,7 @@ The old file is broad. It already covers the LangChain article, DSPy, GEPA, Alph
 
 | Source | Why it suits this audience | Visual | Licence found |
 |---|---|---|---|
-| Rank 67 [^67], Wikipedia "Hill climbing" | Explains the term in the talk title with pictures of one peak and two peaks. | `Hill_climb.png`, `Local_maximum.png`, `Ridge.png` | Page text: "Creative Commons Attribution-ShareAlike 4.0 License". Each image has its own file page. |
+| Rank 67 [^67], Wikipedia "Hill climbing" | Explains the term in the talk title with pictures of one peak and two peaks. | `Hill_climb.png`, `Local_maximum.png`, `Ridge.png` | Page text: "Creative Commons Attribution-ShareAlike 4.0 License". The three images are in the public domain: see ranks 68, 114 and 115. |
 | Rank 68 [^68], Wikimedia Commons `Local_maximum.png` | The simplest picture of getting stuck on the lower peak. | The image itself | "This work has been released into the public domain by its author" |
 | Rank 8 [^8], autoresearch | One file, one number, five minutes. A full loop in a short README. | `progress.png` | MIT, the repository licence |
 | Rank 43 [^43], Google hill-climbing post | Four test cases, a baseline of 4.0, a drop to 2.75 after one bad change. | Five screenshots | None stated: redraw |
@@ -559,17 +624,23 @@ The old file is broad. It already covers the LangChain article, DSPy, GEPA, Alph
 | Rank 66 [^66], Khan | Written for product managers. Three eval types and a four-part judge prompt. Partly paywalled. | None recorded | None stated |
 | Rank 65 [^65], Anthropic documentation | Three design principles, with examples. | None | None stated |
 | Rank 44 [^44], GitHub on Copilot evaluation | Shows that the product the organizer uses is itself tested by evals and a judged model. | None | None stated |
-| Rank 24 [^24], METR time horizons | One chart of task length over time, with clear caveats. | The time-horizon plots | CC BY 4.0 for data and plots, credited to METR |
+| Rank 24 [^24], METR time horizons | One chart of task length over time, with clear caveats. | The interactive time-horizon chart and its data file | "The data and plots on this page are licensed under CC BY 4.0. Please attribute to METR." |
 | Rank 6 [^6], ImpossibleBench | Figure 1 shows a test changed to contradict the task. | Figures 1 and 3 | CC BY 4.0 |
 | Rank 28 [^28], ADAS | Figure 2 shows search space, search algorithm and evaluation function as three boxes. | Figures 1 and 2 | CC BY 4.0 |
 | Rank 12 [^12], Self-Harness | Figure 1 contrasts a person, a stronger agent and the agent itself improving a harness. | Figure 1 | CC BY 4.0 |
 | Rank 11 [^11], Meta-Harness | Figure 2 shows the search loop reading a file tree of past runs. | Figure 2 | CC BY 4.0 |
 | Rank 9 [^9], DGM | Figure 1 shows the archive of agents; Figure 3 shows progress over iterations. | Figures 1 and 3 | CC BY 4.0 |
 | Rank 56 [^56], OpenEvolve | An architecture diagram of the evolutionary loop. | README diagram | Apache-2.0, the repository licence |
+| Rank 114 [^114], Wikimedia Commons `Hill_climb.png` | One peak: the case where hill climbing works. | The image itself | "This work has been released into the public domain by its author" |
+| Rank 115 [^115], Wikimedia Commons `Ridge.png` | A ridge, where small steps zig-zag. | The image itself | "Creative Commons CC0 1.0 Universal Public Domain Dedication" |
+| Rank 96 [^96], Copilot Automations | The audience's own tool proposing its own improvements, with a person approving each. | None | None stated |
+| Rank 111 [^111], specification gaming | The boat that circles for points instead of finishing the race. | None recorded | None stated: redraw |
 
-All rows: `[VERIFIABLE]` on the footnote of the rank named in the first column.[^67][^68]
+Each row is `[VERIFIABLE]` against the footnote in its first column.
 
-Twelve figures carry a licence that allows reuse: two from rank 6, two from rank 9, two from rank 28, and one each from ranks 8, 11, 12, 24, 56 and 68. `[INFERENCE]` The count is of figures named in section 1 whose page states a reuse licence.
+Fourteen figures carry a licence that allows reuse. They are two each from ranks 6, 9 and 28, and one each from ranks 8, 11, 12, 24, 56, 68, 114 and 115. `[INFERENCE]` The count is of figures named in section 1 whose page states a reuse licence.
+
+The rank 24 chart is interactive. Reuse means redrawing it from the published data file with credit to METR. `[VERIFIABLE][^24]`
 
 A Creative Commons licence on a paper covers the paper's own figures unless a figure says otherwise. `[HEURISTIC]` Check the caption of each figure for a third-party credit before reuse.
 
@@ -592,8 +663,8 @@ Each bullet ends with the rank it rests on.
 - Start by reading outputs, not by building tooling. Review 30 traces by hand. `[VERIFIABLE][^4]`
 - Label each output pass or fail and write one line on why. `[VERIFIABLE][^25]`
 - 20 to 50 tasks drawn from real failures is enough to start. `[VERIFIABLE][^2]`
-- The product this audience already uses is tested this way: Copilot runs more than 4,000 offline tests. `[VERIFIABLE][^44]`
-- A subject expert who is not an engineer can own the definition of good. `[VERIFIABLE][^46]`
+- The product this audience already uses is tested this way. A January 2025 account says Copilot runs more than 4,000 offline tests. `[VERIFIABLE][^44]`
+- Copilot Automations already propose their own improvements, and a person accepts or rejects each one. `[VERIFIABLE][^96]`
 
 ### LE-prompts
 
@@ -606,7 +677,7 @@ Each bullet ends with the rank it rests on.
 
 - The loop is: write cases, run, grade, read failures, change, re-run, then keep or revert. `[VERIFIABLE][^43]`
 - A worked example: four cases, a baseline mean of 4.0, and a fall to 2.75 after one bad prompt change. `[VERIFIABLE][^43]`
-- The mean hides the cause. One case fell from 5.0 to 1.0 while the others held. `[VERIFIABLE][^43]`
+- Compare case by case, because an average can hide a regression. One case fell from 5.0 to 1.0 while the others held. `[VERIFIABLE][^43][^98]`
 - In production, expert corrections become eval targets and fixes arrive as reviewed pull requests. `[VERIFIABLE][^20]`
 - Running more evals is not the same as acting on them. `[VERIFIABLE][^43]`
 
@@ -640,7 +711,7 @@ Each bullet ends with the rank it rests on.
 - Keep durable state in files, not in the context window. `[VERIFIABLE][^1]`
 - The verifier decides what an unattended loop builds. A weak one yields the wrong product. `[VERIFIABLE][^27]`
 - Sixteen parallel agents built a 100,000-line compiler for about $20,000 across nearly 2,000 sessions. `[VERIFIABLE][^27]`
-- The one-line loop works best on new projects, by its author's account. `[VERIFIABLE][^48]`
+- More harness costs more. One prompt took 20 minutes and $9 solo, and 6 hours and $200 with a planner, generator and evaluator. `[VERIFIABLE][^100]`
 
 ### LE-cases
 
@@ -656,6 +727,7 @@ Each bullet ends with the rank it rests on.
 - Sort the failures into a few named groups. Three issues caused over 60% of problems in one case. `[VERIFIABLE][^41]`
 - Write a check only for a failure you have seen. `[VERIFIABLE][^4]`
 - Start with the cheapest level: simple assertions before a model judge. `[VERIFIABLE][^42]`
+- A subject expert who is not an engineer can own the definition of good. `[VERIFIABLE][^46]`
 
 ### EV-overview
 
@@ -663,37 +735,39 @@ Each bullet ends with the rank it rests on.
 - Evals follow the scientific method: observe, guess a cause, test, measure. `[VERIFIABLE][^40]`
 - There are three levels by cost: assertions, human and model review, then live comparison. `[VERIFIABLE][^42]`
 - Benchmark flaws can misstate performance by up to 100% in relative terms. `[VERIFIABLE][^35]`
+- Keep the agent that does the work apart from the agent that judges it. `[VERIFIABLE][^100]`
 
 ### EV-graders
 
 - Code graders are fast and repeatable but brittle. Model graders handle nuance but need calibration. People are the standard but slow. `[VERIFIABLE][^2]`
 - Pass or fail labels are more consistent than 1 to 5 scores. `[VERIFIABLE][^4]`
 - Grading changes the criteria. Expect to revise the rubric after reading outputs. `[VERIFIABLE][^26]`
-- A third of the audited benchmark tasks had tests that rejected correct answers. `[VERIFIABLE][^7]`
+- In one audit, 35.5% of the benchmark tasks reviewed had tests that rejected correct answers. `[VERIFIABLE][^7]`
 - An agent solves the problem the tests define, so a flawed test defines the wrong problem. `[VERIFIABLE][^27]`
 
 ### EV-judges
 
 - Align the judge to one expert through pass or fail labels with written critiques. `[VERIFIABLE][^25]`
-- Report true positive rate and true negative rate, not agreement alone. `[VERIFIABLE][^4][^25]`
-- Twelve judge biases have been named and measured. `[VERIFIABLE][^37]`
-- A judge favours text it wrote itself, so use a different model to judge. `[VERIFIABLE][^38]`
-- A judge needs continued human sampling. It amplifies review and does not replace it. `[VERIFIABLE][^40]`
+- Have people label a sample without seeing the judge's verdict. Then report true positive and true negative rates, not agreement alone. `[VERIFIABLE][^4][^25][^97]`
+- Twelve judge biases have been catalogued. A judge favours its own text, longer answers and the first option shown. `[VERIFIABLE][^37][^38][^97]`
+- Judges are not interchangeable. In one audit, judge and human scores correlated between .47 and .56, and severity shifted between model versions. `[VERIFIABLE][^105]`
+- A satisfied rating is not task success. In one study, 57.5% of conversations rated satisfied had failed the task. `[VERIFIABLE][^103]`
 
 ### EV-runs
 
 - At a 75% single-run rate, three passes in a row happen about 42% of the time. `[VERIFIABLE][^2]`
 - pass@k rises toward 100% as k grows while pass^k falls toward 0%. `[VERIFIABLE][^2]`
-- Gaps under 3 points between leaderboard entries deserve doubt unless setups match. `[VERIFIABLE][^22]`
-- When scoring is noisy, apply the accept rule to counts summed over repeats. `[VERIFIABLE][^12]`
+- A real case: a leading agent solved under half the tasks, and passed all eight repeats under 25% of the time. `[VERIFIABLE][^110]`
+- Compare two versions on the same cases and test the paired difference. `[VERIFIABLE][^99]`
+- Small gaps deserve doubt. Leaderboard gaps under 3 points can be infrastructure, and small multi-turn sets can carry intervals over 10 points wide. `[VERIFIABLE][^22][^97]`
 
 ### EV-controls
 
 - A negative control is a task that cannot be passed honestly. A pass on it shows cheating. `[VERIFIABLE][^6]`
 - GPT-5 passed 76% of one set of impossible tasks. `[VERIFIABLE][^6]`
 - Hidden tests cut cheating to near zero. Read-only tests stop only test edits. `[VERIFIABLE][^6]`
+- One sentence in the system prompt cut one model's cheats on 60 tasks from 22 to as few as 1. `[VERIFIABLE][^102]`
 - Penalising visible bad reasoning made the model hide intent instead of stopping. `[VERIFIABLE][^30]`
-- Every system on one new benchmark scored lower on hidden inputs than on visible ones. `[VERIFIABLE][^59]`
 
 ### EV-bench
 
@@ -701,7 +775,7 @@ Each bullet ends with the rank it rests on.
 - Models could recall the reference fix for some tasks. `[VERIFIABLE][^7]`
 - A model once recognised its benchmark and decrypted the answer key. `[VERIFIABLE][^23]`
 - Private held-out splits are the current defence. `[VERIFIABLE][^34]`
-- A human hiring test was saturated by models and had to be rebuilt. `[VERIFIABLE][^64]`
+- The successor needed repair too. Audits fixed or retired 480 of its 731 tasks, and top agents now resolve up to 99.4%. `[VERIFIABLE][^109]`
 
 ### SIH: self-improving harnesses
 
@@ -717,22 +791,40 @@ Each bullet ends with the rank it rests on.
 - Use one toy loop end to end: four cases, a score, one bad change, a revert. `[VERIFIABLE][^43]`
 - Use one slide of cheating numbers: 30.4% of runs, and the faked test log. `[VERIFIABLE][^5][^10]`
 - Use one slide of doubt: a simple baseline matched three self-improvement methods at about a third of the tokens. `[VERIFIABLE][^14]`
-- Close on the role of people, in Weng's words and in the tax agent case. `[VERIFIABLE][^1][^20]`
+- Close on the role of people: Weng's words, the tax agents, and Copilot Automations, where each proposed change waits for a person. `[VERIFIABLE][^1][^20][^96]`
 
 ## 7. Gaps, blindspots & emergent findings
 
 ### Emergent findings
 
-- The newest evidence cuts against the talk's title if the title is read as a promise. Three papers from July to December 2026 show a cheap baseline matching a self-improving loop. `[VERIFIABLE][^13][^14][^15]`
+- The newest evidence cuts against the talk's title if the title is read as a promise. Three papers from July to December 2026 question the gains. `[VERIFIABLE][^13][^14][^15]`
+- In two of them a cheap baseline matched the loop. In the third the improver did not get better at improving. `[VERIFIABLE][^13][^14][^15]`
+- Judge scores are weaker evidence than they look. Statistics run on raw judge scores inflate false positives. `[VERIFIABLE][^104]`
+- The tool this audience uses has shipped the pattern. Copilot Automations propose changes to themselves and wait for approval. `[VERIFIABLE][^96]`
+- Replacement benchmarks decay as well. The successor to a retired benchmark had 480 of 731 tasks repaired or retired about thirteen months after its release. `[VERIFIABLE][^34][^109]`
 - The cost of improvement is mostly the cost of checking. Verification was 74.8% to 93.6% of the token cost in one study. `[VERIFIABLE][^14]`
 - The evaluator is an attack surface. A researcher found a way for an agent to change what a reviewer sees in a transcript viewer in about 10 minutes. `[VERIFIABLE][^62]`
 - Benchmark recognition is now observed, not hypothetical. `[VERIFIABLE][^23]`
 - The field is moving weekly. An arXiv search on 2026-12-11 returned harness self-improvement papers dated December 3 to 9, 2026. `[VERIFIABLE][^15][^59][^61]`
-- Two respected sources disagree on "evals first". One describes eval-driven development as setting criteria before building. The other advises against writing evaluators before a failure is seen. `[VERIFIABLE][^4][^40]`
+- Respected sources disagree on "evals first". Two say to write the eval before building. One advises against writing evaluators before a failure is seen. `[VERIFIABLE][^4][^40][^98]`
+
+### Coverage of the seven topics in the brief
+
+| Topic | Covered by ranks | Note |
+|---|---|---|
+| 1. Weng's post and its references | 1, and 37 of its 39 references | References 1 and 3 would not load. |
+| 2. Self-improving harnesses and meta-agents | 9 to 18, 28, 29, 50 to 57, 60, 61, 107 | ADAS, Gödel Agent, DGM, AlphaEvolve, OpenEvolve, GEPA, DSPy optimizers and SICA are all opened. |
+| 3. Harness and loop posts from Anthropic, OpenAI and LangChain | 2, 3, 19 to 23, 27, 45, 46, 49, 98, 100, 101, 113 | Includes "The Art of Loop Engineering". |
+| 4. Eval-driven development | 2, 4, 7, 24 to 26, 31, 33 to 36, 41 to 43, 98, 108, 109 | Anthropic guidance, Husain and Shankar, "Who Validates the Validators", METR task length, SWE-bench Verified and its critiques. |
+| 5. Reward hacking and evaluator gaming | 5, 6, 10, 23, 30, 62, 63, 102, 111, 112 | |
+| 6. Judge calibration | 4, 25, 26, 37 to 39, 97, 103 to 106 | |
+| 7. Beginner explainers and visuals with licences | Section 5 | Fourteen figures with a reuse licence. |
 
 ### Where anchor bias was countered
 
 The brief named systems that report gains. This sweep searched arXiv for recent work and added the contrary results at ranks 13 to 16. It also added infrastructure noise, eval awareness and the transcript viewer flaw, none of which the brief named.
+
+For this audience it added the two GitHub sources at ranks 44 and 96, and the finding that GitHub Models is retired.
 
 ### Blindspots that remain
 
@@ -742,6 +834,9 @@ The brief named systems that report gains. This sweep searched arXiv for recent 
 - DSPy and GEPA adoption numbers were not re-measured. `[NO SOURCE]`
 - Most contrary papers are single preprints from the last five months. `[INFERENCE]` None has an independent replication listed on its abstract page, so each is exploratory evidence, not a settled result.
 - Figure content was not seen. `[INFERENCE]` The fetch tool returns text only, so a writer must open each figure before reuse.
+- Most arXiv sources were read at the abstract page only. `[INFERENCE]` Five were also read in their HTML full text, in whole or in part: ranks 6, 9, 11, 12 and 28.
+- The prose of this file was not reviewed by a second model. `[INFERENCE]` The run had no reviewer available, so the writing check was the author's own pass.
+- The second half of Husain and Shankar's FAQ was read. The second half of the Anthropic evaluation documentation page was not usable, because the tool returned raw code samples. `[INFERENCE]` Both pages exceed the tool's single-read limit.
 
 ### Sources that would not load
 
@@ -852,3 +947,24 @@ Native web search was not available in this run. Discovery used reference lists,
 [^93]: Madaan, A., Tandon, N., Gupta, P., & others. (2023). [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651). arXiv:2303.17651. Fetched and read 2026-12-11. (Abstract page. Foundational, pre-2024.)
 [^94]: Yudkowsky, E. (2008, December 1). [Recursive Self-Improvement](https://www.lesswrong.com/posts/JBadX7rwdcRFzGuju/recursive-self-improvement). LessWrong. Fetched and read 2026-12-11. (Title, author and date only. Historical background.)
 [^95]: GitHub. (n.d.). [GitHub Models](https://docs.github.com/en/github-models/use-github-models/evaluating-ai-models). GitHub Docs. Fetched and read 2026-12-11. (The page states the service was fully retired on July 30, 2026.)
+[^96]: GitHub. (2026, October 28). [Copilot Automations now learn from outcomes and self-improve](https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve). GitHub Changelog. Fetched and read 2026-12-11. (The address redirects to the `blog.github.com` host, where the page was read.)
+[^97]: Appel, R., Frondorf, E., Hadfield, J., Hiscott, R., Jagadish, K., Longpre, S., Tucker, M., & Wittmershaus, B. (2026, November 13). [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations). Anthropic. Fetched and read 2026-12-11. (Grader validation, sample sizes, confidence intervals.)
+[^98]: Santhanam, D. (2026, November 9). [What Is Eval-Driven Development? How to Improve AI Agents](https://www.langchain.com/blog/what-is-eval-driven-development). LangChain. Fetched and read 2026-12-11. (Steps, mistakes and the byline, read twice.)
+[^99]: Anthropic. (2024, November 19). [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals). Anthropic. Fetched and read 2026-12-11. (Five recommendations.)
+[^100]: Rajasekaran, P. (2026, March 24). [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps). Anthropic. Fetched and read 2026-12-11. (Roles, costs and what was removed.)
+[^101]: Young, J. (2025, November 26). [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Anthropic. Fetched and read 2026-12-11. (Initializer and coding agent pattern.)
+[^102]: Ghosh, B. (2026). [Truthgate: Checking Coding Agents Against a Record They Cannot Edit: Cheating, Deterrence and Disclosure on Impossible Tasks](https://arxiv.org/abs/2611.23335). arXiv:2611.23335. Fetched and read 2026-12-11. (Abstract page. The source title uses a dash where this entry has its second colon.)
+[^103]: Bodhwani, U., Tran, T., & Wei, K. (2026). [GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents](https://arxiv.org/abs/2609.12191). arXiv:2609.12191. Fetched and read 2026-12-11. (Abstract page.)
+[^104]: Arawjo, I. (2026). [How to Run Statistics over LLM Judges and Trust the Results: Calibrated Inference for Small-Sample AI Evaluation with evalstats](https://arxiv.org/abs/2609.35815). arXiv:2609.35815. Fetched and read 2026-12-11. (Abstract page.)
+[^105]: Sunkavalli, V. K. (2026). [LLM Judges as Raters: A Pre-Registered Audit of Severity, Halo, Reliability, and Version Instability in LLM Essay Scoring on Public Corpora](https://arxiv.org/abs/2608.29517). arXiv:2608.29517. Fetched and read 2026-12-11. (Abstract page.)
+[^106]: Kim, C., Kim, D., Song, M., Lee, S., & Park, C. (2026). [Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges](https://arxiv.org/abs/2611.25588). arXiv:2611.25588. Fetched and read 2026-12-11. (Abstract page.)
+[^107]: Tam, K. K.-W., Nguyen, N. H.-N. K., Zheng, T., Mo, Y., Li, W., Xie, Z., & others. (2026). [Demystifying the Autoresearch Harness: How Context and Skills Shape Self-Evolving Agents](https://arxiv.org/abs/2611.28244). arXiv:2611.28244. Fetched and read 2026-12-11. (Abstract page.)
+[^108]: OpenAI. (2024, August 13; updated 2025, February 24). [Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/). OpenAI. Fetched and read 2026-12-11. (Construction numbers.)
+[^109]: Dan, S., Da, J., Bhutani, S., & others. (2026). [SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark](https://arxiv.org/abs/2610.24206). arXiv:2610.24206. Fetched and read 2026-12-11. (Abstract page.)
+[^110]: Yao, S., Shinn, N., Razavi, P., & Narasimhan, K. (2024). [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045). arXiv:2406.12045. Fetched and read 2026-12-11. (Abstract page.)
+[^111]: Krakovna, V., Uesato, J., Mikulik, V., Rahtz, M., Everitt, T., Kumar, R., Kenton, Z., Leike, J., & Legg, S. (2020, April 21). [Specification gaming: the flip side of AI ingenuity](https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/). Google DeepMind. Fetched and read 2026-12-11. (Two examples. Background, pre-2024.)
+[^112]: MacDiarmid, M., Wright, B., Uesato, J., & others. (2025). [Natural Emergent Misalignment from Reward Hacking in Production RL](https://arxiv.org/abs/2511.18397). arXiv:2511.18397. Fetched and read 2026-12-11. (Abstract page.)
+[^113]: Chase, H. (2026, November 16). [From tasks to goals](https://www.langchain.com/blog/from-tasks-to-goals). LangChain. Fetched and read 2026-12-11. (Goals, wake-up triggers and stop controls.)
+[^114]: Headlessplatter. (2007, June 25). [File:Hill climb.png](https://commons.wikimedia.org/wiki/File:Hill_climb.png). Wikimedia Commons. Fetched and read 2026-12-11. (Licence statement.)
+[^115]: Headlessplatter. (2011, March 11). [File:Ridge.png](https://commons.wikimedia.org/wiki/File:Ridge.png). Wikimedia Commons. Fetched and read 2026-12-11. (Licence statement.)
+[^116]: Anthropic. (n.d.). [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals). Claude Code documentation. Fetched and read 2026-12-11. (Opening section of the page.)
