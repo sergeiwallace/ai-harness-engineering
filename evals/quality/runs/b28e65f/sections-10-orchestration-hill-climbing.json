@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/10-orchestration/hill-climbing.html",
+ "title": "Hill-climbing and quality ratchets | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "6cc50fb99669cae69609c1ef9e26b46ad1e194fd6ee837733a8dad54d4b8d24a",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "6a7f45984f6dd44236131685a453460c6b40cf024848930a324f635254fa106b",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "845cd8b669eb6ea87e15120ce17c7c03819035a3d54de161ea397790d0abf55a",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "be5cd8370a657b00fc6d9b32d7a5dfcb307b5148886075b9a98358f00d1eee92",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle, four short key-point bullets and a fully labelled hill-climb chart, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "6ae3d72743cac6bbe9ea4f1ebc080ca14dea1b2fb44bbe5ccb720d1d3828be7a",
+   "verdict": "fail",
+   "reason": "The Local maxima figure on screen 4 is an unlabelled 3D mesh with only a formula; neither peak nor a starting point is marked."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "97c9c1d8b3fd772e9ec44048f1f7b934113919f5b07d243aecc7482be1c1fb7a",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest prose paragraphs, such as screen 3's measure and ratchet paragraphs and screen 4's local-maxima intro, run two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "2f75c9cd74b65a2694ad13449e4abf709728dca11de6bf6cd7ffa31248a6094d",
+   "verdict": "fail",
+   "reason": "In the \"Local maxima\" section, the only figure is a mesh surface with a formula; it has no labels for the lower peak, the higher peak or where the climb stops."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "d70d4e0527636b50cfd3a7ea71ac52c7bf4e82d0d300e07bbdfee87989635c54",
+   "verdict": "fail",
+   "reason": "The \"Quality ratchets\" section puts its opening sentence over a two-line code output, not a figure, table or list, and offers nothing else on screen."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "c0a7274b2e854f4f981a9f2b2c5d4eda82bf786fecdbae4227b4b1b238d7737e",
+   "verdict": "pass",
+   "reason": "Every content section, from \"The loop: four rules\" to \"What goes wrong\", ends with a Read more line to deeper pages or Claude Code docs; the code and examples sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "9abec5a00c64c75a6602502e89d51c3609c6c8df7f4e54e0ee440c23fd3859a7",
+   "verdict": "pass",
+   "reason": "The 'Why it matters' section has a five-round climb from 38/50 to 45/50, 'Ratchet or target' is a comparison table, and 'What goes wrong' lists pitfalls with fixes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "9214c38a0023c60e2f775daca79e3735106ccd565abad381b8369d1a4c3d8a07",
+   "verdict": "fail",
+   "reason": "Terms a chat-only user would not know, such as commit, branch, temperature, CI job, pre-commit hook, turn clause, compaction and held-out set, are never explained or listed."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "296db21d300789b6a990cd9a15899dea2e3f7f293d0f32bba06ee7627bab46e6",
+   "verdict": "fail",
+   "reason": "The 'Running a climb in Claude Code' section states a '1,000-agent run cap', an outside number not tied to any Sources entry; the workflows entry covers only the prompt quotation."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "835bc2e3c6d34a29f4f20f97db392a631d69b3b4ba95f83e467b51f9390bc7d0",
+   "verdict": "pass",
+   "reason": "The sections run in order: Key points and the loop rules, Why it matters, How it works and ratchet sections, What goes wrong, Try it, then Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3063,
+  "cache_read_tokens": 51469,
+  "cache_write_tokens": 34839,
+  "cost_usd": 0.338422
+ }
+}

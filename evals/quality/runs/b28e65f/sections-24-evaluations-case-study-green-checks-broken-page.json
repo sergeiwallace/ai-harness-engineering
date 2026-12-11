@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/case-study-green-checks-broken-page.html",
+ "title": "Case study: green checks, broken page | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "5ad73bdc9b7c6097144bdd5dc6a5dd63c43beabc150c20413af643be2c1f3528",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "1db7bbb243ffe9dab9a02c1b0b30341ddd7b1b604daa835a20a8bccc03bfe9b3",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "487de1230bcc53717a0877d1ba3cb013fba202ff20cc48ca2a26c3d33283df01",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "a57dc0630d54a0e7f9f51526b0dd47642c802a70ebd56429d593336b92cfc162",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, one short summary sentence rather than a paragraph, five short key points, and the full labelled merge-to-fix diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "6a716adf20df8b48d5b7919fbccc1df6dabf836971f8c91c3b6658c8e2fa350b",
+   "verdict": "fail",
+   "reason": "Screen 1's diagram is uniform and labelled, but the loop screenshots on screens 3–4 have short stub and long arrows, which the caption itself describes as uneven."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "64021e8d2ec93cda54311a5726ab13761f32c8de85dfe995cb85334efb494f67",
+   "verdict": "pass",
+   "reason": "The longest paragraph is the figure caption on screen 4 at exactly three lines; every other paragraph on all seven screens runs one or two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "5bbfadd4dced6aecf91bb2ce24d5e2cdf6f528bd85f8fc93be99f372e6a56e62",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', fits under 1080 px and pairs its heading with one table, figure grid or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "186c1d4208ce1bce1ff4161da36e71c9f2152db530b704c3efea40274f6ccddf",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, figure or list after at most one sentence of two lines or fewer, with clear spacing between blocks."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "683bb3c09091d3edf6671c861ba9a9c1e59d839e052eefd85e28a19e0cdc0aab",
+   "verdict": "pass",
+   "reason": "Every content section, from What happened through What goes wrong, ends with a Read more line, and the long check-by-check and change tables sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "94a3ebe626cd538af2066003b32958eb71346acce2c525c7c7be079acb5e01a7",
+   "verdict": "pass",
+   "reason": "The page has a timeline case with concrete numbers (32 seconds, 3,171 lines, arrows of 12 and 71 units), a reward-hacking comparison table, and a 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "db488cf0a8a489be47e0d13aa51edd3a3b14d6db3332a49179412482a3eefa6d",
+   "verdict": "fail",
+   "reason": "The word list leaves out 'repository', 'merged' and 'committed', yet the 'What happened' and 'What changed' sections lean on them, so a chat-app-only user is lost."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "279bf9cf39c47b80f69c105ab1a4b682e63e735d858e8123443c456343342ace",
+   "verdict": "pass",
+   "reason": "The Sources section ties the merge time, review count, checks, verdict and appendix move to named pull requests and records; the page makes no outside numerical claims or quotations."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "e3826a59487ebd79c29ffbec358c2c422e68d23fc8017d91af274d3bbc6c03fc",
+   "verdict": "pass",
+   "reason": "Sections run intro and What happened, then Why it matters, How it showed/passed, What changed, What goes wrong, Try it, Next, and Sources, in the required order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3808,
+  "cache_read_tokens": 50078,
+  "cache_write_tokens": 32587,
+  "cost_usd": 0.347546
+ }
+}

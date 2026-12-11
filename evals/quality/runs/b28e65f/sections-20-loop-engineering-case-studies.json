@@ -1,0 +1,153 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/case-studies.html",
+ "title": "Case studies | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "dd720a41901130a72e7e527426297576e59343050bd4196e4942497259776b5d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "a64ba44fe83b3079ad81c4923f61c766dec1f26ccba4dc59fa818b8cc63f3658",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "ac7c3817b6e41d7ceb6ddf07acd1060e25ecf9dc3527faa74a3af31a7dc0548d",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "a22a5ffaab5b242b18a1ad2e045d1fbb9bf06179bdbfee7ebf85ee58ba223003",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, five short key points, then a labelled three-box diagram, with no multi-sentence paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "4a3c5745756c6689cdf4d5d481d72441de241721185b5b0037c4bf2134bd4f38",
+   "verdict": "fail",
+   "reason": "Screen 3's bar chart is proportional and labelled, but screen 1's three-box figure is three unconnected text cards with no relationships, so it lists cases rather than explaining an idea.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The three-box case diagram on screen 1 and the tax-return bar chart on screens 2–3 are uniform, undistorted, labelled, have no mismatched arrows, and each explains an idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The three-box case diagram (screen 1) has equal, labelled boxes, and the tax-agent bar chart (screen 3) has labelled, proportional bars showing 25% rising to 86%; neither has arrows."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1's three labelled case boxes and screens 2–3's labelled bar chart (25% to 86%, drawn to scale) are uniform and undistorted, have no mismatched arrows, and each conveys one idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1's three-box case diagram and screens 2–3's labelled tax-return bar chart are uniform, undistorted and fully labelled, with no arrows, and each explains a clear idea."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "636ee46646827f81476737c9f5e124fca152e9602707ccda740d710af855fa06",
+   "verdict": "pass",
+   "reason": "On all seven screens every paragraph, caption and list item runs to two lines at most, such as the chart caption on screen 3 and the eval-ratchet intro on screen 4."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "c26e25f4c5af3acc45785223371cd74549215963a41bfdd4bb5a17597ed8f733",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', is under 600 px and carries its point in its heading plus one table, chart or short list.",
+   "readings": [
+    {
+     "verdict": "fail",
+     "reason": "In \"eval-ratchet: one real round on this site\", a beginner cannot get the point in seconds: an all-keep table under a weak-claim note about \"failure rate of at most 0.95\"."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section is under 1080 px. Each pairs its heading with one table, the chart in 'Why it matters', or a short list, and makes a single point."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from Words on this page to Try it, is under 600 px and pairs a plain heading with one table, chart or short list."
+    },
+    {
+     "verdict": "fail",
+     "reason": "Every section fits one screen, but \"Words on this page\" is a ten-term glossary and \"The cases at a glance\" is a 6x4 table, neither graspable in seconds."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "8dd69970566046bce0c9f041716b269c3fa43b770d7f96fa4bbdabcff190c5c6",
+   "verdict": "pass",
+   "reason": "Every section opens with a table, figure or list. Those with lead text, such as the eval-ratchet and regulated-documents sections, have one sentence of two lines or fewer, and blocks are spaced apart."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "27b221d3f93ce0873c9c58cd02e52da797acd3d55baf74df4f3f69107bdeeabd",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Words on this page' through 'What goes wrong', ends with a Read more line to a deeper page or named source; longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "2111d9fee2d6e7b4504fe30d8150ab66a8c95e9f5ba396ac5354cffa86beb650",
+   "verdict": "pass",
+   "reason": "The 'Worked example' block lists 46 tests and 0 findings, the eval-ratchet section has a baseline-versus-candidate table, and 'What goes wrong' is a full table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "fb7433bac146d9d6050a809b6364063ffe27bde774de9b3a719e572ddc87a054",
+   "verdict": "fail",
+   "reason": "Terms such as gate, merge, repository, deterministic grader, baseline, candidate and trial appear in the This site and eval-ratchet sections without explanation or a word-list entry."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "756ac80a8f0dbf3e93107546ecdf4bf9e79dbaaeb855ae01b1fd9d4bc51706ae",
+   "verdict": "pass",
+   "reason": "Every outside number, from the tax-agent, autoresearch, Deep Agents and Husain results to the run details, matches a named, dated entry in the Sources list. Repository quotes cite this site's records."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "db60e0ebbe282dd1388fa08dc3d6a12ac7513645dd6dcfb7e7bcca22bb2ef30c",
+   "verdict": "pass",
+   "reason": "The page runs intro, key points and a cases-at-a-glance table, then \"Why it matters\", then the case walkthroughs, then \"What goes wrong\", \"Try it\" and \"Sources\"."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 4215,
+  "cache_read_tokens": 55320,
+  "cache_write_tokens": 36399,
+  "cost_usd": 0.373194
+ }
+}
