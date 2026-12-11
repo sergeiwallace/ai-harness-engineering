@@ -4,7 +4,8 @@ Checks (each prints one summary line and exits 1 on any finding):
   deck   every slide and fragment of the loop talk deck, reached by the arrow key
   pages  every page in _data/pages.yml, reached by clicking each page's Next link
   talk   every stop of _data/loop_talk.yml in present mode, reached by the arrow key
-  zoom   the landing, two talk stops and the deck at 100, 150, 200 and 250 percent browser zoom
+  zoom   the landing, the talk page, two wide-table pages, every talk stop in present mode and
+         the deck at 100, 150, 200 and 250 percent browser zoom
 
 Host commands (they need Docker, so they never run inside a trial):
   digest <src>      the digest of the files Jekyll reads in <src>
@@ -620,6 +621,7 @@ def check_talk(src: Path) -> int:
 ZOOMS = ((100, 1920, 1080), (150, 1280, 720), (200, 960, 540), (250, 768, 432))
 ZOOM_PAGES = (
     "/",
+    "/talk/loop-engineering/",
     "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html",
     "/sections/24-evaluations/graders.html",
 )

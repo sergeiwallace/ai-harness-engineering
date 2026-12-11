@@ -30,8 +30,8 @@ There are four cases, each one subcommand of `scripts/browser_check.py`:
 - `browser-zoom` stands for browser zoom on a 1920x1080 screen. The talk is given by screen
   share, and the presenter zooms the browser to suit the room, so the site must reflow at any
   zoom. Zooming a 1920 px screen to 150, 200 and 250 percent gives the page a window of 1280,
-  960 and 768 CSS pixels, so the check opens the landing page and two pages with wide tables
-  normally, every talk stop in present mode, and the deck at 1920x1080, 1280x720, 960x540 and 768x432. Each
+  960 and 768 CSS pixels, so the check opens the landing page, the talk's page and two pages with
+  wide tables normally, every talk stop in present mode, and the deck at 1920x1080, 1280x720, 960x540 and 768x432. Each
   view fails when the page scrolls sideways, when text is clipped (an ellipsis counts) or lies
   outside the window, when a word is split across two lines, when a table is wider than a box
   that does not scroll, when an image leaves the window or is stretched, when the sidebar stays
