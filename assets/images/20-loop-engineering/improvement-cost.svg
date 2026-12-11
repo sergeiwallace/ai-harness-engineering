@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="300" viewBox="0 0 960 300" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Tokens used by three self-improvement methods and by a simple note-taking baseline</title>
+<desc>Two horizontal bars on one scale. Three self-improvement methods are the full bar, 100 percent of their tokens. A simple baseline that keeps a bounded set of notes matched or beat their accuracy while using 29 to 34 percent of the tokens, a saving of 65.6 to 71.0 percent. From the RSI Tax preprint, 2026.</desc>
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="40" y="36" font-size="22" fill="#5b6474">Total tokens used, for the same or better accuracy</text>
+<line x1="40" y1="56" x2="40" y2="280" stroke="#1f2a44" stroke-width="2"/>
+<text x="56" y="90" font-size="24" fill="#1f2a44">Three self-improvement methods</text>
+<rect x="41" y="104" width="700" height="50" fill="#c2410c"/>
+<text x="757" y="139" font-size="28" font-weight="700" fill="#c2410c">100%</text>
+<text x="56" y="200" font-size="24" fill="#1f2a44">A simple baseline that keeps a short set of notes</text>
+<rect x="41" y="214" width="203" height="50" fill="#0f766e"/>
+<rect x="244" y="214" width="38" height="50" fill="#e6f2f1" stroke="#0f766e" stroke-width="2"/>
+<text x="298" y="249" font-size="28" font-weight="700" fill="#0f766e">29 to 34%</text>
+<text x="446" y="249" font-size="24" fill="#1f2a44">a saving of 65.6 to 71.0 percent</text>
+</svg>

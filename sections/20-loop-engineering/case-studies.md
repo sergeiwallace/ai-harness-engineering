@@ -2,122 +2,185 @@
 title: "Case studies"
 parent: "Loop Engineering"
 nav_order: 8
-last_updated: "2026-12-09"
+last_updated: "2026-12-11"
 ---
 
 {% include page_nav.html %}
 
 # Case studies
 
-Part of [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Real eval-driven loops, published and my own, including one where every check passed and the page was still broken.
 
-Three eval-driven loops from my own work, described in general terms. The first generates regulated documents that must match or exceed documents written by human experts. The second is this wiki, its talk slides and an interactive visualization, improved by a loop whose first graders are deterministic. The third is an open-source engine for running such loops, evalratchet. Each case names its case set, graders, keep rule and human checkpoints, using the parts from [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}).
+**Key points**
 
-## Contents
-{: .no_toc .text-delta }
+- Every case has the same parts: cases, a check, a keep rule and a person's review.
+- Published loops report measured gains, and each names what a person still decides.
+- This site's own checks passed while its loop visualization was broken.
+- The checks read files. Nobody used the page in a browser.
+- The fix is a check that uses the page, and a person who looks.
 
-1. TOC
-{:toc}
+![Three boxes side by side, one per case. Regulated documents: past expert documents as the case set, every number traced to a source. This site and talk: browser checks, advisory judges, a daily human review. eval-ratchet: an open-source engine for the keep-or-revert gate.]({{ '/assets/images/20-loop-engineering/case-studies.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
 
-## Case 1: regulated document generation
+*Three of my own cases. The middle box names browser checks, which are still being built, as the section below says. Diagram drawn for this site.*
 
-### The task
+## The cases at a glance
 
-A team in a regulated industry produces large document packages for regulatory submission. Subject-matter experts have written these by hand for years. The project generates drafts with an agent pipeline, and the drafts must match or exceed the quality of the historical documents.
+| Case | What the loop improves | The check | Who decides |
+|---|---|---|---|
+| autoresearch | one training file | one metric, after a run of exactly 5 minutes | the loop keeps or discards; a person edits the instructions |
+| Tax agents | an agent that prepares tax returns | the agent's fields against the filed return | engineers review each proposed fix |
+| This wiki | pages, slides and a visualization | file checks, and now the page in a browser | the author, reading the rendered site |
+| Regulated docs | a drafting pipeline | traceable numbers, required sections, a comparison with expert documents | subject experts |
+| eval-ratchet | a coding-agent harness | recorded tasks, compared case by case | a keep, hold or revert verdict, then a person |
+| My harness | its own rules and skills | an eval on fixed cases | a person promotes each change |
 
-The historical documents make an eval possible. Each one comes with the source material its authors worked from, so a case is: these inputs, and the document experts produced from them.
+The first two are published by others. The other four are mine.
 
-### The loop, as designed
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}) · [The improvement loop]({{ '/sections/17-building-a-harness/reflexivity-loop.html' | relative_url }})
+
+## Why it matters: published loops with numbers
+
+![Two horizontal bars on one scale from 0 to 100 percent. At launch, about a quarter of tax returns reached 75 percent correct fields. Six weeks later, 86 percent did.]({{ '/assets/images/20-loop-engineering/tax-agent-gain.svg' | relative_url }}){: style="width:100%;max-width:56rem"}
+
+*The solid bar is six weeks later. Numbers from OpenAI, "Building self-improving tax agents with Codex", 2026-05-27. Chart drawn for this page.*
+
+| Loop | How it runs | Measured result | Date |
+|---|---|---|---|
+| Tax agents, OpenAI | reviewed errors become eval targets; an agent proposes a fix, reruns the suites and opens a pull request | 7,000 returns in one season; the share with 75 percent of fields correct rose from about a quarter to 86 percent in six weeks | 2026-05-27 |
+| autoresearch, Karpathy | an agent edits one file, trains for exactly 5 minutes, then keeps or discards the change | about 12 experiments an hour | no date shown |
+| Deep Agents, LangChain | a team read traces and changed the harness, with the model fixed | 52.8 to 66.5 percent on Terminal Bench 2.0 | 2026-02-17 |
+| Error analysis, Husain | a team sorted its failures into groups before fixing anything | date handling went from 33 to 95 percent | 2025-03-24 |
+
+- In the tax case, engineers keep ownership of architecture, product decisions and shipping.
+- In autoresearch, three files split the roles: one is fixed, the agent edits one, and the person edits the instructions.
+
+Read more: [Building self-improving tax agents with Codex](https://openai.com/index/building-self-improving-tax-agents-with-codex/) (OpenAI, 2026-05-27) · [autoresearch](https://github.com/karpathy/autoresearch) (Karpathy) · [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }})
+
+## This wiki: every check passed and the page was broken
+
+What happened:
+
+1. 2026-12-09: agents built an animated loop visualization for this talk. It merged the same day in pull request 5.
+2. The pull request's notes listed 46 passing tests and 0 findings from the page, link, text and deck checks.
+3. The pull request records no review by anyone.
+4. 2026-12-11: a round of the site's quality loop ran. All four suites returned "keep".
+5. The same day I opened the visualization to present from it. My recorded verdict: "The demo did not work: arrows were distorted and the steps ran out of order".
+
+| Why the checks missed it | In the repository's own words |
+|---|---|
+| They read files | "The checks from 0007 read files. A broken visualization and thin pages passed all of them" |
+| Nothing used the page | "no check used the site the way a presenter does and nothing scored whether a page teaches" |
+
+Read more: [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · decision record 0009, `docs/adr/0009-page-quality-loop.md` in this site's repository
+
+## This wiki: what changed
+
+| Change | Status on 2026-12-11 |
+|---|---|
+| The visualization is out of the talk, in an appendix of work in progress, until it is ready | done |
+| A page format for scrolling pages, with rules a check can score | done |
+| My verdicts recorded as labels, with the model judge's scale anchored to them | done |
+| A decision to drive every page in a headless browser: two screen sizes, every block opened, the next link followed, zoom to 250 percent | decided |
+| The browser suite that does it | in progress; not in the repository yet |
+| The talk pages rewritten to the format, this page among them | in progress |
+
+<details markdown="1">
+<summary>Worked example: what the passing gate actually measured</summary>
+
+| Check | Its result | What it looked at |
+|---|---|---|
+| Tests | 46 passed | code, through its test suite |
+| Page, link, text and deck checks | 0 findings | files in the repository |
+| `steps` case in the quality loop | pass | the 24 steps in the step data file |
+| The picture a viewer sees | not checked | nothing |
+
+Every number was true. None of them was about the thing the audience would look at.
+
+</details>
+
+- The lesson is the one on [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}): a passing check is evidence only about what it reads.
+- A model judge of the same family as the page's writer stays advisory, so a person's look remains part of the gate.
+
+Read more: [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}) · the page format, `docs/procedures/page-format.md` in this site's repository
+
+## eval-ratchet: an engine that is mostly refusals
+
+| Suite | Baseline | Candidate | Verdict |
+|---|---|---|---|
+| site | 4 of 5 cases pass | 5 of 5 cases pass | keep |
+| deck | 1 of 1 | 1 of 1 | keep |
+| sources | 1 of 1 | 1 of 1 | keep |
+| measures | 1 of 1 | 1 of 1 | keep |
+
+*One real round on this site, 2026-12-11. The full report is `docs/evalratchet/2026-12-11-round.md` in this site's repository.*
+
+- [eval-ratchet](https://github.com/sergeiwallace/evalratchet) is an open-source Python package, in early development. It checks changes to a coding-agent harness the way a test suite checks code.
+- It refuses to compare unlike runs, to spend past a budget, or to keep a change that broke a reliable case.
+- With one trial per case, a pass supports only a weak claim: a failure rate of at most 0.95 at 95 percent confidence.
+
+<details markdown="1">
+<summary>How eval-ratchet maps to the parts of a loop</summary>
+
+| Part | In eval-ratchet |
+|---|---|
+| Case set | one folder per case; suites are marked regression or capability, development or sealed |
+| Graders | deterministic graders first; a model judge is advisory unless a recorded policy says otherwise |
+| Ratchet | `compare` returns keep, hold for confirmation, or revert, case by case |
+| Budget | a cost is reserved before any paid model call, and a round over the hard limit is refused |
+| Record | append-only, hash-chained records, so a later edit to an earlier line breaks the chain |
+| Sealing | trials run in a fresh clone, so the agent cannot read the cases' expected results |
+
+</details>
+
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) · [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }})
+
+## Regulated documents: a case set that already existed
 
 The table describes the loop's design. It reports no results.
 
 | Part | In this project |
 |---|---|
-| Generator | the drafting pipeline: an agent that reads the source material, follows a document template and writes each section |
-| Case set | historical documents paired with their inputs, split into development and held-out sets by source project, so no project appears in both |
-| Deterministic graders | every required section is present and in template order; every number in the text traces to a value in a source table; cross-references resolve; required terms use the controlled vocabulary |
-| Model judge, advisory | a pairwise comparison of a generated section against the expert-written one, asked one question at a time ("which states the main finding more completely?"), run in both orders, from a model family other than the generator's |
-| Keep rule | a change to the pipeline is kept if no section type gets worse on the deterministic graders and the judge's win-or-tie rate against the expert documents does not fall |
-| Human checkpoints | experts label a sample of judge verdicts to calibrate the judge; experts review drafts before any use; the team approves changes to the template or case set |
+| Task | drafts of large regulatory documents that must match or exceed the ones experts wrote by hand |
+| Case set | historical documents paired with their inputs, split by source project so none appears in both sets |
+| Deterministic graders | every required section present and in order; every number traced to a source table |
+| Model judge, advisory | one question at a time, generated section against expert section, in both orders |
+| Keep rule | no section type gets worse on the graders, and the judge's win-or-tie rate does not fall |
+| Human checkpoints | experts label a sample of judge verdicts and review drafts before any use |
 
-### What this case teaches
+- A corpus written by experts is a case set that already exists.
+- Traceability is the strongest grader: a number with no source fails, whatever a judge thinks of the prose.
 
-- A historical corpus written by experts is a case set that already exists. The work is pairing each document with its inputs and splitting by the unit that could leak, here the source project.
-- "Match or exceed" needs a comparison, not an absolute score. A pairwise judge against the expert document answers it, once its verdicts agree with expert labels.
-- Traceability is the strongest grader. A number that cannot be traced to a source table fails, whatever a judge thinks of the prose.
-- Expert time is the scarcest input. Spending it on calibration labels and reviews of drafts the graders passed gets more from each hour than reading drafts that have already failed a check.
+Read more: [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) · [Model judges]({{ '/sections/24-evaluations/model-judges.html' | relative_url }})
 
-## Case 2: this wiki, its slides and a visualization
+## What goes wrong
 
-### The task
+| Break | Seen in | Instead |
+|---|---|---|
+| Checks that read files while people look at screens | this wiki's visualization | one check that uses the product the way its user does |
+| A green gate taken as a review | pull request 5, merged with no review | a person or a second agent looks before the merge |
+| A case set built from easy examples | a risk in every case here | cases from real documents, real reader tasks, real failures |
+| A model judge made a gate before it was calibrated | a risk my cases guard against by design | keep it advisory until it agrees with a person's labels |
+| A loop the person stops looking at | the two days before I opened the visualization | a fixed review time, with the real output open |
 
-This site and a [slide deck for a talk on loop engineering]({{ '/talk/loop-engineering/' | relative_url }}). Both are improved over several days, with a daily review by the author.
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) · [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }})
 
-### The loop, as it is being set up
+## Try it
 
-Some of these graders run today, such as the link and private-content checks. The deck and visualization checks are being added with those artifacts.
-
-| Part | In this project |
-|---|---|
-| Generator | agent sessions that write and revise pages, slides and the visualization |
-| Case set | the pages and slides themselves, plus a list of things a reader must be able to do after reading, such as "explain why a per-case ratchet refuses a change that raised the average" |
-| Deterministic graders | every internal link and navigation entry resolves to a file; front matter parses; each SVG parses; a scan for known patterns of private names, paths and tracking ids; no banned style patterns such as em dashes; every outside URL on the new pages appears in the verified-source list; the code-comment ratchet passes; the deck builds and no slide overflows |
-| Model judges, advisory | one question per check, such as "does each section define its terms before using them?", from a model family other than the writer's |
-| Keep rule | a revision is kept if no deterministic grader regresses and the judge checks do not get worse |
-| Human checkpoints | the author reviews the rendered site, deck and visualization daily, and steers what to change next |
-
-A scan finds only the patterns it was written for. It cannot prove that no private detail or borrowed idea slipped through, so the author's review remains the real check for both.
-
-### What this case teaches
-
-- Deterministic graders for prose exist and are cheap: a script can find broken links, unlisted source URLs, banned phrases and known patterns of private details.
-- The judge questions come from the writing standard, one rule per question, so a failure names the rule.
-- The author's review catches what no grader was written for, such as a page that is accurate and aimed at the wrong reader. Each such finding becomes a new check where it can.
-
-The section you are reading was written under these graders: its links, navigation entries and private-content scan were checked by script before it was committed.
-
-## Case 3: evalratchet, an eval-loop engine
-
-### The task
-
-[evalratchet](https://github.com/sergeiwallace/evalratchet) is an open-source Python package, in early development, that checks changes to a coding-agent harness the way a test suite checks code. It runs a fixed set of recorded agent tasks several times, compares each task with the last kept run, and keeps a change only if no reliable task got worse.
-
-### How it maps to the anatomy
-
-| Part | In evalratchet |
-|---|---|
-| Configuration | one TOML file per repository naming the suites, runners, budget and sealing tier, read at every command |
-| Case set | one folder per case with a `case.toml`; suites are marked regression or capability, development or sealed |
-| Runners | a plain subprocess for deterministic cases, a headless coding-agent CLI, Claude Code's plugin eval runner, or Inspect AI |
-| Graders | deterministic graders first; a model judge is advisory unless a recorded policy says otherwise |
-| Ratchet | `compare` returns keep, hold for confirmation, or revert, case by case; a hold runs more trials to settle a reliable case that failed |
-| Comparability | a key built from the model, effort, harness version and other settings; runs with different keys are not compared |
-| Reliability | each case's report states the one-sided 95 percent bound on its failure rate that its pass count supports |
-| Budget | a cost is reserved before any paid model call, and a round that would exceed the hard limit is refused |
-| Record | append-only, hash-chained records, so a later edit to an earlier line breaks the chain and `verify` reports it |
-| Sealing | trials run in a fresh clone, and agent trials in a sandbox, so the agent cannot read the cases' expected results or other trials |
-| Integrations | a CLI, an MCP server, a Claude Code plugin and OpenTelemetry export |
-
-### Negative controls and ablations
-
-The design reserves a negative-control suite and per-clause ablation results in its record format; at the time of writing they are named in the contract and not yet built. The plugin runner already runs each case with and without the plugin, which is the simplest ablation: it shows whether the plugin helped at all.
-
-### What this case teaches
-
-- An engine is mostly refusals. It refuses to compare unlike runs or to spend past a budget. It refuses to keep a change that broke a reliable case, or a record whose chain is broken.
-- The trial tools already exist. The engine adds the gate around them, and builds on them rather than replacing them.
-
-## Pitfalls across the three
-
-- A case set built from the easy examples. In each case the cases come from real documents, real reader tasks or real agent failures.
-- A model judge promoted to a gate before it was calibrated. All three keep judges advisory until their agreement with a person is measured.
-- A loop the person stops looking at. Each case has a fixed review point, not only a final one.
+{: .new-title }
+> Try this Monday
+>
+> 1. Pick one thing Claude or Copilot made for you last week that you passed along: a summary, a chart, a script.
+> 2. Ask what you checked before you sent it. Then use it the way its reader would: open the file, click the link, run the numbers.
+> 3. Write down the first thing that was wrong. That is your first case.
 
 ## Sources
 
-- The engine's design, contract and status: Sergei Wallace and contributors, [evalratchet: eval-driven hill climbing for coding-agent harnesses](https://github.com/sergeiwallace/evalratchet), its README and `docs/contracts.md`. Verified 2026-12-09.
-- Inspect AI: UK AI Security Institute and Meridian Labs, [Inspect](https://inspect.aisi.org.uk/). Verified 2026-12-09.
-- Claude Code's plugin eval runner with a no-plugin baseline: Anthropic, [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals). Verified 2026-12-09.
-- Cases 1 and 2 describe the author's own projects in general terms.
+- Tax agents: Aravind Srinivasan, Samay Shamdasani, Arthur Fernandes Araujo and John de Wasseige, OpenAI, [Building self-improving tax agents with Codex](https://openai.com/index/building-self-improving-tax-agents-with-codex/), 2026-05-27. Verified 2026-12-11.
+- autoresearch: Andrej Karpathy, [autoresearch](https://github.com/karpathy/autoresearch), repository with no date shown. Verified 2026-12-11.
+- Deep Agents: Vivek Trivedy, LangChain, [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), 2026-02-17. Verified 2026-12-11.
+- Error analysis and the date-handling example: Hamel Husain, [A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/), 2025-03-24. Verified 2026-12-11.
+- The engine's design and status: Sergei Wallace and contributors, [eval-ratchet](https://github.com/sergeiwallace/evalratchet), its README. Verified 2026-12-09.
+- This wiki's case: this repository's history, pull request 5, decision records 0007 and 0009, the recorded review verdicts and the 2026-12-11 round report.
+- The regulated-documents case describes my own project in general terms.
 
 {% include page_nav.html %}
