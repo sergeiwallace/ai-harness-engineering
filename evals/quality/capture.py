@@ -153,7 +153,9 @@ def watch(page, findings: dict, label: str) -> None:
 SECTIONS_JS = (
     """() => {
   const root = %s;
-  const heads = [...root.querySelectorAll('h2')];
+  const shown = h => h.getClientRects().length > 0 && h.offsetHeight > 0
+    && getComputedStyle(h).visibility !== 'hidden';
+  const heads = [...root.querySelectorAll('h2')].filter(shown);
   const top = el => el.getBoundingClientRect().top + window.scrollY;
   const end = root.getBoundingClientRect().bottom + window.scrollY;
   if (!heads.length) {
