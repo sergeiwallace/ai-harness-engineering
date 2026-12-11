@@ -51,7 +51,7 @@ The table describes the loop's design. It reports no results.
 
 ### The task
 
-This site, a [slide deck for a talk on loop engineering]({{ '/talk/loop-engineering/' | relative_url }}), and an [interactive visualization of a loop]({{ '/loop-visualization/app/' | relative_url }}) running step by step. All three are improved over several days, with a daily review by the author.
+This site and a [slide deck for a talk on loop engineering]({{ '/talk/loop-engineering/' | relative_url }}). Both are improved over several days, with a daily review by the author.
 
 ### The loop, as it is being set up
 

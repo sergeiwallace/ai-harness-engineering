@@ -1,7 +1,8 @@
 ---
 title: "Loop visualization"
-nav_order: 3
-last_updated: "2026-12-09"
+parent: "Appendix: work in progress"
+nav_order: 1
+last_updated: "2026-12-11"
 ---
 
 {% include page_nav.html %}

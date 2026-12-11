@@ -12,8 +12,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Introduction in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/00-landing-page/detail.html)
 - [Talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/): the slide list, a link to [present the slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/slides/) and the PDF
 - [Self-Improving AI Loops: Hill-Climbing with Evals](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops, and the button that presents the talk path from the site
-  - [Presenter run sheet](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/run-sheet.html): the talk path with minute marks, one line to say per slide, the demo steps, a fallback if the demo fails, and pages for likely questions
-- [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): an animated, step-by-step walk through one eval-driven loop, for presenting live
+  - [Presenter run sheet](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/run-sheet.html): the talk path with minute marks, one line to say per slide, and pages for likely questions
 - [Agentic AI fundamentals](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/)
   - [Agentic AI fundamentals in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/detail.html)
 - [AI harnesses](https://sergeiwallace.github.io/ai-harness-engineering/sections/02-what-is-a-harness/)
@@ -161,3 +160,7 @@ The illustration in `assets/images/` was supplied by the site owner. Its source 
 
 - The site uses the [Just the Docs](https://github.com/just-the-docs/just-the-docs) theme.
 - The coordination examples use [firstmate](https://github.com/kunchenguid/firstmate), an open-source project by GitHub user kunchenguid. I use [my own public fork](https://github.com/sergeiwallace/firstmate) with customizations for my setup.
+
+## In progress
+
+- [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): an animated, step-by-step walk through one eval-driven loop. It sits in the site's appendix until it is ready.
