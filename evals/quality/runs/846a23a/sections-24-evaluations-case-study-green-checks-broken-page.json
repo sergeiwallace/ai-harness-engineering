@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/case-study-green-checks-broken-page.html",
+ "title": "Case study: green checks, broken page | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "f8ad605d47fbc14a71a07a2eed60d70e50807b420ae6d7e785f0108bc9ecdb9a",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "75d301c0c2b354ba3b31360849d973eadae40575433fcb99a6e23d1d1a515471",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "d208015e3d5784113e7738ac2491f740d575550033572545c7cecf69e8b73622",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "dfa2bda7c5cbdd6e00be382b8481f171756a8005b07b51e4f19702c8c51c3def",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lead, five short key points, then the full merge-to-fix diagram; no multi-sentence paragraph precedes the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "d3207afb9ef4f16c80a3b0183c7a59ac04a0c8441eb817dbe9992679950e16a4",
+   "verdict": "fail",
+   "reason": "The screen 1 diagram is uniform with even arrows, but the 'What a person saw' loop screenshots (screens 2–3) show arrows of uneven size, short stubs beside long ones."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "2fda6a3eb8b130e7804d5ff06eaf3ba4cd2911ae2dd46f7488be67e54c7b153a",
+   "verdict": "pass",
+   "reason": "On all six screens the longest paragraphs, such as the intro under 'What happened' and the caption on screen 3, run two lines. Table cells and bullets are not paragraphs."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "9409d3c8b35ddbb0ea1fd8a217ebae04ea2a9520dec651be049459899d2ddce7",
+   "verdict": "fail",
+   "reason": "Screens 3, 4 and 5 each hold the end of one section and the start of another, and screen 4 opens mid-table with no heading, so no single point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "79972f4c8b02a6095478a49285892351c9a4382bc4377293a65f848b8d8965e3",
+   "verdict": "fail",
+   "reason": "Several sections open with prose before their table: 'What happened', 'Why every check passed' and 'What changed' (screens 2–5) each lead with explanatory sentences."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "504163c0e40657324941e6f5fc6049c315df91aa44d4f884e42373740095833c",
+   "verdict": "fail",
+   "reason": "The \"Try it\" section has no \"Read more\" line, and long detail such as the ten-row checks table and eight-row \"What changed\" table sits in the body."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "e2017415324160c01b59dc98537c19dec2ee4f1a7e6b74f4429b70af079332bb",
+   "verdict": "pass",
+   "reason": "The case study gives concrete numbers (32-second merge, 3,171 lines, 12 vs 71 arrow units), compares reward hacking side by side, and has a 'What goes wrong, in your own work' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "15595139d0ffb45f5b4ae0ca3b4daa440b20ed078414fdeebd138992292a937d",
+   "verdict": "fail",
+   "reason": "'Pull request' is used in Key points but defined only later, and 'grader', 'merge queue', 'unit tests', 'console' and 'calibration' are never defined for a chat-only user."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "85725c275728a54c64c9c078eb5fd61a4eedb151f3d6c2aef2ef846d985c85fe",
+   "verdict": "pass",
+   "reason": "The page draws on no outside numbers, quotations or findings; its repository facts, such as PR 5's 32-second merge, are tied to entries in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "a2c09404a15a5249ce15f46fd7a18810d471d13b0e6485f529f666df419612ba",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section comes after the how-it-works sections \"What happened\", \"What a person saw\" and \"Why every check passed\", so the order is out of sequence."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15209,
+  "output_tokens": 3341,
+  "cache_read_tokens": 47217,
+  "cache_write_tokens": 13865,
+  "cost_usd": 0.227067
+ }
+}

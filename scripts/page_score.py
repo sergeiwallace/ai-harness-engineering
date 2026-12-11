@@ -145,7 +145,7 @@ def cmd_compare(args) -> int:
 
 
 def cell(text: str) -> str:
-    return text.replace("|", "\\|").replace("\n", " ")
+    return text.replace("|", "\\|").replace("\n", " ").replace("\u2014", ", ")
 
 
 def cmd_table(args) -> int:
@@ -185,6 +185,14 @@ def cmd_table(args) -> int:
     lines += [f"| {band}/5 | {bands.get(band, 0)} |" for band in (1, 2, 3)]
     lines += ["", "## Pages failing each criterion", "", "| Criterion | Pages failing, of " + str(len(run)) + " |", "|---|---|"]
     lines += [f"| {c['id']} {c['name']} | {fail_counts.get(c['id'], 0)} |" for c in rules["criteria"]]
+    flat = [f"{c['id']} {c['name']}" for c in rules["criteria"] if fail_counts.get(c["id"], 0) == len(run) > 1]
+    if flat:
+        lines += [
+            "",
+            f"Failed on every page: {', '.join(flat)}. A criterion that fails everywhere does not tell pages",
+            "apart in this run. Whether the pages or the judge is the cause is a calibration question:",
+            "the judge is run on a reference fixture written to pass every criterion.",
+        ]
     usage = meta.get("usage")
     if usage:
         cost = usage.get("cost_usd")
