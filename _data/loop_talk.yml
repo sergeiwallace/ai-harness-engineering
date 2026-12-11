@@ -21,10 +21,9 @@ stops:
     alt: "The agent loop: the model reads its context, calls a tool, and the result goes back into its context until it answers."
     caption: "The ReAct pattern (Yao et al., 2022). Diagram drawn for this site."
     points:
-      - "An agent is a model calling tools in a loop"
-      - "The harness is everything around it: context files, tools, hooks, tests"
-      - "Tests and checks turn \"the agent says it is done\" into a measurement"
-      - "By hand: 10 tickets, you as grader, keep a change that scores higher"
+      - "Agent: a model calling tools in a loop"
+      - "Harness: instructions, tools and checks"
+      - "By hand: 10 tickets, you grade, keep gains"
   - url: "/sections/20-loop-engineering/from-prompts-to-loops.html"
     title: "Prompt, context, loop"
     minutes: 2
