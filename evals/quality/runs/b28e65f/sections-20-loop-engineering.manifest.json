@@ -1,0 +1,201 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "24f616d96b04bf039240c9319aacf06966f3ef3461ae3fc1623a12bc79a23ed8",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "490fe34d765ad100d6e3d4d7fecd681535c5e768aa768e02336243dbf88d7761",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "5e8a5fe26898ea3b04f442249461e35b0fe1d89993aba53cdb2e1f755c53e518",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "3b00dc4f644ee37a208886ff1281541cccb1b250899ddbc00292e0fe42b43bf7",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "579efbce6c6819f672a34d0d57c9b2d8364f3c476383fbd5e2880ef3f94ac30d",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "137cb6515da6f86bb377a4210764993f162c88b33a447db0db37030d2bd1dae4",
+    "scroll_y": 5092
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "24f616d96b04bf039240c9319aacf06966f3ef3461ae3fc1623a12bc79a23ed8",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "1c33f5d26b09936d436a1ef54554544e02422eb7252ffe66cdca8f02f70ff498",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "56a4b64fd230ee7719cebb9ccb76f2cc3d75ad952f8bb12c3c95bcb9a63d1ab4",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "4e79584de2fa301fa8660713ab378d3fb44a1223d260465f5101556596cc22f9",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "4bda5fe21b29a2beb0403e54adb6696c85e66e7f5c9505e00d020ac1c74c542e",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "c678002de490c3a7f1b91ad3399142640567b2cd057b5cce8c66c95d63302501",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "45483c14a468282eeb8850ce60fcd2dc1725bf16840ec2ed768b6b01c45fdbcf",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "9d4ba555d3daace17c2018aba0b2783d90dadc819c961a537af36abf4e3b938e",
+    "scroll_y": 6592
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "3f107eb36c75f4ebbdadcc584a31eec581ba41d60875872895f4747012694a28",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "13f08c31bc30aedecc036430b60084e4e31d9132ba715154931ae136d7a96911",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Loop Engineering | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 6,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1190,
+   "height_px": 509,
+   "file": "section-00.jpg",
+   "sha256": "d89dadd994ab4ca18fa5bff26df191c1129292bcf6c5448c915c234e9700ffef",
+   "scroll_y": 1178
+  },
+  {
+   "heading": "Why it matters: small errors compound",
+   "top_px": 1699,
+   "height_px": 484,
+   "file": "section-01.jpg",
+   "sha256": "4632734c238486e820163cf737f8c3ca403411a63d5cbff70cbe4fb02569b36d",
+   "scroll_y": 1687
+  },
+  {
+   "heading": "The four loops, one row each",
+   "top_px": 2183,
+   "height_px": 470,
+   "file": "section-02.jpg",
+   "sha256": "7683b55083f375b6c74b97287e97e0712bbacfa1dc6a73a7c7b2f4486fea0674",
+   "scroll_y": 2171
+  },
+  {
+   "heading": "Where a person looks in each loop",
+   "top_px": 2652,
+   "height_px": 344,
+   "file": "section-03.jpg",
+   "sha256": "943ae2509f812c16bb9ed814b2c6d4a51a750d554aa2f47b7ecd9de71796b9c1",
+   "scroll_y": 2640
+  },
+  {
+   "heading": "What each loop adds to a chat",
+   "top_px": 2996,
+   "height_px": 548,
+   "file": "section-04.jpg",
+   "sha256": "6240e2a7a86ccc1d915ed130bca09aea38d4c3625b7f7c78c46e64b35cfecbc3",
+   "scroll_y": 2984
+  },
+  {
+   "heading": "How an eval-driven loop decides",
+   "top_px": 3544,
+   "height_px": 862,
+   "file": "section-05.jpg",
+   "sha256": "24ae3d6a3466f718dca1bece8d9a62a0620fb3f686a11aebf4719f3f79b132de",
+   "scroll_y": 3532
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 4405,
+   "height_px": 497,
+   "file": "section-06.jpg",
+   "sha256": "84aa8acd1c7b8dc7e4d7ee0d7edeb9562a99e5f73e8b50a6c0ff60f11680b2c7",
+   "scroll_y": 4393
+  },
+  {
+   "heading": "Try it",
+   "top_px": 4902,
+   "height_px": 273,
+   "file": "section-07.jpg",
+   "sha256": "bd3c835db2b32b6e4553672385cb6c12e0e1058ca87fa802157a457e80599e99",
+   "scroll_y": 4890
+  },
+  {
+   "heading": "The pages in this section",
+   "top_px": 5175,
+   "height_px": 600,
+   "file": "section-08.jpg",
+   "sha256": "137cb6515da6f86bb377a4210764993f162c88b33a447db0db37030d2bd1dae4",
+   "scroll_y": 5092
+  },
+  {
+   "heading": "Sources",
+   "top_px": 5775,
+   "height_px": 349,
+   "file": "section-09.jpg",
+   "sha256": "137cb6515da6f86bb377a4210764993f162c88b33a447db0db37030d2bd1dae4",
+   "scroll_y": 5092
+  }
+ ],
+ "blocks_opened": 4,
+ "screen_count_open": 8,
+ "visible_text": "← Previous: Chat, Projects, Cowork, Code and mobile [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/tabs-and-surfaces.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Loop talk slide: Four loops, stacked [link: /ai-harness-engineering/talk/loop-engineering/slides/#/four-loops]\nNext: Start here: loops without a custom harness → [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\n\nLast updated 2026-12-11\n\n← Prompt, context, loop [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\nTalk stop 4 of 15 · minute 9.5 to 14.5 of 42 · slides ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/four-loops] · Present (P) [link: #]\nAnatomy of an eval-driven loop → [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nLoop Engineering\n\nLoop engineering is the design of the loops that run around a model: what starts a run, what checks the result, and which changes are kept.\n\nKey points\n\nAn agent is a model that calls tools in a loop until a task is done.\nLoop engineering adds loops outside that one: check the work, start runs, improve the setup.\nIn an eval-driven loop a measured score decides what is kept, not an impression.\nEvery loop has a point where a person looks.\n\n[figure, alt text: Four nested rounded rectangles. The innermost is the agent loop: the model calls a tool, reads the result and decides the next call. Around it is the verification loop, where a grader checks the output and sends a failure back with feedback. Around that is the event-driven loop, where a schedule, a webhook or a message starts runs. The outermost is the hill-climbing loop, where traces and scores from many runs lead to a proposed change to the harness, which an eval gate keeps or reverts. A person sits on the right edge with an arrow into each loop, labeled approve, judge, release and promote.]\n\nFour stacked loops, after the frame in LangChain’s “The Art of Loop Engineering”. Each loop has its own trigger, its own check and its own human checkpoint. Diagram drawn for this page.\n\nWords on this page\nWord\tMeaning\n\nGrader\ta check that turns an output into pass or fail\nRubric\tthe written list of what a good output must have\nEval\ta repeatable test that scores an output\nHarness\teverything around the model: instructions, tools, checks and settings\nTrace\tthe recorded steps of one run\nWebhook\ta message one app sends another when something happens\nHill-climbing\tone small change at a time, keeping what scores better\nCase set\tthe saved inputs a change is tested on, kept fixed\n\nRead more: Agentic AI fundamentals [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/], What is a harness? [link: /ai-harness-engineering/sections/02-what-is-a-harness/], Evaluations [link: /ai-harness-engineering/sections/24-evaluations/].\n\nWhy it matters: small errors compound\n\nA task with many steps is right only when every step is right, and the table shows that chance when each step succeeds independently.\n\nChance each step is right\t5 steps\t10 steps\t20 steps\n99 percent\t95 percent\t90 percent\t82 percent\n95 percent\t77 percent\t60 percent\t36 percent\n90 percent\t59 percent\t35 percent\t12 percent\nAn agent that is right 95 percent of the time per step finishes a 20-step task correctly about once in three tries.\nThe agent’s own “done” does not tell you which try that was.\nA check outside the agent does, and a loop sends the failures back.\n[[expandable block, closed until clicked]]\nDerivation: where the numbers come from\n\nThe chance that n independent steps all succeed is the per-step chance raised to the power n.\n\nPer step\tCalculation\n\tResult\n\n0.95\t0.95 to the power 10\t0.599, or 60 percent\n0.95\t0.95 to the power 20\t0.358, or 36 percent\n0.90\t0.90 to the power 20\t0.122, or 12 percent\n\nCaveats:\n\nReal steps are not independent. An agent that reads a test failure can repair an earlier mistake, so real results are often better than this table.\nSome mistakes are silent and nothing inside the run exposes them. Those are the ones a grader has to catch.\nThe numbers were computed for this page. They are arithmetic, not a measurement of any model.\n[[end of expandable block]]\n\nRead more: Repeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html], Testing agent-written code [link: /ai-harness-engineering/sections/12-testing/].\n\nThe four loops, one row each\n\nEach outer loop treats the loop inside it as one step, so read the table from the inside out.\n\nLoop\n\tStarted by\n\tChecked by\n\tSends back\n\n1. Agent\ta prompt\tthe model reading each tool result\tthe next tool call\n2. Verification\tthe agent’s finished output\ta grader against a rubric\tthe failure, with feedback, for another attempt\n3. Event-driven\ta schedule, a webhook or a message\twhatever the run’s own loops check\ta new run\n4. Hill-climbing\ttraces and scores from many runs\tan analysis of what failed, then an eval\ta proposed change to prompts, tools or the harness\n[[expandable block, closed until clicked]]\nWorked example: one documentation agent, four loops\n\nA team runs an agent that answers questions about its product documentation.\n\nLoop\n\tWhat happens\n\n1. Agent\tThe agent searches the docs, reads two pages and writes an answer.\n2. Verification\tA script checks that every link resolves and each quoted command appears in the docs. A broken link sends the answer back with the failing address.\n3. Event-driven\tA new question in the support channel starts a run, so nobody starts the agent by hand.\n4. Hill-climbing\tEach week an analysis job reads the traces of failed answers. It finds that twelve failures came from one outdated page and proposes a change to the search index.\n\nThe change in row 4 ships only after the case set scores at least as well as last week’s. The example is illustrative, adapted from the article’s own documentation agent.\n\n[[end of expandable block]]\n\nRead more: From prompts to context to loops [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html], The agent loop [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/the-agent-loop.html], The Art of Loop Engineering [link: https://www.langchain.com/blog/the-art-of-loop-engineering].\n\nWhere a person looks in each loop\nLoop\n\tWhat the person does\n\n1. Agent\tapproves a sensitive tool call\n2. Verification\tgrades work where the stakes are high\n3. Event-driven\tapproves output before it reaches users\n4. Hill-climbing\tapproves the change before it is deployed\n\nRead more: Human gates, decisions and alignment [link: /ai-harness-engineering/sections/14-human-gates/], Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html].\n\nWhat each loop adds to a chat\n\nMost people start with one prompt and one answer, and each row adds one loop to that.\n\nYou have\n\tWhat runs\n\tWho checks the result\n\tWhat you still do by hand\n\nOne prompt in a chat\tthe model answers once\tyou, by reading it\teverything else\nAn agent, such as Claude Code, Codex or Cowork\tloop 1: tool calls until it decides it is done\tthe agent, by reading its own tool results\tcheck the finished work, start the next run\nAn agent with a grader\tloops 1 and 2: failed work goes back with the reason\ta script, a test suite or a second model\tstart the next run, improve the setup\nAn agent with a grader and a trigger\tloops 1 to 3: runs start on a schedule or an event\tthe same grader, on every run\timprove the setup\nAll four loops\tchanges to the setup are proposed from traces and scored\tan eval on a fixed set of cases\tapprove what is promoted\n\nThe next page runs the last row by hand in a chat app, with you as the grader.\n\nRead more: Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html], Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html].\n\nHow an eval-driven loop decides\n\n[figure, alt text: A chart with rounds of change along the bottom and the score up the side. A shaded hill shows the score each setup would get. A stepped line, the best version so far, climbs it. Each kept change is a step up marked with a dot. Each reverted change is a dashed arrow that went down and was undone. Every step is scored before it is kept.]\n\nHill-climbing with evals: kept changes step up, reverted changes are undone. Illustrative diagram drawn for this site.\n\nPropose one change to a prompt, a tool or a setting.\nRun the same fixed cases as last time.\nScore every case with the graders.\nKeep the change only if the score rose and nothing reliable broke. Otherwise revert.\nRepeat until a target, a budget or a no-progress rule stops the loop.\n[[expandable block, closed until clicked]]\nWhat the four-loops article leaves to you\n\nThe article names the loops and the human checkpoints. It does not say how to decide whether a change found by the hill-climbing loop is better than what it replaces. That decision needs three things:\n\nNeeded\n\tWhy\n\tCovered on\n\nA fixed set of cases, run before and after the change\ta score change then has one cause\tAnatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nA grader whose own accuracy has been measured\ta wrong grader keeps wrong changes\tGraders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\nA keep-or-revert rule that refuses a change when a reliable case got worse\tan average can hide a broken case\tThe ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\n\nWithout them, the person approving a change sees a diff (the lines changed) and an argument, and no number.\n\n[[end of expandable block]]\n\nRead more: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html], The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html], Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html].\n\nWhat goes wrong\nPitfall\n\tWhat happens\n\tInstead\n\nA loop with no grader\tthe agent retries until it says it is done, which is not the same as done\tadd a check that can fail, even a script that counts broken links\nA hill-climbing loop with no fixed case set\teach round is measured on different examples, so a score change has no single cause\tfreeze the cases and change only the harness\nAn analysis agent that merges its own changes\tone bad diagnosis reaches every future run\tit proposes; an eval and a person decide\nA loop with no budget or stop rule\tcost and time grow without a matching gain\tset a round cap, a spend cap and a no-progress rule before the first round\nA score that rises while the work gets worse\tthe loop learns the check, not the task\tread Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Spend tracking and budget checks [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html].\n\nTry it\n\nTRY THIS MONDAY\n\nPick one prompt you reuse in Claude Desktop, claude.ai or Copilot Chat, and save five real inputs for it in a document.\nFor each input, write one line a good answer must contain. Run the prompt on each in a new chat and count the passes.\nChange one line of the prompt, run all five again, and keep the change only if the count rose and nothing that passed now fails.\n\nRead more: How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html].\n\nThe pages in this section\nStep\tPage\n\tIn one line\n\n1\tStart here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\ta loop run by hand in a chat app, then in a coding agent\n2\tFrom prompts to context to loops [link: /ai-harness-engineering/sections/20-loop-engineering/from-prompts-to-loops.html]\tthe agent’s tool loop, and the loops you build around it\n3\tAnatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\tgenerator, cases, graders, ratchet, budget, stop rule, human checkpoints\n4\tThe ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]\tkeep a change only when nothing reliable got worse\n5\tHill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]\ta climbing score that stops tracking the quality you wanted\n6\tSelf-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\tsystems that rewrite their own prompts, code or harness\n7\tLong-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\tlong runs with goals, budgets and a review cadence\n8\tCase studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\tdocument generation, this wiki, and an open-source eval engine\n9\tHow to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]\tthe whole loop as a six-step checklist\n[[expandable block, closed until clicked]]\nRelated pages elsewhere on this site\nPage\n\tCovers\n\nEvaluations [link: /ai-harness-engineering/sections/24-evaluations/]\tcase sets, graders, model judges, repeated runs and controls\nHill-climbing and quality ratchets [link: /ai-harness-engineering/sections/10-orchestration/hill-climbing.html]\tthe basic climb, local maxima and a minimal ratchet script\nGoals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html]\t/goal, Stop hooks and /loop in Claude Code\nEvaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]\tcase sets, fair runs and reading a before-and-after result\npass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html]\tthe arithmetic of repeated attempts\nThe improvement loop [link: /ai-harness-engineering/sections/17-building-a-harness/reflexivity-loop.html]\tturning friction into a harness change by hand\nSelf-improving harness research [link: /ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html]\t2026 papers on automated harness changes\nDesktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/]\twhich harness habits carry over to a chat app\nAgent management science [link: /ai-harness-engineering/sections/21-agent-management-science/]\tdelegation, verification and flow, borrowed from management science\n[[end of expandable block]]\n\nRead more: Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html], Evaluations [link: /ai-harness-engineering/sections/24-evaluations/], Further reading: loops, evals and self-improving harnesses [link: /ai-harness-engineering/sections/20-loop-engineering/further-reading.html].\n\nSources\nThe four loops and their human checkpoints: Sydney Runkle, The Art of Loop Engineering [link: https://www.langchain.com/blog/the-art-of-loop-engineering], LangChain blog, 2026-06-16. Verified 2026-12-09.\nAn agent as a model using tools in a loop: Erik Schluntz and Barry Zhang, Anthropic, Building effective agents [link: https://www.anthropic.com/research/building-effective-agents], 2024-12-19. Verified 2026-12-09.\nThe documentation-agent example is illustrative, adapted from the article’s own docs-agent example.\nThe compounding table is arithmetic computed for this page.\n← Previous: Chat, Projects, Cowork, Code and mobile [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/tabs-and-surfaces.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Loop talk slide: Four loops, stacked [link: /ai-harness-engineering/talk/loop-engineering/slides/#/four-loops]\nNext: Start here: loops without a custom harness → [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

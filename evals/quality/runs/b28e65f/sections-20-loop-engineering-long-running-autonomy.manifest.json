@@ -1,0 +1,259 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/long-running-autonomy.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "0db4d338d9ba31d8c34c7dc150e37278819c81d37c9f459c76c0bbf14282a82b",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "a30f21859d0d0ef9c172d4d98180d5df9d820bfd6e23c1a3882182aea78b2270",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "78a5f935a99e43a8d6655ac7606e281a5ebd54813bfac8599859088187122346",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "84fc76ef73284496c7fb1bd1f87a9d687602bfddce269384c7c70c9dc1bd61a1",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "a4b98317a4721531a7b3a98db7868722d0173ec7e8138b449ad1b793b40e51f5",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "2c237b4c28e5310c30b1d0ab3a5134ac47441a0f4a4db4bb4d63bbaf7e199ac1",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "a21bc3425b7dcd35f29b3f91373023f46bf3cee2b0b19234f43bbb96d4f19f90",
+    "scroll_y": 6480
+   },
+   {
+    "file": "closed-07.jpg",
+    "sha256": "6b09b0682098ced493637023cc674029f0fa6d82dfe625cefd03cc7b6466843a",
+    "scroll_y": 6584
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "0db4d338d9ba31d8c34c7dc150e37278819c81d37c9f459c76c0bbf14282a82b",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "a30f21859d0d0ef9c172d4d98180d5df9d820bfd6e23c1a3882182aea78b2270",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "85a5664322f5a2eb05d52cb03d27279aa33190797c123f1d6d0222f1853861e9",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "40a7dbf0c778191ff8cc1d801788d53aba15e31b041f01c580ab4a71c2de8b62",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "ed5b7c1c8df1daa57b303842d0160313e1f32bed86037158381428b8e3149c59",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "413d465d247cb78dbce8f5d660f72ca8d6a20cfe8c1eff2e24da5f651732cf19",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "78caef5b2feed967664ffb9cf034a2a3a842135cdb5249d63f93349943213b21",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "60f83d17b271cb7cd6b8efbb77a33e5a3eefb62a1b2ae219c803ada09c7ef3e6",
+    "scroll_y": 7140
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "68b9b893e894892c54231e8aef1044e622db640766adf180aab0da738e443129",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "316eafe6ba3a63f33f6aeb4cb3d85e0ac381a6679f2cce241fc51340c0040e2b",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Long-running autonomy with a person in the loop | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 8,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1017,
+   "height_px": 551,
+   "file": "section-00.jpg",
+   "sha256": "9a5cd543b4de5317070701f74b99cd6833c1e257b41f47703cc51b07d83faa0f",
+   "scroll_y": 1005
+  },
+  {
+   "heading": "What a long run is",
+   "top_px": 1567,
+   "height_px": 344,
+   "file": "section-01.jpg",
+   "sha256": "48f79b8fe90db1e6f08a60ba5f0bbb001d8271716367d489554ea7b80fa695ec",
+   "scroll_y": 1555
+  },
+  {
+   "heading": "Four things to fix before the run starts",
+   "top_px": 1911,
+   "height_px": 230,
+   "file": "section-02.jpg",
+   "sha256": "5c9b5780f24765a88f617a900ba83d5702ff351786ee0cc6f5c6da890adb55dd",
+   "scroll_y": 1899
+  },
+  {
+   "heading": "Why it matters: what long runs build, and what they cost",
+   "top_px": 2141,
+   "height_px": 510,
+   "file": "section-03.jpg",
+   "sha256": "ce659522c8979cb7e8c08659ff7ca5127df177339fc5ea01937d613348e6abcf",
+   "scroll_y": 2129
+  },
+  {
+   "heading": "Four published long runs, one row each",
+   "top_px": 2651,
+   "height_px": 436,
+   "file": "section-04.jpg",
+   "sha256": "4e818e9680f780f6db3e4dddfd4727a1afb3f8c976eac0f8387f1fa855f1c8b4",
+   "scroll_y": 2639
+  },
+  {
+   "heading": "The lesson from those runs: the check decides what gets built",
+   "top_px": 3087,
+   "height_px": 196,
+   "file": "section-05.jpg",
+   "sha256": "5083822bae512cac7b67c670d25a1699c60384ac83794c12e298deb61b36afab",
+   "scroll_y": 3075
+  },
+  {
+   "heading": "What a “time horizon” number does and does not tell you",
+   "top_px": 3284,
+   "height_px": 484,
+   "file": "section-06.jpg",
+   "sha256": "ed4a29a57ca50e453283b2174e67eada4d1c1cc6eb6fcace8dffd02836696afd",
+   "scroll_y": 3272
+  },
+  {
+   "heading": "How it works, part 1: a goal a check can confirm",
+   "top_px": 3767,
+   "height_px": 428,
+   "file": "section-07.jpg",
+   "sha256": "076eecc1ff5fc07478a5d123b6509e12b214a12ebe8f20b5b7577269f18be821",
+   "scroll_y": 3755
+  },
+  {
+   "heading": "How it works, part 2: state in files",
+   "top_px": 4195,
+   "height_px": 425,
+   "file": "section-08.jpg",
+   "sha256": "4d5a481885e32c8f8a7736bf96b3d39020570ca3ed182b19f1d7f037f7875252",
+   "scroll_y": 4183
+  },
+  {
+   "heading": "How it works, part 3: a budget that holds for days",
+   "top_px": 4620,
+   "height_px": 383,
+   "file": "section-09.jpg",
+   "sha256": "f4852f597b5611dc33f4c7168cd1363f75c7df79cde9a988d29f298f80ce58da",
+   "scroll_y": 4608
+  },
+  {
+   "heading": "How it works, part 4: the review schedule",
+   "top_px": 5003,
+   "height_px": 425,
+   "file": "section-10.jpg",
+   "sha256": "876dbbb6a230571bd30cab582a642e6866463d4c197c47bf240d9c1327a3c994",
+   "scroll_y": 4991
+  },
+  {
+   "heading": "The ironies of automation",
+   "top_px": 5428,
+   "height_px": 437,
+   "file": "section-11.jpg",
+   "sha256": "93ed5b067bfe9ea840b1ce0740eae83129cb39254af8712004487e2a15e71011",
+   "scroll_y": 5416
+  },
+  {
+   "heading": "The same four things without a coding agent",
+   "top_px": 5865,
+   "height_px": 344,
+   "file": "section-12.jpg",
+   "sha256": "c6ef524464932c8f696a8b06fc27523856574e726d5429dd56ad623269fc4938",
+   "scroll_y": 5853
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 6208,
+   "height_px": 494,
+   "file": "section-13.jpg",
+   "sha256": "fd42e70b1f8abdd22d30cf245ec827f6810e4dcfa1c8a4d768c12bd34cfbbe61",
+   "scroll_y": 6196
+  },
+  {
+   "heading": "Try it",
+   "top_px": 6702,
+   "height_px": 261,
+   "file": "section-14.jpg",
+   "sha256": "6b09b0682098ced493637023cc674029f0fa6d82dfe625cefd03cc7b6466843a",
+   "scroll_y": 6584
+  },
+  {
+   "heading": "Sources",
+   "top_px": 6963,
+   "height_px": 654,
+   "file": "section-15.jpg",
+   "sha256": "6b09b0682098ced493637023cc674029f0fa6d82dfe625cefd03cc7b6466843a",
+   "scroll_y": 6584
+  }
+ ],
+ "blocks_opened": 5,
+ "screen_count_open": 8,
+ "visible_text": "← Previous: The self-improving harness [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Loop talk slide: Long runs with a human in the loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/long-running-autonomy]\nNext: Case studies → [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\n\nLast updated 2026-12-11\n\n← Self-improving systems [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html]\nTalk stop 13 of 15 · minute 33.5 to 34.5 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/long-running-autonomy] · Present (P) [link: #]\nCase studies → [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\nLong-running autonomy with a person in the loop\n\nA loop can run for hours or days only if its goal, its budget, its memory and its review times are fixed before it starts.\n\nKey points\n\nA long run is many short sessions joined by files, with a check deciding when it may stop.\nFix four things first: a goal check, a budget, state in files and a review schedule.\nMore harness buys quality and costs more. One build went from $9 to $200.\nThe check decides what gets built, so a person still reads outputs on a schedule.\n\n[figure, alt text: A row of twelve rounds over time. Each round is one small change. A legend shows a teal dot for a round that was kept and a grey dot for a round that was reverted. Two dashed lines mark where a person reviews, on a schedule and not every step. Three notes name what holds the run together: a goal check, a progress file, and a budget with a stop rule.]\n\nA long run: small saved rounds, teal when kept and grey when reverted, with a person reviewing at the dashed lines. Diagram drawn for this site.\n\nWords on this page\nWord\tMeaning\n\nHarness\teverything around the model: instructions, tools, checks and settings\nSession\tone continuous conversation with an agent\nContext window\tthe text a model can see at one time\nPlanner, generator, evaluator\tthree agents: one plans, one builds, one judges the result\nGrader\ta check that turns an output into pass or fail\nEval\ta repeatable test that scores an output\nVerifier\tthe program that checks whether a task was done\nHeld-out score\tthe score on cases the loop never tunes on\nPull request\ta proposed change to shared files, waiting for review\n\nRead more: Sessions and state [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/sessions-and-state.html] · What is a harness? [link: /ai-harness-engineering/sections/02-what-is-a-harness/]\n\nWhat a long run is\n \tOne chat\n\tA long run\n\nStops when\tthe model decides it has answered\ta check passes, a budget runs out, or a person stops it\nMemory\tthe conversation\tfiles that the next session reads first\nWho checks the work\tyou, at the end\ta check every round, and you on a schedule\nLength\tminutes\thours to days, across many sessions\n\nRead more: Sessions and state [link: /ai-harness-engineering/sections/01-agentic-ai-fundamentals/sessions-and-state.html]\n\nFour things to fix before the run starts\nA goal that a check can confirm.\nA budget, with a stop rule.\nState kept in files, outside the conversation.\nThe times a person reviews.\n\nRead more: Goals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html]\n\nWhy it matters: what long runs build, and what they cost\n\n[figure, alt text: Two horizontal bars on one cost scale, for the same prompt. One agent working alone cost 9 dollars and took 20 minutes. A harness with a planner, a generator and a separate evaluator cost 200 dollars and took 6 hours.]\n\nThe orange bar is the full harness. Numbers from Anthropic, “Harness design for long-running application development”, 2026-03-24. Chart drawn for this page.\n\n[[expandable block, closed until clicked]]\nWorked example: is the bigger harness worth it?\n \tOne agent alone\tPlanner, generator, evaluator\tRatio\nCost\t$9\t$200\tabout 22 times\nTime\t20 minutes\t6 hours\t18 times\nThese are one team’s numbers for one prompt, so read them as a shape and not as a price list.\nStart with the cheap run and read its output. Add a harness part only where that output fails.\nThe same post reports that parts of the harness were removed as models improved, with each part tested one at a time to see if it still mattered.\n[[end of expandable block]]\n\nRead more: Harness design for long-running application development [link: https://www.anthropic.com/research/harness-design-long-running-apps] (Anthropic, 2026-03-24)\n\nFour published long runs, one row each\nRun\n\tWhat it did\n\tThe numbers\n\tDate\nAnthropic, harness design\tone prompt, built by one agent alone and by a planner, generator and evaluator\t$9 and 20 minutes alone; $200 and 6 hours with the harness\t2026-03-24\nAnthropic, C compiler\tsixteen parallel agents built a 100,000-line C compiler\tabout $20,000, nearly 2,000 sessions\t2026-02-05\nAnthropic, long-running agents\ta feature list starts as all failing; the agent may change only the pass field\tover 200 items on the list\t2025-11-26\nOpenAI, harness engineering\ta team shipped a product with no hand-written code\tabout one million lines in five months, about 1,500 merged pull requests\t2026-02-11\n\nRead more: Effective harnesses for long-running agents [link: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents] (Anthropic, 2025-11-26) · Harness engineering: leveraging Codex in an agent-first world [link: https://openai.com/index/harness-engineering/] (OpenAI, 2026-02-11)\n\nThe lesson from those runs: the check decides what gets built\nThe compiler write-up’s lesson: the verifier decides what an unattended loop builds, and a weak one yields the wrong product.\nFrom the harness design post: “Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue.”\n\nRead more: Building a C compiler with a team of parallel Claudes [link: https://www.anthropic.com/research/building-c-compiler] (Anthropic, 2026-02-05) · Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html]\n\nWhat a “time horizon” number does and does not tell you\n\nA time horizon says how hard a task a model can finish; how long your loop runs unattended depends on this page’s four things, most of all the check.\n\nQuestion\n\tAnswer, from METR’s time-horizons page (updated 2026-09-08)\n\nWhat it measures\tthe length of task, in human expert time, that a model completes half the time\nWhat it does not measure\thow long the model works\nThe tasks\tmostly software, machine learning and security; self-contained, with automatic scoring\nThe page’s example\tGPT-5 at about 2 hours 17 minutes\nIts ceiling\t“Measurements above 16 hrs are unreliable with our current task suite.”\nIts status\t“This page is no longer actively updated.” It gives no doubling time.\n\nRead more: Task-Completion Time Horizons of Frontier AI Models [link: https://metr.org/time-horizons/] (METR, updated 2026-09-08) · Benchmarks [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html]\n\nHow it works, part 1: a goal a check can confirm\n\n“Improve the docs” never ends; “every page passes the link check, or 12 rounds have run” ends, and a script can confirm it.\n\nMechanism in Claude Code\n\tKeeps working until\n\tGood for\n\n/goal\ta separate evaluator judges the stated condition met, or a turn limit\ta climb toward a target, such as “38 of 40 cases pass”\nA Stop hook\ta script you wrote says the work is acceptable\tan enforced rule, such as “the tests pass”\n/loop or a scheduled task\tthe schedule ends\ta recurring run, such as a nightly eval\n[[expandable block, closed until clicked]]\nExample: a goal for a climb\n/goal The eval in evals/run.sh reports at least 38 of 40 development cases\npassing, with no previously reliable case failing, and the round table in\nevals/rounds.md is up to date; or stop after 12 rounds, or after 3 rounds in\na row with no kept change, and report the cases that still fail.\n\n\nThe goal names the check, the target, two stop rules and what to report. The text is illustrative.\n\n[[end of expandable block]]\n\nRead more: Goals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html] · From tasks to goals [link: https://www.langchain.com/blog/from-tasks-to-goals] (LangChain, 2026-11-16) · Ralph Wiggum as a “software engineer” [link: https://ghuntley.com/ralph/] (Huntley, 2025-07-14)\n\nHow it works, part 2: state in files\n\nA context window fills and is then compacted or reset, so anything the loop needs after that must be in a file.\n\nFile\n\tHolds\n\tWritten\n\nRound record\teach round’s candidate, scores and verdict\tevery round, by adding a line\nProgress note\twhat was tried, what is next, open questions\tat the end of each round\nBest version pointer\tthe commit (a saved snapshot of the files) or file of the current best\ton every keep\nCase set\tthe frozen cases\tonce, before the climb\n[[expandable block, closed until clicked]]\nTwo published versions of this rule\nLilian Weng’s rule (2026-07-04): an agent “should keep durable state in files.”\nIn Anthropic’s pattern (2025-11-26), the first session writes a feature list and a progress file, and every later session reads them first.\n[[end of expandable block]]\n\nRead more: Memory files [link: /ai-harness-engineering/sections/11-context-window/memory-files.html] · Compaction [link: /ai-harness-engineering/sections/11-context-window/compaction.html] · Effective harnesses for long-running agents [link: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents] (Anthropic, 2025-11-26)\n\nHow it works, part 3: a budget that holds for days\n\nA total budget alone lets one bad day spend everything.\n\nPart\tExample\n\tChecked\n\nPer round\tthe estimated cost of one round, refused if over the cap\tbefore the round\nPer day\ta daily cap across all rounds\tbefore each round\nTotal\tthe cap for the whole climb\tbefore each round; reaching it is a stop\n[[expandable block, closed until clicked]]\nAfter a restart: do not pay for the same work twice\n\nA loop that resumes after a restart must not repeat paid work. Record each finished run, and skip the runs the record already holds.\n\n[[end of expandable block]]\n\nRead more: Spend and budgets [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html]\n\nHow it works, part 4: the review schedule\n\nA daily review can be short; what matters is that it happens.\n\nWhen\n\tThe person reads\n\tAnd decides\n\nBefore the first round\tthe case set, the graders and the stop rule\twhether they measure what matters\nOn a schedule, for example daily\tthe new best version and a sample of its outputs\twhether the score still tracks quality\nWhen the loop stops\tthe remaining failures and the record\twhether to promote, adjust the cases, or end\nOn an alert\ta budget warning, a grader error, a held-out score that fell\twhat to fix before the loop continues\n[[expandable block, closed until clicked]]\nHow to make the review easy to start\n\nMake it easy to start: a link in a message, or a short diff (the lines a change adds and removes) with the scores beside it.\n\n[[end of expandable block]]\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html] · Verification and trust calibration [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html]\n\nThe ironies of automation\nIrony\n\tIn an agent loop\n\tResponse\n\nMonitoring is hard when failures are rare\tafter weeks of good rounds, reviews become a glance\tsample outputs at each review, and include a known-bad control the person should catch\nSkills fade\tthe person stops reading the code or prose the loop produces\tread a few outputs in full at each review, not only the scores\nTake-over comes at the worst time\tthe loop stops on a failure nobody has context for\tthe progress note and the record give the context\n\nLisanne Bainbridge’s 1983 paper observed that automating a process leaves the operator with the hardest parts. Long-running agent loops inherit all three.\n\nRead more: Verification and trust calibration [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html] · Ironies of Automation [link: https://doi.org/10.1016/0005-1098%2883%2990046-8] (Bainbridge, 1983)\n\nThe same four things without a coding agent\nPart\tIn a coding agent\n\tIn Claude Desktop, claude.ai or Copilot Chat\n\nGoal check\t/goal or a Stop hook\ta “Done when” line you write first and check yourself\nState in files\ta progress note and a round record\ta notes block you ask for, save, and paste into the next chat\nBudget\tcaps per round, per day and in total\ta fixed number of revisions, then you decide\nReview\treading outputs on a schedule\treading the whole result, not the model’s summary of it\n\nRead more: Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html] · Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\n\nWhat goes wrong\nPitfall\n\tWhat happens\n\tInstead\n\nA goal with no check\tthe session runs until it says it is done\ta condition a script or evaluator confirms\nA weak check\tthe loop builds what the check rewards, which is the wrong product\tstrengthen the verifier before adding hours\nState kept only in the conversation\tcompaction loses the round history\tfiles written every round\nA total budget only\ta bad day spends the whole budget\tper-round and per-day caps as well\nReviews only when the loop stops\ta score that stopped tracking quality goes unnoticed for days\ta fixed review schedule\nA restart that repeats paid runs\tthe budget pays twice\trecord each run, and skip finished ones on resume\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html] · Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\n\nTry it\n\nTRY THIS MONDAY\n\nBefore a long task in Claude or Copilot Chat, write one line you can check: “Done when: …”.\nWhen the chat grows long, ask: “Write a notes block: what is decided, what is done, what is next, and open questions.” Save it.\nStart a new chat. Paste the original request and the notes block, and continue.\nAfter three revisions, stop and read the whole result against your “Done when” line.\nSources\nOne agent alone against a planner, generator and evaluator, and the removed harness parts: Prithvi Rajasekaran, Anthropic, Harness design for long-running application development [link: https://www.anthropic.com/research/harness-design-long-running-apps], 2026-03-24. Verified 2026-12-11.\nSixteen agents, the compiler and the verifier lesson: Nicholas Carlini, Anthropic, Building a C compiler with a team of parallel Claudes [link: https://www.anthropic.com/research/building-c-compiler], 2026-02-05. Verified 2026-12-11.\nThe feature list and progress file for multi-session agents: Justin Young, Anthropic, Effective harnesses for long-running agents [link: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents], 2025-11-26. Verified 2026-12-11.\nA product with no hand-written code: Ryan Lopopolo, OpenAI, Harness engineering: leveraging Codex in an agent-first world [link: https://openai.com/index/harness-engineering/], 2026-02-11. Verified 2026-12-11.\nThe time horizon definition and its caveats: METR, Task-Completion Time Horizons of Frontier AI Models [link: https://metr.org/time-horizons/], updated 2026-09-08. Verified 2026-12-11.\nDurable state in files: Lilian Weng, Harness Engineering for Self-Improvement [link: https://lilianweng.github.io/posts/2026-07-04-harness/], Lil’Log, 2026-07-04. Verified 2026-12-11.\nA standing goal and its stop controls: Harrison Chase, LangChain, From tasks to goals [link: https://www.langchain.com/blog/from-tasks-to-goals], 2026-11-16. Verified 2026-12-11.\nThe one-line loop: Geoffrey Huntley, Ralph Wiggum as a “software engineer” [link: https://ghuntley.com/ralph/], 2025-07-14. Verified 2026-12-11.\n/goal, Stop hooks and /loop: the Claude Code docs, cited on Goals and loops [link: /ai-harness-engineering/sections/10-orchestration/goals-and-loops.html#sources].\nLisanne Bainbridge, Ironies of Automation [link: https://doi.org/10.1016/0005-1098%2883%2990046-8], Automatica 19(6), 1983, pages 775 to 779. Verified 2026-12-09.\nThe goal text, the file tables and the chat app rows are this site’s own illustrations.\n← Previous: The self-improving harness [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Loop talk slide: Long runs with a human in the loop [link: /ai-harness-engineering/talk/loop-engineering/slides/#/long-running-autonomy]\nNext: Case studies → [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

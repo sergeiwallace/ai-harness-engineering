@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/controls-and-ablations.html",
+ "title": "Negative controls and ablations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "f294d5774a5ad16653205c62f59c09d9cafc2a96fab7e87ff789434a61d5667f",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "0da173a23fe27c8a21730a63c35e5001f8056e72c7cb850623107aacb1478f4e",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "8fa6c06fc925279c2f3320e394fdd23aaaf9863b6b40560a6ed6b8185c6aa8ae",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "c1657f9271ed454fe4caeb54d1e25167ba773030796cbba974389a893bce9626",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lead, five short key points and a labelled grader diagram, with no multi-sentence paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "4d0073055223740e1bfe240c79a2d9b1afd7ea29092cec8a2976d3ce5f3a8afc",
+   "verdict": "pass",
+   "reason": "The control flow diagram (screen 1) and the ablation bar chart (screen 3) are both undistorted, with even boxes, same-size arrows, labelled parts, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "cfbe78ac879799bfd243eccf0958cca545499ba5e9bf670cc5bfbe7aabd479fa",
+   "verdict": "pass",
+   "reason": "Across all five screens, prose runs at most two lines, such as the screen 3 figure caption and the screen 5 source bullets; no paragraph exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "ef783c75cd7f212371d2cf4dd701887a85f52a462f71b1c95d6b95c1250f9fa4",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', fits one screen (largest 719 px) and makes one point with its heading and one table, figure or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "515b24c633d5411eeb8751e99f5df62deab9d516ba19a4e8e4e11052944e7e0e",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, figure or list after at most one short sentence, and the blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "a959ea97bd8db149453d5bd6613bcf14476421a61beee3fa4e1a3657f52497ae",
+   "verdict": "pass",
+   "reason": "Every content section has a closing Read more line linking deeper pages or named sources, from What a control is through What goes wrong; longer detail sits in two expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "f4d51558350cf03ba49890d6f571540def2e6a7149d2a887d59575c59fe80a86",
+   "verdict": "pass",
+   "reason": "The ablation section gives a worked example with scores 27, 34, 28, 35 and 34 of 40, the controls and METR sections are comparison tables, and 'What goes wrong' is a table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "0592d60dd25a5116faef110d8f46af3bab8d37f0346abbbede1c4b8b0139005f",
+   "verdict": "pass",
+   "reason": "The word list near the top defines grader, baseline, keep rule, held-out split, climb and benchmarks; other terms are explained inline; Try This Monday uses only chat apps.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "A word list near the top defines grader, baseline, keep rule, held-out split and eval, other terms are explained inline, and Try it uses only claude.ai, Desktop or Copilot Chat."
+    },
+    {
+     "verdict": "fail",
+     "reason": "Terms like 'runs per case' in the control table and 'METR' in the Why it matters table are never explained at first use or in the word list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The word list near the top defines grader, baseline, keep rule, held-out split, climb and eval, other terms are explained in the tables, and Try this Monday uses only chat apps."
+    },
+    {
+     "verdict": "fail",
+     "reason": "Central terms \"agent\" and \"candidate\", plus code-test ideas like \"scoring code\", are never explained and are missing from the opening word list, so chat-only users may stall."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "a08344373fdc99d4b3d8953e52f1af31bcb64ff0a33696b5350c1f282653440e",
+   "verdict": "pass",
+   "reason": "The METR o3 rates and the ImpossibleBench findings in 'Why it matters' are attributed to named Sources entries; the ablation and control numbers are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "52f564b2c05aa7ff9f7583cabb1f8ed003b57f3b956a3a8758dbac95e3b9ff85",
+   "verdict": "pass",
+   "reason": "Sections run in order: 'What a control is', 'Why it matters', 'How it works', the checklist, 'What goes wrong', 'Try it', then 'Sources' at the end."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13011,
+  "output_tokens": 2964,
+  "cache_read_tokens": 38432,
+  "cache_write_tokens": 25927,
+  "cost_usd": 0.27351
+ }
+}

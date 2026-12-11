@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/beginner-on-ramp.html",
+ "title": "Start here: loops without a custom harness | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "e419884010fe48b93c333ebb488211e05c6218dc0ec942a7516126c78bf92854",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "53c2fe5af6a7a5e509a9d120778d6e488e9addcbe020affdcfed0b86f332c724",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "8ff912f5c76174ff6b5775e1de07547b39e835185965923763ab2c24fc5b28cc",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "60ce7e0ec1e1a229ab0f59cd6aa970fddb055e2bac72e2baa360d26c4da173b0",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lede, three short key points and the full labelled agent-loop diagram, with no multi-sentence paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "8c527bbc75eae9e057197e60e33d409c5cd970b8073080591777be1693957d3c",
+   "verdict": "pass",
+   "reason": "Both diagrams, the agent loop on screen 1 and the hand-run loop on screen 3, are undistorted, have labelled boxes and arrows of matching size, and explain clear ideas."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "b481482bf8fe8c4d0fd35531b0e90e223362c3e26ce962828e8d69268e789b61",
+   "verdict": "pass",
+   "reason": "The longest prose on any screen is two lines, such as the chat-app paragraph on screen 2 and the coding-agent intro on screen 5."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "44c6985d72c63718963d706cf3006eb3f39d73a2a0a8d329b104be06c23ff3dd",
+   "verdict": "pass",
+   "reason": "Every counted section, from \"Words on this page\" to \"Try it\", is at most 595 px tall and carries one point through a single table, figure or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "d90cf4650f2b5a4994421303c1dee3f275ef4318382ef4981d31779b36f557f1",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, list or labelled diagram, with at most one sentence of up to two lines before it, and clear spacing."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "2ee54bb4d7d46b8ce38a8f6e9b53b552203f4f1521e76f22bcdd3e1bfccfd6bd",
+   "verdict": "pass",
+   "reason": "Every content section, from \"Words on this page\" to \"What goes wrong\", ends with a Read more line, and long detail sits in expandable blocks such as the worked score sheet."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "07746e95a7453a12b1a143a9898eaca78ade46547c627875b73625f88e0acf71",
+   "verdict": "pass",
+   "reason": "The score sheet worked example gives ticket-by-ticket scores (6, 9, 9 of 10); \"What made it a loop and not a guess\" compares without and with; \"What goes wrong\" tables pitfalls."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "857e574e29c98611a62bb2d01e8ed535cb405352598078110d1b7ed31f652694",
+   "verdict": "pass",
+   "reason": "Word list near the top defines agent, case set, grader and eval; later terms like hooks, MCP and git diff are glossed inline; the Try-it box uses only a chat app and spreadsheet.",
+   "readings": [
+    {
+     "verdict": "fail",
+     "reason": "In the section \"Move the check out of your head\", the example \"the output is valid JSON\" uses JSON without explaining it, and the word list leaves it out."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The word list near the top and inline glosses (harness, MCP servers, hooks, skills, git diff --stat) explain the terms, and the Try-this-Monday box uses only a chat Project or Copilot Chat and a spreadsheet."
+    },
+    {
+     "verdict": "fail",
+     "reason": "\"JSON\" in the 'Move the check out of your head' table and \"ReAct pattern\" in the first figure caption are never explained for a chat-only user."
+    },
+    {
+     "verdict": "fail",
+     "reason": "In 'Move the check out of your head', 'valid JSON' is used with no explanation, and the word list near the top does not define it."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "f9469e34046c4756f54164f73358b54fe7c1a57bc5d4a0187499ee198a4fd152",
+   "verdict": "pass",
+   "reason": "Each outside claim matches a Sources entry: ReAct, the tools-in-a-loop definition, 20 to 50 failures with per-case comparison, and binary labels; ticket figures are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "d94488d7c261bab25027f798ebda53a90904779d1e30a20f3ea7a89f7e12a06b",
+   "verdict": "pass",
+   "reason": "The page defines agent and harness, notes that nothing checks the agent's work, then runs the hand loop and coding-agent version, then 'What goes wrong', 'Try it', Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3714,
+  "cache_read_tokens": 56842,
+  "cache_write_tokens": 35821,
+  "cost_usd": 0.364753
+ }
+}

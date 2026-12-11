@@ -1,0 +1,147 @@
+{
+ "schema": 1,
+ "page": "/talk/loop-engineering/",
+ "title": "Self-Improving AI Loops: Hill-Climbing with Evals | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "3da245632e6cd57457dc31ef1d854619d2f0c60ff7527e92c4fdcb3d5805555e",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "9fde5e648f4ee83dfe24e7e4b48c283061312a31142713dd951d5bff284ca55b",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "12b3c94e15b798937f1469c31354bbffc3a5eebca72cf80684d4806715380dec",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "48b4b0218739e6e86fefb2ed711479eb94d59fe712c7565d698aa3e625e147d8",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle, three short key-point bullets, and the full labelled loop diagram, with no paragraph before the list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line subtitle rather than a paragraph, three short key-point bullets, and the full labelled loop diagram below them."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line subtitle, three short key points and the full labelled loop diagram, with no paragraph before the list."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "ad915a213dba169b63c7f2bedbf3fcab9e7d57960b3d7ea4820f6042338f2bb9",
+   "verdict": "pass",
+   "reason": "Screen 1's only diagram, the change–run–compare–keep/throw loop, has consistent boxes and matching arrowheads, labels every part, stays undistorted at 200% zoom, and explains the loop.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Screen 1's single loop diagram uses matching boxes and evenly sized arrows, labels every step and branch, and stays undistorted at 200% zoom."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The one diagram, the loop on screen 1, is undistorted at both zoom levels, has labelled boxes and arrowheads of one size, and shows the change-score-keep loop."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "eb6f3f209e30dd33fc83a1c596ee4b94c98a610dc8af22d2d00b5c2ee7ca0150",
+   "verdict": "pass",
+   "reason": "With blocks closed, the longest paragraphs are two lines: \"Why it matters\" on screen 2 and \"Sources\" on screen 3. Everything else is lists, tables or one-liners."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "fe2bdb7194d32b7c22b214a43bfded4a83b5dd2b27d902470c0a0ce3b116ef5f",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section is one sentence and links with no figure, table or list, and \"The path\" grid has 15 cards, not a short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "bd921c4e849067e5f273492be960472de0d7ad76054bf41c4bba0e4027eb0458",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section has only a two-line sentence and a line of Read-more links, with no figure, table or list on its screen."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "7492c9123678fd58b7d0e7f6577317ddfc58d81e7ccfdc788516ce008c41e9eb",
+   "verdict": "pass",
+   "reason": "The path, Words on this page, Why it matters, Presenting from this site and Slides each end with a Read more link; the long lists sit in expandable blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The path, Words on this page, Why it matters, Presenting and Slides sections each end with a Read more link, and the long slide and source lists sit in expandable blocks."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The path, Words, Why it matters, Presenting and Slides sections each end with a Read more link, and the slide lists and sources sit in expandable blocks."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "a8dbe59e54a55f53eb530524266c04ff6b8106cfc5cb600790e29193b855a3ae",
+   "verdict": "fail",
+   "reason": "The 'Why it matters' section only links to other pages for the worked example and failure modes; this page has no numeric worked example, comparison table or failure table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "48f2986b8cb2d1ea866379a5f165290cf2dd69fc9ce46c2c0dbc1122a52a61fa",
+   "verdict": "fail",
+   "reason": "Key points use \"case set\", \"graders\" and \"evals\" before any definition. The word list sits below the long stop list, past the first two screens, and never defines \"case set\" or \"grader\"."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "b680016ea4522a668b10baf9b3483382b1ac6eb519bde32da13b889ad1a226a0",
+   "verdict": "pass",
+   "reason": "The page's numbers are the talk's own timings and counts. Its one outside claim, that the LangChain post states no figure license, names a source in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "717c7b70bee9b46f389504c34d34dcf27b9053cf0924d3bf4b41d01e7d91a0db",
+   "verdict": "fail",
+   "reason": "The page has an intro, \"Why it matters\" and \"Sources\", but no section on what goes wrong or a try-it section; those appear only as links to other pages."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13011,
+  "output_tokens": 3126,
+  "cache_read_tokens": 41180,
+  "cache_write_tokens": 20672,
+  "cost_usd": 0.248776
+ }
+}
