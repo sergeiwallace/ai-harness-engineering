@@ -41,6 +41,8 @@ The terms and method follow Anthropic's [Demystifying evals for AI agents](https
 | Scorecard | the pass or fail for every case | 26 of 30, with the four failures named |
 | Keep rule | when a new version replaces the old one | keep it only if no reliable case broke |
 
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+
 ## Why it matters
 
 | Without an eval | With an eval |
@@ -67,6 +69,8 @@ Anthropic's guide separates two suites, and a loop needs both.
 
 </details>
 
+Read more: [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}), [AI Evals: Everything You Need to Know](https://hamel.dev/blog/posts/evals-faq/)
+
 ## This section in six pages
 
 | Step | Question it answers | Page |
@@ -77,6 +81,8 @@ Anthropic's guide separates two suites, and a loop needs both.
 | 4. Repeated runs | Was that pass luck? | [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) |
 | 5. Controls | Can my graders say no? | [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}) |
 | 6. Benchmarks | Why not use a public leaderboard? | [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}) |
+
+Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }})
 
 ## How it works: one climb with numbers
 
@@ -112,6 +118,8 @@ A one-case move on ten held-out cases can be noise. A two-case drop while the de
 
 </details>
 
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }})
+
 ## The case set: tune on some, hold some back
 
 | Split | Used for | Who may see the results |
@@ -132,6 +140,8 @@ A one-case move on ten held-out cases can be noise. A two-case drop while the de
 
 </details>
 
+Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }})
+
 ## Run each case more than once
 
 | View of a case | It counts when | Used for |
@@ -140,6 +150,8 @@ A one-case move on ten held-out cases can be noise. A two-case drop while the de
 | Reliable | every run passed for the last kept version | the guard: a change that breaks one is reverted |
 
 The same prompt on the same input gives different outputs on different runs. Three runs per case are enough to flag an unstable case, and they are weak proof that a case is solid. [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) has the numbers.
+
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }})
 
 ## What goes wrong
 
@@ -151,6 +163,8 @@ The same prompt on the same input gives different outputs on different runs. Thr
 | Every case is used for tuning | the score climbs and real work does not improve | hold some cases back |
 | Only the total is read | a case that always passed breaks unnoticed | compare case by case |
 | The checks never use the product | every check passes and the page is broken | check it the way a person uses it, as on [Graders]({{ '/sections/24-evaluations/graders.html' | relative_url }}) |
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }})
 
 ## Try it
 
