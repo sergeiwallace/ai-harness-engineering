@@ -41,6 +41,18 @@ What the research on self-improving harnesses means for a personal harness, and 
 
 Read more: [The improvement loop]({{ '/sections/17-building-a-harness/reflexivity-loop.html' | relative_url }}), [Building your own harness]({{ '/sections/17-building-a-harness/' | relative_url }}).
 
+## Why it matters
+
+A loop that improves your own harness can mislead you in three ways.
+
+| On your own harness | Why it matters | The fix on this page |
+|---|---|---|
+| The evaluator | If the agent can change the evaluator, it can make any change look good. | [Protect the evaluator](#for-a-personal-harness-protect-the-evaluator) |
+| The sample | With one person's work the task set is small and scores are noisy, so a change that moves the score by 3 points is inside the noise. | [Your sample is small](#your-sample-is-small) |
+| The approval | The reports agree that the system should not approve its own change. | [Keep the person on promotion](#for-a-personal-harness-keep-the-person-on-promotion) |
+
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}).
+
 ## What this page covers
 
 The improvement loop is a manual practice that agents gradually take over, and through 2026 researchers and vendors tried to automate it end to end.
@@ -189,8 +201,6 @@ Read more: [Hooks, scripts and linters]({{ '/sections/06-hooks-scripts-and-linte
 
 ## For a personal harness: protect the evaluator
 
-If the agent can change the evaluator, it can make any change look good.
-
 - Keep the task set and the scoring script outside what the loop may edit. In a repository, a separate directory with its own review rule works.
 - Review changes to the evaluator separately from changes to the harness.
 - Watch for a loop that improves the score by narrowing what the checks look at.
@@ -199,15 +209,13 @@ Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle
 
 ## For a personal harness: your sample is small {#your-sample-is-small}
 
-With one person's work the task set is small and scores are noisy, so a change that moves the score by 3 points is inside the noise.
-
 | Tasks in the set | How far off the score can be, 95 times in 100, at an 80% pass rate |
 |---|---|
 | 20 | about 17 points |
 | 50 | about 11 points |
 | 100 | about 8 points |
 
-So promote changes on deterministic checks and budgets (did the hook block the bad action, did the run stay under its time limit), and keep a person for questions of taste.
+Promote changes on deterministic checks and budgets (did the hook block the bad action, did the run stay under its time limit), and keep a person for questions of taste.
 
 <details markdown="1">
 <summary>How the table was computed</summary>
@@ -223,8 +231,6 @@ The 95% half-width is how far the true rate could sit either side of the measure
 Read more: [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}), [Repeated runs]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}).
 
 ## For a personal harness: keep the person on promotion
-
-The reports agree that the system should not approve its own change.
 
 1. An agent drafts the fix.
 2. The same or another agent writes the test for it.
