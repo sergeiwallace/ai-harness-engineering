@@ -22,6 +22,19 @@ You can start an eval-driven loop this week with a chat app, about 30 real outpu
 
 *Six steps to a first eval-driven loop. Diagram drawn for this page.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Eval-driven loop | a loop where a measured score decides which changes are kept |
+| Case | one saved input, with what a good answer must contain |
+| Check | the test that marks an answer pass or fail |
+| Model judge | a second model asked one question about an answer |
+| Keep rule | the rule that decides whether a change stays |
+| Reliable case | a case that passes on every run |
+
+Read more: [Loop Engineering]({{ '/sections/20-loop-engineering/' | relative_url }}) · [Evaluations]({{ '/sections/24-evaluations/' | relative_url }})
+
 ## What you need
 
 | You need | In Claude Desktop, claude.ai or Copilot Chat | In a coding agent |
