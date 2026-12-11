@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="300" viewBox="0 0 960 300" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Share of tax returns with at least 75 percent of fields correct, at launch and six weeks later</title>
+<desc>Two horizontal bars on one scale from 0 to 100 percent. At launch, about a quarter of returns reached 75 percent correct fields. Six weeks later, 86 percent did. From OpenAI's account of self-improving tax agents, 2026.</desc>
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="40" y="36" font-size="22" fill="#5b6474">Share of tax returns with at least 75% of fields correct</text>
+<line x1="40" y1="56" x2="40" y2="280" stroke="#1f2a44" stroke-width="2"/>
+<text x="56" y="90" font-size="24" fill="#1f2a44">At launch</text>
+<rect x="41" y="104" width="175" height="50" fill="#e6f2f1" stroke="#0f766e" stroke-width="2"/>
+<text x="232" y="139" font-size="28" font-weight="700" fill="#5b6474">about 25%</text>
+<text x="56" y="200" font-size="24" fill="#1f2a44">Six weeks later, after the loop turned reviewed errors into evals</text>
+<rect x="41" y="214" width="602" height="50" fill="#0f766e"/>
+<text x="659" y="249" font-size="28" font-weight="700" fill="#0f766e">86%</text>
+</svg>
