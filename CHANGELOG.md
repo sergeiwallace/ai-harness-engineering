@@ -15,6 +15,27 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.11.0] - 2026-12-11T13:20:03Z
+
+[Pull request #58](https://github.com/sergeiwallace/ai-harness-engineering/pull/58): Add a further reading page to Loop Engineering: six themes, 47 verified sources, four of them woven into existing pages, and a stop-rule wording fix.
+
+### Added
+
+- `assets/images/20-loop-engineering/reading-map.svg`
+- Further reading: loops, evals and self-improving harnesses (`sections/20-loop-engineering/further-reading.md`)
+
+### Changed
+
+- `_data/pages.yml`
+- `assets/images/10-orchestration/climb-rounds.svg`
+- Hill-climbing and quality ratchets (`sections/10-orchestration/hill-climbing.md`)
+- Building your own harness (`sections/17-building-a-harness/overview.md`)
+- Hill-climbing and its traps (`sections/20-loop-engineering/hill-climbing-traps.md`)
+- Loop Engineering (`sections/20-loop-engineering/overview.md`)
+- The self-improving harness (`sections/20-loop-engineering/self-improving-harness.md`)
+- Benchmarks and saturation (`sections/24-evaluations/benchmarks.md`)
+- Evaluations (`sections/24-evaluations/overview.md`)
+
 ## [0.10.11] - 2026-12-11T13:06:54Z
 
 [Pull request #51](https://github.com/sergeiwallace/ai-harness-engineering/pull/51): Carries pull request #31: present mode shows each stop's content once and reflows at 100 to 250 percent zoom, the top bar names the slide's deck and the last-updated line drops its slide link. The talk page opens with its path as a numbered strip and three one-line definitions, and folds its slide tables and sources; the title slide's diagram is larger; the posts and guides sources take two slides; the slide screenshots are retaken.
