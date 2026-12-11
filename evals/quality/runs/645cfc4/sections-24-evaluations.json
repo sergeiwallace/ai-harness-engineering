@@ -1,0 +1,128 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/",
+ "title": "Evaluations | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "d5e1912afc8e684dfe94bc1d38a7652082a076ba62157e9f48c506494ecf5463",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "424da463ac537d8936872d74155691e34953e5271eb7477842f150c5c9a945ff",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "59297a121eeebc39a3734f82867baa4d9a7a0f15683fdacb5a41c53195d4015e",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "1fc3956907ce8f328d237b76bac0776bdb219a7485b5f33acc151b829e1b20fe",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence definition, five short key points and the full labelled case-set diagram; no multi-sentence paragraph precedes the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "3a795ec0cbaff023394f11dd0131e34539cd129534539982c24e50b49193a8a9",
+   "verdict": "pass",
+   "reason": "All three figures (case-set grid on screen 1, eval loop on screen 2, bar chart on screen 4) are uniform, undistorted, fully labelled, with consistent arrows and clear ideas."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "a325a31875d6e1f2da25c120654bfb7e98f46d0af1d104bc2fa9ad26624b8c22",
+   "verdict": "pass",
+   "reason": "No paragraph runs past two lines on any screen; the longest, the eval-need paragraph on screen 3 and the figure captions on screens 2 and 4, wrap to two."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "4959bb1331a9901e68b2f4dc7e64313b46b41b893e2fdffdf57f736f17d34b44",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' through 'Try it', measures under 1080 px and pairs its heading with one table, chart, diagram or short list making one point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "7e14645d0b1477e4a749f4f2e7db859fa564536c9d58841a0d213aaeeace9b14",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, figure or list, with at most one short line before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "797eb4bab1c2e62ae0a5c1f68f75fbc83125c2705c8c27c805d15ed3dacaead8",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line to a deeper page or named source, and longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "1baaa1c04088d0761efbd8f7702cf898cb71c8b0996926bfc55088fef890ff18",
+   "verdict": "pass",
+   "reason": "The page has a worked example counting 40x3 runs and per-version scores, a 'Without an eval / With an eval' comparison table, and a 'What goes wrong' table with fixes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "9be8a47ea0fa634331bfc7ccaab3a2b99210b40cde231a211c6084d9bb565a14",
+   "verdict": "pass",
+   "reason": "The early 'Words on this page' list and table glosses explain eval terms at first use, and the Try it box uses only a chat app and a spreadsheet.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "A word list on the opening screens defines eval, case, grader, model judge, agent loop and climb; later terms get tables; Try it needs only a spreadsheet and chat."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The 'Words on this page' table near the top defines eval, case, grader, model judge, agent loop and climb; the Try-it box needs only a chat app and a spreadsheet."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "34d1661b60803314248df5669cf67dd2de87beec1a01e340e7a75b74df8a7335",
+   "verdict": "pass",
+   "reason": "Sources ties capability and regression suites, repeated trials, held-out sets and averages hiding regressions to Anthropic, Husain and LangChain, and marks the climb numbers illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "525637ecf6cb810f4d43f17b6f7d77e50c468e6082cd1284695a89582015eaec",
+   "verdict": "pass",
+   "reason": "Sections run in order: \"What an eval is\", \"Why it matters\", \"How it works: one climb with numbers\", \"What goes wrong\", \"Try it\", then \"Sources\"; nothing is out of sequence."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3042,
+  "cache_read_tokens": 54325,
+  "cache_write_tokens": 33879,
+  "cost_usd": 0.333309
+ },
+ "carried_from": "29808a3"
+}

@@ -1,0 +1,137 @@
+{
+ "schema": 1,
+ "page": "/sections/10-orchestration/hill-climbing.html",
+ "title": "Hill-climbing and quality ratchets | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "03684043dac3133d3b46a6ccd1bfa269894d0b60c1c4f8339320363ec78bf929",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "81369a8d68e53765db7d50ac21bd6a31a2e81f47f8742a463e362e8c53ffe4ed",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "28e8dcbd23d4c78dc7dddea8664d3da7d1eccbe358994b463c248b777f19a8f4",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "a328f774cb95cc78ee9059ddffdc045534908e5d472eba70f8df584a3a6b5c48",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle, four one-line key points and a fully labelled hill-climb chart, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "6d367c19368cb1b555a62fd35902f8dc5d6a34451417b1e65db670adc70cf22f",
+   "verdict": "fail",
+   "reason": "The Wikimedia surface plot on screen 4 has only a formula and no labels marking the lower peak, higher peak or axes, so its parts are unlabelled."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "6a21ece04c72e729d7e573a690aca50f3085c08eba5a04d83194517878fb645e",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest paragraphs, such as the intros under 'How it works' and 'Quality ratchets' on screen 3, run two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "a6d6241a333ecfdc0e7ec04724514c8a061eb2bca2c5546dbd4a39317ac1fb71",
+   "verdict": "fail",
+   "reason": "In \"Local maxima\", the figure is a wireframe surface labelled only with a math formula, with neither peak marked, so this audience cannot see the point at a glance."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "21edd2c9abcdc88a71dd5808a7598d0598c7bd781658b8d52cf279c4c21165d3",
+   "verdict": "fail",
+   "reason": "In the \"Local maxima\" section, the only visual is an unlabelled surface plot with no marked local or global peak, so it is not an explanatory figure."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "9cb0ee09fdc950b665679ed9385097ad08c01f6bc988213cf9434bb01a8c2e5c",
+   "verdict": "pass",
+   "reason": "Every content section, from \"The loop: four rules\" through \"What goes wrong\", ends with a Read more line, and the code, script and step-by-step detail sit in expandable blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every content section from 'The loop: four rules' to 'What goes wrong' ends with a Read more line, and code, script and step lists sit in expandable blocks."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from \"The loop: four rules\" through \"What goes wrong\", ends with a Read more line to deeper pages; code, script and baseline detail sit in expandable blocks."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "c60a7bbc35b9159b3e7aa9e59074ff72c067dd8006e3261c58a2b465c205568d",
+   "verdict": "pass",
+   "reason": "The 'one climb, round by round' table works 38/50 to 45/50, the 'Ratchet or target' table compares the two, and 'What goes wrong' tables pitfalls with remedies."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "37ea2a9959d289f92f7bb18540cf41ede2d4747d0233cd5164839b640b595cd5",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know, such as temperature, commit, CI job, pre-commit hook, held-out set, turn clause and compaction, are neither explained nor in the word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "70c46d8fbb5178e3f580a3d6a008cb37490c129f4e6f02ae375669e3c85c0a53",
+   "verdict": "fail",
+   "reason": "The 'Running a climb in Claude Code' section states a 1,000-agent run cap, but the Sources list ties the workflows docs only to the prompt pattern, not this number."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f006165f8fa8ecf9eaeeeadbe8557042e6f07a11561244cdeee22700f6a3066c",
+   "verdict": "pass",
+   "reason": "Sections run in order: key points and the loop, 'Why it matters', 'How it works', then 'What goes wrong', 'Try it' and finally 'Sources' at the end.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The page runs key points and the four-rule loop, then 'Why it matters', 'How it works' and the ratchet sections, 'What goes wrong', 'Try it', and Sources last."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Key points and definitions come first, then 'Why it matters', 'How it works' and the Claude Code and ratchet sections, then 'What goes wrong', 'Try it' and 'Sources'."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3135,
+  "cache_read_tokens": 51505,
+  "cache_write_tokens": 34875,
+  "cost_usd": 0.340212
+ }
+}

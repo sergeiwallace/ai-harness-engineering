@@ -6,14 +6,15 @@ manifest):
 
     page_judge.py run --captures <dir> --out <run dir> [--mode criterion|page] [--jobs 4]
                       [--carry-from <run dir>]
-    page_judge.py confirm --captures <dir> --run <run dir> --needed <file>
+    page_judge.py reread --captures <dir> --run <run dir> --needed <file> [--jobs 4]
 
 `run` writes one verdict file per page and run.json. A page already judged by the same judge
 on the same capture is left as it is, so a run can be resumed. With `--carry-from`, a page
 whose capture is byte for byte the one that earlier run judged, by the same judge, takes that
 run's verdict and is not judged again. The verdict names the run it came from and its calls
-stay in that run's cost. `confirm` judges once more the criteria that page_score.py listed as
-dropped and stores the second verdict beside the first.
+stay in that run's cost. `reread` reads again the criteria that page_score.py listed, as many
+times as it asked for each, and stores every reading beside the first in the verdict file. It
+refuses a capture that is not the one the run judged. Its calls are counted apart in run.json.
 
 As the engine's wrapper for an `llm` grader:
 
@@ -504,7 +505,7 @@ def cmd_run(args) -> int:
     return 1 if failed else 0
 
 
-def cmd_confirm(args) -> int:
+def cmd_reread(args) -> int:
     model = args.model or os.environ.get("PAGE_JUDGE_MODEL")
     if not model:
         raise SystemExit("give the model id with --model or PAGE_JUDGE_MODEL")
@@ -513,27 +514,63 @@ def cmd_confirm(args) -> int:
     instructions = INSTRUCTIONS.read_text(encoding="utf-8")
     run_dir = Path(args.run)
     needed = json.loads(Path(args.needed).read_text(encoding="utf-8"))
-    total = empty_usage()
-    for item in needed:
-        slug, cid = item["slug"], item["criterion"]
-        verdict_path = run_dir / f"{slug}.json"
-        verdict = json.loads(verdict_path.read_text(encoding="utf-8"))
-        if verdict["judge"]["model"] != model:
-            raise SystemExit(f"{slug}: the run was judged by another model")
+    verdicts: dict[str, dict] = {}
+    manifests_by_slug: dict[str, tuple[dict, Path]] = {}
+    for slug in sorted({item["slug"] for item in needed}):
+        verdict = json.loads((run_dir / f"{slug}.json").read_text(encoding="utf-8"))
+        if verdict["judge"]["id"] != judge_id(model, verdict["judge"]["mode"]):
+            raise SystemExit(f"{slug}: the run was judged by another judge")
         manifest_path = Path(args.captures) / slug / "manifest.json"
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        row = next(c for c in verdict["criteria"] if c["id"] == cid)
-        if rubric[cid]["decided_by"] == "capture":
-            row["confirm"] = {"verdict": row["verdict"], "reason": "Decided by the capture in code, so a second reading is the same."}
-        else:
-            found, part = judge_one(bedrock, model, instructions, manifest, manifest_path.parent, rubric[cid])
-            add_usage(total, part)
-            row["confirm"] = found
-        verdict_path.write_text(json.dumps(verdict, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{slug}: criterion {cid} first {row['verdict']}, second {row['confirm']['verdict']}", flush=True)
+        text = manifest_path.read_text(encoding="utf-8")
+        if sha256_text(text) != verdict["manifest_sha256"]:
+            raise SystemExit(f"{slug}: the capture is not the one this run judged")
+        verdicts[slug] = verdict
+        manifests_by_slug[slug] = (json.loads(text), manifest_path.parent)
+
+    def work(item: dict) -> tuple[list[dict], dict]:
+        manifest, base = manifests_by_slug[item["slug"]]
+        found, used = [], empty_usage()
+        for _ in range(item.get("readings", 2)):
+            reading, part = judge_one(bedrock, model, instructions, manifest, base, rubric[item["criterion"]])
+            found.append(reading)
+            add_usage(used, part)
+        return found, used
+
+    todo = [item for item in needed if rubric[item["criterion"]]["decided_by"] != "capture"]
+    total = empty_usage()
+    failed = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(args.jobs, 4)) as pool:
+        futures = {pool.submit(work, item): item for item in todo}
+        for fut in concurrent.futures.as_completed(futures):
+            item = futures[fut]
+            slug, cid = item["slug"], item["criterion"]
+            try:
+                found, used = fut.result()
+            except Exception as exc:
+                failed += 1
+                print(f"{slug}: criterion {cid} not read: {exc}", file=sys.stderr, flush=True)
+                continue
+            row = next(c for c in verdicts[slug]["criteria"] if c["id"] == cid)
+            row.setdefault("readings", []).extend(found)
+            add_usage(total, used)
+            (run_dir / f"{slug}.json").write_text(
+                json.dumps(verdicts[slug], indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+            earlier = [row["confirm"]] if row.get("confirm") else []
+            votes = [row["verdict"], *[r["verdict"] for r in earlier + row["readings"]]]
+            print(f"{slug}: criterion {cid} readings {', '.join(votes)}", flush=True)
+    meta_path = run_dir / "run.json"
+    if meta_path.is_file():
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        again = meta.get("rereads") or empty_usage()
+        again.pop("cost_usd", None)
+        add_usage(again, total)
+        again["cost_usd"] = cost_usd(again, prices())
+        meta["rereads"] = again
+        meta_path.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     total["cost_usd"] = cost_usd(total, prices())
     print(json.dumps(total))
-    return 0
+    return 1 if failed else 0
 
 
 def split_prompt(prompt: str) -> tuple[str, str, str]:
@@ -585,15 +622,16 @@ def main() -> int:
     run.add_argument("--commit", default="")
     run.add_argument("--price-source", default="")
     run.add_argument("--carry-from")
-    confirm = sub.add_parser("confirm")
-    confirm.add_argument("--captures", required=True)
-    confirm.add_argument("--run", required=True)
-    confirm.add_argument("--needed", required=True)
+    reread = sub.add_parser("reread")
+    reread.add_argument("--captures", required=True)
+    reread.add_argument("--run", required=True)
+    reread.add_argument("--needed", required=True)
+    reread.add_argument("--jobs", type=int, default=4)
     args = ap.parse_args()
     if args.cmd == "run":
         return cmd_run(args)
-    if args.cmd == "confirm":
-        return cmd_confirm(args)
+    if args.cmd == "reread":
+        return cmd_reread(args)
     return cmd_engine(args)
 
 

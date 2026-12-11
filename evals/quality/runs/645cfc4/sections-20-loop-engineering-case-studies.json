@@ -1,0 +1,137 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/case-studies.html",
+ "title": "Case studies | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "45a8d28841bb68bf64944c6403cb3435f1a5ebd40560d941d248c77327593de5",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "277fdc3d3da45f1e65dc00f1ca3add57e1d45146e83159501ac050de396454c3",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "e19e3500da4860b24063b252e81ad01ad77a89a8bb38ee5153fbff902238dc9e",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "4726bf94d6914305c58d24d535c102497643ad9d3ce291220c99a9272fa44ffb",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead and then five short key points, followed by a labelled three-box diagram of the cases, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "830764e127b2803e94602a982debb1293c1b860ea86bf9640ba2b62dbda71f4f",
+   "verdict": "pass",
+   "reason": "The three-box case diagram on screen 1 and the tax-return bar chart on screens 2–3 are uniform, undistorted, fully labelled, and each conveys a clear idea.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The three-box case diagram (screen 1) and the tax-return bar chart (screens 2–3) are uniform, undistorted at both zooms, fully labelled, arrow-free, and each states a clear idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The three-box case figure on screen 1 is uniform and fully labelled, and the tax bar chart on screens 2–3 has labelled bars drawn in proportion (25% vs 86%)."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "01613ce1ff852a90330a30240bc085f3118665837ba0dfba33225a3bed81a2d8",
+   "verdict": "pass",
+   "reason": "Across all six screens, every paragraph, caption, list item and table cell runs three lines or fewer. The longest are the two-line chart caption and list items on screens 3 and 6."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "b47a75f72abea1229aa0c0c12ebe6ed5b623b1a427ae665fcc14aac7d7797806",
+   "verdict": "fail",
+   "reason": "Several sections stack multiple elements: \"Why it matters\" has a chart, a four-row table and bullets, and \"This site: every check passed\" pairs a five-step list with a table."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "89d8332fc6e4b1a0720c7b064ec55a26f817cb00afedaa465787a44dd6fda277",
+   "verdict": "pass",
+   "reason": "Every section opens with a table, chart or list on its first screen, preceded by at most one short line (\"What happened:\", Regulated documents' one sentence), with clear spacing between blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section opens with a table, chart or list on its first screen, with at most one short line before it, as in \"Regulated documents\"; blocks are clearly spaced."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section opens with a table, chart or list on its first screen, with at most one short line before it, as in \"Regulated documents\", and blocks are spaced."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "9669d7c71e5e9e7ebe722591c47fa63c806e8dbdbd2f7497d9914ef57da7954e",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page through What goes wrong, ends with a Read more line, and the longer detail sits in two expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "a5e1bfadaab921c86d116e131bd53f53431930be9afd8cc489740e218f0b9aaa",
+   "verdict": "pass",
+   "reason": "The worked example has concrete numbers (46 tests, 0 findings, 24 steps); the published-loops and cases-at-a-glance tables compare cases; the 'What goes wrong' table lists breaks."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "7c02322a24955f0a70fc3a85877ae079a759d2c716d5883af5579ab6936134f9",
+   "verdict": "fail",
+   "reason": "The word list on the first screens skips terms a chat-app user would not know, including eval, grader, model judge, pull request, suite and case set, which are used unexplained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "a2440aa86d02c7d38cff51d1d8ce46d9bd587756114ddd5a4393625d4ccecd65",
+   "verdict": "pass",
+   "reason": "Every outside figure (tax agents' 86 percent, autoresearch's 5 minutes and 12 an hour, Deep Agents' 52.8 to 66.5, Husain's 33 to 95) has a matching entry in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "52d86d932200f12c4cb8d0796c28cdb9cd02e92899f89c39d0758fd275818aa7",
+   "verdict": "pass",
+   "reason": "Sections run in order: intro and cases at a glance, 'Why it matters', the case sections showing how each loop works, 'What goes wrong', 'Try it', then Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 14244,
+  "output_tokens": 3211,
+  "cache_read_tokens": 45851,
+  "cache_write_tokens": 28379,
+  "cost_usd": 0.299487
+ }
+}
