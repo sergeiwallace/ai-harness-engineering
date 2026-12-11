@@ -13,24 +13,52 @@ A 42-minute talk, then 3 minutes of questions, on agent loops that score each ch
 
 {% assign deck_url = "/talk/loop-engineering/slides/" | relative_url %}
 
-<ol class="talk-path" aria-label="The talk's path, stop by stop">
-{% for stop in site.data.loop_talk.stops %}<li><a href="{{ stop.url | relative_url }}">{{ stop.title }}</a><span class="talk-path-min">{{ stop.minutes }} min</span></li>
-{% endfor %}</ol>
+**Key points**
 
-| Term | In one line |
-|---|---|
-| Harness | Everything around the model that lets it work on your task: instructions, tools, permissions and checks |
-| Loop engineering | Designing the loops around an agent: what it gets, what checks its output and what happens next |
-| Hill-climbing | Make one change, score it, and keep it only if the score went up |
+- The loop: change one thing, run the evals, and keep the change only if the score went up.
+- You leave with a case set, graders and a keep rule you can build on Monday.
+- Every stop has a long version on this site, with sources.
+
+![Three boxes in a row, then a choice. Change one thing: a prompt or a setting. Run the evals: the same tests every time. Compare the score with the best so far. If the score went up, keep the change. If it did not, throw the change away. A dashed arrow returns to the first box: the next change starts from the best kept so far.]({{ '/assets/images/talk-loop-engineering/hill-climbing-loop.svg' | relative_url }})
+
+*The loop this talk is about. Diagram drawn for this page.*
 
 [Present from this site]({{ '/talk/loop-engineering/?present' | relative_url }}){: .btn .btn-primary }
 [Present the slides]({{ deck_url }}){: .btn target="_blank" rel="noopener" }
 
+## The path, stop by stop
+
+<ol class="talk-path" aria-label="The talk's path, stop by stop">
+{% for stop in site.data.loop_talk.stops %}<li><a href="{{ stop.url | relative_url }}">{{ stop.title }}</a><span class="talk-path-min">{{ stop.minutes }} min</span></li>
+{% endfor %}</ol>
+
+Read more: [Presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | relative_url }}).
+
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Harness | Everything around the model that lets it work on your task: instructions, tools, permissions and checks |
+| Loop engineering | Designing the loops around an agent: what it gets, what checks its output and what happens next |
+| Hill-climbing | Make one change, score it, and keep it only if the score went up |
+| Eval | a repeatable test that scores an output |
+| pass@k | at least one of k attempts succeeds |
+| pass^k | every one of k attempts succeeds |
+| Ratchet | a keep rule that never lets the score go down |
+| Negative control | a known-bad answer the eval must fail, to prove it can say no |
+| Ablation | removing one part of a change to see which part did the work |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}).
+
+## Why it matters
+
+A score tells you whether a change helped, and this loop keeps only the changes it confirms; these three pages hold a worked example, what goes wrong and what to try.
+
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}).
+
 ## Presenting from this site
 
-Press P, or use the first button, and each stop above opens as one screen with a large heading, a diagram and its key points. The arrow keys and Page Up and Page Down move between stops, and P returns to the normal page. The bar at the bottom shows the stop, the minute mark and a link to the matching slides. The [presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | relative_url }}) lists every stop with what to say.
-
-The slides open in a new tab. These keys work in the deck:
+The slides open in a new tab, and these keys work in the deck.
 
 | Key | What it does |
 |---|---|
@@ -40,7 +68,16 @@ The slides open in a new tab. These keys work in the deck:
 | Esc or O | Overview of every slide; click one to jump to it |
 | S | Speaker notes in a separate window, with a timer and the next slide |
 
+<details markdown="1">
+<summary>Presenting from the site itself, and slide addresses</summary>
+
+Press P, or use the first button, and each stop above opens as one screen with a large heading, a diagram and its key points. The arrow keys and Page Up and Page Down move between stops, and P returns to the normal page. The bar at the bottom shows the stop, the minute mark and a link to the matching slides. The [presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | relative_url }}) lists every stop with what to say.
+
 Every slide has a stable address made from its id, such as `talk/loop-engineering/slides/#/the-ratchet`. The lists below link every slide this way.
+
+</details>
+
+Read more: [Presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | relative_url }}).
 
 ## Slides
 
@@ -96,6 +133,8 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 | 36 | [More reading: research (2026)]({{ deck_url }}#/backup-more-reading-research){:target="_blank" rel="noopener"} |
 
 </details>
+
+Read more: [The slide deck]({{ deck_url }}){:target="_blank" rel="noopener"}.
 
 ## Sources
 

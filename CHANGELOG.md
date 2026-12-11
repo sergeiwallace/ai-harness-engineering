@@ -15,13 +15,17 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.11.3] - 2026-12-11T15:19:12Z
+## [0.11.3] - 2026-12-11T15:09:08Z
 
-[Pull request #69](https://github.com/sergeiwallace/ai-harness-engineering/pull/69): Talk stop 1 now says the talk is for anyone using AI chat, Copilot or a coding agent on real work.
+[Pull request #68](https://github.com/sergeiwallace/ai-harness-engineering/pull/68): The talk page opens with three key points and a loop diagram, defines six more terms, and ends each section with a Read more line.
+
+### Added
+
+- `assets/images/talk-loop-engineering/hill-climbing-loop.svg`
 
 ### Changed
 
-- `_data/loop_talk.yml`
+- Self-Improving AI Loops: Hill-Climbing with Evals (`talk/loop-engineering/index.md`)
 
 ## [0.11.2] - 2026-12-11T14:51:54Z
 
