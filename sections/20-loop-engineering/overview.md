@@ -117,7 +117,7 @@ Most people start with one prompt and one answer. Each row adds one loop to that
 4. Keep the change only if the score rose and nothing reliable broke. Otherwise revert.
 5. Repeat until a target, a budget or a no-progress rule stops the loop.
 
-The [loop visualization]({{ '/loop-visualization/' | relative_url }}) animates these steps round by round, with a caption for each one.
+[The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) follows ten rounds of this loop, with the score and the verdict of each one.
 
 <details markdown="1">
 <summary>What the four-loops article leaves to you</summary>

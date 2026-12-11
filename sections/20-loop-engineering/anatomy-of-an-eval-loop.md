@@ -53,10 +53,7 @@ A candidate is one proposed version of the thing being improved: a prompt, a set
 5. The candidate is kept or reverted, and the round is written to the record.
 6. The budget and the stop rule are checked. The next round starts from the best version, not the last attempt.
 
-| Watch it move | What it shows |
-|---|---|
-| [Loop visualization]({{ '/loop-visualization/app/' | relative_url }}) | a baseline, a kept round, a reverted round and the stop rule, one step at a time |
-| [Visualization page]({{ '/loop-visualization/' | relative_url }}) | the controls and what each step means |
+[The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) follows ten rounds, with the score and the verdict of each one.
 
 ## Worked example: five rounds on one prompt
 
