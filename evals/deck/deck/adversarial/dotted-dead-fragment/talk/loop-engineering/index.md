@@ -80,7 +80,7 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 </details>
 
 <details markdown="1">
-<summary>The 7 backup slides</summary>
+<summary>The 8 backup slides</summary>
 
 | # | Slide |
 |---:|---|
@@ -89,8 +89,9 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 | 29 | [Workflows versus agents]({{ deck_url }}#/backup-workflows-vs-agents){:target="_blank" rel="noopener"} |
 | 30 | [Benchmarks and saturation]({{ deck_url }}#/backup-benchmarks){:target="_blank" rel="noopener"} |
 | 31 | [Judge biases and fixes]({{ deck_url }}#/backup-judge-biases){:target="_blank" rel="noopener"} |
-| 32 | [Sources: posts and guides]({{ deck_url }}#/backup-sources){:target="_blank" rel="noopener"} |
-| 33 | [Sources: research papers]({{ deck_url }}#/backup-sources-research){:target="_blank" rel="noopener"} |
+| 32 | [Sources: posts and guides (1 of 2)]({{ deck_url }}#/backup-sources){:target="_blank" rel="noopener"} |
+| 33 | [Sources: posts and guides (2 of 2)]({{ deck_url }}#/backup-sources-2){:target="_blank" rel="noopener"} |
+| 34 | [Sources: research papers]({{ deck_url }}#/backup-sources-research){:target="_blank" rel="noopener"} |
 
 </details>
 
