@@ -156,6 +156,10 @@ page nor throw away a better one. A page whose score is unchanged is kept, since
 ✅ Resolved by Fable orchestrator (talk-loop-coordinator). Criterion that moved it: the requested
 rule, made robust to one noisy verdict. Confidence: medium.
 
+Amended on 2026-12-11 after the first measured step: a changed verdict in either direction is
+settled by the majority of repeated readings, not by one reading. See "A gain read once can be
+one lucky reading" under Implementation state.
+
 ### Validation of each case
 
 | Case kind | Reference | Null | Adversarial |
@@ -310,3 +314,39 @@ Three findings from the first calibration, in `docs/changelog/judge-calibration.
 the instrument in the middle of the climb it measures. Confidence: medium.
 Post-build review: the bands still let an untied source reach 3/5, and criterion 9 still passes
 pages the owner may call too light. Both wait for his verdict on a current page.
+
+### A gain read once can be one lucky reading
+
+The first measured step of the climb found a second weakness in the keep rule. It is the mirror
+of the third finding above.
+
+| What happened | Evidence |
+|---|---|
+| The rule reverted a page that had not changed | From `29808a3` to `bdd6113` the rule said revert on Self-improving systems, criterion 6. The section it judged was the same in both commits |
+| The bar it was held to was one reading | The table at `29808a3` stored a pass from a single reading. Six readings of that unchanged section gave fail, pass, pass, fail, fail, fail |
+| Against the version before the climb the page is up | At `a884167` that criterion already failed, and the page went from 9 to 10 of 12 |
+
+| Option | For | Against |
+|---|---|---|
+| Leave the rule: a gain counts on one reading, a drop is read twice | No change in the middle of the climb | One lucky pass sets a bar that the same page then fails, and good work is reverted |
+| Read a gain twice, like a drop | Symmetric, and cheap | Would not have caught this case: the second and third readings both passed |
+| Settle every changed verdict by the majority of repeated readings | The stored verdict is the one most readings give. On this case four of the six readings fail, so the majority is fail | More judge calls, at about six US cents a reading |
+| Reword criterion 6 until readings agree | Removes the noise at its source | A reworded criterion is a new judge id, so every score before it stops being comparable |
+
+Decision: the majority of repeated readings. When a criterion's verdict for a page differs from
+the stored verdict of the last kept version, in either direction, it is read twice more and the
+majority of three is stored. When the three split two to one, it is read twice more and the
+majority of five is stored. The keep record says how many readings each changed verdict had. The
+extra cost is bounded, because only changed verdicts are read again. Under this rule the step
+from `29808a3` to `bdd6113` is keep: the stored pass was noise, and the page did not drop.
+
+Rewording criterion 6 stays the lasting fix. It waits until after the talk, because it starts a
+new judge id.
+
+✅ Resolved by Fable orchestrator (talk-loop-coordinator), on the session lead's ruling that the
+keep rule compares against the majority of repeated readings and not one lucky reading. The
+counts of three and five are the orchestrator's. Criterion that moved it: a score table must not
+overstate or understate a step because of one judge call. Confidence: medium.
+Post-build review: this record was written before `scripts/page_score.py` applied the rule. Until
+a keep record states its reading counts, it was made under the older rule, and a gain in it rests
+on one reading.
