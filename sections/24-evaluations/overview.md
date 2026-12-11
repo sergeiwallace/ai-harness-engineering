@@ -21,7 +21,7 @@ An evaluation, or eval, is a repeatable test that scores what an AI system produ
 - Hold some cases back. A gain that shows only on cases you tuned on is not a gain.
 - A check has to use the product the way a person does.
 
-![Forty fixed cases: thirty development cases the loop tunes against and ten held-out cases it never sees.]({{ '/assets/images/24-evaluations/case-set.svg' | relative_url }}){: style="width:100%"}
+![Forty fixed cases: thirty development cases the loop tunes against and ten held-out cases it never sees.]({{ '/assets/images/24-evaluations/case-set.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *A case set with held-out cases. Diagram drawn for this page.*
 
@@ -29,7 +29,7 @@ The terms and method follow Anthropic's [Demystifying evals for AI agents](https
 
 ## What an eval is
 
-![Six boxes in a loop: the case set feeds each input to your system, which runs three times and writes outputs. The graders check the outputs and mark pass or fail into a scorecard, which is compared case by case to decide keep or revert.]({{ '/assets/images/24-evaluations/eval-run.svg' | relative_url }}){: style="width:100%"}
+![Six boxes in a loop: the case set feeds each input to your system, which runs three times and writes outputs. The graders check the outputs and mark pass or fail into a scorecard, which is compared case by case to decide keep or revert.]({{ '/assets/images/24-evaluations/eval-run.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *One run of an eval. The graders, box 4, are emphasised: they decide what "good" means, so they decide what the loop climbs toward. Diagram drawn for this page.*
 
@@ -80,7 +80,7 @@ Anthropic's guide separates two suites, and a loop needs both.
 
 ## How it works: one climb with numbers
 
-![Paired bars for three versions of a prompt. Version A passes 21 of 30 development cases and 7 of 10 held-out cases. Version B passes 26 and 8. Version C passes 29 development cases and only 6 held-out cases.]({{ '/assets/images/24-evaluations/climb-held-out.svg' | relative_url }}){: style="width:100%"}
+![Paired bars for three versions of a prompt. Version A passes 21 of 30 development cases and 7 of 10 held-out cases. Version B passes 26 and 8. Version C passes 29 development cases and only 6 held-out cases.]({{ '/assets/images/24-evaluations/climb-held-out.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *Three versions of a ticket-summary prompt, every case run three times. The outlined bar is the one to watch: version C's held-out score falls while its development score rises. Illustrative numbers. Diagram drawn for this page.*
 
