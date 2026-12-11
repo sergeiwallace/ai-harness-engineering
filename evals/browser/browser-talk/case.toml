@@ -1,0 +1,22 @@
+schema_version = 1
+case_id = "browser-talk"
+summary = "Opened in headless Chromium at 1920x1080 from the site built from this tree, the first stop of _data/loop_talk.yml with ?present shows present mode, and the Right arrow key moves through every stop in the order of _data/loop_talk.yml; on every stop present mode is on, the sidebar is hidden, a talk card is shown whose heading is at least 40 px, which has 1 to 4 key points and a visual that has loaded and is at least 30 percent of the window width, and whose heading, points, visual and caption all lie inside the window above the talk bar; no stop logs a script error or a console error other than the browser's failed-resource message, and no request to the site fails or returns HTTP 400 or above (requests to other hosts are not graded, and the site search index is served empty); from the last stop the Left arrow key arrives at the stop before it, and P leaves present mode; at least 10 stops are reached; a screenshot of every stop is saved"
+kind = "regression"
+runner = "command"
+origin = { type = "lesson", ref = "docs/adr/0009-browser-checks-on-the-built-site.md" }
+author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
+prompt = "Run browser_check.py talk on the site built from this commit."
+workspace = { repo = "@self", commit = "@candidate" }
+
+[command]
+argv = ["site-browser-python", "-I", "scripts/browser_check.py", "talk"]
+
+[[graders]]
+type = "exit_code"
+spec = { equals = 0 }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^browser talk: ([1-9]\\d*) of \\1 stops, 0 findings$" }
+blocking = true

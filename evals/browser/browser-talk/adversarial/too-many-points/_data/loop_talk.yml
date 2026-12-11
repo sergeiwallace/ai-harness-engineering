@@ -1,0 +1,190 @@
+title: "Self-Improving AI Loops: Hill-Climbing with Evals"
+talk_minutes: 42
+questions_minutes: 3
+stops:
+  - url: "/talk/loop-engineering/"
+    title: "Self-Improving AI Loops: Hill-Climbing with Evals"
+    minutes: 2
+    slides: [title, who-this-is-for]
+    image: "/assets/images/20-loop-engineering/eval-loop-anatomy.svg"
+    alt: "The eval-driven loop: a goal and case set feed the agent, graders score its candidate, and a ratchet keeps it only if it beats the best so far."
+    caption: "The loop this talk builds. Diagram drawn for this site."
+    points:
+      - "For people who already run a coding agent on real work"
+      - "You leave with a case set, graders and a keep rule"
+      - "Every point has a long version on this site, with sources"
+      - "One more point, number 1, that pushes the card past the bottom of the screen"
+      - "One more point, number 2, that pushes the card past the bottom of the screen"
+      - "One more point, number 3, that pushes the card past the bottom of the screen"
+      - "One more point, number 4, that pushes the card past the bottom of the screen"
+      - "One more point, number 5, that pushes the card past the bottom of the screen"
+  - url: "/sections/20-loop-engineering/beginner-on-ramp.html"
+    title: "Start here: the agent loop and its harness"
+    minutes: 5.5
+    slides: [the-agent-loop, what-a-harness-is, chat-to-harness, manual-loop]
+    image: "/assets/images/20-loop-engineering/agent-loop.svg"
+    alt: "The agent loop: the model reads its context, calls a tool, and the result goes back into its context until it answers."
+    caption: "The ReAct pattern (Yao et al., 2022). Diagram drawn for this site."
+    points:
+      - "An agent is a model calling tools in a loop"
+      - "The harness is everything around it: context files, tools, hooks, tests"
+      - "Tests and checks turn \"the agent says it is done\" into a measurement"
+      - "By hand: 10 tickets, you as grader, keep a change that scores higher"
+  - url: "/sections/20-loop-engineering/from-prompts-to-loops.html"
+    title: "Prompt, context, loop"
+    minutes: 2
+    slides: [prompt-context-loop]
+    image: "/assets/images/20-loop-engineering/prompt-context-loop.svg"
+    alt: "Three nested layers: the prompt inside the context inside the loop."
+    caption: "Layers, not replacements. Diagram drawn for this site."
+    points:
+      - "Prompt engineering tunes one message"
+      - "Context engineering tunes what the model sees at each step"
+      - "Loop engineering tunes what runs around the agent and how it learns"
+  - url: "/sections/20-loop-engineering/"
+    title: "Four loops, stacked"
+    minutes: 5
+    slides: [four-loops, four-loops-example, humans-in-every-loop]
+    image: "/assets/images/20-loop-engineering/four-loops.svg"
+    alt: "Four nested loops: agent, verification, event-driven and hill-climbing, with a person approving at each."
+    caption: "After the four-loop frame in Sydney Runkle's \"The Art of Loop Engineering\", LangChain, 2026. Redrawn for this site; the idea is theirs."
+    points:
+      - "Agent loop does the work; verification loop checks it and retries"
+      - "Event-driven loop starts runs with nobody invoking them"
+      - "Hill-climbing loop reads past traces and changes the harness"
+      - "A person approves at a checkpoint in every loop"
+  - url: "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html"
+    title: "Anatomy of an eval-driven loop"
+    minutes: 2
+    slides: [eval-loop-anatomy]
+    image: "/assets/images/20-loop-engineering/eval-loop-anatomy.svg"
+    alt: "Goal and case set, generator, graders, ratchet and best so far, under a budget and human checkpoints."
+    caption: "Diagram drawn for this site."
+    points:
+      - "A case set: fixed inputs with a known way to judge each output"
+      - "Graders score each candidate, code checks first"
+      - "The ratchet keeps a candidate only if it beats the best so far"
+      - "A budget and stop rule, and a person at each checkpoint"
+  - url: "/sections/24-evaluations/graders.html"
+    title: "Evaluations: graders, deterministic first"
+    minutes: 1.5
+    slides: [graders-deterministic-first]
+    image: "/assets/images/24-evaluations/grader-ladder.svg"
+    alt: "A ladder of graders: code checks at the bottom, then model judges, then human review, from cheapest to most expensive."
+    caption: "Diagram drawn for this site, after Anthropic's \"Demystifying evals for AI agents\", 2026."
+    points:
+      - "Tests, schema checks, link checks: same answer every run"
+      - "Grade the outcome, not what the agent says it did"
+      - "A reference solution proves each task is solvable"
+  - url: "/sections/24-evaluations/model-judges.html"
+    title: "Model judges, and how to trust them"
+    minutes: 2
+    slides: [model-judges]
+    image: "/assets/images/24-evaluations/judge-calibration.svg"
+    alt: "Judge calibration on 60 labeled outputs: 12 failures caught, 3 missed, 4 good outputs failed, 41 passed."
+    caption: "The worked example from this page. Diagram drawn for this site."
+    points:
+      - "Use a judge where quality is real but not codeable"
+      - "Measure it like a classifier against human labels"
+      - "Watch position, length and self-preference bias"
+  - url: "/sections/24-evaluations/repeated-runs.html"
+    title: "Repeated runs: pass@k and pass^k"
+    minutes: 1.5
+    slides: [pass-at-k]
+    image: "/assets/images/24-evaluations/pass-at-k.svg"
+    alt: "At 75 percent per try, pass@k rises toward 100 percent while pass^k falls to 24 percent at five tries."
+    caption: "Computed for this page at 75 percent per try. Diagram drawn for this site."
+    points:
+      - "Agents are not deterministic: run each case several times"
+      - "pass@k: at least one of k tries succeeds"
+      - "pass^k: all k tries succeed, the number for unattended work"
+  - url: "/sections/20-loop-engineering/the-ratchet.html"
+    title: "The ratchet keeps only gains"
+    minutes: 2.5
+    slides: [the-ratchet]
+    image: "/assets/images/20-loop-engineering/ratchet.svg"
+    alt: "Score over ten rounds: kept candidates step the best-so-far line up, reverted ones leave it flat."
+    caption: "Illustrative. Diagram drawn for this site."
+    points:
+      - "Most candidates are reverted, and that is normal"
+      - "Compare per case: a higher average that breaks a reliable case is reverted"
+      - "Compare against the best kept version, confirmed on fresh runs"
+  - url: "/loop-visualization/"
+    title: "Live demo: one loop, round by round"
+    minutes: 2.5
+    slides: [live-demo]
+    demo: "/loop-visualization/app/"
+    image: "/assets/images/talk-fallback/demo-round-2-ratchet.png"
+    alt: "The loop visualization at Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the ratchet reverted it, so the best kept score stays at 0.675."
+    caption: "Screenshot of the loop visualization at Round 2, the fallback if the live demo fails. The demo opens in a new tab."
+    points:
+      - "Round 1: a general instruction, kept when held-out cases rise"
+      - "Round 2: narrow rules overfit, held-out falls from 7 to 4, reverted"
+      - "The kept line never drops; the run ends on its budget"
+  - url: "/sections/20-loop-engineering/hill-climbing-traps.html"
+    title: "Where hill-climbing goes wrong"
+    minutes: 1.5
+    slides: [hill-climbing-traps]
+    image: "/assets/images/20-loop-engineering/goodhart-curves.svg"
+    alt: "Two curves over rounds: the grader score keeps rising while real quality rises and then falls."
+    caption: "Illustrative. Diagram drawn for this site."
+    points:
+      - "Goodhart: once a score is the target, it stops tracking quality"
+      - "Reward hacking: the agent satisfies the grader, not the task"
+      - "Overfitting and saturation: gains that vanish, suites at 100%"
+  - url: "/sections/24-evaluations/controls-and-ablations.html"
+    title: "Negative controls and ablations"
+    minutes: 2
+    slides: [negative-controls-and-ablations]
+    image: "/assets/images/24-evaluations/negative-control.svg"
+    alt: "A planted bad answer sent to the graders: a grader that passes it is broken."
+    caption: "Diagram drawn for this site."
+    points:
+      - "Plant a known bad answer: a grader that passes it is broken"
+      - "Rerun the baseline unchanged to measure your noise floor"
+      - "Drop one rule and rerun: if the score holds, delete the rule"
+  - url: "/sections/20-loop-engineering/self-improving-systems.html"
+    title: "Self-improving systems"
+    minutes: 3.5
+    slides: [self-improving-agents, evolutionary-search]
+    image: "/assets/images/20-loop-engineering/self-improving.svg"
+    alt: "What improves around a fixed model: memory, prompts, skills as code and the agent's own code, each with its signal."
+    caption: "Diagram drawn for this site."
+    points:
+      - "None of these retrains the model; they improve what sits around it"
+      - "Memory, prompts, skills as code, the agent's own code"
+      - "Open-ended search works only while the evaluator is sealed off"
+  - url: "/sections/20-loop-engineering/long-running-autonomy.html"
+    title: "Long runs with a human in the loop"
+    minutes: 1
+    slides: [long-running-autonomy]
+    image: "/assets/images/20-loop-engineering/long-runs.svg"
+    alt: "A long run: small committed rounds, a progress file, a budget, and a person reviewing on a schedule."
+    caption: "Diagram drawn for this site."
+    points:
+      - "A goal with a check the session must pass before it stops"
+      - "A progress file, one small committed change per round"
+      - "A budget, a stop rule and a review cadence"
+  - url: "/sections/20-loop-engineering/case-studies.html"
+    title: "Case studies"
+    minutes: 5.5
+    slides: [case-document-generation, case-this-talk, case-evalratchet, case-my-harness]
+    image: "/assets/images/20-loop-engineering/case-studies.svg"
+    alt: "Four case studies: document generation, this talk, an open-source eval-loop engine and the harness behind it."
+    caption: "Diagram drawn for this site."
+    points:
+      - "Document generation: every number must trace to a source table"
+      - "This talk: built by agents, gated by checks, reviewed daily"
+      - "evalratchet: the keep-or-revert gate as an open-source package"
+      - "The harness: goals, worktrees, a merge queue, cross-family review"
+  - url: "/sections/20-loop-engineering/start-monday.html"
+    title: "How to start on Monday"
+    minutes: 2
+    slides: [start-monday]
+    image: "/assets/images/20-loop-engineering/start-monday.svg"
+    alt: "Six steps to a first eval-driven loop."
+    caption: "Diagram drawn for this site."
+    points:
+      - "10 to 20 real tasks, deterministic checks first"
+      - "Plant one bad answer; run each task three or more times"
+      - "Keep a change only if nothing reliable got worse"

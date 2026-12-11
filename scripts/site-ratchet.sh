@@ -3,10 +3,19 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 BASE="$(git rev-parse "${1:-origin/main}")"
 HEAD_SHA="$(git rev-parse "${2:-HEAD}")"
-SUITES="${SITE_SUITES:-site deck sources measures}"
+SUITES="${SITE_SUITES:-site deck browser sources measures}"
 ER="${EVALRATCHET:-evalratchet}"
 OUT="$(mktemp -d)"
 trap 'rm -r -- "$OUT"' EXIT
+
+if [[ " $SUITES " == *" browser "* ]]; then
+  for sha in "$BASE" "$HEAD_SHA"; do
+    mkdir "$OUT/tree"
+    git archive "$sha" | tar -x -C "$OUT/tree"
+    site-browser-python scripts/browser_check.py build "$OUT/tree" >&2
+    rm -r -- "$OUT/tree"
+  done
+fi
 
 run_id() {
   python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["run"]["run_id"])' "$1"

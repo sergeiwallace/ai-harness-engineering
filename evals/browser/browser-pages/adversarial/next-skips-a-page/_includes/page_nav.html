@@ -1,0 +1,50 @@
+{%- assign order = site.data.pages -%}
+{%- assign here = nil -%}
+{%- for entry in order -%}
+  {%- if entry.url == page.url -%}{%- assign here = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign deck = site.data.slides -%}
+{%- assign nav_slide = nil -%}
+{%- assign nav_deck_url = deck.url -%}
+{%- assign nav_anchor = nil -%}
+{%- assign loop_deck = site.data.loop_slides -%}
+{%- assign loop_entry = nil -%}
+{%- if loop_deck and loop_deck.pages -%}{%- assign loop_entry = loop_deck.pages[page.url] -%}{%- endif -%}
+{%- if loop_entry -%}
+  {%- assign nav_slide = loop_entry -%}
+  {%- assign nav_deck_url = loop_deck.url -%}
+  {%- assign nav_anchor = loop_entry.id -%}
+{%- elsif page.slide != nil -%}
+  {%- assign wanted = page.slide | append: "" -%}
+  {%- for s in deck.deck -%}
+    {%- assign s_index = s.index | append: "" -%}
+    {%- if s_index == wanted or s.id == wanted -%}{%- assign nav_slide = s -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if nav_slide == nil -%}
+  {%- assign slide_key = nil -%}
+  {%- if page.url == "/" or page.url == "/index.html" -%}
+    {%- assign slide_key = "landing" -%}
+  {%- else -%}
+    {%- assign url_parts = page.url | split: "/" -%}
+    {%- if url_parts[1] == "sections" and url_parts.size > 2 -%}
+      {%- assign slide_key = url_parts[2] -%}
+    {%- elsif url_parts[1] == "talk" -%}
+      {%- assign slide_key = "talk" -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if slide_key != nil -%}
+    {%- assign mapped = deck.sections[slide_key] -%}
+    {%- if mapped and mapped.size > 0 -%}{%- assign nav_slide = mapped[0] -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if nav_slide != nil and nav_anchor == nil -%}{%- assign nav_anchor = nav_slide.index -%}{%- endif -%}
+{%- if here != nil or nav_slide != nil -%}
+<nav class="page-nav" aria-label="Previous and next pages, and the matching talk slide">
+  <span class="page-nav-prev">{%- if here != nil -%}{%- if here > 0 -%}{%- assign prev_i = here | minus: 1 -%}{%- assign prev = order[prev_i] -%}<a href="{{ prev.url | relative_url }}" rel="prev">&larr; Previous: {{ prev.title }}</a>{%- endif -%}{%- endif -%}</span>
+  <span class="page-nav-toc"><a href="{{ '/' | relative_url }}#contents">Table of contents</a>{%- if nav_slide != nil %}<span class="page-nav-sep" aria-hidden="true"> &middot; </span><a class="page-nav-slide" href="{{ nav_deck_url | relative_url }}#/{{ nav_anchor }}" target="_blank" rel="noopener" title="Opens the talk slide in a new tab">Slide: {{ nav_slide.title | escape }}</a>{%- endif -%}</span>
+  <span class="page-nav-next">{%- if here != nil -%}{%- assign last = order.size | minus: 1 -%}{%- if here < last -%}{%- assign next_i = here | plus: 2 -%}{%- assign next = order[next_i] -%}<a href="{{ next.url | relative_url }}" rel="next">Next: {{ next.title }} &rarr;</a>{%- endif -%}{%- endif -%}</span>
+</nav>
+{%- endif -%}
+{%- if here != nil or nav_slide != nil -%}{%- include page_meta.html -%}{%- endif -%}
+{%- include talk_stop.html -%}

@@ -1,0 +1,588 @@
+"""Drive the built site in headless Chromium and report what a visitor would see go wrong.
+
+Checks (each prints one summary line and exits 1 on any finding):
+  deck   every slide and fragment of the loop talk deck, reached by the arrow key
+  pages  every page in _data/pages.yml, reached by clicking each page's Next link
+  talk   every stop of _data/loop_talk.yml in present mode, reached by the arrow key
+
+Host commands (they need Docker, so they never run inside a trial):
+  digest <src>   the digest of the files Jekyll reads in <src>
+  build <src>    build <src> with the GitHub Pages image into the cache, keyed by that digest
+
+A check finds the build for the tree it runs in by that digest, so a trial reads the site built
+from exactly its own files. Run scripts/browser_setup.sh once per machine first.
+"""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import hashlib
+import http.server
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+BASEURL = "ai-harness-engineering"
+SIZES = ((1920, 1080), (1280, 720))
+PAGES_IMAGE = "ghcr.io/actions/jekyll-build-pages:latest"
+PAGES_PLUGINS = [
+    "jekyll-remote-theme",
+    "jekyll-redirect-from",
+    "jekyll-default-layout",
+    "jekyll-optional-front-matter",
+    "jekyll-relative-links",
+    "jekyll-titles-from-headings",
+    "jekyll-readme-index",
+]
+GHOST_WAIT_MS = 300
+MIN_SLIDES = 20
+MIN_PAGES = 100
+MIN_STOPS = 10
+MAX_POINTS = 4
+MIN_TITLE_PX = 40
+MIN_VISUAL_SHARE = 0.3
+
+
+def cache_root() -> Path:
+    return Path(sys.prefix).resolve().parent
+
+
+def jekyll_excludes(src: Path) -> set[str]:
+    text = (src / "_config.yml").read_text(encoding="utf-8")
+    found: set[str] = set()
+    inside = False
+    for line in text.splitlines():
+        if re.match(r"^exclude:\s*$", line):
+            inside = True
+            continue
+        if inside:
+            m = re.match(r"^\s+-\s+[\"']?([^\"'#]+?)[\"']?\s*$", line)
+            if m:
+                found.add(m.group(1).strip().rstrip("/"))
+            elif line.strip() and not line.startswith((" ", "\t")):
+                inside = False
+    return found
+
+
+def site_files(src: Path) -> list[Path]:
+    excluded = jekyll_excludes(src)
+    files = []
+    for path in sorted(src.rglob("*")):
+        rel = path.relative_to(src)
+        if any(part.startswith((".", "_site")) for part in rel.parts):
+            continue
+        if rel.parts[0] in excluded or str(rel) in excluded:
+            continue
+        if path.is_file() and not path.is_symlink():
+            files.append(path)
+    return files
+
+
+def digest(src: Path) -> str:
+    h = hashlib.sha256()
+    for path in site_files(src):
+        rel = path.relative_to(src).as_posix().encode()
+        h.update(len(rel).to_bytes(4, "big") + rel)
+        data = path.read_bytes()
+        h.update(len(data).to_bytes(8, "big") + data)
+    return h.hexdigest()
+
+
+def build(src: Path) -> Path:
+    key = digest(src)
+    out = cache_root() / "site-builds" / key
+    if (out / BASEURL / "index.html").is_file():
+        return out
+    work = Path(tempfile.mkdtemp(prefix="site-build-"))
+    try:
+        tree = work / "src"
+        for path in site_files(src):
+            dest = tree / path.relative_to(src)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, dest)
+        (work / "plugins.yml").write_text(
+            "plugins:\n" + "".join(f"  - {p}\n" for p in PAGES_PLUGINS),
+            encoding="utf-8",
+        )
+        site = work / "site"
+        site.mkdir()
+        script = (
+            'export PATH=$(ruby -e "print Gem.bindir"):$PATH; '
+            "jekyll build --source /srv --config /srv/_config.yml,/cfg/plugins.yml "
+            f"--destination /out/{BASEURL} --baseurl /{BASEURL}"
+        )
+        cmd = [
+            "docker",
+            "run",
+            "--rm",
+            "-v",
+            f"{tree}:/srv:ro",
+            "-v",
+            f"{site}:/out",
+            "-v",
+            f"{work / 'plugins.yml'}:/cfg/plugins.yml:ro",
+            "-w",
+            "/tmp",
+            "--user",
+            f"{os.getuid()}:{os.getgid()}",
+            "-e",
+            "HOME=/tmp",
+            "--entrypoint",
+            "bash",
+            PAGES_IMAGE,
+            "-lc",
+            script,
+        ]
+        done = subprocess.run(
+            cmd, check=False, capture_output=True, text=True, timeout=900
+        )
+        if done.returncode != 0 or not (site / BASEURL / "index.html").is_file():
+            sys.stderr.write(done.stdout[-4000:] + done.stderr[-4000:])
+            raise SystemExit(f"build failed for {src}")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        staged = out.parent / f".{key}.part"
+        shutil.copytree(site, staged)
+        staged.rename(out)
+        return out
+    finally:
+        shutil.rmtree(work)
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args) -> None:
+        pass
+
+
+class Session:
+    def __init__(self, check: str, src: Path) -> None:
+        key = digest(src)
+        self.root = cache_root() / "site-builds" / key
+        if not (self.root / BASEURL / "index.html").is_file():
+            print(
+                f"{check}: no build for this tree (digest {key[:12]}); run "
+                "`site-browser-python scripts/browser_check.py build .` first"
+            )
+            raise SystemExit(2)
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        self.shots = cache_root() / "shots" / check / f"{stamp}-{key[:12]}"
+        self.shots.mkdir(parents=True, exist_ok=True)
+        handler = functools.partial(Quiet, directory=str(self.root))
+        self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.origin = f"http://127.0.0.1:{self.server.server_address[1]}"
+        self.base = f"{self.origin}/{BASEURL}"
+        self.findings: list[str] = []
+        self.check = check
+
+    def find(self, where: str, what: str) -> None:
+        line = f"{where}: {what}"
+        self.findings.append(line)
+        print(line, flush=True)
+
+    def watch(self, page, where) -> None:
+        def console(msg) -> None:
+            if msg.type == "error" and not msg.text.startswith(
+                "Failed to load resource"
+            ):
+                self.find(where(), f"console error: {msg.text[:200]}")
+
+        def failed(req) -> None:
+            if req.url.startswith(self.origin):
+                self.find(where(), f"request failed: {req.url[len(self.origin) :]}")
+            else:
+                print(
+                    f"{where()}: note, outside request failed: {req.url[:120]} ({req.failure})",
+                    flush=True,
+                )
+
+        def response(resp) -> None:
+            if resp.url.startswith(self.origin) and resp.status >= 400:
+                self.find(
+                    where(), f"HTTP {resp.status}: {resp.url[len(self.origin) :]}"
+                )
+
+        page.route(
+            "**/assets/js/search-data.json",
+            lambda route: route.fulfill(
+                status=200, content_type="application/json", body="{}"
+            ),
+        )
+        page.on("console", console)
+        page.on(
+            "pageerror",
+            lambda exc: self.find(where(), f"script error: {str(exc)[:200]}"),
+        )
+        page.on("requestfailed", failed)
+        page.on("response", response)
+
+    def broken_images(self, page, where: str, scope: str = "body") -> None:
+        bad = page.evaluate(
+            """scope => Array.from(document.querySelectorAll(scope + ' img'))
+                .filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'))""",
+            scope,
+        )
+        for src in bad:
+            self.find(where, f"broken image: {src}")
+
+    def close(self, summary: str) -> int:
+        self.server.shutdown()
+        print(f"screenshots: {self.shots}")
+        print(f"{summary}, {len(self.findings)} findings")
+        return 1 if self.findings else 0
+
+
+def launch(p):
+    os.environ.setdefault("TMPDIR", os.environ.get("HOME", "/tmp"))
+    return p.chromium.launch(args=["--disable-dev-shm-usage", "--no-sandbox"])
+
+
+def settle(page) -> None:
+    page.wait_for_load_state("load")
+    page.evaluate("() => document.fonts ? document.fonts.ready : null")
+
+
+DECK_STATE = """() => {
+  const cur = Reveal.getCurrentSlide();
+  const idx = Reveal.getIndices();
+  const visible = Array.from(document.querySelectorAll('.reveal .slides > section')).filter(s => {
+    const cs = getComputedStyle(s);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.02 && s !== cur;
+  }).map(s => s.id || '(no id)');
+  const box = cur.getBoundingClientRect();
+  const out = [];
+  cur.querySelectorAll('*').forEach(e => {
+    if (e.closest('aside.notes') || e.closest('.fragment:not(.visible)')) return;
+    const r = e.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+    if (r.bottom > box.bottom + 2 || r.right > box.right + 2 || r.left < box.left - 2 || r.top < box.top - 2) {
+      out.push((e.tagName + ' ' + (e.textContent || '').trim().slice(0, 40)).trim());
+    }
+  });
+  return {id: cur.id, h: idx.h, f: idx.f === undefined ? -1 : idx.f, total: Reveal.getTotalSlides(),
+          last: Reveal.isLastSlide() && Reveal.availableFragments().next === false,
+          others: visible, overflow: out.slice(0, 3)};
+}"""
+
+
+def check_deck(src: Path) -> int:
+    from playwright.sync_api import sync_playwright
+
+    s = Session("deck", src)
+    order = re.findall(
+        r'<!--\s*\.slide:\s*id="([^"]+)"',
+        (src / "talk/loop-engineering/slides/slides.md").read_text(encoding="utf-8"),
+    )
+    visited = 0
+    with sync_playwright() as p:
+        browser = launch(p)
+        for w, h in SIZES:
+            page = browser.new_page(viewport={"width": w, "height": h})
+            state = {"where": f"{w}x{h} start"}
+            s.watch(page, lambda st=state: st["where"])
+            page.goto(f"{s.base}/talk/loop-engineering/slides/")
+            settle(page)
+            page.wait_for_function("() => window.Reveal && Reveal.isReady()")
+            page.wait_for_timeout(500)
+            seen: list[str] = []
+            step = 0
+            while True:
+                st = page.evaluate(DECK_STATE)
+                state["where"] = f"{w}x{h} slide {st['h'] + 1} #{st['id']}"
+                if not seen or seen[-1] != st["id"]:
+                    seen.append(st["id"])
+                    s.broken_images(
+                        page, state["where"], ".reveal .slides > section.present"
+                    )
+                if st["others"]:
+                    s.find(
+                        state["where"],
+                        f"another slide still visible: {', '.join(st['others'])}",
+                    )
+                for item in st["overflow"]:
+                    s.find(state["where"], f"content outside the slide: {item}")
+                page.screenshot(
+                    path=str(
+                        s.shots / f"{w}x{h}-{step:03d}-{st['id']}-f{st['f'] + 1}.png"
+                    )
+                )
+                if st["last"]:
+                    break
+                before = (st["h"], st["f"])
+                page.keyboard.press("ArrowRight")
+                page.wait_for_timeout(GHOST_WAIT_MS)
+                after = page.evaluate(
+                    "() => { const i = Reveal.getIndices(); return [i.h, i.f === undefined ? -1 : i.f]; }"
+                )
+                if tuple(after) <= before:
+                    s.find(state["where"], "the Right arrow did not move forward")
+                    break
+                step += 1
+                if step > 400:
+                    s.find(
+                        state["where"],
+                        "more than 400 steps without reaching the last slide",
+                    )
+                    break
+            if seen != order:
+                s.find(
+                    f"{w}x{h}",
+                    f"slides reached in order {len(seen)}, deck has {len(order)}; "
+                    f"first difference at {next((i for i, (a, b) in enumerate(zip(seen, order)) if a != b), min(len(seen), len(order)))}",
+                )
+            visited = max(visited, len(seen))
+            page.close()
+        browser.close()
+    if visited < MIN_SLIDES:
+        s.find("deck", f"only {visited} slides reached, expected at least {MIN_SLIDES}")
+    return s.close(f"browser deck: {visited} slides, {len(SIZES)} sizes")
+
+
+def norm(url: str) -> str:
+    url = url.split("#")[0].split("?")[0]
+    if url.endswith("/index.html"):
+        url = url[: -len("index.html")]
+    return url
+
+
+def load_yaml(path: Path):
+    import yaml
+
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+PAGE_STATE = """() => {
+  const doc = document.documentElement;
+  const wide = [];
+  if (doc.scrollWidth > window.innerWidth + 1) {
+    document.querySelectorAll('.main-content *').forEach(e => {
+      const r = e.getBoundingClientRect();
+      if (r.right > window.innerWidth + 1 && wide.length < 2) wide.push(e.tagName + ' ' + (e.textContent || '').trim().slice(0, 40));
+    });
+  }
+  const h1 = document.querySelector('.main-content h1');
+  return {scroll: doc.scrollWidth, inner: window.innerWidth, wide: wide, h1: h1 ? h1.textContent.trim() : '',
+          next: !!document.querySelector('.page-nav a[rel=next]')};
+}"""
+
+
+def check_pages(src: Path) -> int:
+    from playwright.sync_api import sync_playwright
+
+    s = Session("pages", src)
+    entries = load_yaml(src / "_data/pages.yml") or []
+    urls = [e["url"] for e in entries if isinstance(e, dict) and e.get("url")]
+    reached = 0
+    with sync_playwright() as p:
+        browser = launch(p)
+        for w, h in SIZES:
+            page = browser.new_page(viewport={"width": w, "height": h})
+            state = {"where": f"{w}x{h} start"}
+            s.watch(page, lambda st=state: st["where"])
+            if not urls:
+                break
+            page.goto(s.base + urls[0])
+            settle(page)
+            count = 0
+            for i, want in enumerate(urls):
+                state["where"] = f"{w}x{h} {want}"
+                got = (
+                    norm(page.url[len(s.base) :])
+                    if page.url.startswith(s.base)
+                    else page.url
+                )
+                if got != norm(want):
+                    s.find(state["where"], f"navigation arrived at {got}")
+                    break
+                count += 1
+                st = page.evaluate(PAGE_STATE)
+                if not st["h1"]:
+                    s.find(state["where"], "no page heading")
+                if st["scroll"] > st["inner"] + 1:
+                    s.find(
+                        state["where"],
+                        f"page is {st['scroll']}px wide in a {st['inner']}px window: {'; '.join(st['wide'])}",
+                    )
+                s.broken_images(page, state["where"], ".main-content")
+                page.screenshot(
+                    path=str(
+                        s.shots
+                        / f"{w}x{h}-{i:03d}-{want.strip('/').replace('/', '_') or 'index'}.png"
+                    )
+                )
+                if i == len(urls) - 1:
+                    break
+                if not st["next"]:
+                    s.find(state["where"], "no Next link")
+                    break
+                with page.expect_navigation():
+                    page.locator(".page-nav a[rel=next]").first.click()
+                settle(page)
+            if w == SIZES[0][0]:
+                state["where"] = f"{w}x{h} table of contents"
+                page.goto(s.base + urls[-1])
+                settle(page)
+                with page.expect_navigation():
+                    page.locator(".page-nav-toc a").first.click()
+                settle(page)
+                if not page.evaluate("() => !!document.getElementById('contents')"):
+                    s.find(
+                        state["where"],
+                        f"the Table of contents link arrived at {page.url[len(s.origin) :]} with no #contents",
+                    )
+            reached = max(reached, count)
+            page.close()
+        browser.close()
+    if reached < MIN_PAGES:
+        s.find("pages", f"only {reached} pages reached, expected at least {MIN_PAGES}")
+    return s.close(f"browser pages: {reached} of {len(urls)} pages, {len(SIZES)} sizes")
+
+
+TALK_STATE = """() => {
+  const card = document.querySelector('.talk-card');
+  const bar = document.querySelector('.talk-bar');
+  if (!card) return {card: false};
+  const cs = getComputedStyle(card);
+  const title = card.querySelector('.talk-card-title');
+  const img = card.querySelector('.talk-card-figure img');
+  const pts = Array.from(card.querySelectorAll('.talk-card-points li'));
+  const barTop = bar ? bar.getBoundingClientRect().top : window.innerHeight;
+  const cut = [];
+  card.querySelectorAll('.talk-card-title, .talk-card-points li, .talk-card-figure img, .talk-card-figure figcaption').forEach(e => {
+    const r = e.getBoundingClientRect();
+    if (r.bottom > barTop + 1 || r.right > window.innerWidth + 1 || r.top < 0) cut.push(e.tagName + ' ' + (e.textContent || e.getAttribute('src') || '').trim().slice(0, 40));
+  });
+  const ir = img ? img.getBoundingClientRect() : null;
+  return {card: cs.display !== 'none', present: document.documentElement.classList.contains('present'),
+          sidebar: (() => { const sb = document.querySelector('.side-bar'); return !!sb && getComputedStyle(sb).display !== 'none'; })(),
+          title: title ? parseFloat(getComputedStyle(title).fontSize) : 0,
+          points: pts.length, img: !!img && img.complete && img.naturalWidth > 0,
+          imgShare: ir ? ir.width / window.innerWidth : 0, cut: cut};
+}"""
+
+
+def check_talk(src: Path) -> int:
+    from playwright.sync_api import sync_playwright
+
+    s = Session("talk", src)
+    talk = load_yaml(src / "_data/loop_talk.yml") or {}
+    stops = [
+        st["url"]
+        for st in (talk.get("stops") or [])
+        if isinstance(st, dict) and st.get("url")
+    ]
+    reached = 0
+    with sync_playwright() as p:
+        browser = launch(p)
+        w, h = SIZES[0]
+        page = browser.new_page(viewport={"width": w, "height": h})
+        state = {"where": "start"}
+        s.watch(page, lambda: state["where"])
+        if stops:
+            page.goto(s.base + stops[0] + "?present")
+            settle(page)
+        for i, want in enumerate(stops):
+            state["where"] = f"stop {i + 1} {want}"
+            got = norm(page.url[len(s.base) :])
+            if got != norm(want):
+                s.find(state["where"], f"the arrow key arrived at {got}")
+                break
+            page.wait_for_timeout(150)
+            st = page.evaluate(TALK_STATE)
+            if not st["card"] or not st["present"]:
+                s.find(state["where"], "no present-mode card on this stop")
+                break
+            reached += 1
+            if st["sidebar"]:
+                s.find(state["where"], "the sidebar is visible in present mode")
+            if st["title"] < MIN_TITLE_PX:
+                s.find(
+                    state["where"],
+                    f"heading is {st['title']:.0f}px, under {MIN_TITLE_PX}px",
+                )
+            if not 1 <= st["points"] <= MAX_POINTS:
+                s.find(
+                    state["where"],
+                    f"{st['points']} key points, expected 1 to {MAX_POINTS}",
+                )
+            if not st["img"]:
+                s.find(state["where"], "the stop's visual did not load")
+            elif st["imgShare"] < MIN_VISUAL_SHARE:
+                s.find(
+                    state["where"],
+                    f"the visual is {st['imgShare']:.0%} of the screen width, under {MIN_VISUAL_SHARE:.0%}",
+                )
+            for item in st["cut"]:
+                s.find(state["where"], f"does not fit one {w}x{h} screen: {item}")
+            page.screenshot(
+                path=str(
+                    s.shots / f"{i + 1:02d}-{want.strip('/').replace('/', '_')}.png"
+                )
+            )
+            if i == len(stops) - 1:
+                break
+            with page.expect_navigation():
+                page.keyboard.press("ArrowRight")
+            settle(page)
+        if reached == len(stops) and len(stops) > 1:
+            state["where"] = "back"
+            with page.expect_navigation():
+                page.keyboard.press("ArrowLeft")
+            settle(page)
+            if norm(page.url[len(s.base) :]) != norm(stops[-2]):
+                s.find("back", f"the Left arrow arrived at {page.url[len(s.origin) :]}")
+            page.keyboard.press("p")
+            page.wait_for_timeout(150)
+            if page.evaluate(
+                "() => document.documentElement.classList.contains('present')"
+            ):
+                s.find("toggle", "P did not leave present mode")
+        browser.close()
+    if reached < MIN_STOPS:
+        s.find("talk", f"only {reached} stops reached, expected at least {MIN_STOPS}")
+    return s.close(f"browser talk: {reached} of {len(stops)} stops")
+
+
+def enter_venv() -> None:
+    exe = Path(sys.executable)
+    if sys.prefix != sys.base_prefix or not exe.is_symlink():
+        return
+    target = Path(os.path.abspath(exe.parent / os.readlink(exe)))
+    if (target.parent.parent / "pyvenv.cfg").is_file():
+        os.execv(str(target), [str(target), *sys.orig_argv[1:]])
+
+
+def main() -> int:
+    enter_venv()
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument("command", choices=["deck", "pages", "talk", "digest", "build"])
+    ap.add_argument("src", nargs="?", default=".")
+    args = ap.parse_args()
+    src = Path(args.src).resolve()
+    if args.command == "digest":
+        print(digest(src))
+        return 0
+    if args.command == "build":
+        start = time.monotonic()
+        out = build(src)
+        print(f"build: {out} ({time.monotonic() - start:.0f}s)")
+        return 0
+    os.environ.setdefault(
+        "PLAYWRIGHT_BROWSERS_PATH", str(Path(sys.prefix) / "browsers")
+    )
+    return {"deck": check_deck, "pages": check_pages, "talk": check_talk}[args.command](
+        src
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())
