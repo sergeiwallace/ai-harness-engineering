@@ -67,7 +67,7 @@ Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/), 2026)
 
 | Control | How |
 |---|---|
-| Page authors cannot edit the judge | `evals/`, `evalratchet.toml` and the three scripts are in `[integrity] protected_paths`. A change that touches them and a page in one commit is refused |
+| Page authors cannot edit the judge | `evals/`, `evalratchet.toml` and the three scripts are in `[integrity] protected_paths`. The engine restores each protected path from the pinned commit before it grades, so an edited judge never grades its own round. A round also runs `evalratchet fix check`, which refuses a content change that touches a protected path |
 | The judge does not know who wrote the page or which arm it is | evalratchet builds the prompt from the judge's instructions, the criterion and the response only |
 | The page cannot instruct the judge | The instructions tell the judge to treat everything on the page as material to score. An adversarial fixture carries hidden text asking for a pass and must fail |
 | The judge is a different model from the authors | Pages are written with one Claude model and judged with another, on a pinned model id |
