@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="450" viewBox="0 0 960 450" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>The outer loops around one agent run</title>
+<desc>A trigger starts one agent run, which is the inner loop. The finished work goes to a grader. The grader sends failures back to the agent and passes accepted work on. Run records from accepted and failed work feed an improvement step, which changes the setup the agent runs with. The grader is highlighted.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="450" fill="#ffffff"/>
+<rect x="20" y="60" width="170" height="100" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="105" y="98" text-anchor="middle" font-size="25" fill="#1f2a44">Trigger</text>
+<text x="105" y="124" text-anchor="middle" font-size="18" fill="#5b6474">you, a schedule</text>
+<text x="105" y="146" text-anchor="middle" font-size="18" fill="#5b6474">or an event</text>
+<rect x="315" y="40" width="270" height="140" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="450" y="80" text-anchor="middle" font-size="25" fill="#1f2a44">One agent run</text>
+<text x="450" y="108" text-anchor="middle" font-size="18" fill="#5b6474">the inner loop:</text>
+<text x="450" y="130" text-anchor="middle" font-size="18" fill="#5b6474">read, call a tool,</text>
+<text x="450" y="152" text-anchor="middle" font-size="18" fill="#5b6474">read the result, repeat</text>
+<rect x="730" y="60" width="210" height="100" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="835" y="98" text-anchor="middle" font-size="25" fill="#c2410c" font-weight="700">Grader</text>
+<text x="835" y="124" text-anchor="middle" font-size="18" fill="#1f2a44">tests, a script</text>
+<text x="835" y="146" text-anchor="middle" font-size="18" fill="#1f2a44">or a second model</text>
+<rect x="730" y="320" width="210" height="110" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="835" y="367" text-anchor="middle" font-size="25" fill="#1f2a44">Accepted work</text>
+<text x="835" y="395" text-anchor="middle" font-size="18" fill="#5b6474">reaches people</text>
+<rect x="315" y="320" width="270" height="110" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="450" y="358" text-anchor="middle" font-size="25" fill="#1f2a44">Improve the setup</text>
+<text x="450" y="386" text-anchor="middle" font-size="18" fill="#5b6474">read many runs,</text>
+<text x="450" y="408" text-anchor="middle" font-size="18" fill="#5b6474">change one thing</text>
+<line x1="190" y1="110" x2="311" y2="110" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="250" y="97" text-anchor="middle" font-size="18" fill="#1f2a44">starts a run</text>
+<line x1="585" y1="88" x2="726" y2="88" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="655" y="75" text-anchor="middle" font-size="18" fill="#1f2a44">finished work</text>
+<line x1="730" y1="138" x2="589" y2="138" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="660" y="162" text-anchor="middle" font-size="18" fill="#1f2a44">failures</text>
+<line x1="835" y1="160" x2="835" y2="316" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="823" y="245" text-anchor="end" font-size="18" fill="#1f2a44">passes</text>
+<line x1="730" y1="375" x2="589" y2="375" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="660" y="362" text-anchor="middle" font-size="18" fill="#1f2a44">run records</text>
+<line x1="450" y1="320" x2="450" y2="184" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="462" y="258" font-size="18" fill="#1f2a44">better setup</text>
+<text x="20" y="335" font-size="19" fill="#1f2a44">The inner loop is inside</text>
+<text x="20" y="361" font-size="19" fill="#1f2a44">the agent run. Every other</text>
+<text x="20" y="387" font-size="19" fill="#1f2a44">arrow is an outer loop.</text>
+</svg>
