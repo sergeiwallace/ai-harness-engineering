@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Forty generated pages pass through code checks, a model judge and a person</title>
+<desc>Four boxes joined by three labelled arrows. All 40 pages go to the code checks, the emphasised box, where 9 fail on a broken link or a bad format. The 31 that pass go on to the model judge, where 4 fail because a term is used before it is defined. The 27 that pass go to a person, who reads a sample of 5 and finds 1 more aimed at the wrong reader. Illustrative numbers.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="20" y="48" font-size="26" fill="#1f2a44">Cheap checks first: each step sees fewer pages</text>
+<rect x="20" y="100" width="170" height="130" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="105" y="152" text-anchor="middle" font-size="26" fill="#1f2a44">40 pages</text>
+<text x="105" y="184" text-anchor="middle" font-size="19" fill="#5b6474">written by</text>
+<text x="105" y="208" text-anchor="middle" font-size="19" fill="#5b6474">the agent</text>
+<rect x="275" y="100" width="170" height="130" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="5"/>
+<text x="360" y="152" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2a44">Code checks</text>
+<text x="360" y="184" text-anchor="middle" font-size="19" fill="#5b6474">seconds,</text>
+<text x="360" y="208" text-anchor="middle" font-size="19" fill="#5b6474">almost free</text>
+<rect x="530" y="100" width="170" height="130" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="615" y="152" text-anchor="middle" font-size="26" fill="#1f2a44">Model judge</text>
+<text x="615" y="184" text-anchor="middle" font-size="19" fill="#5b6474">one narrow</text>
+<text x="615" y="208" text-anchor="middle" font-size="19" fill="#5b6474">question</text>
+<rect x="785" y="100" width="170" height="130" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="3"/>
+<text x="870" y="152" text-anchor="middle" font-size="26" fill="#1f2a44">A person</text>
+<text x="870" y="184" text-anchor="middle" font-size="19" fill="#5b6474">reads a</text>
+<text x="870" y="208" text-anchor="middle" font-size="19" fill="#5b6474">sample of 5</text>
+<line x1="190" y1="165" x2="270" y2="165" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="230" y="148" text-anchor="middle" font-size="18" fill="#1f2a44">all 40</text>
+<line x1="445" y1="165" x2="525" y2="165" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="485" y="148" text-anchor="middle" font-size="18" fill="#1f2a44">31 pass</text>
+<line x1="700" y1="165" x2="780" y2="165" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="740" y="148" text-anchor="middle" font-size="18" fill="#1f2a44">27 pass</text>
+<text x="360" y="268" text-anchor="middle" font-size="22" fill="#1f2a44">9 fail here</text>
+<text x="360" y="296" text-anchor="middle" font-size="18" fill="#5b6474">broken link, bad format</text>
+<text x="615" y="268" text-anchor="middle" font-size="22" fill="#1f2a44">4 fail here</text>
+<text x="615" y="296" text-anchor="middle" font-size="18" fill="#5b6474">term used before defined</text>
+<text x="870" y="268" text-anchor="middle" font-size="22" fill="#1f2a44">finds 1 more</text>
+<text x="870" y="296" text-anchor="middle" font-size="18" fill="#5b6474">wrong reader</text>
+<text x="20" y="360" font-size="20" fill="#5b6474">The judge runs 31 times, not 40. The person reads 5 pages, not 40.</text>
+<text x="20" y="392" font-size="20" fill="#5b6474">Every page the code checks fail costs nothing more.</text>
+</svg>
