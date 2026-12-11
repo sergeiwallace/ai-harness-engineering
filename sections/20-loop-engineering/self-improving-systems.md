@@ -23,6 +23,19 @@ A self-improving system is a loop that changes its own setup, and its gains can 
 
 *What improves around a fixed model, with one example system per row. Diagram drawn for this site.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Harness | everything around the model: instructions, tools, checks and settings |
+| Evaluator | the check that scores a change, with its cases and rules |
+| Held-out cases | cases kept from the loop, used only to test a change |
+| Trace | the recorded steps of one run |
+| Token | a piece of a word; models count text in tokens |
+| Benchmark | a shared public test set; SWE-bench uses real GitHub coding issues |
+
+Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}) · [Benchmarks]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }})
+
 ## What the loop edits
 
 ![Five boxes in a row inside a dashed frame: prompts, context, workflow, harness code and the optimizer. One arrow under them shows that what loops edit has moved outward. Below the frame, a separate box holds the evaluator and the permissions, which the loop cannot edit.]({{ '/assets/images/20-loop-engineering/what-the-loop-edits.svg' | relative_url }}){: style="width:100%;max-width:60rem"}
@@ -36,8 +49,6 @@ A self-improving system is a loop that changes its own setup, and its gains can 
 | Workflow | the steps and which agent does each | Automated Design of Agentic Systems | adding a review step to how you work |
 | Harness code | tools, checks and hooks | Meta-Harness, Self-Harness, Darwin Gödel Machine | adding a script that checks the output |
 | Optimizer | the part that proposes the edits | Self-Taught Optimizer, Hyperagents | changing how you decide what to try next |
-
-A harness is everything around the model: instructions, tools, checks and settings.
 
 Read more: [The self-improving harness]({{ '/sections/20-loop-engineering/self-improving-harness.html' | relative_url }}) · [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}) · [Harness Engineering for Self-Improvement](https://lilianweng.github.io/posts/2026-07-04-harness/) (Weng, 2026-07-04)
 
@@ -76,7 +87,7 @@ Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/
 
 ## How it works: propose, evaluate, accept
 
-Every system above proposes a change, evaluates it and then accepts or discards it. Self-Harness (2026-06-08) states its accept rule in full.
+Every system above proposes a change, evaluates it and then accepts or discards it, and Self-Harness (2026-06-08) states its accept rule in full.
 
 1. Find weaknesses. Read the records of failed runs and group them.
 2. Propose one bounded edit to the harness. The paper's words: "A candidate harness edit is not adopted immediately after it is proposed."
@@ -163,7 +174,9 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 | LangSmith Engine | an agent that reads production traces and opens pull requests | a person; it never merges them |
 | A personal coding-agent harness | an analysis agent that reads traces and writes a proposal | an eval on fixed cases, then a person |
 
-A safe shape for the last row:
+Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}) · [Desktop, Web & Mobile Apps]({{ '/sections/19-chat-and-desktop-clients/' | relative_url }})
+
+## A safe shape for a personal harness
 
 1. The proposer reads traces and failures and writes a proposal. It never edits the harness directly.
 2. A fix agent turns the proposal into one small diff.
@@ -171,7 +184,7 @@ A safe shape for the last row:
 4. The eval runs the cases, with a held-out set, from a place the fix agent cannot write to.
 5. A person promotes the change, and the record keeps the lineage so it can be reverted.
 
-Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}) · [The improvement loop]({{ '/sections/17-building-a-harness/reflexivity-loop.html' | relative_url }}) · [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }})
+Read more: [The improvement loop]({{ '/sections/17-building-a-harness/reflexivity-loop.html' | relative_url }}) · [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }})
 
 ## What goes wrong
 
