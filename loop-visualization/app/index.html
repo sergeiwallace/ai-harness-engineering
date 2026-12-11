@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>An eval-driven agent loop, step by step</title>
-    <meta name="description" content="An animated walk through one eval-driven agent loop: a case set, graders, a ratchet that keeps or reverts each change, a budget, a stop rule and human checkpoints." />
-    <script type="module" crossorigin src="./assets/index-DCE45M8Y.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CqMO-llb.css">
+    <title>An eval-driven loop, step by step</title>
+    <meta name="description" content="A small eval-driven hill-climb run live in the browser: an agent tunes a spam rule against labelled development cases, held-out cases and a negative control catch overfitting, and a ratchet keeps or reverts each change under a budget and a stop rule." />
+    <script type="module" crossorigin src="./assets/index-BSJoGg2v.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DTU08kKr.css">
   </head>
   <body>
     <div class="app" id="app">
       <header class="top">
-        <h1>An eval-driven agent loop, step by step</h1>
+        <h1>An eval-driven loop, step by step: tuning a spam rule</h1>
         <div class="where">
           <span class="phase" id="phase"></span>
           <span class="count" id="count"></span>
@@ -19,36 +19,45 @@
       </header>
       <main class="stage">
         <section class="panel loop-panel" aria-label="The loop">
-          <svg id="loop" viewBox="0 0 660 500" role="img" aria-labelledby="loop-title">
+          <svg id="loop" viewBox="0 0 920 330" role="img" aria-labelledby="loop-title">
             <title id="loop-title">The loop, with the current step highlighted</title>
           </svg>
         </section>
-        <section class="panel time-panel" aria-label="Rounds over time">
-          <h2 class="panel-title">Score by round, the share of the 40 cases that pass</h2>
-          <svg id="chart" viewBox="0 0 600 300" role="img" aria-labelledby="chart-title">
-            <title id="chart-title">Score of each round, with the best kept score as a line that only rises</title>
-          </svg>
-          <dl class="stats" id="stats"></dl>
+        <section class="panel side-panel" aria-label="The rule and the rounds so far">
+          <div class="rule-box">
+            <h2 class="panel-title" id="rule-title">Rule being tried</h2>
+            <p class="rule" id="rule"></p>
+            <p class="best" id="best"></p>
+          </div>
+          <table class="log" id="log">
+            <caption class="panel-title">Rounds so far</caption>
+            <thead>
+              <tr><th scope="col">Round</th><th scope="col">Rule</th><th scope="col">Dev</th><th scope="col">Held-out</th><th scope="col">Ratchet</th></tr>
+            </thead>
+            <tbody id="log-body"></tbody>
+          </table>
+          <div class="budget" id="budget"></div>
+        </section>
+        <section class="panel cases-panel" aria-labelledby="dev-title">
+          <h2 class="panel-title"><span id="dev-title">Development cases</span> <span class="tally" id="dev-tally"></span></h2>
+          <ul class="cases dev" id="dev-cases"></ul>
+        </section>
+        <section class="panel cases-panel" aria-labelledby="held-title">
+          <h2 class="panel-title"><span id="held-title">Held-out cases, hidden from the agent</span> <span class="tally" id="held-tally"></span></h2>
+          <ul class="cases held" id="held-cases"></ul>
+          <p class="control" id="control"></p>
         </section>
       </main>
       <section class="caption" id="caption" aria-live="polite" aria-atomic="true">
         <h2 id="happens"></h2>
         <p id="caption-text"></p>
       </section>
-      <nav class="controls" aria-label="Playback">
-        <button type="button" id="prev" aria-label="Previous step">&#9664; Prev</button>
-        <button type="button" id="play" aria-label="Play">&#9654; Play</button>
+      <nav class="controls" aria-label="Presenter controls">
+        <button type="button" id="restart" aria-label="Restart from the first step">&#8634; Restart</button>
+        <button type="button" id="prev" aria-label="Previous step">&#9664; Back</button>
         <button type="button" id="next" aria-label="Next step">Next &#9654;</button>
-        <label class="speed">Speed
-          <select id="speed">
-            <option value="0.5">0.5x</option>
-            <option value="1" selected>1x</option>
-            <option value="1.5">1.5x</option>
-            <option value="2">2x</option>
-          </select>
-        </label>
-        <input type="range" id="scrub" min="1" value="1" step="1" aria-label="Step" />
-        <span class="keys">Space plays or pauses. Arrow keys step.</span>
+        <button type="button" id="play" aria-label="Play">&#9654; Play</button>
+        <span class="keys">Right and left arrows step. Home restarts. Space plays or pauses.</span>
       </nav>
     </div>
   </body>

@@ -1,7 +1,7 @@
 ---
 title: "Loop visualization"
-nav_order: 3
-last_updated: "2026-12-09"
+nav_order: 30.5
+last_updated: "2026-12-11"
 ---
 
 {% include page_nav.html %}
@@ -12,21 +12,34 @@ last_updated: "2026-12-09"
 
 [Present the visualization]({{ app_url }}){: .btn .btn-primary target="_blank" rel="noopener" }
 
-This page links to an animated walk through one eval-driven agent loop. In an eval-driven loop, an agent proposes a change and graders score the result against a fixed set of test cases. The change is kept when its score shows no regression against the baseline. The visualization shows the loop as a diagram with the current step highlighted. Beside it, a chart shows each round over time, and a caption under both says what happens at that step and why.
+This page links to a small eval-driven hill-climb that runs in your browser. In an eval-driven loop, an agent proposes a change, graders score it against a fixed set of labelled cases, and a ratchet keeps the change only when the score improves without anything else getting worse. The visualization draws the loop as a diagram and moves the highlight one arrow at a time, so each step follows from the one before.
 
-The example follows a coding agent that is being tuned to fix more bugs. It has a case set of 40 bug reports and 10 held-out cases that the agent never sees. The 24 steps cover a baseline, a budget and a stop rule, and a first round that is kept. A person then checks the work. A second round adds narrow rules that overfit, and it is reverted when the held-out score falls. The agent gets only a revert notice, never the held-out results. A third round is kept. The loop ends when the money left cannot pay for another round. The kept score is drawn as a line that only rises, which is the ratchet the [anatomy page]({{ "/sections/20-loop-engineering/anatomy-of-an-eval-loop.html" | relative_url }}) describes. The reverted round stays on the chart as a crossed point, so the audience can see what the held-out cases caught. All numbers in the example are illustrative.
+The toy problem is a spam filter. The rule under tuning is a list of words: a message that contains one of them is flagged as spam. There are 12 labelled development cases, which the agent learns from, and 6 held-out cases, which it never sees. Every number on the screen is computed in the browser by running the rule over the cases shown, so the audience can check any count by eye.
 
-The visualization opens in a new tab and works in a 16:9 window. These controls work in it:
+The walk has 26 steps over four rounds:
+
+| Round | What the rule does | What the loop does |
+|---|---|---|
+| Baseline | flags messages with "free" | measures the starting point, and runs a negative control, a rule that flags every message, to show the grading can tell a useless rule from a real one |
+| 1 | adds "winner" and "claim" | keeps it: development and held-out both improve |
+| 2 | adds "meds" and "account", copied from the missed messages | reverts it: development rises but held-out falls, because the new words also match normal messages |
+| 3 | drops "free" and adds "cheap" and "urgent" | keeps it: all development cases pass, so the stop rule ends the loop |
+
+Each round spends one round of a five-round budget. The last step is the human checkpoint: the kept rule still misses one held-out spam message, and a person decides whether that is good enough and which cases to add next.
+
+These controls work in the visualization:
 
 | Control | What it does |
 |---|---|
+| Right arrow, Page Down or the Next button | Moves one step forward |
+| Left arrow, Page Up or the Back button | Moves one step back |
+| Home or the Restart button | Goes back to the first step |
+| End | Jumps to the last step |
 | Space or the Play button | Plays or pauses the steps |
-| Right and left arrows, or Next and Prev | Moves one step forward or back |
-| Home and End | Jumps to the first or last step |
-| Speed | Plays at half, normal, one and a half or double speed |
-| Step slider | Jumps to any step |
 
-Each step has its own address, such as `loop-visualization/app/#round-2-held-out`, so a slide or a page can link straight to it. If the operating system asks for reduced motion, each step appears at once with no animation. The source, the step data in `viz/loop/src/scenario.json` and the build commands are in the `viz/loop/` folder of the [repository](https://github.com/sergeiwallace/ai-harness-engineering). The library choice is recorded in the repository's decision records.
+Each step has its own address, such as `loop-visualization/app/#round-2-ratchet`, so a slide or a page can link straight to it. If the operating system asks for reduced motion, each step appears at once with no animation. The source and the build commands are in the `viz/loop/` folder of the [repository](https://github.com/sergeiwallace/ai-harness-engineering). The cases and the rules are in `viz/loop/src/problem.js`, and the loop that scores them is in `viz/loop/src/loop.js`.
+
+The site's own quality loop drives this page in a headless browser on every change: it clicks and keys through every step at 1920x1080 and 1280x720, checks that each move follows a drawn arrow, that the arrows and boxes are uniform, that nothing is cut off, and that every number on the screen matches the cases and the rule shown. The library choice and the checks are recorded in the repository's decision records.
 
 ## Sources
 
