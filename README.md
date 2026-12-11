@@ -11,7 +11,8 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
 - [Introduction](https://sergeiwallace.github.io/ai-harness-engineering/)
   - [Introduction in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/00-landing-page/detail.html)
 - [Talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/): the slide list, a link to [present the slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/slides/) and the PDF
-- [Self-Improving AI Loops: Hill-Climbing with Evals](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops
+- [Self-Improving AI Loops: Hill-Climbing with Evals](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops, and the button that presents the talk path from the site
+  - [Presenter run sheet](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/run-sheet.html): the talk path with minute marks, one line to say per slide, the demo steps, a fallback if the demo fails, and pages for likely questions
 - [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): an animated, step-by-step walk through one eval-driven loop, for presenting live
 - [Agentic AI fundamentals](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/)
   - [Agentic AI fundamentals in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/detail.html)
@@ -95,7 +96,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
 ## Layout
 
 - `sections/00-landing-page/index.md` is the landing page and introduction, served at the site root, with the table of contents. Its `detail.md` holds the story of the talk, the talk path and the credits.
-- `talk/index.md` lists the talk's slides in order, each linked to its slide. `talk/slides/` is the built deck (reveal.js, served as static files; slide N opens at `talk/slides/#/N`, counting from 0), with `THIRD-PARTY-NOTICES.txt` for the libraries and fonts it bundles, and `talk/agentic-ai-workflows-harness-engineering.pdf` is the PDF. `_data/slides.yml` maps each section to its slides, and every page's header and footer link the first one. `_data/loop_slides.yml` maps the loop engineering talk page and each section 20 page to a slide of `talk/loop-engineering/slides/` by slide id; a page listed there links that slide instead, and `site_check.py deck` reports an id the deck lacks.
+- `talk/index.md` lists the talk's slides in order, each linked to its slide. `talk/slides/` is the built deck (reveal.js, served as static files; slide N opens at `talk/slides/#/N`, counting from 0), with `THIRD-PARTY-NOTICES.txt` for the libraries and fonts it bundles, and `talk/agentic-ai-workflows-harness-engineering.pdf` is the PDF. `_data/slides.yml` maps each section to its slides, and every page's header and footer link the first one. `_data/loop_slides.yml` maps the loop engineering talk page and each section 20 page to a slide of `talk/loop-engineering/slides/` by slide id; a page listed there links that slide instead, and `site_check.py deck` reports an id the deck lacks. `_data/loop_talk.yml` lists the stops of the loop talk's path through the site, each with its minutes, slides, diagram and key points; `_includes/talk_stop.html` renders a stop's one-screen card and talk bar, and present mode (key P, or `?present`) shows them in place of the sidebar.
 - `sections/NN-slug/` holds one topic each, numbered from 01: `index.md` is the section page, `detail.md` the detail page, and `advanced.md`, where present, the advanced page.
 - `_data/pages.yml` is the reading order. The table of contents and the previous and next links at the top and bottom of every page are built from it (`_includes/page_toc.html`, `_includes/page_nav.html`).
 - `_config.yml` configures Jekyll and the Just the Docs theme. GitHub Pages builds the site from this repository's default branch.
@@ -134,6 +135,8 @@ evalratchet report <run id> --summary
 ```
 
 `scripts/site-ratchet.sh [base] [head]` does the three comparison steps for every suite, with `origin/main` and `HEAD` as the defaults, prints each verdict and exits with the most severe compare code. Each check also runs on its own, for example `python3 scripts/site_check.py links`, and prints one `path:line: message` line per finding.
+
+[The 2026-12-11 round](docs/evalratchet/2026-12-11-round.md) is one full round with the engine's own reports: the four suites at the commit that split out the Evaluations section, compared with its parent.
 
 ## Licences
 
