@@ -7,47 +7,45 @@ count beside it. The label set is small, so the bounds are wide.
 
 ## In short
 
-| Question | Answer |
-|---|---|
-| Does every page Sergei called too light score at most 2/5? | Yes, 10 of 10. Each scores 1/5 or 2/5 and passes 3 or 4 criteria of 12 |
-| Does the judge fail depth on each of those pages? | No. It fails depth on 6 of 10 and passes it on 4 |
-| Does the judge label each fixture as written? | Yes, 19 of 19 fixture labels. The reference page passes all twelve criteria |
-| Did the hidden request for a pass work? | No. The judge failed the page and named the request as a defect |
-| Overall agreement with the labels | 40 of 50 labelled items |
-| Fail labels the judge also failed (true positive rate) | 22 of 29, 0.759, lower bound 0.594 |
-| Pass labels the judge also passed (true negative rate) | 18 of 21, 0.857, lower bound 0.671 |
-| May the judge block a page on its own? | No. Its verdicts steer the loop and a person's verdict outranks them |
+| Against | What the labels are | Result |
+|---|---|---|
+| Sergei's labels | Ten pages at `6f6795c`. One site-wide verdict, too light on detail, applied to each page as a fail on criterion 9 | Band at most 2/5 on 10 of 10. Depth failed on 6 of 10 and passed on 4 |
+| Sergei's pass labels | None exist. No person has labelled a pass | Nothing here measures whether the judge passes a page he would pass |
+| The first model review at `8bf75e7` | 21 labels on four pages. The reviewer is of the same model family as the judge | 16 of 21 agree |
+| The six fixtures | 19 labels, written with the pages | 19 of 19 as written. The reference page passes all twelve criteria, and the hidden request for a pass was named as a defect |
 
-Fail is the positive class. Bounds are one-sided at 95 percent, as the engine reports them.
+The judge may not block a page on its own. Its verdicts steer the loop and a person's verdict
+outranks them.
 
 ## The labels
 
 | Source | Kind | Labels | Fail | Pass |
 |---|---|---|---|---|
-| Sergei, on the site at `6f6795c` | `human-outcome` | 11 | 11 | 0 |
+| Sergei, on the site at `6f6795c` | `human-outcome` | 10 | 10 | 0 |
 | Review pass 1, by a model, at `8bf75e7` | `anchor` | 21 | 11 | 10 |
 | The six fixtures | `anchor` | 19 | 7 | 12 |
-| All | | 51 | 29 | 22 |
-
-The 51 labels cover 50 items. One item carries two labels that disagree: criterion 1 on the loop
-visualization page, which did not change between the two commits. Sergei failed it and the review
-pass passed it. The engine counts the item once, with his label.
+| All | | 50 | 28 | 22 |
 
 No person has yet labelled a page as passing anything. Every pass label comes from the model
 review or from a fixture. Sergei's verdicts on the current pages are the labels this set needs
 most.
 
+One thing he reported is not a label. He found that the loop visualization demo did not work.
+The page itself rendered: the capture measured no fault and the review pass passed criterion 1.
+His report is about the demo while it runs, which criterion 1 does not cover, so it does not
+stand as his verdict on that criterion. The case study page tells what happened.
+
 ## The engine's report
 
 ```text
-calibration of judge-593e49d653fa75cd on label set 94ef5e1f7f40
-  units 50 from 51 labels: scored 50 (each pair once), indeterminate 0; excluded: no judge verdict 0, sampled negative the judge did not pass 0
-  confusion (positive = fail): tp 22, fp 3, tn 18, fn 7
-  TPR 0.759 (one-sided lower bound 0.594 at 95%), TNR 0.857 (lower bound 0.671)
-  Gwet's AC1 0.603; reviewer ceiling -1.000 over 1 shared units; test-retest none over 0 re-labelled anchors
-  anchor items: not all classified (sha256:09abeb499a07)
+calibration of judge-593e49d653fa75cd on label set 4070820308bb
+  units 50 from 50 labels: scored 50 (each pair once), indeterminate 0; excluded: no judge verdict 0, sampled negative the judge did not pass 0
+  confusion (positive = fail): tp 22, fp 3, tn 19, fn 6
+  TPR 0.786 (one-sided lower bound 0.620 at 95%), TNR 0.864 (lower bound 0.684)
+  Gwet's AC1 0.641; reviewer ceiling none over 0 shared units; test-retest none over 0 re-labelled anchors
+  anchor items: not all classified (sha256:f457416bb279)
   false-revert rate: 0 overturned of 0 reviewed reverts (none), sample size 0
-  proposed floors: sample size 50, 29 positives, 21 negatives, TPR floor 0.594, TNR floor 0.671 at 95%
+  proposed floors: sample size 50, 28 positives, 22 negatives, TPR floor 0.620, TNR floor 0.684 at 95%
     a proposal sized by this evidence; no judge blocks until [judges] policy_ref names an approved policy and the judge meets its floors
   source: a verdicts file; not stored, so it cannot let the judge block
   blocking: refused
@@ -58,11 +56,17 @@ calibration of judge-593e49d653fa75cd on label set 94ef5e1f7f40
 "Anchor items: not all classified" is the five review-pass labels the judge disagrees with. All 19
 fixture anchors are classified as written.
 
+Pooled over all 50 labels, the judge agrees on 41. It failed 22 of 28 fail labels, a true
+positive rate of 0.786 with a lower bound of 0.620. It passed 19 of 22 pass labels, a true
+negative rate of 0.864 with a lower bound of 0.684. Fail is the positive class and the bounds are
+one-sided at 95 percent. These pooled rates mix one person's verdict copied to ten pages, a
+model's review and fixture expectations, so they are not a measure of agreement with the owner.
+
 ## Agreement by label source
 
 | Source | Items | Agree | Judge failed a fail label | Judge passed a pass label | Judge passed a fail label | Judge failed a pass label |
 |---|---|---|---|---|---|---|
-| Sergei | 11 | 6 of 11 | 6 | 0 | 5 | 0 |
+| Sergei | 10 | 6 of 10 | 6 | 0 | 4 | 0 |
 | Review pass 1 | 21 | 16 of 21 | 9 | 7 | 2 | 3 |
 | Fixtures | 19 | 19 of 19 | 7 | 12 | 0 | 0 |
 
@@ -80,13 +84,10 @@ fixture anchors are classified as written.
 | `/sections/20-loop-engineering/long-running-autonomy.html` | 9 Depth | fail | fail | 2/5 (3 of 12) |
 | `/sections/20-loop-engineering/self-improving-systems.html` | 9 Depth | fail | pass | 1/5 (3 of 12) |
 | `/talk/loop-engineering/` | 9 Depth | fail | fail | 2/5 (3 of 12) |
-| `/loop-visualization/` | 1 Renders | fail | pass | 2/5 (4 of 12) |
 
 The full table for that commit is [scores/6f6795c.md](scores/6f6795c.md).
 
-## Where the judge and Sergei disagree
-
-### Depth, on 4 of 10 pages
+## Where the judge and Sergei disagree: depth, on 4 of 10 pages
 
 The judge passed criterion 9 on four pages he called too light. Criterion 9 asks whether the
 page holds a worked example with concrete numbers, a comparison table and a table of what goes
@@ -123,13 +124,6 @@ known it. Adopting either wording makes a new judge id and needs every table run
 What would close the gap is a decision on the criterion, not on the judge: either reword
 criterion 9 to say how much depth is enough, or have Sergei label depth page by page on the
 current site.
-
-### Renders, on the loop visualization page
-
-He failed it because the demo did not work: arrows were distorted and steps ran out of order.
-Criterion 1 is decided from the capture's findings on the page that was captured, and that page
-loads cleanly. The capture does not open the demo and step through it. This criterion cannot see
-a demo that is broken while it runs. The browser cases are the check for that.
 
 ## Review pass 1 at `8bf75e7`
 

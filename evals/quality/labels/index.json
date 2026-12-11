@@ -90,15 +90,6 @@
   "item_sha256": "1589d570dead7f7d89cbed335f93fbf7c174cf38f1e93ef96912b2149ee72551"
  },
  {
-  "page": "/loop-visualization/",
-  "commit": "6f6795c",
-  "criterion": 1,
-  "verdict": "fail",
-  "source_kind": "human-outcome",
-  "labeller_id": "sergei",
-  "item_sha256": "a7d8b136fb447c671d5c213f5ae411ebe93e83a6d59bf44fada029f7a3335628"
- },
- {
   "page": "/",
   "commit": "8bf75e7",
   "criterion": 1,

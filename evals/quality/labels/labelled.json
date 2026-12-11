@@ -80,14 +80,6 @@
   "labeller_id": "sergei"
  },
  {
-  "page": "/loop-visualization/",
-  "commit": "6f6795c",
-  "criterion": 1,
-  "verdict": "fail",
-  "source_kind": "human-outcome",
-  "labeller_id": "sergei"
- },
- {
   "page": "/",
   "commit": "8bf75e7",
   "criterion": 1,

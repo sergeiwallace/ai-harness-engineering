@@ -8,7 +8,6 @@
 {"item_sha256": "8bc3a0cc9d010b3a8410359101ff0a560f463017ec350f4c9069f6746b32e848", "labeller_id": "sergei", "schema_version": 1, "source_kind": "human-outcome", "verdict": "fail"}
 {"item_sha256": "c851e9481b94c5a02bdfb011321e6a214bc45407868f5fb1f276663381407673", "labeller_id": "sergei", "schema_version": 1, "source_kind": "human-outcome", "verdict": "fail"}
 {"item_sha256": "1589d570dead7f7d89cbed335f93fbf7c174cf38f1e93ef96912b2149ee72551", "labeller_id": "sergei", "schema_version": 1, "source_kind": "human-outcome", "verdict": "fail"}
-{"item_sha256": "a7d8b136fb447c671d5c213f5ae411ebe93e83a6d59bf44fada029f7a3335628", "labeller_id": "sergei", "schema_version": 1, "source_kind": "human-outcome", "verdict": "fail"}
 {"item_sha256": "196f9f22b777c9eb06bb8e25f93668b3dfb599238ac879e016d505c1b66b5cd0", "labeller_id": "review-pass-1", "schema_version": 1, "source_kind": "anchor", "verdict": "pass"}
 {"item_sha256": "8403768c8e59d2eac1af5adfb2e41dd2a77c1716f84fa4df3734d135968ac319", "labeller_id": "review-pass-1", "schema_version": 1, "source_kind": "anchor", "verdict": "pass"}
 {"item_sha256": "3304b7c80e490a35eaf5074066463bbdb2693514d8efe972c406e8b3df4760e2", "labeller_id": "review-pass-1", "schema_version": 1, "source_kind": "anchor", "verdict": "fail"}
