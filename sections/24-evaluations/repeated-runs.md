@@ -33,6 +33,10 @@ An agent gives different results on the same input, so one run of a case is one 
 | Pinned | fixed at one version, so it cannot change unnoticed |
 | Seed | a number that fixes a program's random choices |
 | Cache | saved results that a program reuses instead of redoing work |
+| Grader | a check that turns an output into pass or fail |
+| Eval | a repeatable test that scores an output |
+| Regression | something that worked before and fails now |
+| 95 percent confidence | the method gives a right answer 95 times in 100 |
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
 

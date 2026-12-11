@@ -1,0 +1,145 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/",
+ "title": "Loop Engineering | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "ca1bcbf9b776d712b47b2c775a885fb2e033194248995eec8541446d0585a73d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "83577e135036a5270f64df0e827a67a9b120fab1307f638a80a5a7c7479b5d78",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "da1437eca3b97a3c11ffd90f53d60ab3e19160814317404e375b5b8326adcd02",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "7744f4c658f0f5e2f25c1a52a6c05d35beb32389a24e3774ff4efb48d987746f",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a single-line lead sentence rather than a paragraph, four short key points, and most of the labelled four-loop diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "79b5fb7b9007fe50885afa77d2763afbb8c01faa38d5eb715c1de653605c674a",
+   "verdict": "fail",
+   "reason": "On screen 4, the hill-climbing chart's orange reverted-change arrowheads are visibly larger than its axis arrowheads, so its arrows are not one size.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The stacked-loops diagram on screen 1 and the hill-climbing chart on screen 4 are clean, undistorted and fully labelled, with matching arrowheads, and each explains one idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The stacked-loops diagram (screen 1) and the hill-climbing chart (screen 4) are undistorted, fully labelled, use consistent arrowheads, and each explains a clear idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Both diagrams, the stacked loops on screen 1 and the hill-climbing chart on screen 4, are undistorted and labelled, with consistent arrow sizes, and each explains an idea."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The stacked-loops diagram (screen 1) and the hill-climbing chart (screen 4) are undistorted and fully labelled, with matching arrows, and each explains its idea clearly."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "63797e815ddfdacd94c8ef5a6aa98c05201d5f70a501c781c053948a6908ee50",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest prose is two lines, the screen 2 figure caption and the screen 6 source bullets; every other paragraph is one line."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "f9860578546bbd1e2842e904075dba5d32e8dae14b4249a1a320f436336780b7",
+   "verdict": "pass",
+   "reason": "Every section fits on one screen, the tallest being the 862 px eval-loop section, and each carries one point through a single table, labelled figure or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "ad3b31224603386d18b0bb9ae29644325ab83354c62b0cf7aaa4e4bb929a2973",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, figure or list, with at most one single-line sentence before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "a6395fd617df2f5d952804890b712681a9877aa17f734d51f4ec0456ffeafa18",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Why it matters' through 'The pages in this section', ends with a Read more line. Derivation, worked example and gaps sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "7838b1d6f4e843874441c6ccbc5b88573fa5e5fb4a1e975e7c0a95fbf80ccaa8",
+   "verdict": "pass",
+   "reason": "The derivation block works 0.95^20 to 36 percent, 'What each loop adds to a chat' compares setups in a table, and 'What goes wrong' is a pitfalls table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "0139c9fe40ec296d04e0c0edd9fb398fccf799892a459c6a512d402e7a6a3250",
+   "verdict": "fail",
+   "reason": "The 'Related pages' expandable block uses \"Stop hooks\", \"/goal\", \"/loop\", \"local maxima\" and \"model judges\" with no explanation, and the word list omits them."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "f063d6c981f5919356a2917bf8cacbf422e61c5ef0ec831c6e79d31279b75e38",
+   "verdict": "pass",
+   "reason": "The Sources list ties the four-loops frame to LangChain and the agent definition to Anthropic, and marks the compounding table and docs-agent example as computed or illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "5ae4a428ac6b04fd8cfd6fdb8d63ffb4e839b0a36945e14633e99c1b6c7e71ae",
+   "verdict": "pass",
+   "reason": "The sections run in order: definition and key points, \"Why it matters\", the four loops and eval sections, \"What goes wrong\", \"Try it\", then \"Sources\".",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Sections run in order: definition and key points, 'Why it matters', the four loops and eval-loop mechanics, 'What goes wrong', 'Try it', then 'Sources' at the end."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The page runs in order: definition and key points, then 'Why it matters', the four-loops sections, 'What goes wrong', 'Try it', and finally 'Sources'."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 4009,
+  "cache_read_tokens": 49779,
+  "cache_write_tokens": 29349,
+  "cost_usd": 0.328668
+ }
+}

@@ -40,6 +40,9 @@ An eval-driven loop has seven parts, and each part guards against one way the lo
 | Held-out cases | cases the loop never tunes on, kept to confirm a gain |
 | Reliable case | a case that passed every run for the best version |
 | Climb | one run of the loop, from the baseline to the stop |
+| Hill-climbing | one small change at a time, keeping what scores better |
+| Paired comparison | comparing two versions on the same cases, case by case |
+| Append-only | lines can be added, never changed or removed |
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
 

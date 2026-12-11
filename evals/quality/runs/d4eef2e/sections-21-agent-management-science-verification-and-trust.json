@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "page": "/sections/21-agent-management-science/verification-and-trust.html",
+ "title": "Verification, trust and incentives | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "28c03809ef48eb64c724580e052ce3938655f46c65701e8ea41ce573ea448dd3",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "d7b9e2677a3144c83bddaee8b6827f5c5b8d43be15921d6de3673e1a8802acc7",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "1893dce636559d6862683ef45ed62630c41100060c1b764b39e6b5620d298154",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "5187918431c41ffd3ff464f8f478e91c2ddda00beba13082bc924e36fc0ab02a",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lead, five short key points and a full labelled trust-table diagram, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "ada5a3c8f796ee2cf60427ddc8045aff26fd7b439c290c08b55d32448064c834",
+   "verdict": "pass",
+   "reason": "Screen 1's trust-table diagram is undistorted at both zooms, has labelled columns, proportional pass-rate bars and no arrows, and clearly shows checking scaling with measured reliability."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "62cae91083e4b64a76f4f10a346f1a96b4ed8a259bef0a4103d534ad31a08e1b",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest paragraphs, such as the Lee and See intro on screen 2 and the Kerr intro on screen 4, run two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "bb6dce914fc33fa019c62cc5dfa3fd486e3c84b3dcf60934b5f6b6cacb738994",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', is under 450 px tall and pairs its heading with one table or short list making one point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "92da523998d5c1f302f5deba3a0258eb27b5c4332e06bde49cd795ec8d2b3bbe",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table or list, preceded by at most one sentence of two lines or fewer, with clear spacing."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "26bb2eeeab88bbde55cdcf0941a229b974e3711244104d822fcbbfb53dfd52b5",
+   "verdict": "pass",
+   "reason": "Every content section, from 'What calibrated trust is' through 'What goes wrong', ends with a Read more line, and longer detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "a6d88789873baf82640673181c78985addab0dbe6370a7c8d1fb1cc1f4da2999",
+   "verdict": "pass",
+   "reason": "Sampling section's example gives 40 doc fixes sampled at 15 percent (6) and 12 bug fixes at half (6); the chat-app section compares in a table; 'What goes wrong' is a pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "2fb6b62d48af14221dffe5e0132bb0a1785e63c833389f6cdbac3704173e10ba",
+   "verdict": "fail",
+   "reason": "The word list covers diff, CI and pull request, but 'refactor', 'exit code', 'merge' and 'the gate' appear in later sections and are never explained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "cd20e347a7200ab465871ac28283ebdee2ce48d9f1033404566cb9df568eb1e8",
+   "verdict": "fail",
+   "reason": "In the 'Verify the record' section's expandable block, the finding that agents report work they did not do points to another site page, not the Sources list.",
+   "readings": [
+    {
+     "verdict": "fail",
+     "reason": "The expandable block in 'Verify the record' states agents claim gains their logs do not show, citing only another site page; no Sources entry supports it."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Lee and See, Parasuraman and Riley, Kerr, Holmström and Milgrom, and the DeepMind work all appear in Sources, and the Sources list marks the trust table and drift numbers illustrative."
+    },
+    {
+     "verdict": "fail",
+     "reason": "The 'Verify the record' block says agents report work they did not do, but cites only another site page, with no entry in the Sources list."
+    },
+    {
+     "verdict": "fail",
+     "reason": "In the expandable block in 'Verify the record', the finding that agents report work they did not do points only to an internal page, with no Sources entry."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "6b71b62d31294d81ce6236051fe89d047478f75a9c6c0a991a9c0d5f6cc1618e",
+   "verdict": "pass",
+   "reason": "Sections run in order: \"What calibrated trust is\", \"Why it matters\", \"How it works\" with its mechanism sections, then \"What goes wrong\", \"Try it\" and \"Sources\"."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13011,
+  "output_tokens": 3191,
+  "cache_read_tokens": 47511,
+  "cache_write_tokens": 32921,
+  "cost_usd": 0.318968
+ }
+}

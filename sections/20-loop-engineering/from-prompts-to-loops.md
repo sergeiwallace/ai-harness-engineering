@@ -40,6 +40,10 @@ The effort moved outward in three steps: the wording of a prompt, what the model
 | Budget | a limit on rounds, time or money, set before the run |
 | Keep-or-revert rule | keep a change if the score rose; otherwise undo it |
 | Hill-climbing | improving in small steps, keeping only changes that raise a score |
+| Context window | the text a model can see at one time |
+| Eval suite | a set of repeatable tests that score a change |
+| Ratchet | a keep rule that never lets the score go down |
+| Hook | a program the harness runs by itself at a set moment |
 
 Read more: [What is a harness?]({{ '/sections/02-what-is-a-harness/' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/hill-climbing.html' | relative_url }}).
 
@@ -129,7 +133,7 @@ Read more: [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-l
 | The loop ends when | Who decided |
 |---|---|
 | the model stops asking for tools | the model |
-| a turn limit or a token limit is reached | the harness |
+| a turn limit or a token limit (a cap on how much text the model may use) is reached | the harness |
 | a person interrupts | you |
 
 <details markdown="1">

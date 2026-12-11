@@ -32,7 +32,11 @@ This site shipped a demo with steps out of order and uneven arrows, while every 
 | Unit test | a small program that tests one piece of code |
 | Merge queue | the line of approved changes waiting to be merged |
 | Console | the browser panel where a page reports its errors |
+| Eval-driven loop | a loop where a measured score decides which changes are kept |
+| Model judge | a second model asked one question about an answer |
 | Calibration | measuring a model judge against a person's verdicts |
+| Keep rule | the rule that decides whether a change stays |
+| Decision record | a dated note of one decision and the reasons for it |
 
 Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}).
 

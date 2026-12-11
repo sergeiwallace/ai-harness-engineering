@@ -37,12 +37,16 @@ Anthropic's guide names what gets measured: "When we evaluate 'an agent,' we're 
 | Run | one attempt at one task, from a clean start |
 | Grader | the check that turns one run into pass or fail |
 | Ledger | the record of every run: pass or fail, cost, time |
+| Hook | a program the harness runs by itself at a set moment |
+| Skill | a saved set of instructions an agent loads for one kind of task |
+| Commit | a saved snapshot of a change to files |
+| Reasoning effort | a setting for how long the model thinks before answering |
 
 Read more: [Logging, observability and evaluation]({{ '/sections/16-logging-and-evaluation/' | relative_url }}), [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (Anthropic, 2026-01-09).
 
 ## Why it matters: the harness alone moves the score
 
-LangChain measured it on Terminal Bench 2.0 with the model fixed at `gpt-5.2-codex`, which is not a Claude model, and only the harness changed.
+LangChain measured it on Terminal Bench 2.0, a public benchmark of tasks done in a terminal, with the model fixed at `gpt-5.2-codex`, which is not a Claude model, and only the harness changed.
 
 | Run | Score | What changed |
 |---|---|---|
@@ -120,7 +124,7 @@ Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/an
 
 The best tasks are ones your agents got wrong, and Anthropic suggests starting with 20 to 50 simple tasks drawn from real failures.
 
-- entries in your friction log
+- entries in your friction log, the dated list of things that went wrong
 - reverted commits and the reason for each revert
 - corrections you typed more than once
 - review comments that caught a real bug.

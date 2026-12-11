@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/case-study-green-checks-broken-page.html",
+ "title": "Case study: green checks, broken page | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "aba1f66f735295a6d322d837a587d5cbe7239004a668e742fe63f3090506beaf",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "6861eb0477318cdf43ba4cecb0b772fab441dbdd0396d0111101e53e41d85e9d",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "83146ca3a894896aac248cb6752bfea7a350493c6a1a7fe7b2dc590b6cbaa810",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "50999634fb2fc82edd408b6736a9038231351aee46f3146f301cd0096a04f4be",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line subtitle, five short key points and the full merge-to-fix diagram, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "4fd0c34031837da7934d5a0ebdecddcc7d61e775885ff11420d2525bbe335d4f",
+   "verdict": "fail",
+   "reason": "The loop diagrams on screen 3 and in the opened block on screens 4–5 have arrows of clearly different lengths, short stubs beside long ones, which the page itself calls uneven."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "13e42efba7e6e1438b4b2d4bdb56ac1af96df3d5bdb87e842654dd994d883ee1",
+   "verdict": "pass",
+   "reason": "The longest paragraph is the three-line italic caption at the top of screen 4; every other paragraph across the six screens runs one or two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "97cfc342b48a3c4dec944f162006724ac8545620d67c6a00d5824c06dda2dda2",
+   "verdict": "pass",
+   "reason": "Every counted section fits within 1080 px (tallest is \"How it showed\" at 887 px), and each pairs its heading with one table, short list or labelled figure."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "69d0f91b1faa1843cfc6a7fe74ea5da551db7bd8e49072af9713d6c0bffdbd7f",
+   "verdict": "pass",
+   "reason": "Every section opens on a table, figure or list, with at most one sentence of up to two lines before it, as in \"What happened\" and \"Sources\"; blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "040e088ae94f0c468e29afdeb08d6604416386fd7d7f7c7b7d1bedabcb182c0c",
+   "verdict": "pass",
+   "reason": "Every content section, from What happened through What goes wrong, ends with a Read more line to deeper pages or the repository. Per-check and per-change detail sits in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "60918563b0419d09f10288ad3d27fea9902addaeefe3a62fff58909f8406cd33",
+   "verdict": "pass",
+   "reason": "The case study carries concrete numbers (32 seconds, 3,171 lines, arrows 12 vs 71 units, 5 checks with 0 opening the page), plus a reward-hacking comparison table and a 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "3729e55bd629414033044fdb73b12cb89a9d00f172297eb42735f0e0ebea2cd0",
+   "verdict": "fail",
+   "reason": "The word list covers pull requests and checks, but 'repository', 'committed', 'eval-driven loop', 'model judge' and 'decision record' in later sections are never explained for chat-app users."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "094779a6a551c1fd80bc2a97aa190ab246df8426cc902f9b64a1452ff87ad703",
+   "verdict": "pass",
+   "reason": "Every number, including 32 seconds, 3,171 lines, 46 tests and arrow lengths 12 and 71, maps to a named pull request, verdict file or rebuild in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "bea090e618d918b82599987dae6edd729cbe0c001c26013c3b08bf672bf5d4c3",
+   "verdict": "pass",
+   "reason": "Sections run in order: key points and What happened, Why it matters, How it showed and How it passed, What goes wrong, Try it, then Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 4059,
+  "cache_read_tokens": 48515,
+  "cache_write_tokens": 31273,
+  "cost_usd": 0.345497
+ }
+}

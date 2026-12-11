@@ -40,6 +40,10 @@ A ratchet is a rule that lets the score move only one way: a change is kept only
 | Held-out split | cases kept away from whoever proposes the changes |
 | Reliable case | a case that passed every run for the best version |
 | Hold | do not decide yet; run more trials first |
+| Development cases | the cases the loop tunes on |
+| Baseline | the scores before a change, kept for comparison |
+| Temperature | a setting for how much the model's answers vary |
+| Reasoning effort | a setting for how long the model thinks before answering |
 
 Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 

@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "page": "/sections/10-orchestration/goals-and-loops.html",
+ "title": "Goals and loops | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "97faaf7cd5d855f51a22bab4a5c700fa987d5dec49eb20c0f85bc4b538ec3fb9",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "ef126a3e414472dfdc1bc98a382ea1615d87ac06ba06267f2c1d085c50f19b1a",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "f646a240ed817ba474219d67f7f50d2422235358541d38b797540a9a2f2c462e",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "1e82aa6641caa702dabf2762d62918df82e1a8fd024d8c82b69eb43eae105dd7",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, five short key points and a fully labelled goal diagram, with no multi-sentence paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "4220a86d52af7405f1f38f52f60d3651daf744dab2386e1dc83e094866260c6a",
+   "verdict": "pass",
+   "reason": "Both diagrams, the goal flow on screen 1 and backlog pickup on screen 7, are undistorted and consistently styled, with matching arrowheads and labelled boxes and branches."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "96e3cb86a07245a4af50bdc43fccf1bd1bb5c769f70bf9506658410e0fc52228",
+   "verdict": "pass",
+   "reason": "Across all ten screens the longest prose runs are two lines, such as the backlog pickup intro on screen 7 and the Read more lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "4c84d40ffe15d7679d8f14a9ac6fecba0043e957f419b411e8cf56bdf2a6fa6f",
+   "verdict": "fail",
+   "reason": "Every section fits one screen, but 'Loop limits and behaviour' is a grab-bag table of six unrelated facts under a two-part heading, not one point a person gets in seconds.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section, from 'Words on this page' to 'Examples from my own harness', is under 1080 px and carries one table, short list or labelled figure under a clear heading."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from \"Words on this page\" to \"Examples from my own harness\", is 200–630 px tall and makes one point with a single table, short list or labelled flowchart."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, the tallest being Backlog pickup at 630 px, fits one screen and carries one point through its heading and a single table, short list or labelled flowchart."
+    },
+    {
+     "verdict": "fail",
+     "reason": "Every section fits on one screen, but \"Loop limits and behaviour\" mixes an intro on unattended scheduling with six unrelated facts (caps, jitter, cron tools, env var), not one point."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "dd30bcfee6636a1be5cb59bf3ae42a831dace31a26a8168c1b2e3c95b2fd9d4b",
+   "verdict": "pass",
+   "reason": "Every section opens with a table, list or labelled figure, with at most one short sentence first (Backlog pickup's runs two lines), and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "ced2f1a74d958bc1693c08abc83ba7f0c3f048d82c58b2fb3511ac2b8ede882e",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Words on this page' through 'What goes wrong', ends with a Read more line, and the long examples, code and settings sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "66c43462f5f879f351be2da5a9b3f4668a6332d796bedce79f1430258968e9f1",
+   "verdict": "pass",
+   "reason": "The page has worked examples with numbers (the full goal capped at 30 turns, the 15:02–16:40 pickup transcript), the '/goal or a Stop hook' comparison table and the 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "8ca3a6f9d5898a28c004d9d714b9233d8dc20f87c92fd38cd05cf14ce26763cd",
+   "verdict": "fail",
+   "reason": "The word list covers turn, goal and Stop hook, but later sections use worktrees, unlanded work, exit code, standard input, cron and skill without explaining them to chat-app users."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "4f336d60eaef7eba9154c41990130f00ddb5e210e70306aa490168de03852756",
+   "verdict": "pass",
+   "reason": "The Sources list names Claude Code docs for /goal, hooks and scheduled tasks, which cover the page's figures (30 days, eight-block cap, 50 tasks, jitter), and marks backlog-pickup numbers as the author's harness."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "a3b0b8719bc8e82057d01a853ca26ee95b7363b884bc4f998ff6c638dd17f6aa",
+   "verdict": "pass",
+   "reason": "The page opens with what goals and loops are, then 'Why it matters', the how-it-works sections, 'What goes wrong', 'Try it', and ends with 'Sources'."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 20409,
+  "output_tokens": 3999,
+  "cache_read_tokens": 85294,
+  "cache_write_tokens": 57381,
+  "cost_usd": 0.512138
+ }
+}
