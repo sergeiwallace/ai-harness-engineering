@@ -28,6 +28,12 @@ page: present by scrolling, so write for that; minimize block text; use progress
 visuals, lists, tables and spacing; write for beginner and intermediate users of chat apps and
 editor assistants; draw on many recent sources.
 
+## Sergei, on the review scores (2026-12-11)
+
+He read the two scored review passes below, 3.7 and 3.8 out of 5, as too generous beside his own
+verdicts. The scale is therefore anchored to him: a page in the state he called too light scores
+at most 2/5, a 4/5 needs his verdict of good, and a 5/5 means he would present the page as is.
+
 ## Review pass 1, by a model, on commit `8bf75e7`
 
 Scored 1 to 5 on six columns. A score of 3 or below is recorded as fail and 4 or above as pass.
