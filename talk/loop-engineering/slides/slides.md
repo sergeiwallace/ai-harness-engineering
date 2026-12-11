@@ -314,7 +314,7 @@ About 1.5 minutes. pass@k comes from the 2021 Codex paper by Chen and colleagues
 <circle cx="650" cy="60" r="10" fill="#0f766e"/>
 <text x="670" y="67" font-size="20" fill="#1f2a44">kept, the best so far steps up</text>
 <circle cx="650" cy="95" r="10" fill="#b8bfc9"/>
-<text x="670" y="102" font-size="20" fill="#1f2a44">reverted, no worse than before</text>
+<text x="670" y="102" font-size="20" fill="#1f2a44">reverted, the best so far stays</text>
 </svg>
 
 <p class="small">Keep a change only if no reliable case got worse and the target improved, measured on repeated runs.</p>
@@ -358,8 +358,8 @@ About 2.5 minutes. Open the first link in a new tab. Step through Setup quickly:
 <line x1="40" y1="290" x2="40" y2="20" stroke="#1f2a44" stroke-width="2"/>
 <path d="M40,270 C150,200 260,110 430,40" fill="none" stroke="#c2410c" stroke-width="5"/>
 <path d="M40,275 C140,190 220,150 270,160 C330,175 380,220 430,250" fill="none" stroke="#0f766e" stroke-width="5"/>
-<text x="300" y="70" font-size="20" fill="#c2410c">grader score</text>
-<text x="300" y="235" font-size="20" fill="#0f766e">real quality</text>
+<text x="420" y="28" text-anchor="end" font-size="20" fill="#c2410c">grader score</text>
+<text x="430" y="282" text-anchor="end" font-size="20" fill="#0f766e">real quality</text>
 <text x="240" y="318" text-anchor="middle" font-size="18" fill="#5b6474">optimization rounds</text>
 </svg>
 </div>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Negative controls and a null change</title>
+<desc>Two rows. Top: a known bad output, such as a patch that deletes the failing test, goes to the graders, which must fail it; if they pass it, the grader is broken. Bottom: the baseline rerun unchanged goes to the graders; any gain it shows is noise.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<rect x="30" y="50" width="280" height="120" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="3"/>
+<text x="170.0" y="91" text-anchor="middle" font-size="26" fill="#1f2a44">Known bad output</text>
+<text x="170.0" y="123" text-anchor="middle" font-size="19" fill="#5b6474">a patch that deletes</text>
+<text x="170.0" y="147" text-anchor="middle" font-size="19" fill="#5b6474">the failing test</text>
+<rect x="380" y="50" width="200" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="480.0" y="119" text-anchor="middle" font-size="26" fill="#1f2a44">Graders</text>
+<rect x="650" y="50" width="280" height="120" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="790.0" y="91" text-anchor="middle" font-size="26" fill="#1f2a44">Must fail it</text>
+<text x="790.0" y="123" text-anchor="middle" font-size="19" fill="#5b6474">if it passes,</text>
+<text x="790.0" y="147" text-anchor="middle" font-size="19" fill="#5b6474">the grader is broken</text>
+<line x1="310" y1="110" x2="375" y2="110" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="580" y1="110" x2="645" y2="110" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="30" y="240" width="280" height="120" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="170.0" y="293" text-anchor="middle" font-size="26" fill="#1f2a44">Baseline, unchanged</text>
+<text x="170.0" y="325" text-anchor="middle" font-size="19" fill="#5b6474">the null change</text>
+<rect x="380" y="240" width="200" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="480.0" y="309" text-anchor="middle" font-size="26" fill="#1f2a44">Graders</text>
+<rect x="650" y="240" width="280" height="120" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="790.0" y="281" text-anchor="middle" font-size="26" fill="#1f2a44">Same score</text>
+<text x="790.0" y="313" text-anchor="middle" font-size="19" fill="#5b6474">a gain here is noise:</text>
+<text x="790.0" y="337" text-anchor="middle" font-size="19" fill="#5b6474">your noise floor</text>
+<line x1="310" y1="300" x2="375" y2="300" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="580" y1="300" x2="645" y2="300" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="30" y="405" font-size="20" fill="#5b6474">Plant both before you trust a climb. Ablation: drop one rule and rerun; if the score holds, delete the rule.</text>
+</svg>

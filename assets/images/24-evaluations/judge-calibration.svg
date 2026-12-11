@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Calibrating a model judge against human labels</title>
+<desc>A two by two table of 60 outputs that people labelled. 15 are real failures: the judge catches 12 and misses 3. Of 45 good outputs, the judge passes 41 and wrongly fails 4. Illustrative numbers.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="40" y="50" font-size="24" fill="#1f2a44">60 outputs a person labelled, graded again by the judge</text>
+<text x="420" y="100" text-anchor="middle" font-size="20" fill="#5b6474">judge says fail</text>
+<text x="660" y="100" text-anchor="middle" font-size="20" fill="#5b6474">judge says pass</text>
+<text x="280" y="180" text-anchor="end" font-size="20" fill="#5b6474">real failure (15)</text>
+<text x="280" y="300" text-anchor="end" font-size="20" fill="#5b6474">good output (45)</text>
+<rect x="300" y="115" width="240" height="110" rx="12" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="420" y="170" text-anchor="middle" font-size="40" fill="#1f2a44">12</text><text x="420" y="205" text-anchor="middle" font-size="18" fill="#5b6474">caught</text>
+<rect x="540" y="115" width="240" height="110" rx="12" fill="#fff7f2" stroke="#c2410c" stroke-width="3"/>
+<text x="660" y="170" text-anchor="middle" font-size="40" fill="#1f2a44">3</text><text x="660" y="205" text-anchor="middle" font-size="18" fill="#5b6474">missed: the costly cell</text>
+<rect x="300" y="235" width="240" height="110" rx="12" fill="#fff7f2" stroke="#c2410c" stroke-width="3"/>
+<text x="420" y="290" text-anchor="middle" font-size="40" fill="#1f2a44">4</text><text x="420" y="325" text-anchor="middle" font-size="18" fill="#5b6474">false alarms</text>
+<rect x="540" y="235" width="240" height="110" rx="12" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="660" y="290" text-anchor="middle" font-size="40" fill="#1f2a44">41</text><text x="660" y="325" text-anchor="middle" font-size="18" fill="#5b6474">passed</text>
+<text x="40" y="395" font-size="20" fill="#1f2a44">Catches 12 of 15 failures (80%). Raw agreement, 53 of 60, hides the misses. Illustrative numbers.</text>
+</svg>

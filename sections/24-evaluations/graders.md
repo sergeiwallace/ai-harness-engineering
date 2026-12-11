@@ -1,17 +1,23 @@
 ---
-title: "Graders and judges"
-parent: "Loop engineering and eval-driven loops"
-nav_order: 4
-last_updated: "2026-12-09"
+title: "Graders: deterministic first"
+parent: "Evaluations"
+nav_order: 1
+redirect_from:
+  - /sections/20-loop-engineering/graders-and-judges.html
+last_updated: "2026-12-11"
 ---
 
 {% include page_nav.html %}
 
-# Graders and judges
+# Graders: deterministic first
 
-Part of [Loop engineering and eval-driven loops]({{ '/sections/20-loop-engineering/' | relative_url }}).
+Part of [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}). The loop that uses these graders is on [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}).
 
-A grader is the check that turns an output into pass or fail. Use deterministic graders wherever the property can be checked by a program, and use a model as a judge only for what a program cannot check. Treat a model judge as advisory until you have measured how often it agrees with a person on cases you labeled yourself. The grader decides what the loop climbs toward, so a wrong grader produces a confident climb in the wrong direction.
+A grader is the check that turns an output into pass or fail. Use deterministic graders wherever the property can be checked by a program, and use a model as a judge only for what a program cannot check. The grader decides what the loop climbs toward, so a wrong grader produces a confident climb in the wrong direction.
+
+![Three steps from cheapest to costliest: code checks every round, model judges for what code cannot check, and a person at checkpoints.]({{ '/assets/images/24-evaluations/grader-ladder.svg' | relative_url }}){: style="width:100%"}
+
+*Graders, deterministic first. Diagram drawn for this page.*
 
 ## Contents
 {: .no_toc .text-delta }
@@ -48,76 +54,6 @@ Agents often find a valid path the case author did not expect. A grader that che
 
 Check the route only when the route is the requirement, for example "the agent must ask before deleting files".
 
-## Writing a model judge
-
-A judge is a prompt, and the same care applies as for any prompt. These rules come up across the practitioner and lab guidance:
-
-1. Ask one atomic question with a binary answer. "Does the summary state the customer's problem? yes or no" is gradable. "Rate the summary from 1 to 10" is not, because two people, or two judge runs, read the scale differently.
-2. Ask for the reason before the verdict, so the verdict follows from something you can read.
-3. Give it the rubric and examples of a pass and a fail, taken from real outputs.
-4. Keep the judge from a different model family than the generator where you can, and do not tell it which system produced the output. Judges tend to favor outputs like their own.
-5. For a comparison of two outputs, run it in both orders. Judges tend to favor the first option shown.
-6. Treat a change to the judge's prompt or model as a new grader. Scores from before and after are not comparable.
-
-### Example: one judge prompt
-
-```text
-You are checking a support-ticket summary.
-
-Question: does the summary state the customer's actual problem, as written
-in the ticket, in the summary's first sentence?
-
-Ticket:
-<ticket text>
-
-Summary:
-<summary text>
-
-First write one sentence quoting the problem from the ticket. Then answer
-PASS or FAIL on its own line.
-```
-
-## Calibrate the judge before it blocks anything
-
-Calibrating a judge means measuring how often it agrees with a person who knows the domain. Until you have, its verdicts are suggestions.
-
-1. Take 50 to 100 real outputs. A person who knows the domain labels each pass or fail and writes a one-line reason.
-2. Split the labeled outputs: one part for writing and tuning the judge prompt, one part kept aside for measuring it.
-3. Run the judge on the kept-aside part.
-4. Count four numbers:
-
-| | Person: pass | Person: fail |
-|---|---|---|
-| Judge: pass | true pass | missed failure |
-| Judge: fail | false alarm | caught failure |
-
-5. Report two rates. Here a caught failure counts as the positive event, as in a defect detector. The true positive rate is the share of real failures the judge catches. The true negative rate is the share of good outputs it passes.
-
-#### Example: a judge for summaries
-
-The kept-aside set has 60 outputs, of which the person failed 15.
-
-| Count | Value |
-|---|---|
-| Caught failures | 12 of 15, a true positive rate of 80 percent |
-| Good outputs passed | 41 of 45, a true negative rate of 91 percent |
-
-A judge that misses one failure in five can advise but should not gate a release on its own. Improve the prompt on the tuning part and measure again on the kept-aside part.
-
-### Two calibration traps
-
-- Your criteria change as you read outputs. Shankar and colleagues call this criteria drift: you need criteria to grade, and grading is how you discover them. Label some outputs before you fix the rubric.
-- High agreement can hide a weak judge. If 95 percent of outputs pass, a judge that passes everything agrees with the person 95 percent of the time and catches nothing. Read the two rates, not raw agreement.
-
-## When a model judge may block
-
-| Condition | Why |
-|---|---|
-| its true positive and true negative rates are measured on outputs it was not tuned on | otherwise you are measuring the tuning |
-| the rates are good enough for the cost of a wrong verdict | a judge on a release gate needs higher rates than one that flags drafts |
-| its prompt and model are pinned | a silent change to either makes old rates meaningless |
-| a person samples its passes | a judge can agree with your labels and still miss what matters, as the next section shows |
-
 ## What graders cannot see
 
 A grader checks what it was written to check. Two failure patterns recur:
@@ -131,15 +67,12 @@ The defense in both cases is a second, independent check: a different kind of gr
 
 A grader's verdict on one run is one sample. Run each case several times and report both pass@k (any of k runs passed) and pass^k (all k runs passed). [pass@k and pass^k]({{ '/sections/16-logging-and-evaluation/pass-at-k.html' | relative_url }}) has the arithmetic.
 
+For the judge itself, see [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}).
+
 ## Pitfalls
 
 | Pitfall | What happens | Instead |
 |---|---|---|
-| A 1-to-10 judge scale | scores drift between runs and reviewers | binary verdicts on atomic questions |
-| The generator grading its own work | it praises what it wrote | a separate grader, ideally from another model family |
-| A judge with no calibration gating a release | an unknown share of failures ships | measure its rates on held-out human labels first |
-| Changing the judge mid-climb | the score moves because the judge changed | pin it for the climb |
-| Only deterministic checks on prose | the page is valid and still unclear | add one narrow judge question and a human sample |
 
 ## Sources
 

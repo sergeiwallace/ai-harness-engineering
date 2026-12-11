@@ -18,8 +18,18 @@
   --r-heading3-size: 1.1em;
 }
 
-.reveal .slides section {
+.reveal .slides > section {
   text-align: left;
+  height: 100%;
+  padding-top: 0.6em;
+  box-sizing: border-box;
+}
+
+.reveal .slides > section.center-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 0;
 }
 
 .reveal .slides section.center-slide,
@@ -48,7 +58,7 @@
 
 .reveal p.cite {
   position: absolute;
-  bottom: -1.6em;
+  bottom: 0.2em;
   left: 0;
   right: 0;
   font-size: 0.48em;
@@ -98,12 +108,16 @@
 }
 
 .reveal table {
-  font-size: 0.72em;
+  font-size: 0.85em;
   border-collapse: collapse;
 }
 
 .reveal table th {
   color: var(--le-teal);
+}
+
+.reveal table td:first-child {
+  white-space: nowrap;
 }
 
 .reveal code {

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>A case set with held-out cases</title>
+<desc>Forty fixed cases drawn as squares. Thirty are development cases the loop tunes against. Ten are held out: the loop never tunes on them, and they confirm that a gain carries over to cases it did not see.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<text x="60" y="50" font-size="26" fill="#1f2a44">A case set: 40 fixed inputs, each with a known way to judge it</text>
+<rect x="60" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="118" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="176" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="234" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="292" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="350" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="408" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="466" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="524" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="582" y="80" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="60" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="118" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="176" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="234" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="292" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="350" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="408" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="466" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="524" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="582" y="138" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="60" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="118" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="176" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="234" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="292" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="350" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="408" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="466" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="524" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="582" y="196" width="46" height="46" rx="8" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="60" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="118" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="176" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="234" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="292" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="350" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="408" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="466" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="524" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="582" y="254" width="46" height="46" rx="8" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="680" y="90" width="26" height="26" rx="6" fill="#e6f2f1" stroke="#0f766e" stroke-width="2.5"/>
+<text x="718" y="112" font-size="22" fill="#1f2a44">30 development cases</text>
+<text x="718" y="140" font-size="18" fill="#5b6474">the loop tunes against these</text>
+<rect x="680" y="190" width="26" height="26" rx="6" fill="#fff7f2" stroke="#c2410c" stroke-width="2.5"/>
+<text x="718" y="212" font-size="22" fill="#1f2a44">10 held-out cases</text>
+<text x="718" y="240" font-size="18" fill="#5b6474">never tuned on; they show</text>
+<text x="718" y="262" font-size="18" fill="#5b6474">whether a gain carries over</text>
+<text x="60" y="350" font-size="20" fill="#5b6474">Each case: an input, a grader, and a reference answer that proves the case can be passed.</text>
+<text x="60" y="385" font-size="20" fill="#5b6474">Run each case several times: one pass can be luck.</text>
+</svg>
