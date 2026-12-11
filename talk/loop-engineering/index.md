@@ -9,16 +9,26 @@ last_updated: "2026-12-11"
 
 # Self-Improving AI Loops: Hill-Climbing with Evals
 
-This deck is a talk on loop engineering: the loops we build around a coding or writing agent. Its focus is the eval-driven loop, which scores each change and keeps only those that raise the measured score. It is for an intermediate technical audience. A four-slide on-ramp serves people who use Claude Desktop or the Claude Code CLI as installed. The talk runs about 42 minutes, then 3 minutes of questions, 45 minutes in all. The backup slides answer likely questions and list every source.
-
-The talk can also be given from this site. Press P, or start with the button below, and each page on the talk path opens as one screen with a large heading, a diagram and its key points. The arrow keys and Page Up and Page Down move between stops, and P again returns to the normal page. The bar at the bottom shows the stop, the minute mark and a link to the matching slides. The [presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | relative_url }}) lists every stop with what to say.
+A 42-minute talk, then 3 minutes of questions, on agent loops that score each change and keep only measured gains.
 
 {% assign deck_url = "/talk/loop-engineering/slides/" | relative_url %}
+
+<ol class="talk-path" aria-label="The talk's path, stop by stop">
+{% for stop in site.data.loop_talk.stops %}<li><a href="{{ stop.url | relative_url }}">{{ stop.title }}</a><span class="talk-path-min">{{ stop.minutes }} min</span></li>
+{% endfor %}</ol>
+
+| Term | In one line |
+|---|---|
+| Harness | Everything around the model that lets it work on your task: instructions, tools, permissions and checks |
+| Loop engineering | Designing the loops around an agent: what it gets, what checks its output and what happens next |
+| Hill-climbing | Make one change, score it, and keep it only if the score went up |
 
 [Present from this site]({{ '/talk/loop-engineering/?present' | relative_url }}){: .btn .btn-primary }
 [Present the slides]({{ deck_url }}){: .btn target="_blank" rel="noopener" }
 
 ## Presenting from this site
+
+Press P, or use the first button, and each stop above opens as one screen with a large heading, a diagram and its key points. The arrow keys and Page Up and Page Down move between stops, and P returns to the normal page. The bar at the bottom shows the stop, the minute mark and a link to the matching slides. The [presenter run sheet]({{ '/talk/loop-engineering/run-sheet.html' | relative_url }}) lists every stop with what to say.
 
 The slides open in a new tab. These keys work in the deck:
 
@@ -32,7 +42,10 @@ The slides open in a new tab. These keys work in the deck:
 
 Every slide has a stable address made from its id, such as `talk/loop-engineering/slides/#/the-ratchet`. The lists below link every slide this way.
 
-## Main slides
+## Slides
+
+<details markdown="1">
+<summary>The 26 main slides, with minutes</summary>
 
 | # | Slide | Minutes |
 |---:|---|---:|
@@ -64,7 +77,10 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 | 26 | [Questions]({{ deck_url }}#/questions){:target="_blank" rel="noopener"} | 3 |
 | | Total | 45 |
 
-## Backup slides
+</details>
+
+<details markdown="1">
+<summary>The 7 backup slides</summary>
 
 | # | Slide |
 |---:|---|
@@ -76,9 +92,14 @@ Every slide has a stable address made from its id, such as `talk/loop-engineerin
 | 32 | [Sources: posts and guides]({{ deck_url }}#/backup-sources){:target="_blank" rel="noopener"} |
 | 33 | [Sources: research papers]({{ deck_url }}#/backup-sources-research){:target="_blank" rel="noopener"} |
 
+</details>
+
 ## Sources
 
 The deck cites these sources. Its diagrams are drawn for this talk; the four-loop diagram redraws the idea from the LangChain post, which states no license for its own figures.
+
+<details markdown="1">
+<summary>The 23 sources the deck cites</summary>
 
 - Sydney Runkle, LangChain, 2026, [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering)
 - Erik Schluntz and Barry Zhang, Anthropic, 2024, [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
@@ -103,5 +124,7 @@ The deck cites these sources. Its diagrams are drawn for this talk; the four-loo
 - Mark Chen et al., 2021, [Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374)
 - Lianmin Zheng et al., 2023, [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - David Manheim and Scott Garrabrant, 2018, [Categorizing Variants of Goodhart's Law](https://arxiv.org/abs/1803.04585)
+
+</details>
 
 The deck's own license and the third-party software it bundles, reveal.js under MIT, are listed in [THIRD-PARTY-NOTICES.txt]({{ "/talk/loop-engineering/slides/THIRD-PARTY-NOTICES.txt" | relative_url }}).
