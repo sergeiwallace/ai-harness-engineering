@@ -1,0 +1,6 @@
+{
+ "what": "The reference page with outside numbers added and a Sources list that supports none of them. Written to fail source support.",
+ "criteria": {
+  "11": "fail"
+ }
+}

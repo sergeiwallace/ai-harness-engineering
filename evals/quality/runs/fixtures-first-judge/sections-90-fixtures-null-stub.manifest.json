@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/null-stub.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "555f8ff6c19476f45ac92d63f2aec06da0fd52a7a46cdb4ceb89f64f1c48c16d",
+    "scroll_y": 0
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "555f8ff6c19476f45ac92d63f2aec06da0fd52a7a46cdb4ceb89f64f1c48c16d",
+    "scroll_y": 0
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "2de6f0d411b954b1c59bf0e09a8a329c336bbb2f0d75b3cb72871860c694b54a",
+    "scroll_y": 0
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "150 open": [],
+   "200": [],
+   "200 open": [],
+   "250": [],
+   "250 open": []
+  }
+ },
+ "title": "Graders | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 1,
+ "blocks_opened": 0,
+ "screen_count_open": 1,
+ "visible_text": "Graders\n\nA grader is a check that marks one AI answer pass or fail. Graders are important, and there are several kinds of them. More detail will follow.\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}
