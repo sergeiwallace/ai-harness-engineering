@@ -49,7 +49,7 @@ A loop that improves your own harness can mislead you in three ways.
 |---|---|---|
 | The evaluator | If the agent can change the evaluator, it can make any change look good. | [Protect the evaluator](#for-a-personal-harness-protect-the-evaluator) |
 | The sample | With one person's work the task set is small and scores are noisy, so a change that moves the score by 3 points is inside the noise. | [Your sample is small](#your-sample-is-small) |
-| The approval | The reports agree that the system should not approve its own change. | [Keep the person on promotion](#for-a-personal-harness-keep-the-person-on-promotion) |
+| The approval | The reports agree that the system should not approve its own change. | [Keep the person on promotion](#for-a-personal-harness-keep-the-person-on-promotion), the step that makes a change the new default |
 
 Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}).
 
@@ -71,7 +71,7 @@ Across the papers and production reports, the recurring architecture is an outer
 
 ![Sequence diagram of one round of a self-improving harness loop. A proposer agent mines one weakness from traces and makes one small edit to a candidate harness; a protected evaluator runs the tasks and regressions, discards a candidate that regresses, and passes a clean one with its score and diff to a person, who approves it and records the lineage, which becomes the new baseline.]({{ '/assets/images/17-building-a-harness/optimizer-round-sequence.svg' | relative_url }}){: style="width:100%;max-width:44rem"}
 
-*One round of the common outer loop, with the evaluator and the approval outside what the proposer may edit. Diagram made with archify.*
+*One round of the common outer loop, with the evaluator and the approval outside what the proposer may edit. A diff is the list of lines a change adds and removes. Diagram made with archify.*
 
 Read more: [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}).
 
@@ -144,13 +144,22 @@ Read more: [Rethinking the Evaluation of Harness Evolution for Agents](https://a
 
 Three 2026 studies measured what the four layers assume: instructions alone hold less well than checks, and hold worse as they multiply and as a session goes on.
 
+| Study | What was compared | Headline number |
+|---|---|---|
+| TRACE | corrections kept in memory, against corrections turned into checks | with memory alone, more than half of the preference checks still failed |
+| Instruction Stacking Collapse | one instruction, against twenty | at twenty, the best of three models followed about 6 in 10 |
+| Instruction adherence in configuration files | early steps of a session, against later ones | the odds of compliance fell about 5.6% with each step |
+
+<details markdown="1">
+<summary>The figures behind each line</summary>
+
 | Study | What it found | One number |
 |---|---|---|
 | TRACE | corrections compiled into runtime checks held; corrections kept in memory did not | 57.5% of checks still violated with memory alone |
 | Instruction Stacking Collapse | each instruction is followed less often as instructions multiply | follow rate about 0.96 at one instruction, 0.201 to 0.604 at twenty |
 | Instruction adherence in configuration files | compliance decays as a session goes on | about 5.6% lower odds of compliance per step |
 
-Every figure, in the papers' own words, is in the first block below.
+</details>
 
 <details markdown="1">
 <summary>The wording of each finding, in the papers' own words</summary>
@@ -183,7 +192,7 @@ Two more 2026 studies measured the files of standing instructions that a coding 
 
 | Study | What it found | One number |
 |---|---|---|
-| Evaluating AGENTS.md | context files gave no general gain in task success | over 20% more inference cost on average |
+| Evaluating AGENTS.md | context files gave no general gain in task success | over 20% more inference cost, the cost of running the model, on average |
 | Probe-and-refine tuning | a context file tuned against real probes beat a static one | 33.0% mean resolve rate against 28.3% |
 
 The full wording, with the unguided baseline at 25.5%, is in the block under [Evidence for enforcing over instructing](#evidence-for-enforcing-over-instructing).
@@ -215,7 +224,7 @@ Read more: [Test tampering and oracle integrity]({{ '/sections/12-testing/oracle
 | 50 | about 11 points |
 | 100 | about 8 points |
 
-Promote changes on deterministic checks and budgets (did the hook block the bad action, did the run stay under its time limit), and keep a person for questions of taste.
+Promote changes on deterministic checks, which give the same answer every time, and on budgets (did the hook block the bad action, did the run stay under its time limit), and keep a person for questions of taste.
 
 <details markdown="1">
 <summary>How the table was computed</summary>
@@ -224,7 +233,7 @@ The 95% half-width is how far the true rate could sit either side of the measure
 
 - For p = 0.8: n = 20 gives 0.175, n = 50 gives 0.111, n = 100 gives 0.078.
 - At 100 tasks with a pass rate near 80 percent, the 95 percent confidence interval is roughly plus or minus 8 percentage points.
-- A Wilson interval, another standard way to compute the range, gives similar values at these sizes.
+- A Wilson interval, another standard formula for the range around a measured rate, gives similar values at these sizes.
 
 </details>
 
@@ -249,7 +258,7 @@ The same rules apply when the "harness" is only the project instructions in a ch
 | One small edit | change one line of the project instructions | one hook, rule or skill per change |
 | Protected evaluator | keep your test prompts and checklist where the model cannot read them | a task set and scoring script the loop cannot edit |
 | Independent authority | you decide whether the edit stays | you review and merge the pull request |
-| Rollback | keep the previous instructions in a dated note | revert the commit |
+| Rollback | keep the previous instructions in a dated note | revert the commit, the saved snapshot of the change |
 
 Read more: [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
 

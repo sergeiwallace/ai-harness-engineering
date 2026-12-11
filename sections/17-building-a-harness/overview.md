@@ -124,11 +124,11 @@ Start with a list:
 An illustrative log:
 
 ```text
-date        what happened                                     seen   cost
-2026-11-02  agent pushed straight to main                      2      high
-2026-11-03  agent forgot to run the tests before saying done   4      medium
-2026-11-04  I retyped the same review prompt again             6      low each, adds up
-2026-11-05  agent edited a generated file instead of its source 1     medium
+date        what happened                                     seen  cost
+2026-11-02  agent pushed straight to main                     2     high
+2026-11-03  agent forgot to run the tests before saying done  4     medium
+2026-11-04  I retyped the same review prompt again            6     low, adds up
+2026-11-05  agent edited a generated file, not its source     1     medium
 ```
 
 ### 2.2 Find the part of the system that let it through
