@@ -15,6 +15,15 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.10.4] - 2026-12-11T10:37:41Z
+
+[Pull request #45](https://github.com/sergeiwallace/ai-harness-engineering/pull/45): Graders and the Evaluations overview get a word list and one block per section.
+
+### Changed
+
+- Graders: deterministic first (`sections/24-evaluations/graders.md`)
+- Evaluations (`sections/24-evaluations/overview.md`)
+
 ## [0.10.3] - 2026-12-11T10:22:56Z
 
 [Pull request #43](https://github.com/sergeiwallace/ai-harness-engineering/pull/43): Five Evaluations pages get a word list, one block per section and a reordered case study.
