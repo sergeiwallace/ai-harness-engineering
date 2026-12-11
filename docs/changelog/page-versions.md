@@ -15,16 +15,45 @@ example "2/5 (8 of 12)". A band of 4/5 or 5/5 appears only with Sergei's verdict
 
 ## Judge calibration
 
-No calibration has been recorded yet. Each entry will give the date, the judge id, the label
-count, agreement, true positive rate and true negative rate with their lower bounds, and whether
-every labelled-light page scored at most 2/5.
+Read on 2026-12-11 for judge `judge-593e49d653fa75cd`. Full report:
+[judge-calibration.md](judge-calibration.md). The judge stays advisory: no person has labelled a
+page as passing, so nothing yet measures whether it passes a page Sergei would pass.
+
+| Against | Labels | Result |
+|---|---|---|
+| Sergei's verdict on the site at `6f6795c`, too light on detail, applied to ten pages | 10, all fail | Every one of the ten scored at most 2/5. The depth criterion failed on 6 of the 10 and passed on 4, so that criterion misses part of what he meant |
+| The first model review at `8bf75e7`, same model family as the judge | 21 | 16 of 21 agree |
+| Six fixture pages with a known defect each, plus a reference page | 19 | 19 of 19 |
+| All 50 pooled, which mixes one person's verdict with model-written labels | 50 | Fails caught: 22 of 28 (0.786, lower bound 0.620). Passes kept: 19 of 22 (0.864, lower bound 0.684) |
+
+One fixture shows a weakness in the bands. A page whose sources are not tied to its claims still
+reaches 3/5 (10 of 12), because the sources criterion does not set the band.
 
 ## Judged runs
 
 One table per judged commit. A judge id names the model, the prompt and the wording of the twelve
 criteria, so a reworded criterion is a new judge and scores are never compared across judge ids.
-The judge is the same model family as the page authors, so its scores are advisory until the
-calibration above is recorded.
+The judge is the same model family as the page authors, so its scores are advisory.
+
+### Commit `a884167`, judge `judge-593e49d653fa75cd` (criteria 6, 7, 8 and 10 reworded)
+
+Judged 2026-12-11, main before round 1 of the page fixes. Full table with the judge's sentence
+for each failed criterion: [scores/a884167.md](scores/a884167.md). The same judge scored two
+earlier commits as baselines: [scores/6f6795c.md](scores/6f6795c.md), the site Sergei called too
+light, and [scores/8bf75e7.md](scores/8bf75e7.md), the site at the first model review.
+
+| Band (out of 5) | Pages, of 18 | Which |
+|---|---|---|
+| 1/5 | 3 | Loop Engineering overview (6 of 12), From prompts to context to loops (7 of 12), Graders (7 of 12). All three needed sideways scrolling at 200 percent zoom, removed since in #42 |
+| 2/5 | 11 | The other talk pages |
+| 3/5 | 4 | Anatomy of an eval-driven loop (10 of 12), The ratchet (10 of 12), Negative controls and ablations (10 of 12), Evaluations overview (11 of 12) |
+
+The keep rule from `8bf75e7` to `a884167` says keep:
+[scores/keep-8bf75e7-to-a884167.md](scores/keep-8bf75e7-to-a884167.md). The first comparison held
+on Negative controls and ablations, where a bar chart with uneven gaps failed criterion 4. The
+second reading passed it, so the rule kept. Looked at by eye, the first reading was right. A drop
+counts only when it repeats, and here that rule treated one correct fail as noise. The chart has
+been redrawn since.
 
 ### Commit `846a23a`, judge `judge-a68b56752fb2ef5f` (first wording of the criteria)
 
@@ -58,6 +87,10 @@ is why they were reworded in decision record 0009.
 
 | Landed (UTC) | Pull request | Merge commit | Page | Score before | Score after | Criteria that changed | What changed | Live page | Source |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11 11:54 | [#49](https://github.com/sergeiwallace/ai-harness-engineering/pull/49) | `479ef65` | Evaluating a harness change (site version 0.10.7) | Not judged. A linked page, outside the 18 judged pages | Not judged. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open. No section over 950 px | Skim format applied: 3, 5, 6, 7, 10 targeted | Long prose became 20 short sections with one line under the title, key points and a six-row "Words on this page" table. The sequence diagram sits behind a click. New comparison of a chat app and a coding agent | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/16-logging-and-evaluation/evaluating-changes.md) |
+| 2026-12-11 11:54 | [#49](https://github.com/sergeiwallace/ai-harness-engineering/pull/49) | `479ef65` | pass@k and pass^k (site version 0.10.7) | Not judged. A linked page, outside the 18 judged pages | Not judged. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open. No section over 950 px | Skim format applied: 3, 4, 6, 7, 10 targeted | New first-screen bar chart of the two measures for one agent that succeeds 7 times in 10. Formulas moved into the table header, worked examples and code behind a click, a six-row "Words on this page" table, a link to the talk page on repeated runs | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/16-logging-and-evaluation/pass-at-k.md) |
+| 2026-12-11 11:54 | [#49](https://github.com/sergeiwallace/ai-harness-engineering/pull/49) | `479ef65` | Self-improving harness research (site version 0.10.7) | Not judged. A linked page, outside the 18 judged pages | Not judged. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open. No section over 950 px | Skim format applied: 3, 4, 6, 7, 10 targeted | New first-screen chart of how far a measured 80 percent pass rate can be off at 20, 50 and 100 tasks, drawn from the page's own table. The papers' exact wording sits behind a click under a short findings table. A six-row "Words on this page" table, a link to the talk page for the systems and results | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/17-building-a-harness/self-improving-harnesses.md) |
+| 2026-12-11 11:54 | [#49](https://github.com/sergeiwallace/ai-harness-engineering/pull/49) | `479ef65` | Harness habits in a chat app (site version 0.10.7) | Not judged. A linked page, outside the 18 judged pages | Not judged. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open. No section over 950 px | Skim format applied: 3, 4, 6, 7, 10 targeted | New first-screen diagram of who enforces a habit in a terminal harness and in a chat app. One section per habit, each with a table and a worked example behind a click. A six-row "Words on this page" table and a "What goes wrong" table from the page's own facts | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.md) |
 | 2026-12-11 11:31 | [#48](https://github.com/sergeiwallace/ai-harness-engineering/pull/48) | `bdd6113` | Self-improving systems (site version 0.10.6) | 2/5 (9 of 12) under the first judge at `846a23a` | Not judged again yet. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open | 6, 7, 10 targeted | A six-row "Words on this page" table on the second screen. "A safe shape for a personal harness" is its own section with its own Read more line | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/20-loop-engineering/self-improving-systems.md) |
 | 2026-12-11 11:31 | [#48](https://github.com/sergeiwallace/ai-harness-engineering/pull/48) | `bdd6113` | The self-improving harness (site version 0.10.6) | 2/5 (8 of 12) under the first judge at `846a23a` | Not judged again yet. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open | 6, 7, 10 targeted | A six-row "Words on this page" table on the second screen. A one-line opening sentence; six section leads cut to one sentence | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/20-loop-engineering/self-improving-harness.md) |
 | 2026-12-11 11:31 | [#48](https://github.com/sergeiwallace/ai-harness-engineering/pull/48) | `bdd6113` | Long-running autonomy with a person in the loop (site version 0.10.6) | 2/5 (8 of 12) under the first judge at `846a23a` | Not judged again yet. Measured: no sideways scrolling at 100, 150, 200 and 250 percent zoom, blocks closed and open | 6, 7, 10 targeted | A six-row "Words on this page" table on the second screen. The timeline has a legend for its teal and grey dots, and the alt text and caption describe it | [live](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html) | [source](https://github.com/sergeiwallace/ai-harness-engineering/blob/main/sections/20-loop-engineering/long-running-autonomy.md) |
