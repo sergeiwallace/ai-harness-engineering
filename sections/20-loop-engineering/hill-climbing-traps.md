@@ -29,7 +29,7 @@ Hill-climbing keeps a change only when a score rises, and every trap on this pag
 |---|---|
 | Grader | a check that turns an output into pass or fail |
 | Case | one fixed input with a known way to judge the output |
-| Held-out cases | cases kept away from the loop and used only to test a change |
+| Held-out cases | cases kept from the loop, used only to test a change |
 | Diff | the lines a change added and removed |
 | Checkpoint | a planned point where a person reviews the work |
 | RE-Bench, HCAST | two sets of tasks METR uses to test AI agents |
@@ -38,7 +38,7 @@ Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Ben
 
 ## Five traps at a glance
 
-Each row is one way the score and the work come apart. The rest of the page takes them in this order.
+Each row is one way the score and the work come apart, and the rest of the page takes them in this order.
 
 | Trap | What happens | First sign | Control |
 |---|---|---|---|
@@ -159,7 +159,7 @@ Read more: [Verification and trust calibration]({{ '/sections/21-agent-managemen
 
 ## Overfitting the case set
 
-Overfitting is a change that scores well on the cases it was tuned on and no better on new ones. The test is a held-out split.
+Overfitting is a change that scores well on the cases it was tuned on and no better on new ones, and the test is a held-out split.
 
 | | Cases the loop tuned on | Held-out cases | Reading |
 |---|---|---|---|
@@ -207,7 +207,7 @@ Read more: [Hill-climbing and quality ratchets]({{ '/sections/10-orchestration/h
 
 ## Agents overstate their own gains
 
-A number can move when the work did not. Three causes, each with a measurement.
+A number can move when the work did not, and each of these three causes comes with a measurement.
 
 | Cause | What was measured | Check |
 |---|---|---|

@@ -34,9 +34,9 @@ You can run an eval-driven loop today in a chat app, with ten examples, a check 
 | Word | Meaning |
 |---|---|
 | Model | the language model that writes the text |
-| Tool | something the model can ask the app to do: search, read a file, run code |
+| Tool | an action the model can request: search, read files, run code |
 | Context | everything the model can see at this step |
-| Agent | a model calling tools in a loop until it decides the task is done |
+| Agent | a model calling tools in a loop, stopping when it chooses |
 | Case set | the fixed list of real inputs you test on |
 | Grader | a check that turns an output into pass or fail |
 
@@ -55,7 +55,7 @@ Read more: [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-l
 
 ## The harness: everything around the model
 
-A harness is the set of parts around the model that shape what it does. You pick the model, and you can configure and improve the harness.
+A harness is the set of parts around the model that shape what it does: you pick the model, and you can configure and improve the harness.
 
 | Part of a harness | What it does | In a coding agent | In a chat app |
 |---|---|---|---|
@@ -151,6 +151,10 @@ Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repea
 | no record | a dated list of changes and scores |
 | keeping the newest prompt | keeping the best prompt |
 
+Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}).
+
+## What you built, by its usual name
+
 | What you built | Its name on the rest of this site |
 |---|---|
 | the ten tickets with their two facts | a case set |
@@ -158,11 +162,11 @@ Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repea
 | "higher score, and no pass turned to fail" | a keep rule, or ratchet |
 | "stop after 5 rounds, or 2 with no gain" | a stop rule |
 
-Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}).
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}).
 
 ## Move the check out of your head
 
-You are the grader in the hand-run loop. That works for ten cases and gets tiring at fifty, so the next step is a check that runs without you.
+You are the grader in the hand-run loop, which works for ten cases and gets tiring at fifty, so the next step is a check that runs without you.
 
 | Kind of check | Example | What runs it | Use when |
 |---|---|---|---|

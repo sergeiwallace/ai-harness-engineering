@@ -70,7 +70,7 @@ Read more: [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | r
 
 ## Worked example: five rounds on one prompt
 
-The prompt writes test names. There are 40 development cases, run 3 times each, and a case passes when at least 2 of its 3 runs pass.
+The prompt writes test names, on 40 development cases run 3 times each, and a case passes when at least 2 of its 3 runs pass.
 
 | Round | Change | Score | Best before | Reliable cases broken | Verdict |
 |---|---|---|---|---|---|

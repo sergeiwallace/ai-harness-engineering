@@ -39,7 +39,7 @@ Read more: [Agentic AI fundamentals]({{ '/sections/01-agentic-ai-fundamentals/' 
 
 ## The four loops, one row each
 
-Each outer loop treats the loop inside it as one step. Read the table from the inside out.
+Each outer loop treats the loop inside it as one step, so read the table from the inside out.
 
 | Loop | Started by | Checked by | Sends back |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Read more: [Human gates, decisions and alignment]({{ '/sections/14-human-gates/'
 
 ## Why it matters: small errors compound
 
-A task with many steps is right only when every step is right. The table shows the chance a whole task is right when each step succeeds independently.
+A task with many steps is right only when every step is right, and the table shows that chance when each step succeeds independently.
 
 | Chance each step is right | 5 steps | 10 steps | 20 steps |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repea
 
 ## What each loop adds to a chat
 
-Most people start with one prompt and one answer. Each row adds one loop to that.
+Most people start with one prompt and one answer, and each row adds one loop to that.
 
 | You have | What runs | Who checks the result | What you still do by hand |
 |---|---|---|---|

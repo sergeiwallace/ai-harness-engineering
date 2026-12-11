@@ -82,6 +82,10 @@ A LangChain team raised a coding agent's score on the Terminal Bench 2.0 benchma
 | After the harness changes | 66.5 percent |
 | Gain with the model unchanged | 13.7 points |
 
+Read more: [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}).
+
+## The four changes behind that gain
+
 | The change they made | The layer it belongs to |
 |---|---|
 | a build-and-verify prompt | prompt |
@@ -103,11 +107,11 @@ The layer labels in the second table are this site's reading of the changes, not
 
 </details>
 
-Read more: [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering), [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}), [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}).
+Read more: [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}), [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}).
 
 ## The inner loop: one task
 
-The inner loop runs inside a single task. The model decides when it is finished.
+The inner loop runs inside a single task, and the model decides when it is finished.
 
 1. The model reads its context: the instructions, the conversation so far and every tool result.
 2. It answers, or it asks for a tool call such as "run the tests".
