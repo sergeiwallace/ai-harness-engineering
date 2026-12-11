@@ -15,12 +15,13 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
-## [0.11.8] - 2026-12-11T16:02:21Z
+## [0.11.8] - 2026-12-11T16:12:13Z
 
-[Pull request #72](https://github.com/sergeiwallace/ai-harness-engineering/pull/72): Talk page: plain-word key points, with Why it matters as the fourth. Research page: one line per study, and six terms explained at first use.
+[Pull request #72](https://github.com/sergeiwallace/ai-harness-engineering/pull/72): The talk page says its key terms in plain words and links to its word list; the self-improving harness research page shows one line per study; the building-a-harness overview log fits its box at 200 percent zoom.
 
 ### Changed
 
+- Building your own harness (`sections/17-building-a-harness/overview.md`)
 - Self-improving harness research (`sections/17-building-a-harness/self-improving-harnesses.md`)
 - Self-Improving AI Loops: Hill-Climbing with Evals (`talk/loop-engineering/index.md`)
 
