@@ -58,6 +58,8 @@ The change in row 4 ships only after the case set scores at least as well as las
 
 </details>
 
+Read more: [From prompts to context to loops]({{ '/sections/20-loop-engineering/from-prompts-to-loops.html' | relative_url }}), [The agent loop]({{ '/sections/01-agentic-ai-fundamentals/the-agent-loop.html' | relative_url }}), [The Art of Loop Engineering](https://www.langchain.com/blog/the-art-of-loop-engineering).
+
 ## Why it matters: small errors compound
 
 A task with many steps is right only when every step is right. The table shows the chance a whole task is right when each step succeeds independently.
@@ -91,6 +93,8 @@ Caveats:
 
 </details>
 
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Testing agent-written code]({{ '/sections/12-testing/' | relative_url }}).
+
 ## What each loop adds to a chat
 
 Most people start with one prompt and one answer. Each row adds one loop to that.
@@ -105,6 +109,8 @@ Most people start with one prompt and one answer. Each row adds one loop to that
 
 [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}) runs the last row by hand in a chat app, with you as the grader.
 
+Read more: [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}), [Harness habits in a chat app]({{ '/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html' | relative_url }}).
+
 ## How an eval-driven loop decides
 
 ![A hill with a path of steps climbing it. Each kept change is a step up marked with a dot. Each reverted change is a dashed arrow that went down and was undone. Every step is scored before it is kept.]({{ '/assets/images/20-loop-engineering/hill-climb.svg' | relative_url }}){: style="width:100%;max-width:71rem"}
@@ -116,8 +122,6 @@ Most people start with one prompt and one answer. Each row adds one loop to that
 3. Score every case with the graders.
 4. Keep the change only if the score rose and nothing reliable broke. Otherwise revert.
 5. Repeat until a target, a budget or a no-progress rule stops the loop.
-
-[The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) follows ten rounds of this loop, with the score and the verdict of each one.
 
 <details markdown="1">
 <summary>What the four-loops article leaves to you</summary>
@@ -134,6 +138,8 @@ Without them, the person approving a change sees a diff and an argument, and no 
 
 </details>
 
+Read more: [Anatomy of an eval-driven loop]({{ '/sections/20-loop-engineering/anatomy-of-an-eval-loop.html' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}).
+
 ## What goes wrong
 
 | Pitfall | What happens | Instead |
@@ -144,6 +150,8 @@ Without them, the person approving a change sees a diff and an argument, and no 
 | A loop with no budget or stop rule | cost and time grow without a matching gain | set a round cap, a spend cap and a no-progress rule before the first round |
 | A score that rises while the work gets worse | the loop learns the check, not the task | read [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) |
 
+Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}), [Spend tracking and budget checks]({{ '/sections/16-logging-and-evaluation/spend-and-budgets.html' | relative_url }}).
+
 ## Try it
 
 {: .new-title }
@@ -152,6 +160,8 @@ Without them, the person approving a change sees a diff and an argument, and no 
 > 1. Pick one prompt you reuse in Claude Desktop, claude.ai or Copilot Chat, and save five real inputs for it in a document.
 > 2. For each input, write one line a good answer must contain. Run the prompt on each in a new chat and count the passes.
 > 3. Change one line of the prompt, run all five again, and keep the change only if the count rose and nothing that passed now fails.
+
+Read more: [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}), [Start here: loops without a custom harness]({{ '/sections/20-loop-engineering/beginner-on-ramp.html' | relative_url }}).
 
 ## The pages in this section
 
