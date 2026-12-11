@@ -23,9 +23,22 @@ A negative control proves your eval can say no, and an ablation shows which part
 
 *A negative control and a null change. Diagram drawn for this page.*
 
+## Words on this page
+
+| Word | Meaning |
+|---|---|
+| Grader | a check that turns an output into pass or fail |
+| Baseline | the current version, scored before any change |
+| Keep rule | the rule that decides whether a change stays |
+| Held-out split | cases set aside and never shown to the agent |
+| Climb | a run of rounds that each try to raise a score |
+| RE-Bench, HCAST, SWE-bench | public sets of tasks used to test agents |
+
+Read more: [Evaluations]({{ '/sections/24-evaluations/' | relative_url }}), [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }})
+
 ## What a control is
 
-A control is a run where you already know the right verdict. If the eval gives another verdict, the eval is wrong.
+A control is a run where you already know the right verdict, so any other verdict means the eval is wrong.
 
 | Control | What you feed the eval | It should say | If it does not |
 |---|---|---|---|
@@ -38,7 +51,7 @@ Read more: [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-
 
 ## Why it matters
 
-Agents optimise the score they are given. Published measurements show they reach it by a shortcut when one exists.
+Agents optimise the score they are given, and published measurements show they reach it by a shortcut when one exists.
 
 | Who measured | What they found | What it means for you |
 |---|---|---|
@@ -62,11 +75,17 @@ Read more: [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/202
 
 ## How it works: an ablation with numbers
 
+A kept prompt change added an example, a rule and a format line, and raised the score from 27 to 34 of 40 cases.
+
 ![Five bars of cases passed out of 40: 27 before the change, 34 with all three parts, 28 without the example, 35 without the rule, 34 without the format line.]({{ '/assets/images/24-evaluations/ablation.svg' | relative_url }}){: style="width:100%;max-width:72rem"}
 
 *An ablation of one kept change. The emphasised bar is the run without the example: the score falls back to 28, so the example did the work. Illustrative. Diagram drawn for this page.*
 
-A kept prompt change added an example, a rule and a format line, and raised the score from 27 to 34 of 40 cases.
+Read more: [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }})
+
+## Reading the ablation
+
+Each row removes one part of the kept change and reruns all 40 cases.
 
 | Variant | Score | Reading |
 |---|---|---|
@@ -89,11 +108,11 @@ The final prompt keeps only the example, scores 35 and is shorter.
 
 </details>
 
-Read more: [Evaluating a harness change]({{ '/sections/16-logging-and-evaluation/evaluating-changes.html' | relative_url }}), [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }})
+Read more: [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}), [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }})
 
 ## A checklist before trusting a climb
 
-1. A held-out split exists and the generator never saw it.
+1. A held-out split exists and the agent that proposes changes never saw it.
 2. The null change returns no gain.
 3. A planted bad answer fails.
 4. The graders are out of the agent's reach: hidden, or at least read-only.
