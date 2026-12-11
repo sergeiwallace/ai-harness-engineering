@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>File checks pass while the page a person sees is broken</title>
+<desc>Two rows. Top row: the files are read by file checks that parse, count and test that a file exists, and those checks report that all pass. Bottom row: the page on screen is used by a person or a browser test that opens it, clicks and looks, and reports the emphasised result: steps out of order and uneven arrows. Both rows ran on the same product on the same day.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<rect x="20" y="40" width="170" height="120" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="105" y="94" text-anchor="middle" font-size="26" fill="#1f2a44">The files</text>
+<text x="105" y="126" text-anchor="middle" font-size="19" fill="#5b6474">pages, data</text>
+<rect x="300" y="40" width="240" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="420" y="82" text-anchor="middle" font-size="26" fill="#1f2a44">File checks</text>
+<text x="420" y="114" text-anchor="middle" font-size="19" fill="#5b6474">parse it, count items,</text>
+<text x="420" y="138" text-anchor="middle" font-size="19" fill="#5b6474">test that it exists</text>
+<rect x="650" y="40" width="290" height="120" rx="14" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="795" y="94" text-anchor="middle" font-size="26" fill="#1f2a44">Every check passes</text>
+<text x="795" y="126" text-anchor="middle" font-size="19" fill="#5b6474">true, about the files</text>
+<line x1="190" y1="100" x2="295" y2="100" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="243" y="84" text-anchor="middle" font-size="18" fill="#1f2a44">are read by</text>
+<line x1="540" y1="100" x2="645" y2="100" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="593" y="84" text-anchor="middle" font-size="18" fill="#1f2a44">report</text>
+<text x="20" y="214" font-size="20" fill="#5b6474">Same product, same day. Only the second row uses it.</text>
+<rect x="20" y="250" width="170" height="120" rx="14" fill="#f3f4f8" stroke="#5b6474" stroke-width="3"/>
+<text x="105" y="304" text-anchor="middle" font-size="26" fill="#1f2a44">The page</text>
+<text x="105" y="336" text-anchor="middle" font-size="19" fill="#5b6474">on a screen</text>
+<rect x="300" y="250" width="240" height="120" rx="14" fill="#ffffff" stroke="#1f2a44" stroke-width="3"/>
+<text x="420" y="292" text-anchor="middle" font-size="26" fill="#1f2a44">A person</text>
+<text x="420" y="324" text-anchor="middle" font-size="19" fill="#5b6474">or a browser test: opens it,</text>
+<text x="420" y="348" text-anchor="middle" font-size="19" fill="#5b6474">clicks next, looks</text>
+<rect x="650" y="250" width="290" height="120" rx="14" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="795" y="292" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f2a44">The page is broken</text>
+<text x="795" y="324" text-anchor="middle" font-size="19" fill="#5b6474">steps out of order,</text>
+<text x="795" y="348" text-anchor="middle" font-size="19" fill="#5b6474">arrows of uneven size</text>
+<line x1="190" y1="310" x2="295" y2="310" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="243" y="294" text-anchor="middle" font-size="18" fill="#1f2a44">is used by</text>
+<line x1="540" y1="310" x2="645" y2="310" stroke="#1f2a44" stroke-width="3" marker-end="url(#ar)"/>
+<text x="593" y="294" text-anchor="middle" font-size="18" fill="#1f2a44">reports</text>
+</svg>
