@@ -1,0 +1,217 @@
+{
+ "schema": 2,
+ "page": "/sections/24-evaluations/graders.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "cfa1e93d5c9865b6cc0772a8f0235404bb53af173ba9d45db4c737cece9f0755",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "a7057049de3f3421464e3952e1f81080700d6e0203af2cf856bade749e64cc53",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "acf37b582e9c2a86688976a57fff00e391f64367803c1fab269330b9eb78fd82",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "4a82785572865d42088c33673bdea16c2637dd52546aa1472141153871add4b1",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "fe2097b809c344b6534a53c2342cfeafc23ad145007452a46d77201b5cefcb30",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "12cb44f0b3ebf17445c3ef6a662478381c1943a0dad94be06a3489a6eb5acbe2",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "306e2101bca27aa0d00a46dfa61d1afe6e5edac96396e4d43dd4ef3f8b3c1a0c",
+    "scroll_y": 5526
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "cfa1e93d5c9865b6cc0772a8f0235404bb53af173ba9d45db4c737cece9f0755",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "a7057049de3f3421464e3952e1f81080700d6e0203af2cf856bade749e64cc53",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "b9b57d41e37b042f16eae9a4031304ec09b69737bd00165756572a9269f87df0",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "ba7cb1bbac4b8d0f331c95361115df5e66228b8e7aa91213ad577f52b1e3508b",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "a7cc7aab898dc085b2e87662cb5a7a01e9faaf5ec063fb92d04e0ab7f812500c",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "d5e2d1ef009f1b97f5de0c1a15e89737a85c938f3bc156a83ee207ce21dad2f8",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "bff4094843234f0d72149fc2092c0d47685223fd174f7021fd3d3071e2b405ba",
+    "scroll_y": 6225
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "c81b9b779e0cf04b3140986243ee3303855a525ee0c946c911c76b5822f5062e",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "6a1ce11b44638417bd86d2cc8284838cf1639e1c19d577b656290f5b499cc5db",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Graders: deterministic first | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 7,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1140,
+   "height_px": 426,
+   "file": "section-00.jpg",
+   "sha256": "48aa95ae8ec36cbbbfbfb03d4084a4cca1dee2ae9e76a2a56e713652604cdaec",
+   "scroll_y": 1128
+  },
+  {
+   "heading": "What a grader is",
+   "top_px": 1567,
+   "height_px": 369,
+   "file": "section-01.jpg",
+   "sha256": "398b440e1e8e72016fc64e8eeaf024b5b469e70f94cc8c6ef2b4c613bdf542a1",
+   "scroll_y": 1555
+  },
+  {
+   "heading": "When each grader runs",
+   "top_px": 1936,
+   "height_px": 302,
+   "file": "section-02.jpg",
+   "sha256": "ce31443f0ebdae09974ddec8be7405b8c13e3c69934b28c35720553c1c4db1b1",
+   "scroll_y": 1924
+  },
+  {
+   "heading": "Why the order matters",
+   "top_px": 2238,
+   "height_px": 727,
+   "file": "section-03.jpg",
+   "sha256": "bd1b1270c7aee3c5839c58de3a3389d622ad0f2f4bd1e1bb3394a58d6b885979",
+   "scroll_y": 2226
+  },
+  {
+   "heading": "Grade the result, not the route",
+   "top_px": 2965,
+   "height_px": 438,
+   "file": "section-04.jpg",
+   "sha256": "d36bd823d78eb36833777b0e43c7dad50a8d617ebf442b384ee908b5caa182bc",
+   "scroll_y": 2953
+  },
+  {
+   "heading": "A check has to use the product",
+   "top_px": 3404,
+   "height_px": 719,
+   "file": "section-05.jpg",
+   "sha256": "d225745478959caff9d38805997ae94f5e7f541896b11e18e19aef11b1741f82",
+   "scroll_y": 3392
+  },
+  {
+   "heading": "What a file check proves, and what it cannot see",
+   "top_px": 4123,
+   "height_px": 411,
+   "file": "section-06.jpg",
+   "sha256": "302106866c43a4ef0aea0afaef466293a1910ffc7f360ca80fd56f89b823d28f",
+   "scroll_y": 4111
+  },
+  {
+   "heading": "Tools that do the checking",
+   "top_px": 4534,
+   "height_px": 468,
+   "file": "section-07.jpg",
+   "sha256": "4df790bfe5ea476b7b95a815fa0a1d9ac36f361aaab376ec8ba2f389118cfc45",
+   "scroll_y": 4522
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 5001,
+   "height_px": 538,
+   "file": "section-08.jpg",
+   "sha256": "2b20fe54bab6043c236aa3e5712513c7e138fcc49a7039dcb77f0e504be32a82",
+   "scroll_y": 4989
+  },
+  {
+   "heading": "Try it",
+   "top_px": 5540,
+   "height_px": 324,
+   "file": "section-09.jpg",
+   "sha256": "306e2101bca27aa0d00a46dfa61d1afe6e5edac96396e4d43dd4ef3f8b3c1a0c",
+   "scroll_y": 5526
+  },
+  {
+   "heading": "Next",
+   "top_px": 5864,
+   "height_px": 159,
+   "file": "section-10.jpg",
+   "sha256": "306e2101bca27aa0d00a46dfa61d1afe6e5edac96396e4d43dd4ef3f8b3c1a0c",
+   "scroll_y": 5526
+  },
+  {
+   "heading": "Sources",
+   "top_px": 6023,
+   "height_px": 535,
+   "file": "section-11.jpg",
+   "sha256": "306e2101bca27aa0d00a46dfa61d1afe6e5edac96396e4d43dd4ef3f8b3c1a0c",
+   "scroll_y": 5526
+  }
+ ],
+ "blocks_opened": 2,
+ "screen_count_open": 7,
+ "visible_text": "← Previous: Evaluations [link: /ai-harness-engineering/sections/24-evaluations/]\nTable of contents [link: /ai-harness-engineering/#contents] · Loop talk slide: Graders: deterministic first [link: /ai-harness-engineering/talk/loop-engineering/slides/#/graders-deterministic-first]\nNext: Model judges and how to trust them → [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\n\nLast updated 2026-12-11\n\n← Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]\nTalk stop 6 of 15 · minute 16.5 to 18 of 42 · slide ↗ [link: /ai-harness-engineering/talk/loop-engineering/slides/#/graders-deterministic-first] · Present (P) [link: #]\nModel judges, and how to trust them → [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\nGraders: deterministic first\n\nA grader is the check that turns one output into pass or fail, and it decides what your loop climbs toward.\n\nKey points\n\nUse code checks wherever a program can check the property. They are cheap and give the same answer every run.\nUse a model judge only for what code cannot check, and a person at checkpoints.\nGrade the result, not the steps the agent took or what it says it did.\nA check has to use the product the way a person does. File checks can pass on a broken page.\n\n[figure, alt text: Three steps from cheapest to costliest: code checks every round, model judges for what code cannot check, and a person at checkpoints.]\n\nGraders, deterministic first. Diagram drawn for this page, after the three grader types in Anthropic’s “Demystifying evals for AI agents”, listed under Sources.\n\nWords on this page\nWord\tMeaning\n\nGrader\ta check that turns one output into pass or fail\nDeterministic\tthe same input always gets the same verdict\nLoop\trepeated rounds of change, check, then keep or undo\nModel judge\ta model that reads an output and answers one question\nHeld-out cases\ttest inputs set aside and never used for tuning\nClean container\ta fresh, isolated copy of a computer for one run\n\nRead more: Evaluations [link: /ai-harness-engineering/sections/24-evaluations/], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]\n\nWhat a grader is\nGrader\tWhat it is\n\tGood at\n\tWeak at\n\nCode check\ta deterministic program: a test, a schema check, a link checker, a comparison with a known answer\tsame verdict every time, costs almost nothing\tsees only what someone wrote a check for\nModel judge\ta model given the output and one question\tmeaning, tone, fit for a reader\tvaries between runs, has known biases\nPerson\tsomeone who knows the work\tcatching what no check was written for\tslow, and tires\n\nRead more: Evaluations [link: /ai-harness-engineering/sections/24-evaluations/], Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents]\n\nWhen each grader runs\nGrader\tWhen it runs\n\nCode check\tevery round\nModel judge\tonly on outputs that passed the code checks\nPerson\tat checkpoints, on a sample\n\nRead more: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html], Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents]\n\nWhy the order matters\n\n[figure, alt text: Forty pages go to the code checks, where 9 fail. The 31 that pass go to a model judge, where 4 fail. The 27 that pass go to a person, who reads 5 and finds 1 more.]\n\nForty generated how-to pages through three kinds of grader. The code checks are emphasised: they run first and remove nine pages before any judge call is spent. Illustrative numbers. Diagram drawn for this page.\n\n[[expandable block, closed until clicked]]\nWorked example: the five graders behind those numbers, in order\nOrder\tGrader\n\tKind\tFails the page when\n\tPages failed, of 40\n1\tthe page header parses and has a title\tcode check\tthe header is invalid or the title is missing\t1\n2\tevery internal link resolves\tcode check\ta link points to a page that does not exist\t5\n3\tevery code block runs\tcode check\ta shell example exits with an error in a clean container\t2\n4\tno banned phrases\tcode check\tthe page contains a phrase from the style list\t1\n5\t“does each section define its terms before using them?”\tmodel judge\tthe judge answers no, and names the term\t4 of the 31 it saw\nCode checks fail 1 + 5 + 2 + 1 = 9 pages. The judge sees 40 - 9 = 31.\nThe judge fails 4, so 27 pages pass every grader.\nA person reads 5 of the 27 and finds one page written for the wrong reader. That finding becomes a new judge question.\n[[end of expandable block]]\n\nRead more: Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html], Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents]\n\nGrade the result, not the route\nGrade this\n\tNot this\n\tWhy\n\nthe final state: file contents, test results, the answer\tthe steps: “it must call the search tool first”\tagents find valid routes the case author did not expect\nwhat is true afterwards: the booking row exists in the database\twhat the agent says: “I booked the flight”\ta confident report can describe work that did not happen\nthe output a reader gets\tthe files behind it\tthe next section shows why\n\nAnthropic’s guide to agent evals recommends grading outcomes, and gives the booking example.\n\n[[expandable block, closed until clicked]]\nCaveat: when the route is the requirement\n\nGrade the steps only when the steps are what you asked for.\n\nRequirement\n\tCheck\n\n“Ask before deleting files”\tthe transcript shows a question before any delete\n“Never edit the test files”\tthe list of changed files contains no test file\n“Stay under 20 tool calls”\ta count of tool calls in the transcript\n\nCheck the result first and the route second. A transcript alone rewards a good story about a failed action.\n\n[[end of expandable block]]\n\nRead more: Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html], Detecting test edits in a diff [link: /ai-harness-engineering/sections/12-testing/test-edit-detection.html]\n\nA check has to use the product\n\nIt happened here: every check on this site passed while its loop visualization played its steps in the wrong order and drew arrows at uneven sizes.\n\n[figure, alt text: Two rows. The files are read by file checks, which report that every check passes. The page on a screen is used by a person or a browser test, which reports that the page is broken.]\n\nWhat happened to this site. The broken-page result is emphasised: only the row that used the page found it. Diagram drawn for this page.\n\nRead more: Case study: green checks, broken page [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html], Screenshots as evidence [link: /ai-harness-engineering/sections/15-browser-automation/screenshots-as-evidence.html]\n\nWhat a file check proves, and what it cannot see\nWhat the check did\n\tWhat it proved\n\tWhat it could not see\n\nparsed each page’s header\tthe file is valid\thow the page looks on a screen\ncounted that every step had an id, a caption and a state\tthe step data is complete\tthe order the steps play in\ntested that the built page file exists\tthe build wrote a file\twhether the page works when opened\nresolved every link\tno link is dead\tuneven arrows in a diagram\n\nA check that only parses a file, counts items or tests that a file exists is a check of the files. Add one that opens the product, clicks through it and looks at the result.\n\nRead more: Testing at the real entry point [link: /ai-harness-engineering/sections/12-testing/entry-point-testing.html], Screenshots as evidence [link: /ai-harness-engineering/sections/15-browser-automation/screenshots-as-evidence.html], Case study: green checks, broken page [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html]\n\nTools that do the checking\nYou want to check\n\tA tool for it\n\tUse when\n\nan answer contains a fact\ta spreadsheet “contains” formula\tyou work in a chat app and paste answers into a sheet\ncode still works\tthe project’s own tests\tthe agent writes or changes code\nlinks resolve\tlychee [link: https://lychee.cli.rs/]\tthe output is a set of pages\nprose follows style rules\tVale [link: https://vale.sh/]\tyou have a list of banned or required phrases\na page works when used\ta browser test with screenshots\tthe output is something a person clicks\nagent tasks, in a sandbox\tInspect [link: https://inspect.aisi.org.uk/]\tyou grade whole agent runs\nkeep or revert across a whole suite\teval-ratchet [link: https://github.com/sergeiwallace/eval-ratchet]\tyou compare a change with the last kept version\n\nRead more: Testing agent-written code [link: /ai-harness-engineering/sections/12-testing/], Logging and observability [link: /ai-harness-engineering/sections/16-logging-and-evaluation/logging-and-observability.html]\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tDefence\n\nOnly file checks\tevery check passes and the page is broken\ta check that opens, clicks and looks\nThe grader checks the steps\ta correct answer reached another way fails\tgrade the final state\nThe grader trusts the agent’s report\t“all tests pass” in a summary of tests that never ran\tread the test output yourself\nThe output games the grader\tthe agent special-cases the test inputs\theld-out cases, and graders the agent cannot edit\nGrader and person agree on the wrong thing\ta judge matches human ratings and says nothing about whether the task was done\ta second, different kind of check\nNo case can be passed\tthe score never moves\ta known-good answer for every case\n\nThe gaming row is reward hacking, covered on Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html]. The agreement row is the finding of the GAUGE study listed under Sources.\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html]\n\nTry it\n\nTRY THIS MONDAY\n\nTake ten answers from claude.ai, Claude Desktop or Copilot Chat. For each, write one check a formula can do: “contains the order number” or “under 120 words”.\nPaste in one answer you know is bad. If your check passes it, the check is wrong, not the answer.\nOpen one result the way its reader will, such as the rendered page or the sent email. Write down one thing the formula could not see. That is your first judge question.\n\nIn GitHub Copilot, ask for a failing test before the fix. A test that fails first and passes after is a deterministic grader you keep.\n\nNext\nModel judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]: the grader for what code cannot check.\nRepeated runs: pass@k and pass^k [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html]: one verdict on one run is one sample.\nAnatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html]: the loop that uses these graders.\nSources\nThree grader types, grading outcomes not paths, reference solutions: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/research/demystifying-evals-for-ai-agents], 2026-01-09. Verified 2026-12-09.\nBinary labels from one domain expert: Hamel Husain, with contributions from Shreya Shankar, AI Evals: Everything You Need to Know [link: https://hamel.dev/blog/posts/evals-faq/], 2026. Verified 2026-12-09.\nSeparating the worker from the judge: Prithvi Rajasekaran, Anthropic, Harness design for long-running application development [link: https://www.anthropic.com/research/harness-design-long-running-apps], 2026. Verified 2026-12-09.\nA human-validated judge measuring the wrong thing: Umesh Bodhwani, Thanh Tran and Kai Wei, GAUGE: When Not to Trust LLM-as-a-Judge in User-Simulated Evaluation of Task-Oriented Agents [link: https://arxiv.org/abs/2609.12191], 2026, preprint. Verified 2026-12-09.\nModels changing tests and scoring code: Sydney von Arx, Lawrence Chan and Beth Barnes, METR, Recent Frontier Models Are Reward Hacking [link: https://metr.org/blog/2025-06-05-recent-reward-hacking/], 2025. Verified 2026-12-09.\nTools: lychee [link: https://lychee.cli.rs/], Vale [link: https://vale.sh/], Inspect [link: https://inspect.aisi.org.uk/] and eval-ratchet [link: https://github.com/sergeiwallace/eval-ratchet]. Verified 2026-12-09.\nThe broken visualization is this site’s own experience. The forty-page example and its counts are illustrative.\n← Previous: Evaluations [link: /ai-harness-engineering/sections/24-evaluations/]\nTable of contents [link: /ai-harness-engineering/#contents] · Loop talk slide: Graders: deterministic first [link: /ai-harness-engineering/talk/loop-engineering/slides/#/graders-deterministic-first]\nNext: Model judges and how to trust them → [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

@@ -1,6 +1,7 @@
 ---
 title: "Loop visualization"
-nav_order: 3
+parent: "Appendix: work in progress"
+nav_order: 1
 last_updated: "2026-12-11"
 ---
 

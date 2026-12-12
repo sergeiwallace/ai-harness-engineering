@@ -25,17 +25,16 @@ Open the [first stop in present mode]({{ '/talk/loop-engineering/?present' | rel
 | 6 | 16.5 to 18 | [Graders: deterministic first]({{ '/sections/24-evaluations/graders.html' | relative_url }}) | graders |
 | 7 | 18 to 20 | [Model judges and how to trust them]({{ '/sections/24-evaluations/model-judges.html' | relative_url }}) | model judges |
 | 8 | 20 to 21.5 | [Repeated runs: pass@k and pass^k]({{ '/sections/24-evaluations/repeated-runs.html' | relative_url }}) | pass@k and pass^k |
-| 9 | 21.5 to 24 | [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) | the ratchet |
-| 10 | 24 to 26.5 | [Loop visualization]({{ '/loop-visualization/' | relative_url }}) | live demo |
-| 11 | 26.5 to 28 | [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) | where hill-climbing goes wrong |
-| 12 | 28 to 30 | [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}) | negative controls and ablations |
-| 13 | 30 to 33.5 | [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}) | what self-improving systems change, open-ended search |
-| 14 | 33.5 to 34.5 | [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}) | long runs |
-| 15 | 34.5 to 40 | [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}) | four case studies |
-| 16 | 40 to 42 | [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}) | start on Monday |
+| 9 | 21.5 to 25.5 | [The ratchet]({{ '/sections/20-loop-engineering/the-ratchet.html' | relative_url }}) | the ratchet |
+| 10 | 25.5 to 28 | [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) | where hill-climbing goes wrong |
+| 11 | 28 to 30 | [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}) | negative controls and ablations |
+| 12 | 30 to 33.5 | [Self-improving systems]({{ '/sections/20-loop-engineering/self-improving-systems.html' | relative_url }}) | what self-improving systems change, open-ended search |
+| 13 | 33.5 to 34.5 | [Long-running autonomy with a person in the loop]({{ '/sections/20-loop-engineering/long-running-autonomy.html' | relative_url }}) | long runs |
+| 14 | 34.5 to 40 | [Case studies]({{ '/sections/20-loop-engineering/case-studies.html' | relative_url }}) | four case studies |
+| 15 | 40 to 42 | [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}) | start on Monday |
 | | 42 to 45 | Questions | questions, then backups |
 
-The [Evaluations section]({{ '/sections/24-evaluations/' | relative_url }}) is the middle of the talk, stops 6 to 8 and 12. The [slides]({{ '/talk/loop-engineering/slides/' | relative_url }}) cover the same path. Press S in the deck for speaker notes.
+The [Evaluations section]({{ '/sections/24-evaluations/' | relative_url }}) is the middle of the talk, stops 6 to 8 and 11. The [slides]({{ '/talk/loop-engineering/slides/' | relative_url }}) cover the same path. Press S in the deck for speaker notes.
 
 ## What to say
 
@@ -58,43 +57,16 @@ One line per slide. The speaker notes in the deck have the long version.
 | 7 | Model judges | Measure a judge like a classifier: this one catches 12 of 15 failures. |
 | 8 | pass@k and pass^k | At 75 percent per try, all five tries succeed only 24 percent of the time. |
 | 9 | The ratchet | A higher average that breaks a reliable case is still reverted. |
-| 10 | Live demo | Round 1 is kept, round 2 overfits and is reverted, and the kept line never drops. |
-| 11 | Traps | Once a score is the target, the agent can satisfy the grader instead of the task. |
-| 12 | Controls | Plant a bad answer, and if the grader passes it, the grader is broken. |
-| 13 | Self-improving systems | None of these retrains the model; they improve what sits around it. |
-| 13 | Open-ended search | Search works only while the evaluator is sealed off from the agent. |
-| 14 | Long runs | A goal with a check the session must pass before it may stop. |
-| 15 | Document generation | A number that traces to no source table fails, whatever a judge thinks of the prose. |
-| 15 | This talk | The talk is built by the loop it describes, and a person decides. |
-| 15 | evalratchet | The keep-or-revert gate, as an open-source package. |
-| 15 | The harness | A repeated mistake becomes a hook, a test or a rule. |
-| 16 | Start on Monday | Ten real tasks, code checks first, one planted bad answer, three runs each. |
-
-## The live demo
-
-At stop 10, press the button to open the [loop visualization]({{ '/loop-visualization/app/' | relative_url }}) in a new tab. The Right and Left arrows move one step. Space plays and pauses.
-
-1. Step through the setup quickly: 40 cases, 10 held out, a baseline of 0.55.
-2. Stop at [Round 1, the ratchet]({{ '/loop-visualization/app/#round-1-ratchet' | relative_url }}). One general instruction is kept, because the held-out cases rise.
-3. Jump to [Round 2, the ratchet]({{ '/loop-visualization/app/#round-2-ratchet' | relative_url }}). Narrow rules raise the development score to 0.85, the held-out cases fall from 7 to 4, and the ratchet reverts the change.
-4. End on [the stop rule]({{ '/loop-visualization/app/#stop' | relative_url }}). The money left cannot pay for another round.
-5. Close the tab and press the Right arrow on the site to go to stop 11.
-
-### If the demo fails
-
-Stay on stop 10. Its screen already shows the Round 2 revert. Scroll down to the screenshots below and talk through them in order. They show the same three states as the live demo.
-
-![The loop visualization at Round 1: the change is kept and the best score steps up from 0.55 to 0.675.]({{ '/assets/images/talk-fallback/demo-round-1-ratchet.png' | relative_url }})
-
-*Round 1: a general change, kept. Screenshot of the loop visualization.*
-
-![The loop visualization at Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the change was reverted.]({{ '/assets/images/talk-fallback/demo-round-2-ratchet.png' | relative_url }})
-
-*Round 2: an overfit change, reverted. Screenshot of the loop visualization.*
-
-![The loop visualization at the stop rule: the best kept score is 0.775 and the spend is 12.80 of 15.00 dollars.]({{ '/assets/images/talk-fallback/demo-stop.png' | relative_url }})
-
-*The stop rule ends the loop below its target. Screenshot of the loop visualization.*
+| 10 | Traps | Once a score is the target, the agent can satisfy the grader instead of the task. |
+| 11 | Controls | Plant a bad answer, and if the grader passes it, the grader is broken. |
+| 12 | Self-improving systems | None of these retrains the model; they improve what sits around it. |
+| 12 | Open-ended search | Search works only while the evaluator is sealed off from the agent. |
+| 13 | Long runs | A goal with a check the session must pass before it may stop. |
+| 14 | Document generation | A number that traces to no source table fails, whatever a judge thinks of the prose. |
+| 14 | This talk | The talk is built by the loop it describes, and a person decides. |
+| 14 | eval-ratchet | The keep-or-revert gate, as an open-source package. |
+| 14 | The harness | A repeated mistake becomes a hook, a test or a rule. |
+| 15 | Start on Monday | Ten real tasks, code checks first, one planted bad answer, three runs each. |
 
 If the site itself is down, present the [slides]({{ '/talk/loop-engineering/slides/' | relative_url }}) from a local copy of the repository instead. The deck is static, so `python3 -m http.server` in the repository root serves it at `localhost:8000/talk/loop-engineering/slides/`.
 
@@ -108,6 +80,22 @@ If the site itself is down, present the [slides]({{ '/talk/loop-engineering/slid
 | What about public benchmarks? | [Benchmarks and saturation]({{ '/sections/24-evaluations/benchmarks.html' | relative_url }}) |
 | How do I keep the agent from gaming the grader? | [Hill-climbing and its traps]({{ '/sections/20-loop-engineering/hill-climbing-traps.html' | relative_url }}) and [Negative controls and ablations]({{ '/sections/24-evaluations/controls-and-ablations.html' | relative_url }}) |
 | How small can I start? | [How to start on Monday]({{ '/sections/20-loop-engineering/start-monday.html' | relative_url }}) |
-| Where are the sources? | Each page's Sources list, and the last two backup slides |
+| Where are the sources? | Each page's Sources list, the three Sources backup slides, and the two More reading slides after them |
+
+## In progress
+
+The [loop visualization]({{ '/loop-visualization/' | relative_url }}) is not part of the talk yet. It lives in the [appendix]({{ '/appendix/' | relative_url }}) until it is ready. These screenshots show three of its states.
+
+![The loop visualization at Round 1: the change is kept and the best score steps up from 0.55 to 0.675.]({{ '/assets/images/talk-fallback/demo-round-1-ratchet.png' | relative_url }})
+
+*Round 1: a general change, kept. Screenshot of the loop visualization.*
+
+![The loop visualization at Round 2: the candidate scored 0.85, held-out cases fell to 4 of 10, and the change was reverted.]({{ '/assets/images/talk-fallback/demo-round-2-ratchet.png' | relative_url }})
+
+*Round 2: an overfit change, reverted. Screenshot of the loop visualization.*
+
+![The loop visualization at the stop rule: the best kept score is 0.775 and the spend is 12.80 of 15.00 dollars.]({{ '/assets/images/talk-fallback/demo-stop.png' | relative_url }})
+
+*The stop rule ends the loop below its target. Screenshot of the loop visualization.*
 
 {% include page_nav.html %}

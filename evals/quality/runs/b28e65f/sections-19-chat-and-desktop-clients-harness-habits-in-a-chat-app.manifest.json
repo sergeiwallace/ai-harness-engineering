@@ -1,0 +1,251 @@
+{
+ "schema": 2,
+ "page": "/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "ffc7b2af30050ef34c49b333ae927648b6af39ec3988203359a9be80e9001598",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "d91ce740a7e4816456c6ee9424e33c4fcc958239d07fdde1fa471a90cfff02c6",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "7ea08bc9150d77278cbef8af9db222996bf3e8a5a0c0945269dc3d86fc7b42b0",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "a7ee01fb09e427bf8c253dee8aadc1b1b5dcee374326649eae505d1709ff5697",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "95170432eba134dac8a24dadb130d2e49a8fd0a29111fcf59564e38cc93807e1",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "b40db3c86c816e474997acdbc107b6d6c09dc17eda07b70006bf69e4e5e047a9",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "bf47d96be672db1137ee5a659a17819386fde9645edd842fa48d5626b06bd3bb",
+    "scroll_y": 6373
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "ffc7b2af30050ef34c49b333ae927648b6af39ec3988203359a9be80e9001598",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "d91ce740a7e4816456c6ee9424e33c4fcc958239d07fdde1fa471a90cfff02c6",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "e6d716675ac04d071c0d5153f4e3b834a7c9dec4cc0336e9fe28f804d50aa065",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "ad9a4d97c36ca77d7c24ec70cad3b165da0bb7879ddd61899b9197db359fe51c",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "51c4913a719c40d28ab0280bc060f308e0ebb5186515e92b2fcb963c606350e0",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "d388da1423206858ae11fa24a97298f26b7f4e70c574571165aa71b765349f80",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "e43893ab18b040abf871b37ab4b319c809b3f0468306401815c0ac4adc0de90c",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "e97fd61e7bb0cfec1e95ba3852c37b80aeccaea8dfdc8e8fd719ead6f4681995",
+    "scroll_y": 7560
+   },
+   {
+    "file": "open-08.jpg",
+    "sha256": "692d952dd23ff5d769e8785f9440bcf1f042c1394f14e76636b4d8fea4b41924",
+    "scroll_y": 7770
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "af3ffcc5922e3c32b3d92c2cb1ba69e26bdea692248c91c183720b397d804050",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "c0caa00846a797aaa356cf313e57971b08d969ed5dbc811dcdc885d221f4a05d",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Harness habits in a chat app | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 7,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 1013,
+   "height_px": 509,
+   "file": "section-00.jpg",
+   "sha256": "6ab8100541fb13d370097acfa87cec81b0a493a55c8f80d4963d190bd25fdcc8",
+   "scroll_y": 1001
+  },
+  {
+   "heading": "What a chat app gives you",
+   "top_px": 1522,
+   "height_px": 240,
+   "file": "section-01.jpg",
+   "sha256": "2b12bbc58f3b1be0b115a6e3d7e89c813dc885f42b35c39944ac61785568c879",
+   "scroll_y": 1510
+  },
+  {
+   "heading": "The five habits, side by side",
+   "top_px": 1762,
+   "height_px": 430,
+   "file": "section-02.jpg",
+   "sha256": "fc79da25fefacc9499ebe12dda8f5a5807399fa45abac803e408318f3c5fdcbe",
+   "scroll_y": 1750
+  },
+  {
+   "heading": "Habit 1: durable notes",
+   "top_px": 2192,
+   "height_px": 409,
+   "file": "section-03.jpg",
+   "sha256": "c84c6285b56cde28ea9ba4e139ec4ad3bab50948f2e843ecfde2dcdab02c9ec4",
+   "scroll_y": 2180
+  },
+  {
+   "heading": "Durable notes across two chats",
+   "top_px": 2601,
+   "height_px": 750,
+   "file": "section-04.jpg",
+   "sha256": "adce84066763eff36eb8bf343035caf6d0ffd8e6ea1d54b3f268a9691e8b8e28",
+   "scroll_y": 2589
+  },
+  {
+   "heading": "Habit 2: keep the original ask",
+   "top_px": 3350,
+   "height_px": 342,
+   "file": "section-05.jpg",
+   "sha256": "521d28fad83a149e8bf97dd91962032188bc8dcd006fdb9b80539819b34c58ed",
+   "scroll_y": 3338
+  },
+  {
+   "heading": "Habit 3: check before relying",
+   "top_px": 3692,
+   "height_px": 451,
+   "file": "section-06.jpg",
+   "sha256": "4f6c1e336dd6275d34a3677438454f693ecc936e96ce95cdbe6eed52eae950ff",
+   "scroll_y": 3680
+  },
+  {
+   "heading": "Habit 3, worked: one checklist run with counts",
+   "top_px": 4143,
+   "height_px": 517,
+   "file": "section-07.jpg",
+   "sha256": "6e2030343589a1ac5f284f4b3aba5719dd16818e5de4fc673ac407fdb1a8680f",
+   "scroll_y": 4131
+  },
+  {
+   "heading": "Habit 4: decide what needs your approval",
+   "top_px": 4660,
+   "height_px": 442,
+   "file": "section-08.jpg",
+   "sha256": "c6fdcbe17655e8c53194070c7e103c3ef4a812cd8dc61251d77a3b974ae64e81",
+   "scroll_y": 4648
+  },
+  {
+   "heading": "Habit 5: one task per chat",
+   "top_px": 5102,
+   "height_px": 492,
+   "file": "section-09.jpg",
+   "sha256": "190a1e5c5fcd2ac975f5e9c1b8fdd927413aed02cc4facd521c381792e781349",
+   "scroll_y": 5090
+  },
+  {
+   "heading": "Examples from my own harness",
+   "top_px": 5595,
+   "height_px": 458,
+   "file": "section-10.jpg",
+   "sha256": "5832f85400edcf0222af9a7c8a263730a1b95dfae41811a65046fb937c2a23ec",
+   "scroll_y": 5583
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 6053,
+   "height_px": 452,
+   "file": "section-11.jpg",
+   "sha256": "668d9bb3d0f76b3d5a291629fa01346d9fd223d9a7fca38d2ba370a0fe11bdf5",
+   "scroll_y": 6041
+  },
+  {
+   "heading": "Try it",
+   "top_px": 6505,
+   "height_px": 232,
+   "file": "section-12.jpg",
+   "sha256": "bf47d96be672db1137ee5a659a17819386fde9645edd842fa48d5626b06bd3bb",
+   "scroll_y": 6373
+  },
+  {
+   "heading": "Next",
+   "top_px": 6736,
+   "height_px": 159,
+   "file": "section-13.jpg",
+   "sha256": "bf47d96be672db1137ee5a659a17819386fde9645edd842fa48d5626b06bd3bb",
+   "scroll_y": 6373
+  },
+  {
+   "heading": "Sources",
+   "top_px": 6895,
+   "height_px": 510,
+   "file": "section-14.jpg",
+   "sha256": "bf47d96be672db1137ee5a659a17819386fde9645edd842fa48d5626b06bd3bb",
+   "scroll_y": 6373
+  }
+ ],
+ "blocks_opened": 5,
+ "screen_count_open": 9,
+ "visible_text": "← Previous: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 62: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/talk/slides/#/61]\nNext: MCP Apps: interactive UI in chat clients → [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/mcp-apps.html]\n\nLast updated 2026-12-11\n\nHarness habits in a chat app\n\nFive habits from a terminal harness, and how each one works in a chat app where you are the only enforcement.\n\nKey points\n\nA chat app has standing instructions, files and your own review. Nothing else checks the model.\nFive habits carry over: notes, the original ask, a checklist, an approval rule, one task per chat.\nIn a terminal harness a program enforces each habit. In a chat app you do.\nA model tends to rate its own writing favourably. Check in a fresh chat.\n\n[figure, alt text: Two rows. In a terminal harness the model's output goes to hooks, tests and gates, which check it every time before you review what passed. In a chat app the model's output goes straight to you, and you save the notes, restate the ask, run a checklist and approve before the result is used.]\n\nWho enforces a habit. The emphasised box is you. Diagram drawn for this page.\n\nWords on this page\nWord\tMeaning\n\nHarness\tthe instructions, tools and checks set up around a model\nHook\ta program the harness runs by itself at a set moment\nGate\ta stop where a person approves before work continues\nProject\ta chat app workspace with standing instructions and files\nContext\teverything the model can see in one conversation\nSub-agent\ta second model session given one task of its own\nBrief\tthe written task handed to a sub-agent\nMemory file\ta notes file an agent reads at the start of each session\n\nRead more: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/], Start here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html].\n\nWhat a chat app gives you\n\nA chat app has no hooks, scripts or tests between the model and you, and it has three things.\n\nA place for standing instructions.\nA place for files.\nYour own review.\n\nRead more: What are projects? [link: https://support.claude.com/en/articles/9517075-what-are-projects] (Claude help), Platforms [link: https://code.claude.com/docs/en/platforms.md] (Claude Code docs).\n\nThe five habits, side by side\nHabit\n\tIn a terminal harness\n\tIn a chat app\n\nDurable notes\tThe agent writes notes to a file; a hook can check they exist\tThe model writes a notes block; you save it to the project\nKeep the original ask\tA template carries the request verbatim into every brief\tYou paste the request at the top of each new chat\nCheck before relying\tTests and gates check the result\tYou check the result against a written checklist\nDecide what needs approval\tPermission rules ask before an action\tThe model cannot act; you decide what to do with its output\nOne task per session\tEach task gets its own session or sub-agent with its own context\tYou start a new chat for each task\n\nRead more: Evaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html], Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html].\n\nHabit 1: durable notes\n\nA chat ends, or grows too long, and the next one starts from nothing, so notes carry what was decided, what is still open and what comes next.\n\nQuestion\n\tTerminal harness\n\tChat app\n\nWhere the notes live\tMemory files\tA notes file in the project\nWho writes them\tThe agent, often prompted by a workflow step\tThe model, prompted by the project instruction\nWho saves them\tThe agent\tYou\n[[expandable block, closed until clicked]]\nWorked example: a notes block, and what you lose without a hook\n\nThe project instruction:\n\nEnd every reply with a \"Notes\" block in this format:\nDecided: ...\nOpen: ...\nNext: ...\n\n\nA reply ends like this:\n\nNotes\nDecided: use the quarterly figures, not the monthly ones;\n  drop the appendix.\nOpen: whether the second chart needs the 2025 baseline.\nNext: draft section 3 from the outline in the notes file.\n\nYou paste the block into a notes.md file in the project.\nThe next chat starts with “Continue from the notes file,” and the model picks up at “Next”.\nNothing checks that the notes were written or saved. If a reply has no notes block, ask for one before you move on.\n[[end of expandable block]]\n\nRead more: The context window [link: /ai-harness-engineering/sections/11-context-window/], Memory files [link: /ai-harness-engineering/sections/11-context-window/memory-files.html].\n\nDurable notes across two chats\n\n[figure, alt text: Sequence diagram of carrying the durable-notes habit into a chat project. In session 1 you add an instruction to end each chat with a notes block, work on the task, and get an answer plus a notes block; between sessions you paste the notes into the project's notes file; in session 2 you ask the model to continue from the notes, it reads the file and picks up at the right step, and you check the answer against the original ask.]\n\nThe durable-notes habit across two chat sessions, with you doing the step a hook would do in a terminal harness. Diagram made with archify.\n\nRead more: Compaction [link: /ai-harness-engineering/sections/11-context-window/compaction.html].\n\nHabit 2: keep the original ask\n\nOver a long conversation each answer reshapes the next question, and the final result can move away from what you first asked for.\n\nStep\n\tTerminal harness\n\tChat app\n\nCarry the request word for word\tA template copies it into every brief for a sub-agent\tYou paste the request at the top of each new chat\nCompare the result with it\tA final check compares them before “done”\tYou compare the final answer with it yourself\n[[expandable block, closed until clicked]]\nWorked example: a request that travels with the task\nOriginal request (verbatim, do not rephrase):\n\"A one-page summary of the Q3 survey for the leadership meeting:\nthree findings, one chart, and the decision we need from them.\"\n\nBefore you answer, list which parts of the original request\nyour draft covers and which it does not.\n\nPaste the first block at the top of each new chat about the task.\nThe second line makes the model check its own coverage, and you check the list.\n[[end of expandable block]]\n\nRead more: Alignment and drift [link: /ai-harness-engineering/sections/14-human-gates/alignment-and-drift.html], Delegation and briefs [link: /ai-harness-engineering/sections/21-agent-management-science/delegation-and-briefs.html].\n\nHabit 3: check before relying\n\nA chat model’s answer sounds equally confident when it is right and when it is wrong.\n\nQuestion\n\tTerminal harness\n\tChat app\n\nWhat checks the result\tTests, validators (programs that check a file’s format) and review\tA written checklist\nWho runs the check\tA program or a reviewer agent\tYou\nWhen it runs\tBefore the result lands, every time\tWhen you remember to\n\nA model tends to rate its own writing above equal work by others, so its check of its own answer is lenient. For anything that matters, check in a fresh chat, with a different model, or by reading it yourself.\n\n[[expandable block, closed until clicked]]\nWorked example: a checklist for a factual summary\nEvery number in the summary appears in the source file. Find each one.\nEvery claim names where it came from.\nNothing in the summary contradicts the source’s own conclusion.\nThe summary answers the original request, item by item.\n\nYou can ask the model to run the checklist on its own answer, which catches some problems.\n\n[[end of expandable block]]\n\nRead more: Testing agent-written code [link: /ai-harness-engineering/sections/12-testing/], Code review [link: /ai-harness-engineering/sections/13-code-review/], Model judges [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html].\n\nHabit 3, worked: one checklist run with counts\n\nYou run the four-item checklist on one draft of the survey summary, and count what passes.\n\nChecklist item\n\tThings to check\n\tPass\tFail\n1. Every number appears in the source\t12 numbers\t10\t2\n2. Every claim names where it came from\t8 claims\t7\t1\n3. Nothing contradicts the source’s conclusion\t1 conclusion\t1\t0\n4. The summary answers the request, item by item\t5 items: three findings, one chart, one decision\t4\t1\nTotal\t26\t22\t4\n22 of 26 checks pass, which is 85 percent. The draft read as finished, and 4 things in it were wrong.\nFix the 4, then run the whole checklist again. A fix can break something that passed.\nThe counts are illustrative, drawn up for this page.\n\nRead more: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html], Verification, trust and incentives [link: /ai-harness-engineering/sections/21-agent-management-science/verification-and-trust.html].\n\nHabit 4: decide what needs your approval\n\nIn a terminal harness, human gates stop the agent before outward or destructive actions; a chat model cannot act for you, so the gate sits between its output and what you do with it.\n\nOutput\n\tUse directly?\n\nA first draft for your own editing\tYes\nA message to a colleague\tRead it first\nNumbers that go into a decision\tCheck each one against the source\nAnything published\tRead it and check the facts\n\nDecide in advance which outputs you will send, publish or act on without a second look, and which you will always check.\n\nRead more: Human gates, decisions and alignment [link: /ai-harness-engineering/sections/14-human-gates/].\n\nHabit 5: one task per chat\n\nA model follows each instruction less often as instructions stack up and as a session runs on, so one long chat that holds every task works against you.\n\nSituation\n\tWhat to do\n\nA new, unrelated task\tStart a new chat in the same project, so the project instructions still load\nThe same task, but the chat has grown long\tAsk for a notes block, start a new chat, and continue from the notes\nA side question in the middle of a task\tAsk it in a separate chat, and bring back only the answer\n\nA coding harness avoids this by design: each task gets its own session or sub-agent. In a chat app, the design choice is yours.\n\n[[expandable block, closed until clicked]]\nThe numbers behind this: two 2026 studies\nStudy\n\tWhat it measured\n\tResult\n\nInstruction Stacking Collapse\tfollow rate as the number of instructions grows\tabout 0.96 at one instruction; 0.604, 0.433 and 0.201 at twenty, by model\nInstruction adherence in configuration files\t1,650 Claude Code sessions\tabout 5.6% lower odds of compliance per step\nBoth studied coding agents, not chat apps. Read them as a direction, not as a measurement of your chat.\nThe figures are the ones on Self-improving harness research [link: /ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html#evidence-for-enforcing-over-instructing], taken from my research survey and not re-read for this page.\n[[end of expandable block]]\n[[expandable block, closed until clicked]]\nWorked example: handing a task from one chat to the next\nChat 1 (drafting the survey summary), after many turns:\n> Before we stop: write the Notes block.\n\nChat 2 (new chat, same project):\n> Continue the survey summary from the notes file. Original request:\n> \"A one-page summary of the Q3 survey for the leadership meeting:\n> three findings, one chart, and the decision we need from them.\"\n\n\nThe second chat starts with the project instructions, the notes and the original request, and none of the earlier back-and-forth.\n\n[[end of expandable block]]\n\nRead more: The context window [link: /ai-harness-engineering/sections/11-context-window/], Delegation [link: /ai-harness-engineering/sections/08-delegation/].\n\nExamples from my own harness\n\nMy harness runs in the terminal clients, where each habit is built into the system.\n\nHabit\n\tHow the terminal harness enforces it\n\nDurable notes\tMemory files, written as a workflow step\nThe original request\tCarried verbatim in every brief by a template\nCheck before relying\tChecks that run before any claim of done\nApproval\tApproval rules for outward actions\nOne task per session\tA separate session or sub-agent for each task, each with its own brief\n\nThe chat versions on this page are the same habits with you doing the enforcement.\n\nRead more: What is a harness [link: /ai-harness-engineering/sections/02-ai-harnesses/], Building your own harness [link: /ai-harness-engineering/sections/17-building-a-harness/].\n\nWhat goes wrong\nWhat goes wrong\n\tHow it shows up\n\tDo this instead\n\nA reply has no notes block\tthe next chat starts from nothing\task for the block before you move on\nThe request is not carried along\tthe final answer drifts from the ask\tpaste the original request at the top of each new chat\nThe model checks its own answer\tit rates its own writing favourably and passes it\tcheck in a fresh chat, with a different model, or by reading\nThe check runs only when you remember\tan unchecked number goes into a decision\tdecide in advance which outputs you always check\nOne long chat holds every task\tinstructions are followed less often as the chat runs on\tone task per chat, continued from the notes\n\nRead more: Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html], Case study: green checks, broken page [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html].\n\nTry it\n\nTRY THIS MONDAY\n\nAdd the notes-block instruction to one chat project in Claude Desktop or claude.ai. In Copilot Chat, paste it at the start of the chat.\nKeep a notes file for one task. Paste each notes block into it.\nStart the next chat with “Continue from the notes file” and the original request, word for word.\nNext\nStart here: loops without a custom harness [link: /ai-harness-engineering/sections/20-loop-engineering/beginner-on-ramp.html]: the same habits turned into a loop you run by hand.\nHow to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html]: a first case set and a first check, in a chat app.\nEvaluating a harness change [link: /ai-harness-engineering/sections/16-logging-and-evaluation/evaluating-changes.html]: measuring whether one change to your instructions helped.\nSources\nSurfaces and what they share: Claude Code docs: Platforms [link: https://code.claude.com/docs/en/platforms.md], verified 2026-12-02.\nProject instructions and files as the chat app’s context: Claude help: What are projects? [link: https://support.claude.com/en/articles/9517075-what-are-projects], read 2026-12-02.\nA model rating its own writing above equal work by others: Arjun Panickssery, Samuel R. Bowman and Shi Feng, LLM Evaluators Recognize and Favor Their Own Generations [link: https://arxiv.org/abs/2404.13076], 2024. Verified 2026-12-11 for Model judges [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html].\nA judge going easy on work it should fail, and separating the worker from the judge: Prithvi Rajasekaran, Anthropic, Harness design for long-running application development [link: https://www.anthropic.com/research/harness-design-long-running-apps], 2026-03-24. Verified 2026-12-09.\nFollow rate falling as instructions stack up: Instruction Stacking Collapse [link: https://arxiv.org/html/2608.02639], from my research survey, not yet verified against the primary source.\nCompliance decaying within a session: Instruction Adherence in Coding Agent Configuration Files [link: https://arxiv.org/abs/2605.10039], from my research survey, not yet verified against the primary source.\nThe worked examples, the checklist counts and the table of what goes wrong are this site’s own.\n← Previous: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 62: Desktop, Web & Mobile Apps [link: /ai-harness-engineering/talk/slides/#/61]\nNext: MCP Apps: interactive UI in chat clients → [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/mcp-apps.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

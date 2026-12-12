@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "page": "/sections/21-agent-management-science/verification-and-trust.html",
+ "title": "Verification, trust and incentives | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "93d140298957cf68c909996758cdf641fc2a858e36c2b78f1e3a7acb50885be2",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "499d9dcbbe13a7734e41d6743575e23eff5ca5859a945bc24fb2a5848ea866b0",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "8df90bb532373263ede3510b8ba59db47f69c6a374967012c4901694ea55044c",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "5af6da5481dd2a3c2db2e118ba26ee4357068a92d3c46324ae93338f84785b99",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence lede rather than a paragraph, five short key points, and the full labelled trust-table diagram below them.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-line summary, five short key points and the full labelled trust-table diagram. No paragraph comes before the list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Screen 1 shows the title, a one-sentence tagline rather than a paragraph, five one-line key points and the whole labelled trust-table diagram."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "36519ffe730bba7d025b3bb700b6e21e2c35cef6266855a2e6e223d8c9cdb44e",
+   "verdict": "pass",
+   "reason": "The single diagram on screen 1, the trust table, is undistorted at both zooms, uses consistent fonts and boxes, has labelled columns and rows, and explains checking by pass rate.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "The single diagram on screen 1 is a clean, undistorted trust table with labelled columns, consistent styling and no mismatched arrows, and it shows how checking scales with measured pass rate."
+    },
+    {
+     "verdict": "pass",
+     "reason": "The one diagram, the trust table on screen 1, is undistorted at both zooms, consistently styled and fully labelled, and shows checking scaled to measured pass rate."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "9490998b99cb6709312b729853ab8cdf7c18a5a09b5321fb6a6586fdfa8ec77d",
+   "verdict": "pass",
+   "reason": "Across all six screens with blocks closed, the longest paragraphs, such as the Lee and See intro on screen 2 and the Kerr intro on screen 4, run two lines.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Across all six screens the longest prose runs two lines, such as the Lee and See intro on screen 2 and the Kerr intro on screen 4."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Across all six screens the longest paragraphs, such as the Lee and See and Kerr intros on screens 2 and 4, run two lines; source list items are two lines."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "7c276ffdd12d61835bc12f790b1210983ed825826955137b9c15be20edc430ee",
+   "verdict": "pass",
+   "reason": "Every counted section, from \"Words on this page\" to \"Try it\", is under 450 px tall and pairs its heading with one table or one short list.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from Words on this page to Try it, is 210–442 px tall and pairs its heading with one table or short list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, from Words on this page to Try it, is under 450 px and pairs its heading with one short table or list making one point."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "f1229613c34ff08c4f95a75aced969645c0566ac1aaed2b62d8a259abffade82",
+   "verdict": "pass",
+   "reason": "Every section opens with a table, list or boxed list on its first screen, preceded by at most one sentence of up to two lines, with clear spacing between blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table or list after at most one sentence of two lines or fewer, with clear spacing between blocks."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table or list after at most one sentence of two lines or fewer, with clear spacing between blocks."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "d0cade5d461ed3a2daa1c00de7cec2206ab74b0105d8a0858f14527d67c8385e",
+   "verdict": "pass",
+   "reason": "Every content section, from 'What calibrated trust is' to 'What goes wrong', ends with a Read more line to deeper pages or named papers, and the longer detail sits in expandable blocks.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from 'What calibrated trust is' through 'What goes wrong', ends with a Read more line. Longer detail sits in expandable blocks such as the sampling example."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every content section, from 'What calibrated trust is' to 'What goes wrong', ends with a Read more line, and the longer detail sits in expandable blocks."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "1ffb266f594e4a6963af03c5aceb3619265f367a9d7db80bb6117103cf91e3cb",
+   "verdict": "pass",
+   "reason": "The page has the worked sampling example (40 and 12 PRs, 6 sampled each), the coding-agent versus chat-app comparison table, and the 'What goes wrong' pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "ea0d3c4eb2ad7815af987ae84920ef2d062042f05828b25eca749efc7d276ab3",
+   "verdict": "fail",
+   "reason": "Terms a chat-only user would not know, such as \"refactor\", \"exit code\" and \"the gate\", are never explained, and the word list near the top omits them."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "57393b7475c591c1b0cb7458d785203cb2b7d6e01d66628510ee243fb3124c2b",
+   "verdict": "pass",
+   "reason": "Every outside work the page draws on (Lee and See, Parasuraman and Riley, Kerr, Holmström and Milgrom, DeepMind) is in Sources, and the Sources list marks its own numbers illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "b4ccb8e7bbe73025491bb7deb9943382944ff6ba57fd1ba7d9e6a9851ef1d42f",
+   "verdict": "pass",
+   "reason": "Sections run in order: 'What calibrated trust is', 'Why it matters', 'How it works: a trust table' and related mechanics, 'What goes wrong', 'Try it', then 'Sources'.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Sections run What calibrated trust is, Why it matters, How it works, then elaborations, What goes wrong, Try it and Sources, in that order."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Sections run in order: What calibrated trust is, Why it matters, How it works with its follow-on mechanics, What goes wrong, Try it, then Sources at the end."
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13011,
+  "output_tokens": 3216,
+  "cache_read_tokens": 47511,
+  "cache_write_tokens": 32921,
+  "cost_usd": 0.319518
+ }
+}

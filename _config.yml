@@ -38,7 +38,7 @@ exclude:
   - comment-directives.txt
   - comment-skip.txt
   - comment-skip.local.txt
-  - evalratchet.toml
+  - eval-ratchet.toml
   - evals
   - viz
   - node_modules

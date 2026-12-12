@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+ "title": "Hill-climbing and its traps | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "32f9713b1dfb2ad9dca8c231fa9117755a77b91b10336c81216456c8e9b50725",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "ab0c6e8d94925083c36a57bd386d28dbb7d1ef42aa1ef990c5aa88fadfd74270",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "c1614c330f2c654c7852a5f7b09e198b864465787dee7b8c0d5fe3a5515d8858",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "279b6789d8ef9c77750f2839442b2cf5923dc20826d873649a2d2c0908276e6c",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by a long intro paragraph, then a contents list of links rather than short key points, and no diagram appears."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "6f0c54736990a221208a430b781f6b98f1273f8106c89abc99b90fd1cd2e5194",
+   "verdict": "fail",
+   "reason": "None of the four screens has a diagram, only tables and text, so there is no labelled, uniform diagram that explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "f2953af5b0065b95ac81c6f60af3ec24843b4e4b844f6d2ba9cdfe512afc1a57",
+   "verdict": "fail",
+   "reason": "On screen 1, the intro paragraph beginning \"Hill-climbing is a loop that keeps a change\" runs to five lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "59864aff84e9cb3cba3f90ed7223c5b75b8a342a2963bfaf6d7fe313b88105c8",
+   "verdict": "fail",
+   "reason": "The \"Agents overstate their own gains\" and \"Negative controls and ablations\" sections are prose only, with no figure, table or list, so neither is skimmable at a glance."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "5494a672f483544a92827b40ed8b702d27f6a7ea8659d99a786fbb319f75c40d",
+   "verdict": "fail",
+   "reason": "The \"Agents overstate their own gains\" and \"Negative controls and ablations\" sections are prose only, and \"Goodhart's law\" puts several paragraphs before its table."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "be214b58806549295feb2da4767c7227c007d231ea9665b0619345d9b0a4529d",
+   "verdict": "fail",
+   "reason": "Sections such as Goodhart's law, Reward hacking, Impossible tasks as a probe and Agents overstate their own gains end without any \"Read more\" line linking deeper detail."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "f96cb1283d2cbf7514ac307d41067a8953e7411c02a1abe3f0f27a7ba7847402",
+   "verdict": "pass",
+   "reason": "The summary-length grader example uses concrete numbers (80 words, 60 to 97 percent), the Candidate A/B held-out table compares, and the Pitfalls table lists what goes wrong."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "bff804042a9d8e02506cd9db78b763b297c6e9ff5f9c4a45514fca9932e4fbb4",
+   "verdict": "fail",
+   "reason": "The opening paragraph uses \"generator\", \"negative control\" and \"ablations\" without defining them; later \"diff\", \"assertion\" and \"paired repeated trials\" also go unexplained for chat-only users."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "6f873db28731bf77629b18d249c779b3b9130b1182ffb9ab6aba53676c5e838d",
+   "verdict": "pass",
+   "reason": "Every outside claim (Goodhart 1975, Strathern quote, Manheim–Garrabrant variants, DeepMind, METR, Truthgate one-in-five, Open-Endedness 16–29%) has a named Sources entry; the summary and held-out numbers are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "311dfe3d41150114e96ca183b3d48793d67a00a3115b8f29b101b78d1c35a4e1",
+   "verdict": "fail",
+   "reason": "The page moves from definition through traps and Pitfalls straight to Sources, with no 'try it' section for the audience to carry out before the Sources section."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2066,
+  "cache_read_tokens": 37179,
+  "cache_write_tokens": 18582,
+  "cost_usd": 0.20223
+ }
+}

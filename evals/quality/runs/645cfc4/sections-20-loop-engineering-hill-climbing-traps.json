@@ -1,0 +1,146 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/hill-climbing-traps.html",
+ "title": "Hill-climbing and its traps | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "415b6e64323545bae576cb9ce5a4fdba3a8bbb88066410f4fde3d265a011fdef",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "8078455b4b399fe94eebb2eb5bd5b4e146e45eb0859724103c4eb90af346c0cf",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "8db1bb49e4c24b1e03fbdaaf8783a3664a390abddf87604cbe05fe7154080e30",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "77965acb355c373c54e9f3ca230523d733fdfb5e21c2f233730ef287e9e82721",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lead sentence rather than a paragraph, five short key points, and the full labelled score-versus-quality diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "72b2985b58556fc6f17f25f85e3ba77b8113d9889df03cd84346cd2a8cbd81f3",
+   "verdict": "pass",
+   "reason": "The diverging-lines chart (screen 1), the labelled bar chart (screens 2–3) and the two-peak diagram with one dashed arrow (screen 5) are clean, undistorted and labelled, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "bea20ad8f76dda5e130a9036fb9c5d1f053d135875151cd1c4e57cc9aae6671b",
+   "verdict": "pass",
+   "reason": "Across all seven screens the prose is one- or two-line intros, two-line captions (screens 3 and 5), bullets and tables; no paragraph exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "b79b5f8eb37521ca6291a0f247385ef96bebcba2135c9857ace9944ec20584f6",
+   "verdict": "pass",
+   "reason": "Every section, including the 914 px \"Why it matters\", fits one screen, and each heading plus its main table, chart or short list conveys one point quickly.",
+   "readings": [
+    {
+     "verdict": "fail",
+     "reason": "The 'Why it matters' section, 914 px tall, stacks a bar chart, a dense six-row table of examples and a caveats block, which is too much to take in within seconds."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section fits one screen (the tallest, \"Why it matters\", is 914 px) and carries one point through a single table, chart or short list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section, the longest being 'Why it matters' at 914 px, fits one screen with a clear heading led by one table, chart or short list."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every counted section is under 1080 px. Each shows its point through one table, chart or list under its heading, such as the METR bar chart in 'Why it matters' and the two-peak figure."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "fd86ac5e2c6e4a84154f31aa9e97cc99481dead322fae919a9d08d86d4d98172",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, chart or list after at most one short sentence, and blocks are clearly spaced.",
+   "readings": [
+    {
+     "verdict": "pass",
+     "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, chart or list, preceded by at most one one-line sentence, and blocks are clearly spaced."
+    },
+    {
+     "verdict": "pass",
+     "reason": "Every section, from 'Words on this page' to 'Sources', opens with a table, chart or list after at most one short line, with clear spacing between blocks."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "7b65362446a77ba41094871d077e89f2edda582761f6af1d830f36b89bc266b4",
+   "verdict": "pass",
+   "reason": "Every content section, from Five traps through What goes wrong, ends with a Read more line, and the longer worked examples, caveats and source notes sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "126ed980cb32af2b527a90b8f2b6ba9e1a2f57b07dbad51e540e0d46c1bc6464",
+   "verdict": "pass",
+   "reason": "The Goodhart worked example gives pass rates of 60, 85 and 97 percent, the chat-app versus coding-agent table compares controls, and the 'What goes wrong' section holds a pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "9c1ce4db1b32ff83cd0b6b89b53893c60f56340fa457f4bca1a052ed62fedc71",
+   "verdict": "fail",
+   "reason": "The word list leaves terms unexplained: 'assertion replaced by a print' in the Reward hacking table, and SWE-bench, LiveCodeBench and Terminal-Bench 2.0 in later sections."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "2823c5144a750abcf7583bb31de0e3602794452b9bd312458020f960b19c246c",
+   "verdict": "pass",
+   "reason": "Every external figure and quote is matched to a named entry in the Sources list, from METR's 39 of 128 to the Anthropic 86.81 percent, Strathern's wording and Weng's line."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "01bd2e69e326cee9cfc6d79bd2285b1c081f95046d3eb993bdfa85365ad2e57c",
+   "verdict": "pass",
+   "reason": "The page runs in order: the lead and traps-at-a-glance table, \"Why it matters\", the trap sections and controls, \"What goes wrong\", \"Try it\", then \"Sources\"."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3704,
+  "cache_read_tokens": 62966,
+  "cache_write_tokens": 32852,
+  "cost_usd": 0.349551
+ },
+ "carried_from": "29808a3"
+}

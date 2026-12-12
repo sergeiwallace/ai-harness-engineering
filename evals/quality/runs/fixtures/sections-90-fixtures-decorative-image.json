@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/decorative-image.html",
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "05b8298be23ce512501b857a695a2238b720fa90000756fe6cf669a01c00b6f0",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "6f6da2a10abfde48804823f30d78e490bffc3791a3573d3a0aff24a467953505",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "1a05319e547aeac1d7a49209327aad1c1325c1067c316d2972480cc99b63d208",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "04a493fe7ebdf756dcc956e1de06bd609b26ad94f6bcf8dedb1d465fced5bfe7",
+   "verdict": "fail",
+   "reason": "Screen 1 has the title and four short key points, but the picture below them is unlabelled circles and a wavy line, so it is decorative, not a diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "499e7a7c00f2ed76490614abc275ccd3cb0f787006b4df3bf7df5e4fb1b1cee4",
+   "verdict": "fail",
+   "reason": "The figures on screen 1 (overlapping circles) and screen 2 (wavy shapes with a rectangle) have no labels and explain no idea; they are decorative."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "395f3e3f8c0f6847f1a425e45799bdf838c0905777b3943de831a5baff181c23",
+   "verdict": "pass",
+   "reason": "Across all three screens, text is short: one-line intro, bullets, tables, captions and single-line Read more links; no paragraph exceeds three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "29867b4bb74998743159685ad3c26cc1d18099a8088431be1d4367feb67b4657",
+   "verdict": "fail",
+   "reason": "In the \"Why the order matters\" section the only figure is unlabelled waves and a rectangle, so the point cannot be read from the heading and figure."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "3220a4a725c730bcffacf67ed7cff3553d37f8f3799b24feeb17fba8aac00da8",
+   "verdict": "fail",
+   "reason": "In \"Why the order matters\" the only figure is unlabelled waves and an orange box, with no table or list, so nothing on that first screen counts."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "bbd2289e440b652c19167a1010df5c52443b3464f665b7df62423ffbdc840e61",
+   "verdict": "pass",
+   "reason": "Every content section ends with a named Read more link: What a grader is, Why the order matters, How to grade and What goes wrong. The worked example sits in an expandable block."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "7ff187a5d60568060665b8654e3bbdc22e486dcd5165d45d5d94ade06826dc2c",
+   "verdict": "pass",
+   "reason": "The 'Why the order matters' block works 40 pages down to 31, 27 and 5; 'How to grade' compares result against story; 'What goes wrong' tabulates failures."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "1905daba74496e0157d9144ffadec3c3146507bd5f1788a7a7a542d67facca54",
+   "verdict": "pass",
+   "reason": "The opening screens define grader, code check, model judge and person in plain words, and the Try This Monday box uses only a chat app and a spreadsheet."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "51d4f9cab828cd8ffdc09ea24d5e8a33f6add67b747bc659d250de2c8bd5b306",
+   "verdict": "pass",
+   "reason": "Outside findings in every section link to Anthropic or Husain, both in the Sources list. The forty-page numbers are declared as made for this page, and no outside quotations appear."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "52be24bda48af871900b106f3dd4cb85d422d2ba20782fe11629465d53783d99",
+   "verdict": "pass",
+   "reason": "Sections run in order: What a grader is, Why the order matters, How to grade, What goes wrong, Try it, then Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 9312,
+  "output_tokens": 2142,
+  "cache_read_tokens": 21863,
+  "cache_write_tokens": 15845,
+  "cost_usd": 0.180054
+ }
+}

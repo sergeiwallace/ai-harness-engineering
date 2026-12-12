@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/",
+ "title": "Loop Engineering | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "d9d2b362af2b8c7fe0b5179d311b09d7f3bbb78c7bb8abe39d8a2f26f2a062e7",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "2ae1fd9a5f8fb4331dc6e3edb43c3625ea537db0659cf5a2adadb180f1ef3480",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "c1bda0950e45ea4acc218179cff7741800cd2a5f8be9696f728e49081dc2a704",
+   "verdict": "fail",
+   "reason": "At 200 percent zoom div.table-wrapper needs 392 px of sideways scrolling; overflow was measured at 200, 250 percent."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "66b1232e3ec7e142abbd1a6e4942dd9f4a36402f83351913a9652a6107cbad8e",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title followed by two paragraphs and then the diagram, with no list of short key points anywhere."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "5f60669a233015c1ca3b29392e6e94f0e9e12f00508b31f5a8d245bb6a4cc86d",
+   "verdict": "pass",
+   "reason": "The single diagram on screen 1 shows four nested loops, each labelled with its trigger and check, and same-sized labelled arrows to a person, undistorted at 200%."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "7256bb1631d3748da10c1c1a522ff1792cbf5460f781807523849fc992833145",
+   "verdict": "pass",
+   "reason": "The longest paragraph is the three-line opening definition on screen 1; every other paragraph, caption and list item on screens 1–4 runs two lines or fewer."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "ca1dfd4a26b5d2b0e2ff51d58adcb0d5421ba4c258983a1afe5fc14e11ae1e4a",
+   "verdict": "fail",
+   "reason": "\"At a glance\" pairs its table with a nine-item page list, and \"The four loops\" adds a four-step example list to its table, so neither rests on one element."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "18a7ccc733f5bbc00e6fe6cfdde12683812abb3274202a8983e6c5b9932bf087",
+   "verdict": "fail",
+   "reason": "In \"The four loops\" two sentences precede the table, and in \"What the article leaves to you\" three sentences precede the list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "27776442eaeb745ae198af30fc4d92fc0f9fcddb4e2716afc90c6c9b1134df51",
+   "verdict": "fail",
+   "reason": "Sections such as \"The four loops\", \"Example: one documentation agent\" and \"Pitfalls and lessons\" end with a table or list, with no \"Read more\" line."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "6341274626a95ff5d7ff23d882839be44d45b56330815d01b38fa2648b0fd0d6",
+   "verdict": "fail",
+   "reason": "The four-loops comparison table and Pitfalls table exist, but the documentation-agent example never quantifies its keep-or-revert decision, saying only 'at least as well as last week's'."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "a101eadcf803d78530128ecccdf9a7b51c8a442b84b54090daaf549186724a81",
+   "verdict": "fail",
+   "reason": "Terms such as harness, webhook, traces, grader and eval gate appear in the figure and four-loops table without definition at first use or a word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "666fb109b6ac1d49f970b35b0e209af93affa8f93a619f9ff961e3adb2d1f490",
+   "verdict": "pass",
+   "reason": "The outside claims, the LangChain four-loop frame and the Anthropic agent definition, are both in Sources, and the example's 'twelve failures' is labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f8075da6ba782468c9cf6f02f91cd80a77d66902b697a1f78d034ada58ff4160",
+   "verdict": "fail",
+   "reason": "The page moves from definition through the four loops and example to pitfalls, then goes straight to Sources with no try-it step; the start-here link only sits in a table."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 10545,
+  "output_tokens": 2437,
+  "cache_read_tokens": 36402,
+  "cache_write_tokens": 16500,
+  "cost_usd": 0.19877
+ }
+}

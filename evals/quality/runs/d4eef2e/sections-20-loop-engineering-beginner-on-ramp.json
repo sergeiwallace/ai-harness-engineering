@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/beginner-on-ramp.html",
+ "title": "Start here: loops without a custom harness | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "805e16d3649997134bdd59c58da10dcef4f11d8d5b95e6e9a402b495ad4dd17d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "43a5836f3c10897269f7f3de799ce8963a2822f809df3aac9a24fd32d53ea828",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "9d64f5007cefdbb525a9e8b737c850db579de51b8e56933939cfceef5d732568",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "03f26835a928499826696c845308606404462bfd1e06e12a9e59b59fbda77076",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence summary rather than a paragraph, three short key points and the labelled agent-loop diagram in full."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "f29403b8346e68708d5cfcba912a14b31107e593761e5b2ec0684fd12d8d0cb7",
+   "verdict": "pass",
+   "reason": "Both diagrams, the agent loop on screen 1 and the hand-run loop on screen 3, are undistorted, have matching arrowheads and labelled boxes and arrows, and each explains a loop."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "3b8f6ffa2e3a24c4d9778bfcb286ebc2b75dd61cd25fc7a4778667b793858291",
+   "verdict": "pass",
+   "reason": "The longest paragraphs, such as the chat-app note on screen 2 and the coding-agent intro on screen 5, run two lines. Every other paragraph is shorter."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "8469a3f9481d29619b974e83104ac22b46dc0f38025d87d1d8428eed2c572bd4",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Try it\", is under 600 px and pairs its heading with one table, short list or labelled diagram making one point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "716faf8fc3e6b91edf13eec9dc89e63e171deb8ad729de12e8799464f7006cb2",
+   "verdict": "pass",
+   "reason": "Every section opens with a table, list or labelled diagram on its first screen, with at most one sentence of up to two lines before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "aba9751acd42fec944ec7752917e344dfe0079b0ecf613c188153ccead501da9",
+   "verdict": "pass",
+   "reason": "Every content section, from \"Words on this page\" through \"What goes wrong\", ends with a Read more line. The worked example, caveats and agent prompt sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "a8f52c48d9af62d2e50849b7f3554cc0ac45676ed47424747585019f60535599",
+   "verdict": "pass",
+   "reason": "The score sheet worked example shows 6, 9 and 9 of 10 per ticket, \"What made it a loop\" is a comparison table, and \"What goes wrong\" tabulates pitfalls."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "419f9068b431d8d1dd84f78b7a653d7f0cb4b5e687dd4bd67359114599a00f7f",
+   "verdict": "fail",
+   "reason": "The first screen says \"eval-driven loop\", but \"eval\" is never defined there or in the word list, which covers only model, tool, context, agent, case set and grader."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "80f8282e1353d30d5c31080fa60686bcdd1b0514dabed87c3d4811c5bfb58850",
+   "verdict": "pass",
+   "reason": "The outside claims (ReAct loop, agent as tools in a loop, 20–50 real failures, binary labels) each match a named Sources entry; the ticket scores are labelled illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "2c5c7206e512189ee6630269f756ff6ebfc5df305552ee4472e63251aeba3ad6",
+   "verdict": "pass",
+   "reason": "Sections run in order: definitions and agent loop, why checks matter (no check in loop, stages table), hand-run loop and coding agent, What goes wrong, Try it, Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 16710,
+  "output_tokens": 3217,
+  "cache_read_tokens": 56734,
+  "cache_write_tokens": 35794,
+  "cost_usd": 0.353646
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "schema": 2,
+ "page": "/sections/16-logging-and-evaluation/evaluating-changes.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "f185967e40fa82f39f827b24b874adb342264cf3da09f9e977fe08dd81004e3d",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "8dd3e868e8926a1789b6901042f30f2dda73377ecdb3faa342b1e57f53f19222",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "525dd6ed183ab29443d03cb84274c8febe3a264b850fb09064abd853f4ceb013",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "6ec66586b9657abd100526cf48e87ba5a1218774b2490b25fe173b97bd817a2b",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "78134de7844ffcbf0d5a4de0741ce05ccc2c86b85dc3ddda0ff5fa711942b4bb",
+    "scroll_y": 4320
+   },
+   {
+    "file": "closed-05.jpg",
+    "sha256": "17be391df086d66eeefc6d517a81b81d0ac42d775427b145b86d421046f15636",
+    "scroll_y": 5400
+   },
+   {
+    "file": "closed-06.jpg",
+    "sha256": "38492acc925a875f9546ca7e3ee9d333be0de143974db3ad16cb2c9367810fb0",
+    "scroll_y": 6480
+   },
+   {
+    "file": "closed-07.jpg",
+    "sha256": "f14499011860fc0eb4a779b9e8813cc7ca5458ef6b5171d725026cf6175e9104",
+    "scroll_y": 7560
+   },
+   {
+    "file": "closed-08.jpg",
+    "sha256": "6af4e71fb163fd8a70173371c2f7262e1dc2a46c1c5c7275a957fb70475f60f2",
+    "scroll_y": 7977
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "f185967e40fa82f39f827b24b874adb342264cf3da09f9e977fe08dd81004e3d",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "edd9bad6af3116bdeb15475a08d488338cde17b2cef25f4d4008b6faf7ca461d",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "61c53945061c83b77bcd0b670b972c7dd64465eb276179d02bacb6c6bdedb6bc",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "0c3181324ec739c4d5eee15174e7a0bb3adcedaef0c14a090091be5b367c6091",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "2ae157f7d535d77b79969f3d50679a3e56f610ac171eb935fb82b407c645deab",
+    "scroll_y": 4320
+   },
+   {
+    "file": "open-05.jpg",
+    "sha256": "3ef30f5eb3aa4ccd515a13a8a7bb7940aa61419a9c76079a343c596ac4d2a50c",
+    "scroll_y": 5400
+   },
+   {
+    "file": "open-06.jpg",
+    "sha256": "f0d590ca7b9db0dbc6d70f08ed3813c4483819bbda5bbb3d1ef0f86436108eaa",
+    "scroll_y": 6480
+   },
+   {
+    "file": "open-07.jpg",
+    "sha256": "79c79f02dba3c84161650a4c4e01fa2381d633917241d4f449f2a1b5212cfd66",
+    "scroll_y": 7560
+   },
+   {
+    "file": "open-08.jpg",
+    "sha256": "fc57b787ba2d59e7a6ecc2ed23deb1465e1d294d95ea70e5d8e4875f997c89a4",
+    "scroll_y": 8640
+   },
+   {
+    "file": "open-09.jpg",
+    "sha256": "d3277ba87d1300131925b988a50f48e123d08c465ff69ed3d7208b319773435a",
+    "scroll_y": 9720
+   },
+   {
+    "file": "open-10.jpg",
+    "sha256": "2bee5cd348178ef229634c295cf2dc102626bcf3271e637f5fee96c9033b814c",
+    "scroll_y": 10072
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "d9dc6590fd9b06fb965bf759409157d4b54769c0cdaa43fc7c27457063d491f7",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "de6e4700335f2cefed6cbd9f48b40fa6e04d7d4e589fa239093f9dab8f2a1e8e",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Evaluating a harness change | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 9,
+ "sections": [
+  {
+   "heading": "Words on this page",
+   "top_px": 906,
+   "height_px": 484,
+   "file": "section-00.jpg",
+   "sha256": "dd258b05e204da15a065ec14be8a835f2bbbe4d4b0e13f234ef79a320e7dfca1",
+   "scroll_y": 894
+  },
+  {
+   "heading": "Why it matters: the harness alone moves the score",
+   "top_px": 1389,
+   "height_px": 401,
+   "file": "section-01.jpg",
+   "sha256": "a1d04a618b7b3f25690ca6117835a2d7e2ba1cce7c61a857578e2a4c137fdd0e",
+   "scroll_y": 1377
+  },
+  {
+   "heading": "Two readings for your own evaluations",
+   "top_px": 1790,
+   "height_px": 246,
+   "file": "section-02.jpg",
+   "sha256": "fb713a71d828301d7715fde1d9e645af0fe125c36d933ca1b07df6d4f06aac35",
+   "scroll_y": 1778
+  },
+  {
+   "heading": "When to evaluate",
+   "top_px": 2036,
+   "height_px": 385,
+   "file": "section-03.jpg",
+   "sha256": "399a5afe0d34f9299e2f508cc3c73a669fc4bde7854b5b582a53ca63cca960a1",
+   "scroll_y": 2024
+  },
+  {
+   "heading": "What an evaluation costs",
+   "top_px": 2421,
+   "height_px": 292,
+   "file": "section-04.jpg",
+   "sha256": "88694d5ac2df993bae966cb312ec22b1fd73ca9a2bb5af67c825039d12a3128b",
+   "scroll_y": 2409
+  },
+  {
+   "heading": "The loop, step by step",
+   "top_px": 2713,
+   "height_px": 339,
+   "file": "section-05.jpg",
+   "sha256": "940a443498eae30f411bf730e0b9077d1802f79b184ddbdfacfee636c33eda4c",
+   "scroll_y": 2701
+  },
+  {
+   "heading": "Build the task set from real failures",
+   "top_px": 3052,
+   "height_px": 311,
+   "file": "section-06.jpg",
+   "sha256": "68f2f75065dfa47101e2e0628643eb3e2ed13e796300917f6f7b59052d4772f7",
+   "scroll_y": 3040
+  },
+  {
+   "heading": "What a task contains",
+   "top_px": 3363,
+   "height_px": 393,
+   "file": "section-07.jpg",
+   "sha256": "9d8eff883546f1a0b0e692ae302bea283b51188badccfed3c7c875d88e1ee0f1",
+   "scroll_y": 3351
+  },
+  {
+   "heading": "Freeze the task set",
+   "top_px": 3756,
+   "height_px": 270,
+   "file": "section-08.jpg",
+   "sha256": "5171663d4dcbda2fe0cb02d84224a178cc7694e0852468b4eb109acaf15e53dd",
+   "scroll_y": 3744
+  },
+  {
+   "heading": "Pick a grader",
+   "top_px": 4026,
+   "height_px": 347,
+   "file": "section-09.jpg",
+   "sha256": "86ed584dd4be33ea4091e5d42d52f26d7dbdae58a85d409cc298d8d491ff7183",
+   "scroll_y": 4014
+  },
+  {
+   "heading": "Grade the outcome, not the steps",
+   "top_px": 4373,
+   "height_px": 375,
+   "file": "section-10.jpg",
+   "sha256": "898d442afdfe1bc440d1d933f510394525030f10118bacfa580062e33a0590e4",
+   "scroll_y": 4361
+  },
+  {
+   "heading": "Run fairly",
+   "top_px": 4748,
+   "height_px": 420,
+   "file": "section-11.jpg",
+   "sha256": "fdd6231810a73a5557fc7681106eb2c88e9914f3fd95b3b28cb082ed2920a622",
+   "scroll_y": 4736
+  },
+  {
+   "heading": "Read the result",
+   "top_px": 5168,
+   "height_px": 435,
+   "file": "section-12.jpg",
+   "sha256": "1084d83a5da51afc69f3548f77a873785f4c94fb6e87741a69a831f1f772efb2",
+   "scroll_y": 5156
+  },
+  {
+   "heading": "Capability and regression sets",
+   "top_px": 5602,
+   "height_px": 334,
+   "file": "section-13.jpg",
+   "sha256": "639ef09fa74bd642ce5776642f6ee7d499c3d8dbafe128965cda805bfa825184",
+   "scroll_y": 5590
+  },
+  {
+   "heading": "A worked evaluation",
+   "top_px": 5936,
+   "height_px": 442,
+   "file": "section-14.jpg",
+   "sha256": "e86f2363a93f8c2e38837022af8c4f5c8490a11ea62433bf5cf1aaed1347e9dd",
+   "scroll_y": 5924
+  },
+  {
+   "heading": "The decision: keep the hook",
+   "top_px": 6379,
+   "height_px": 230,
+   "file": "section-15.jpg",
+   "sha256": "a4e7afbb79c515da3cc40a1aa82128dea993a1bc22e84d8de450f462e0d56390",
+   "scroll_y": 6367
+  },
+  {
+   "heading": "In a chat app and in a coding agent",
+   "top_px": 6609,
+   "height_px": 439,
+   "file": "section-16.jpg",
+   "sha256": "4fbc1a4cda87a6b685d77b6fe8f0525f7718ef877a18f4c1a0a7b37ca1113309",
+   "scroll_y": 6597
+  },
+  {
+   "heading": "Tools",
+   "top_px": 7048,
+   "height_px": 419,
+   "file": "section-17.jpg",
+   "sha256": "779744f9219af7aebe12a999a73c461dbe3a391e9dd476c6606e942a6c14756d",
+   "scroll_y": 7036
+  },
+  {
+   "heading": "What goes wrong",
+   "top_px": 7466,
+   "height_px": 497,
+   "file": "section-18.jpg",
+   "sha256": "64ecbe303bbe67cfe3aa4f984de794e2bbc140de4d47c63617f5507c9814f487",
+   "scroll_y": 7454
+  },
+  {
+   "heading": "Try it",
+   "top_px": 7963,
+   "height_px": 232,
+   "file": "section-19.jpg",
+   "sha256": "4c6920f7484a3c6ae7d16f4ef96dd85f484a2fe76ea20636f78043c418d12511",
+   "scroll_y": 7951
+  },
+  {
+   "heading": "Examples from my own harness",
+   "top_px": 8195,
+   "height_px": 200,
+   "file": "section-20.jpg",
+   "sha256": "6af4e71fb163fd8a70173371c2f7262e1dc2a46c1c5c7275a957fb70475f60f2",
+   "scroll_y": 7977
+  },
+  {
+   "heading": "Next",
+   "top_px": 8395,
+   "height_px": 159,
+   "file": "section-21.jpg",
+   "sha256": "6af4e71fb163fd8a70173371c2f7262e1dc2a46c1c5c7275a957fb70475f60f2",
+   "scroll_y": 7977
+  },
+  {
+   "heading": "Sources",
+   "top_px": 8554,
+   "height_px": 455,
+   "file": "section-22.jpg",
+   "sha256": "6af4e71fb163fd8a70173371c2f7262e1dc2a46c1c5c7275a957fb70475f60f2",
+   "scroll_y": 7977
+  }
+ ],
+ "blocks_opened": 5,
+ "screen_count_open": 11,
+ "visible_text": "← Previous: Spend tracking and budget checks [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 33: Evaluating harness changes [link: /ai-harness-engineering/talk/slides/#/32]\nNext: pass@k and pass^k → [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html]\n\nLast updated 2026-12-11\n\nEvaluating a harness change\n\nThe recipe for measuring one harness change: run fixed tasks with and without it, then keep or revert on the numbers.\n\nKey points\n\nEvery rule, hook, skill and model choice is a bet. An evaluation turns the bet into a measurement.\nFix the tasks, the model and the number of runs. Change one thing.\nGrade the outcome with a check the agent cannot reach.\nKeep or revert on pass rate, cost and time, and record the result next to the change.\nOne team gained 13.7 points from harness changes alone, with the model held fixed.\n\n[figure, alt text: Start from a fixed task set of 20 to 50 real failures. Run a baseline each task k times, change one thing, run again with the same tasks and the same k, compare pass rate, cost and time, then keep or revert the change before the next one.]\n\nThe evaluation loop. One change per pass round the loop. Diagram drawn for this site.\n\nWords on this page\n\nAnthropic’s guide names what gets measured: “When we evaluate ‘an agent,’ we’re evaluating the harness and the model working together.”\n\nWord\tMeaning\n\nHarness\teverything around the model: instructions, tools, hooks and workflow\nTask set\ta fixed list of jobs, each with a check\nBaseline\tthe scores of the current harness, before the change\nRun\tone attempt at one task, from a clean start\nGrader\tthe check that turns one run into pass or fail\nLedger\tthe record of every run: pass or fail, cost, time\n\nRead more: Logging, observability and evaluation [link: /ai-harness-engineering/sections/16-logging-and-evaluation/], Demystifying evals for AI agents [link: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents] (Anthropic, 2026-01-09).\n\nWhy it matters: the harness alone moves the score\n\nLangChain measured it on Terminal Bench 2.0 with the model fixed at gpt-5.2-codex, which is not a Claude model, and only the harness changed.\n\nRun\n\tScore\tWhat changed\n\nStarting harness\t52.8%\tnone\nImproved harness\t66.5%\tharness only, including a check that asks the agent to verify its work before it exits\nReasoning effort xhigh throughout\t53.9%\teffort only; LangChain attributes the low score to agent timeouts\nReasoning effort high throughout\t63.6%\teffort only\n\nRead more: Improving deep agents with harness engineering [link: https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering] (LangChain, 2026-02-17), Case studies [link: /ai-harness-engineering/sections/20-loop-engineering/case-studies.html].\n\nTwo readings for your own evaluations\nThe 13.7-point gain came from the harness alone, with the model unchanged. Harness changes need the same measurement as model changes.\nMore reasoning effort scored lower, because runs timed out. Time limits and effort settings belong in the fixed conditions of every run.\n[[expandable block, closed until clicked]]\nDetail: the baseline LangChain used for reasoning effort\n\nLangChain used an xhigh-high-xhigh “reasoning sandwich” as its baseline.\n\nPhase\tEffort\nPlan\txhigh\nImplement\thigh\nVerify\txhigh\n[[end of expandable block]]\n\nRead more: Benchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html], The self-improving harness [link: /ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html].\n\nWhen to evaluate\nChange\n\tEvaluate?\nA new hook, gate or workflow step that every task passes through\tyes\nA new model, or a new model version\tyes, across the whole set\nA plugin or skill you plan to turn on by default\tyes\nA wording fix in one skill used by one task type\ta few tasks of that type\nA typo in a comment\tno\n\nRead more: The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html].\n\nWhat an evaluation costs\n\nAn evaluation is itself a paid job, so run it through the same budget check as any other batch.\n\nWhat\n\tCount\n\nRuns\t30 tasks × 3 runs × before and after = 180 agent runs\nCost at an illustrative $0.45 per run\tabout $81\n\nRead more: Spend and budgets [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html].\n\nThe loop, step by step\nFix the task set, the model and the number of runs per task.\nRun the baseline with the current harness.\nChange one thing.\nRun the same tasks, the same number of times.\nCompare pass rate, cost and time, separately for capability and regression tasks.\nKeep the change or revert it, and record the result next to the change.\n[[expandable block, closed until clicked]]\nThe same loop as a sequence diagram\n\n[figure, alt text: Sequence diagram of the same loop as it runs: the runner gives each task to the agent with the old harness and then the new one, grades each result, and records pass, cost and time in the ledger before reporting keep or revert.]\n\nWhat happens during one evaluation, step by step. Diagram drawn for this site.\n\n[[end of expandable block]]\n\nRead more: Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html], The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html].\n\nBuild the task set from real failures\n\nThe best tasks are ones your agents got wrong, and Anthropic suggests starting with 20 to 50 simple tasks drawn from real failures.\n\nentries in your friction log\nreverted commits and the reason for each revert\ncorrections you typed more than once\nreview comments that caught a real bug.\n\nA small set you run often tells you more than a large one you never run.\n\nRead more: Negative controls and ablations [link: /ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html], Evaluations [link: /ai-harness-engineering/sections/24-evaluations/].\n\nWhat a task contains\nPart\tExample\n\nStarting state\ta repository at a fixed commit\nInstruction\t“Add input validation to the signup form”\nSuccess check\tthe hidden test file passes; no other test fails\nBudget\ta time limit and a cost limit\n[[expandable block, closed until clicked]]\nWorked example: three tasks from one week's friction\n- id: signup-validation\n  repo_commit: 4f2a9c1\n  instruction: >\n    Reject signup emails without an @ and show the error\n    under the field.\n  check: \"npm test -- signup.validation\"\n- id: export-large-file\n  repo_commit: 4f2a9c1\n  instruction: \"Make the export endpoint handle files over 2 GB.\"\n  check: \"pytest tests/test_export_large.py\"\n- id: flaky-date-test\n  repo_commit: 9b81d07\n  instruction: \"Fix the flaky date test without skipping it.\"\n  check: \"pytest tests/test_dates.py --count=20\"\n\n[[end of expandable block]]\n\nRead more: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html].\n\nFreeze the task set\n\nA task set that changes between runs cannot tell you whether the harness changed the result, so pin four things.\n\nthe starting commit of each task\nthe instruction text, word for word\nthe check command\nthe model and its settings, unless the model is what you are testing.\n\nRead more: Benchmarks and saturation [link: /ai-harness-engineering/sections/24-evaluations/benchmarks.html].\n\nPick a grader\nGrader\n\tUse when\n\tExample\n\tWatch for\n\nCode check\tcode can test success\ta hidden test file passes; a command exits 0\ta check that tests the wrong thing\nRubric, graded by a model\tthe outcome needs judgement\t“the summary names all three causes”\tdisagreement with a person; check a sample by hand\nHuman review\ta few high-stakes tasks\ta design write-up\tslow, so keep it for the few\n\nRead more: Graders: deterministic first [link: /ai-harness-engineering/sections/24-evaluations/graders.html], Model judges and how to trust them [link: /ai-harness-engineering/sections/24-evaluations/model-judges.html].\n\nGrade the outcome, not the steps\n\nAn agent that reaches a correct result by a route you did not expect should pass, and grading the exact steps penalises improvements.\n\nGrade on\tExample check\n\nTests\tpytest tests/test_export_large.py passes and no other test fails\nFiles\tthe export file exists and has the expected header row\nBehaviour\tthe endpoint returns 200 for a 3 GB file within the time limit\nThe steps taken\tavoid, unless a step is itself a requirement, such as “never push to main”\n\nRead more: Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html], Testing at the real entry point [link: /ai-harness-engineering/sections/12-testing/entry-point-testing.html].\n\nRun fairly\n\nA worktree is a separate checkout of the same repository, so two runs cannot touch each other’s files.\n\nRule\n\tHow\n\tWhy\n\nChange one thing\thold the model, the task set and the number of runs fixed\ttwo changes at once tell you about neither\nRun each task several times\tk runs per task, for example three to five, and report the rate\tagents are not deterministic, so one run per task measures luck\nIsolate runs\ta clean copy of the starting state, in its own worktree or container\teach run starts from the same state\nRecord everything\tpass or fail, cost, time and the full transcript, in the ledger\tthe transcript is how you find out why a task failed\n\nRead more: pass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html], Repeated runs [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html].\n\nRead the result\nOutcome\n\tReading\n\nPass rate up, cost flat\tkeep\nPass rate up, cost up a lot\tkeep only if the gain is worth the cost\nPass rate flat, cost down\tkeep: same results, cheaper\nPass rate flat, cost up\trevert: the change only costs\nPass rate down\trevert\n[[expandable block, closed until clicked]]\nAside: how big a difference is real?\n\nWith 30 tasks run three times each, you have 90 graded runs per side.\n\nChange in passes\tReading\n\n60 to 63\twell within run-to-run variation for a non-deterministic agent\n60 to 75\tunlikely to be noise\n\nTo detect small effects, add tasks.\n\n[[end of expandable block]]\n\nRead more: Repeated runs [link: /ai-harness-engineering/sections/24-evaluations/repeated-runs.html], Hill-climbing and its traps [link: /ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html].\n\nCapability and regression sets\n\nAnthropic’s guide separates two sets, and they are reported separately.\n\nSet\tHolds\n\tAnswers\n\nCapability\ttasks the agent fails today\tdoes the change unlock them?\nRegression\ttasks it passes today\tdoes it keep passing them?\n\nA change that solves two capability tasks and breaks three regression tasks would look neutral in a combined score.\n\nRead more: Evaluations [link: /ai-harness-engineering/sections/24-evaluations/], Regression tests [link: /ai-harness-engineering/sections/12-testing/regression-tests.html].\n\nA worked evaluation\n\nA new hook refuses commits when focused tests have not run since the last edit, tried on 30 tasks from last month’s friction log, three runs each, same model.\n\nMeasure\n\tWithout hook\tWith hook\nRuns passed (of 90)\t58\t71\nMedian time per task\t6.1 min\t7.0 min\nMedian cost per task\t$0.42\t$0.47\nRegression set (20 tasks, 60 runs)\t57\t58\n\nThe numbers are illustrative.\n\nRead more: Logging and observability [link: /ai-harness-engineering/sections/16-logging-and-evaluation/logging-and-observability.html].\n\nThe decision: keep the hook\nPass rate rose by 13 runs.\nThe regression set held.\nThe cost and time increases are small.\nRecord the result in the ledger next to the change.\n\nRead more: The ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html].\n\nIn a chat app and in a coding agent\n\nThe same recipe works with no custom harness, where the “harness change” is an edit to your project instructions.\n\nStep\tIn Claude Desktop, claude.ai or Copilot Chat\n\tIn a coding agent\n\nTask set\tten saved prompts you really use, each with a note of what a good answer contains\t20 to 50 tasks, each a commit, an instruction and a check command\nBaseline\teach prompt in a new chat with the current instructions; save the answers\teach task k times with the current harness\nThe change\tone edit to the project instructions\tone hook, rule, skill or setting\nGrading\tyour written checklist, pass or fail per answer\ta hidden test, or a command’s exit code\nRecord\tone spreadsheet row per answer\tone ledger line per run\n\nRead more: Harness habits in a chat app [link: /ai-harness-engineering/sections/19-chat-and-desktop-clients/harness-habits-in-a-chat-app.html], How to start on Monday [link: /ai-harness-engineering/sections/20-loop-engineering/start-monday.html].\n\nTools\nTool\n\tWhat it does\n\tUse when\n\nclaude plugin eval\tcompares a plugin’s results against a run without it\tbefore turning a plugin on by default\nEval-driven development (OpenAI)\tevaluations written with the change and run on every change\tany harness change you will keep\nYour own runner\tfor each task and repeat: clean worktree, start the agent, run the check, append to the ledger\tyour own task set\n[[expandable block, closed until clicked]]\nWorked example: a minimal runner loop\nfor task in tasks/*.yaml; do\n  for run in 1 2 3; do\n    ./run_task.sh \"$task\" \"$run\" >> logs/eval.jsonl\n  done\ndone\n\n[[end of expandable block]]\n\nRead more: Plugin evals [link: https://code.claude.com/docs/en/plugin-evals.md] (Claude Code docs), Evaluation best practices [link: https://developers.openai.com/api/docs/guides/evaluation-best-practices] (OpenAI).\n\nWhat goes wrong\nPitfall\n\tWhat happens\n\tInstead\n\nNo baseline\tyou cannot tell whether a harness change helped\trun the current harness first\nTasks built from the cases the change was designed for\tthe set always shows a gain\tinclude tasks the change was not aimed at\nRelying on a public benchmark\tpublic benchmarks have errors; about 30 percent of one benchmark’s tasks were reported broken, a figure not yet verified against the primary source\tyour own tasks for your own harness\nThe grader is part of the harness under test\tthe grader can move with the change\tkeep the grader and the task set outside the thing being changed\nA task leaks its answer\ta hidden test the agent can read in the repository measures copying\tkeep the success check out of the agent’s reach\n\nRead more: Test tampering and oracle integrity [link: /ai-harness-engineering/sections/12-testing/oracle-integrity.html], Case study: green checks, broken page [link: /ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html].\n\nTry it\n\nTRY THIS MONDAY\n\nWrite down ten prompts or tasks that went wrong for you. Next to each, note what a good result contains.\nRun all ten as you work today, each in a new chat or session. Mark each pass or fail. That is your baseline.\nChange one thing, such as one line of your project instructions. Run the same ten again and compare the two columns.\nExamples from my own harness\nChanges to the harness are tried on a fixed model first.\nRules that compensated for an older model are re-tested when the model changes.\nA plugin’s value is checked against a run without it before it is turned on by default.\n\nRead more: The improvement loop [link: /ai-harness-engineering/sections/17-building-a-harness/reflexivity-loop.html], Self-improving harness research [link: /ai-harness-engineering/sections/17-building-a-harness/self-improving-harnesses.html].\n\nNext\npass@k and pass^k [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html]: which rate to report when each task runs several times.\nSpend and budgets [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html]: the budget check an evaluation run goes through.\nThe ratchet [link: /ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html]: the keep-or-revert rule, run every round.\nSources\nAnthropic on agent evals: Anthropic, Demystifying evals for AI agents [link: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents] (2026-01-09), verified 2026-11-08.\nOpenAI evaluation best practices: OpenAI, Evaluation best practices [link: https://developers.openai.com/api/docs/guides/evaluation-best-practices], verified 2026-11-08.\nclaude plugin eval: Claude Code docs: Plugin evals [link: https://code.claude.com/docs/en/plugin-evals.md], verified 2026-11-08.\nLangChain, “Improving deep agents with harness engineering” [link: https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering] (2026-02-17): 52.8% to 66.5% on Terminal Bench 2.0 with gpt-5.2-codex fixed, and 53.9% at xhigh against 63.6% at high, “due to agent timeouts”, verified 2026-11-09. Found through ShipWithAI’s “The Complete Claude Code Harness Engineering Guide”, which omits the model name.\nThe broken-benchmark figure: OpenAI, Separating signal from noise in coding evaluations [link: https://openai.com/index/separating-signal-from-noise-coding-evaluations/]; the page returned HTTP 403 to a fetch on 2026-11-09, so the figure is not yet verified.\nThe worked evaluation, the cost figures and the chat-app comparison are this site’s own illustrations.\n← Previous: Spend tracking and budget checks [link: /ai-harness-engineering/sections/16-logging-and-evaluation/spend-and-budgets.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Harness talk slide 33: Evaluating harness changes [link: /ai-harness-engineering/talk/slides/#/32]\nNext: pass@k and pass^k → [link: /ai-harness-engineering/sections/16-logging-and-evaluation/pass-at-k.html]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

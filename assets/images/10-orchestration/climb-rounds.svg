@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="500" viewBox="0 0 1200 500" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>One climb over five rounds: a change is kept only when the score beats the best so far</title>
+<desc>A classification prompt scored on 50 fixed examples. The baseline is 38 of 50. Round 1, adding examples, scores 42 and is kept. Round 2, rewording, scores 41 and is reverted. Round 3, asking for the reason first, scores 45 and is kept. Round 4, lower temperature, scores 45, no gain, and is reverted. Round 5, splitting a category, scores 44 and is reverted. A dashed line shows the best so far stepping from 38 to 42 to 45. After two rounds in a row with no gain the loop stops at 45 of 50.</desc>
+<rect width="1200" height="500" fill="#ffffff"/>
+<text x="30" y="44" font-size="28" fill="#1f2a44">One climb: keep a change only when the score beats the best so far</text>
+<circle cx="44" cy="80" r="12" fill="#0f766e"/>
+<text x="66" y="88" font-size="22" fill="#1f2a44">kept</text>
+<circle cx="164" cy="80" r="11" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="186" y="88" font-size="22" fill="#1f2a44">reverted</text>
+<line x1="320" y1="80" x2="390" y2="80" stroke="#0f766e" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="402" y="88" font-size="22" fill="#1f2a44">best so far</text>
+<path d="M100,326 H290 V238 H670 V172 H1130" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="10 8"/>
+<line x1="40" y1="380" x2="1160" y2="380" stroke="#1f2a44" stroke-width="2"/>
+<circle cx="100" cy="326" r="14" fill="#5b6474"/>
+<text x="100" y="302" text-anchor="middle" font-size="22" fill="#1f2a44">38/50</text>
+<circle cx="290" cy="238" r="14" fill="#0f766e"/>
+<text x="290" y="214" text-anchor="middle" font-size="22" fill="#1f2a44">42/50</text>
+<circle cx="480" cy="260" r="13" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="480" y="300" text-anchor="middle" font-size="22" fill="#1f2a44">41/50</text>
+<circle cx="670" cy="172" r="14" fill="#0f766e"/>
+<text x="670" y="148" text-anchor="middle" font-size="22" fill="#1f2a44">45/50</text>
+<circle cx="860" cy="172" r="13" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="860" y="148" text-anchor="middle" font-size="22" fill="#1f2a44">45/50, no gain</text>
+<circle cx="1050" cy="194" r="13" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="1050" y="234" text-anchor="middle" font-size="22" fill="#1f2a44">44/50</text>
+<text x="100" y="410" text-anchor="middle" font-size="22" fill="#5b6474">Round 0</text>
+<text x="100" y="438" text-anchor="middle" font-size="22" fill="#1f2a44">baseline</text>
+<text x="290" y="410" text-anchor="middle" font-size="22" fill="#5b6474">Round 1</text>
+<text x="290" y="438" text-anchor="middle" font-size="22" fill="#1f2a44">add examples</text>
+<text x="480" y="410" text-anchor="middle" font-size="22" fill="#5b6474">Round 2</text>
+<text x="480" y="438" text-anchor="middle" font-size="22" fill="#1f2a44">reword</text>
+<text x="670" y="410" text-anchor="middle" font-size="22" fill="#5b6474">Round 3</text>
+<text x="670" y="438" text-anchor="middle" font-size="22" fill="#1f2a44">reason first</text>
+<text x="860" y="410" text-anchor="middle" font-size="22" fill="#5b6474">Round 4</text>
+<text x="860" y="438" text-anchor="middle" font-size="22" fill="#1f2a44">temperature</text>
+<text x="1050" y="410" text-anchor="middle" font-size="22" fill="#5b6474">Round 5</text>
+<text x="1050" y="438" text-anchor="middle" font-size="22" fill="#1f2a44">split category</text>
+<text x="30" y="484" font-size="26" fill="#1f2a44">Two rounds in a row with no gain: the loop stops at 45/50 and hands the failures to a person.</text>
+</svg>

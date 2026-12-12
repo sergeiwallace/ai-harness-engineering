@@ -1,0 +1,118 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/",
+ "title": "Loop Engineering | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "398c25ff76e3d00719fec3a9e6c6ed9bfda70d6aec62695d3750067561be8385",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "718082b2083a17905b36c58634e055b99b9483a0b8ddccf9907c6301b45643cc",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "723d43debde8546f3eaea9495e6de87cae08d29e8eea239989b0174c9c02b315",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "dee0e213fb371658a42f8308ff06b74ffcd0748a633fec3d271f79bdd531598d",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary rather than a paragraph, four short key points, and the top of the labelled four-loop diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "c43a37ac44cd58ddaab7abbf4c060e40c5bc5edadf413d2d5f47a6d4482a3fbb",
+   "verdict": "pass",
+   "reason": "Both diagrams are undistorted with labelled parts: the nested four-loop figure on screen 1 and the legended hill-climbing chart on screen 4. Each has consistent arrows and explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "9724b8a192e3fa8dcda1811ca101ec468a01c7a7d60c5813fbf0ce249514ff72",
+   "verdict": "pass",
+   "reason": "Across all six screens the longest prose is the two-line diagram caption on screen 2; every other paragraph, bullet and source line is one or two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "a8ad86fde6c8ca997790d0d1f7361c29aab309c6b76fc042ab39fee4e6e5140b",
+   "verdict": "pass",
+   "reason": "Every counted section measures under 1080 px and pairs its heading with one table, figure or short list. The heaviest is the eval-driven section, a labelled chart with five short steps."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "b1c2a79a39af39dc4843ba114ea8f35217996e851ce377342d10a3c7e2ef84e5",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, figure or list, with at most one single-line sentence before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "03d085d6b20cca32db6f70e83af21b3199a77730f2341ba9077e3f82ce3ce607",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Words on this page' through 'The pages in this section', ends with a Read more line. Worked example, derivation and related-pages detail sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "cad4d53cb6d2fba362167913f7fbdf4275984360dcce55f620ee1e5ea61b15a5",
+   "verdict": "pass",
+   "reason": "The compounding derivation works through 0.95 to the power 20 equals 36 percent, the 'What each loop adds' section compares setups in a table, and 'What goes wrong' is a pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "a2da0a2210e1cba4702abaea1a30d073c21712ec85a365685a213365f9236f98",
+   "verdict": "fail",
+   "reason": "The word list omits terms a chat-app user would not know, such as hill-climbing and case set, and the expanded 'leaves to you' block uses 'diff' unexplained."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "a4188e058958f63077d98a861f0bc30bac535dbd988b4216da1feb6d9f8369cb",
+   "verdict": "pass",
+   "reason": "The four loops cite LangChain and the agent definition cites Anthropic in Sources; the compounding numbers and the documentation-agent example are marked as computed or illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "e5acb33e6a14cfae41f5d058763f6a89544a27874f3c383527473d384817ffcc",
+   "verdict": "fail",
+   "reason": "The 'Why it matters: small errors compound' section comes after the how-it-works sections 'The four loops, one row each' and 'Where a person looks in each loop', not before them."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3551,
+  "cache_read_tokens": 52788,
+  "cache_write_tokens": 26220,
+  "cost_usd": 0.302044
+ },
+ "carried_from": "29808a3"
+}

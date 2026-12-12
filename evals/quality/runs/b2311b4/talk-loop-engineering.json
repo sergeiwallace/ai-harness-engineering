@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/talk/loop-engineering/",
+ "title": "Self-Improving AI Loops: Hill-Climbing with Evals | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "6d5677e6e1f5c490ed71e9e96d684cac0161aace3e2836667d0cca4beea82fae",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "bf636b7659a68e50a5f60d75a5f77e7cadf389ef0539a50c9df88c2414573b49",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "dfcd2318b4a792f585abeefbda9f7c4b6094b6361b1c2be723e3368ff619713b",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "5ddf2b3773f781c2b27fafb0b7d906e16b1dd6d2cd7bd5def728ed76fc05c87e",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line tagline rather than a paragraph, four short key points, and the full loop diagram with labelled boxes."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "e7597a93972e13e401086230de344f14722daa779426336104b57247eb1f06cb",
+   "verdict": "pass",
+   "reason": "The one diagram, the loop on screen 1, has uniform labelled boxes, same-size arrowheads and no distortion at 1920 or 200% zoom, and it explains the keep-or-discard loop."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "44e297aa8ae0b0ebc758396d096769fca3c3ac692741333026c96b5509ec86e6",
+   "verdict": "pass",
+   "reason": "Every paragraph on screens 1–3 runs one or two lines; the longest, under Sources on screen 3, wraps to two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "e456f6b8eb438d982add9b4a06a7c66d47ec68dcead24c54c51d69e54b9ee85a",
+   "verdict": "fail",
+   "reason": "The Slides section shows only two closed expandable blocks and a link, with no visible figure, table or list, so it gives the viewer no point to take away."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "266fdc9aeb5a0b5b30eb7325da09c0e78fc7d8ae51b1dedf08b785e97100aea9",
+   "verdict": "fail",
+   "reason": "The \"Sources\" section opens with two sentences, then only a closed block. The \"Slides\" section shows just two closed blocks, so neither has a visible figure, table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "2e0c8daeaeac09c186c79466f906441c360afbdac94fccb233ce4cd387e3f9e1",
+   "verdict": "pass",
+   "reason": "The path, Words on this page, Presenting from this site and Slides sections each end with a Read more link, and the long slide and source lists sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "ac1643179ba2cdecd67f5bffb9058aa4f5e45f383b3b59f68b94c682ec48d67d",
+   "verdict": "fail",
+   "reason": "The Key points section only links to a worked example and to what goes wrong; the page's tables are a glossary, presenter keys and slide lists."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "cc7affd99548a0eac7b51fbb56c119ef3f9bce13846462e071284fd32c0ba8d8",
+   "verdict": "fail",
+   "reason": "Terms like harness, agent loop, pass@k, ablations and deterministic appear in the opening and stop list unexplained; the word list sits after the long stop list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "26366db1831e040ba59cf493a3d35d0eec1185619b649ad2c830227b1f15db92",
+   "verdict": "pass",
+   "reason": "The page's numbers are internal talk timings and slide counts, and its only outside claim, the LangChain four-loop idea, matches a named entry in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "666a757f080a0e8b5d490cdc6c610a96e188e880f0f8d9ea584c327d1541b613",
+   "verdict": "fail",
+   "reason": "The page moves from intro and loop diagram straight to a stop list, glossary, presenting keys and slide lists; 'what goes wrong' and 'try it' appear only as links."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 13011,
+  "output_tokens": 2714,
+  "cache_read_tokens": 39908,
+  "cache_write_tokens": 19412,
+  "cost_usd": 0.232502
+ }
+}

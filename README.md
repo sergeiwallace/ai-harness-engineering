@@ -12,8 +12,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Introduction in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/00-landing-page/detail.html)
 - [Talk slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/): the slide list, a link to [present the slides](https://sergeiwallace.github.io/ai-harness-engineering/talk/slides/) and the PDF
 - [Self-Improving AI Loops: Hill-Climbing with Evals](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/): the slides for the talk on loop engineering and eval-driven loops, and the button that presents the talk path from the site
-  - [Presenter run sheet](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/run-sheet.html): the talk path with minute marks, one line to say per slide, the demo steps, a fallback if the demo fails, and pages for likely questions
-- [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): an animated, step-by-step walk through one eval-driven loop, for presenting live
+  - [Presenter run sheet](https://sergeiwallace.github.io/ai-harness-engineering/talk/loop-engineering/run-sheet.html): the talk path with minute marks, one line to say per slide, and pages for likely questions
 - [Agentic AI fundamentals](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/)
   - [Agentic AI fundamentals in detail](https://sergeiwallace.github.io/ai-harness-engineering/sections/01-agentic-ai-fundamentals/detail.html)
 - [AI harnesses](https://sergeiwallace.github.io/ai-harness-engineering/sections/02-what-is-a-harness/)
@@ -65,6 +64,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [The ratchet](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/the-ratchet.html)
   - [Hill-climbing and its traps](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/hill-climbing-traps.html)
   - [Self-improving systems](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-systems.html)
+    - [The self-improving harness](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/self-improving-harness.html)
   - [Long-running autonomy with a person in the loop](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html)
   - [Case studies](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/case-studies.html)
   - [How to start on Monday](https://sergeiwallace.github.io/ai-harness-engineering/sections/20-loop-engineering/start-monday.html)
@@ -73,6 +73,7 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
   - [Model judges and how to trust them](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/model-judges.html)
   - [Repeated runs: pass@k and pass^k](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/repeated-runs.html)
   - [Negative controls and ablations](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/controls-and-ablations.html)
+  - [Case study: green checks, broken page](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/case-study-green-checks-broken-page.html)
   - [Benchmarks and saturation](https://sergeiwallace.github.io/ai-harness-engineering/sections/24-evaluations/benchmarks.html)
 - [Agent management science](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/)
   - [Delegation and briefs](https://sergeiwallace.github.io/ai-harness-engineering/sections/21-agent-management-science/delegation-and-briefs.html)
@@ -103,12 +104,12 @@ Read it on [the site](https://sergeiwallace.github.io/ai-harness-engineering/).
 
 ## Quality loop
 
-Every change to the site is checked by a loop that runs on [evalratchet](https://github.com/sergeiwallace/evalratchet), an open-source eval-loop engine. [Decision record 0007](docs/adr/0007-site-quality-loop-on-evalratchet.md) explains the design. `evalratchet.toml` configures it, the cases live in `evals/`, and each case runs one subcommand of `scripts/site_check.py` on a fresh clone of one commit. The `site` and `deck` suites block a change; `sources` and `measures` report without blocking.
+Every change to the site is checked by a loop that runs on [eval-ratchet](https://github.com/sergeiwallace/eval-ratchet), an open-source eval-loop engine. [Decision record 0007](docs/adr/0007-site-quality-loop-on-eval-ratchet.md) explains the design. `eval-ratchet.toml` configures it, the cases live in `evals/`, and each case runs one subcommand of `scripts/site_check.py` on a fresh clone of one commit. The `site`, `deck` and `browser` suites block a change; `sources` and `measures` report without blocking. The `browser` suite runs `scripts/browser_check.py` on the built site instead.
 
 Install the engine with uv:
 
 ```sh
-uv tool install "evalratchet @ git+https://github.com/sergeiwallace/evalratchet@v0.2.2"
+uv tool install "eval-ratchet @ git+https://github.com/sergeiwallace/eval-ratchet@v0.3.0"
 ```
 
 The engine runs each check in a bubblewrap sandbox, so the host needs `bwrap` with unprivileged user namespaces. The `python3` found first on `PATH` must be a real Python install, such as the system interpreter, a uv-managed one or a virtual environment, rather than a wrapper script that starts one from elsewhere.
@@ -116,27 +117,39 @@ The engine runs each check in a bubblewrap sandbox, so the host needs `bwrap` wi
 Check the config and every case, then run a suite against the current commit:
 
 ```sh
-evalratchet validate
-evalratchet run --suite site
+eval-ratchet validate
+eval-ratchet run --suite site
 ```
 
 Compare two commits: run the suite once as the baseline and once as the candidate, then compare the two run ids. The compare command exits 0 to keep the change, 3 to hold it for a confirmation run, 4 to revert it and 2 when the runs cannot be compared.
 
 ```sh
-evalratchet run --suite site --arm baseline --commit <base sha>
-evalratchet run --suite site --arm candidate --candidate-dimension harness_commit --commit <head sha>
-evalratchet compare <baseline run id> <candidate run id> --json
+eval-ratchet run --suite site --arm baseline --commit <base sha>
+eval-ratchet run --suite site --arm candidate --candidate-dimension harness_commit --commit <head sha>
+eval-ratchet compare <baseline run id> <candidate run id> --json
 ```
+
+The `browser` suite opens the built site in headless Chromium and uses it the way a visitor does: it steps through the deck with the arrow keys, clicks every page's Next link, walks the talk path in present mode and opens the talk pages and the deck at 100 to 250 percent browser zoom, failing on a console error, a failed request, a broken image, overflow or navigation that does not arrive, and saving a screenshot of every step. [Decision record 0010](docs/adr/0010-browser-checks-on-the-built-site.md) explains it. It needs a one-time setup on each machine, and a site build of the commit under test before each run, because Jekyll does not run inside the sandbox:
+
+```sh
+scripts/browser_setup.sh
+site-browser-python scripts/browser_check.py build .
+eval-ratchet run --suite browser
+```
+
+`scripts/site-ratchet.sh` builds both commits itself before it runs the `browser` suite.
+
+The builds and screenshots go to `~/.cache/ai-harness-engineering`. Each `browser_check.py` command first keeps the 8 most recently used site builds and the 2 newest screenshot sets per check there, and deletes older ones. It never deletes a build used in the last hour or one a running check holds, so gates that run at the same time do not delete each other's builds.
 
 Read a run's report:
 
 ```sh
-evalratchet report <run id> --summary
+eval-ratchet report <run id> --summary
 ```
 
 `scripts/site-ratchet.sh [base] [head]` does the three comparison steps for every suite, with `origin/main` and `HEAD` as the defaults, prints each verdict and exits with the most severe compare code. Each check also runs on its own, for example `python3 scripts/site_check.py links`, and prints one `path:line: message` line per finding.
 
-[The 2026-12-11 round](docs/evalratchet/2026-12-11-round.md) is one full round with the engine's own reports: the four suites at the commit that split out the Evaluations section, compared with its parent.
+[The 2026-12-11 round](docs/eval-ratchet/2026-12-11-round.md) is one full round with the engine's own reports: the four suites at the commit that split out the Evaluations section, compared with its parent.
 
 ## Licences
 
@@ -151,3 +164,7 @@ The illustration in `assets/images/` was supplied by the site owner. Its source 
 
 - The site uses the [Just the Docs](https://github.com/just-the-docs/just-the-docs) theme.
 - The coordination examples use [firstmate](https://github.com/kunchenguid/firstmate), an open-source project by GitHub user kunchenguid. I use [my own public fork](https://github.com/sergeiwallace/firstmate) with customizations for my setup.
+
+## In progress
+
+- [Loop visualization](https://sergeiwallace.github.io/ai-harness-engineering/loop-visualization/): an animated, step-by-step walk through one eval-driven loop. It sits in the site's appendix until it is ready.

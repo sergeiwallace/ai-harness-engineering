@@ -1,8 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="420" viewBox="0 0 960 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
 <title>Hill-climbing with evals</title>
-<desc>A hill. A path of steps climbs it: each kept change is a step up, each reverted change is a dashed step that went down and was undone. Each step is scored by an eval before it is kept.</desc>
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<desc>A chart with rounds of change along the bottom and the score up the side. A shaded hill shows the score each possible setup would get. A path of steps climbs it: each kept change is a step up marked with a dot, each reverted change is a dashed arrow that went down and was undone. The stepped line is the best version so far. Each step is scored by an eval before it is kept.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+<marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6474"/></marker>
+</defs>
 <rect width="960" height="420" fill="#ffffff"/>
+<g transform="translate(70,5) scale(0.9)">
 <path d="M20,400 C220,390 380,300 520,190 C620,110 720,70 940,60 L940,400 Z" fill="#e6f2f1"/>
 <path d="M20,400 C220,390 380,300 520,190 C620,110 720,70 940,60" fill="none" stroke="#0f766e" stroke-width="3"/>
 <polyline points="120,380 200,380 200,345 300,345 300,300 410,300 410,245 520,245 520,185 640,185 640,130 760,130 760,95 880,95" fill="none" stroke="#1f2a44" stroke-width="5"/>
@@ -11,7 +15,15 @@
 <line x1="760" y1="130" x2="820" y2="165" stroke="#c2410c" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#ar)"/>
 <circle cx="200" cy="345" r="9" fill="#0f766e"/><circle cx="300" cy="300" r="9" fill="#0f766e"/><circle cx="410" cy="245" r="9" fill="#0f766e"/>
 <circle cx="520" cy="185" r="9" fill="#0f766e"/><circle cx="640" cy="130" r="9" fill="#0f766e"/><circle cx="760" cy="95" r="9" fill="#0f766e"/>
-<circle cx="40" cy="60" r="10" fill="#0f766e"/><text x="60" y="67" font-size="22" fill="#1f2a44">a change the eval kept</text>
-<line x1="30" y1="105" x2="70" y2="105" stroke="#c2410c" stroke-width="4" stroke-dasharray="8 6"/><text x="80" y="112" font-size="22" fill="#1f2a44">a change the eval reverted</text>
-<text x="40" y="160" font-size="22" fill="#5b6474">every step is scored before it is kept</text>
+</g>
+<line x1="70" y1="366" x2="70" y2="24" stroke="#5b6474" stroke-width="2" marker-end="url(#ax)"/>
+<line x1="70" y1="366" x2="940" y2="366" stroke="#5b6474" stroke-width="2" marker-end="url(#ax)"/>
+<text x="42" y="200" text-anchor="middle" font-size="22" fill="#5b6474" transform="rotate(-90 42 200)">score</text>
+<text x="505" y="402" text-anchor="middle" font-size="22" fill="#5b6474">rounds of change</text>
+<circle cx="108" cy="46" r="9" fill="#0f766e"/><text x="130" y="54" font-size="22" fill="#1f2a44">a change the eval kept</text>
+<line x1="94" y1="82" x2="122" y2="82" stroke="#c2410c" stroke-width="4" stroke-dasharray="8 6"/><text x="130" y="90" font-size="22" fill="#1f2a44">a change the eval reverted</text>
+<line x1="94" y1="118" x2="122" y2="118" stroke="#1f2a44" stroke-width="5"/><text x="130" y="126" font-size="22" fill="#1f2a44">the best version so far</text>
+<rect x="94" y="142" width="28" height="22" fill="#e6f2f1"/><line x1="94" y1="142" x2="122" y2="142" stroke="#0f766e" stroke-width="3"/><text x="130" y="162" font-size="22" fill="#1f2a44">the hill: the score each setup would get</text>
+<text x="640" y="318" font-size="22" fill="#5b6474">every step is scored</text>
+<text x="640" y="346" font-size="22" fill="#5b6474">before it is kept</text>
 </svg>

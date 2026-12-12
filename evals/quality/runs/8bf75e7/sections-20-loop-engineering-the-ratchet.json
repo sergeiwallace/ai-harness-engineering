@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/the-ratchet.html",
+ "title": "The ratchet | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "599be88c037cbcc913fcd720955df4d34c28471e92715216d5c2cc676c8e1be9",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "9a35903ce2b8987e19574cce747a28b120e83e948456f81ae4cd6907bafbca6a",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "5df76cb75625bb484597c12272da33e96be172d7315b9367ca7436a460fc01e2",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "c3f04699573ab7bde7d907122edc8c536346261317403321509d35a1ce5060fc",
+   "verdict": "fail",
+   "reason": "Screen 1 shows the title and a labelled step chart, but no list of 3 to 5 key points; only sentences, paragraphs and a table follow."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "80f1c839f33cb90a0abfd624770e512c210a8232924a9acbf789ee965acf80ec",
+   "verdict": "pass",
+   "reason": "Screen 1's ratchet chart is undistorted at both zooms, with labelled axes, a legend for kept and reverted points and an annotation, and it shows how only gains are kept."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "87d554b77672d5a289565d86823e92f26386a761b27b531105274be3bf3a674e",
+   "verdict": "pass",
+   "reason": "Every paragraph on screens 1 and 2 runs at most two lines, such as the ratchet definition and the 'total rose by three' note, and source bullets reach two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "b61beafaa710159e322b4733748b82483f8b635fe6bbf9a79eaebba43ba81dec",
+   "verdict": "fail",
+   "reason": "No section screenshots or section heights came with the page, so no section can be seen to fit one screen or make one quick point."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "ae6fb8b70177127705ab9fe9dab260db5850ba9836b6b17268aafdde2dff41cc",
+   "verdict": "pass",
+   "reason": "In the Sources section, a bulleted list of sources follows the heading directly, with no sentence before it, and the heading and list items are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "ed0631b7464f3f79b9449bd3a874dfe189d7971d34c9c71ee65fbc7dbc388e5d",
+   "verdict": "fail",
+   "reason": "Neither the opening ratchet section nor the \"Compare like with like\" section ends with a \"Read more\" line linking a deeper page or named source."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "55ff38d3173376c9d789f4d2eba406b9fa6a69300eb7d058999a422e885e236b",
+   "verdict": "fail",
+   "reason": "The per-case table gives a worked example and a comparison, but no table of what goes wrong; 'Compare like with like' is only a bulleted list."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "0f211fdeea9703a4aeb78174d7cde0e4956af5119e2ecde959ae2b532f5d8eed",
+   "verdict": "fail",
+   "reason": "The body uses \"candidate\", \"case\", \"trials\", \"grader\", \"baseline\" and \"temperature\" without explaining them, and the first two screens have no word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "a849a8c3f609e6dffbd558f0346d586ec6bbb0c9d4fbe5cd9ac0da24213d6cfa",
+   "verdict": "pass",
+   "reason": "The table's numbers are marked illustrative, and the claims about averages hiding regressions, per-case comparison and paired runs each map to named entries in the Sources list."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "b95a5dfa90f98b80b710ccd2d627bd892907751e15f2f854ab408b65dfb785c0",
+   "verdict": "fail",
+   "reason": "The page moves from definition to the per-case table to 'Compare like with like', then straight to Sources, with no try-it step anywhere."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 8078,
+  "output_tokens": 2210,
+  "cache_read_tokens": 19296,
+  "cache_write_tokens": 5630,
+  "cost_usd": 0.119373
+ }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="220" viewBox="0 0 960 220" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Three failure groups caused over 60 percent of one team's problems</title>
+<desc>One horizontal bar that stands for all of one team's problems. The first part, over 60 percent of the bar, is three named failure groups. The rest is every other issue. From Hamel Husain's field guide, 2025.</desc>
+<rect width="960" height="220" fill="#ffffff"/>
+<text x="40" y="36" font-size="22" fill="#5b6474">All the problems one team found, after sorting them into named groups</text>
+<rect x="40" y="70" width="420" height="60" fill="#c2410c"/>
+<rect x="460" y="70" width="280" height="60" fill="#e6f2f1" stroke="#0f766e" stroke-width="2"/>
+<text x="40" y="170" font-size="28" font-weight="700" fill="#c2410c">Three groups: over 60%</text>
+<text x="40" y="202" font-size="22" fill="#1f2a44">fix these first</text>
+<text x="472" y="170" font-size="24" fill="#1f2a44">Everything else</text>
+</svg>

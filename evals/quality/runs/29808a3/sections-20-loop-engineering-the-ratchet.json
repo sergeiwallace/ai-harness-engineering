@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/the-ratchet.html",
+ "title": "The ratchet | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "abe5c642c462d9b0616a8da61c0a3939d47a3400619a983a1975319b4b1ddfea",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "a601547a119bb73593d8efb093bf26f13c2010422faddbb63deb1a19044b940f",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "3e98ab9e249b067e4d9467296e3330a67a56189c565397b9551467633e0cc7e0",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "416e8b1ab6dad30e808891e2deac5b657c3aea0e8e63309e58196f9fa055a4be",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title 'The ratchet', a one-line definition rather than a paragraph, four short key points and a labelled step chart of score by round."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "5b6eee014cb453362e8d097d54280f9d4d7f888bf3b190dd95265b50c232e14e",
+   "verdict": "pass",
+   "reason": "Both step charts (screens 1 and 3) are clean and undistorted, with labelled axes, legends and annotations, and they clearly show the best score only stepping up."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "f2037e80296d9f3277eb137efa6049eb42bde68193b3d9d0ff4b4147e7fb467d",
+   "verdict": "pass",
+   "reason": "Across all seven screens the longest prose runs two lines, such as the screen 3 chart caption and the screen 5 'Record these settings' paragraph."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "b4b51b3de442e476797699b66e868a3ff8bee145b6373a39a5b23211b6fbedd0",
+   "verdict": "pass",
+   "reason": "Every section is under 1080 px, from \"Words on this page\" (426 px) to \"Try it\" (324 px), and each carries one point through one table, chart or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "07c930f0fcd052e80419664efa5546bc8ca5969e387100669be41c7bddb2d39a",
+   "verdict": "pass",
+   "reason": "Every section, from \"Words on this page\" to \"Sources\", opens with a table, chart or list, preceded by at most one one-line sentence, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "5e0f48fa74da7a68729e5d0c35b1786a553d9f91d18894d6a30164a8ed8e8d01",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page to What goes wrong, ends with a Read more line, and the derivation and round-by-round arithmetic sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "ad77da78c531c6fd1c6c4eb0f78b4c7ebf87e37d541aad93451be737185c2e42",
+   "verdict": "pass",
+   "reason": "The page has the ten-round worked example with numbers in a chart, a table and a per-round arithmetic table, the round-5 comparison table, and the 'What goes wrong' pitfall table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "058592e23f7d60be744a16fc80104d01ca8e4ab8377cca5a459b092ca052d62c",
+   "verdict": "fail",
+   "reason": "Terms like \"development cases\" in the 'Why it matters' table, \"baseline\", \"temperature\" and \"reasoning effort\" are used without explanation at first use or in the word list."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "74286b6da1771eca5e71774a92b972878bf690f27cc9096cb495cb1367de0c58",
+   "verdict": "pass",
+   "reason": "Each outside claim, including the Google, Self-Harness, autoresearch five-minute and 12-per-hour figures, Anthropic and eval-ratchet, maps to a named Sources entry; example numbers are marked illustrative."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "f6d812047db4046b465911ea463143c43a571b9025222aaca73ee88d3ba1308b",
+   "verdict": "pass",
+   "reason": "The page opens with a definition and glossary, then has 'Why it matters', the rule and its worked rounds, 'What goes wrong', 'Try it' and 'Sources', in that order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 2952,
+  "cache_read_tokens": 54990,
+  "cache_write_tokens": 28641,
+  "cost_usd": 0.302666
+ }
+}

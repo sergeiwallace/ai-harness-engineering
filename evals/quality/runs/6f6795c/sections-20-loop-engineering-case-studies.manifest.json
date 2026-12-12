@@ -1,0 +1,149 @@
+{
+ "schema": 2,
+ "page": "/sections/20-loop-engineering/case-studies.html",
+ "viewport": [
+  1920,
+  1080
+ ],
+ "jpeg_width": 1280,
+ "screens": {
+  "closed": [
+   {
+    "file": "closed-00.jpg",
+    "sha256": "1682b86878028be182c9ef12e8e64bfaef044c59d1abef2bba7e9cd925ca44cb",
+    "scroll_y": 0
+   },
+   {
+    "file": "closed-01.jpg",
+    "sha256": "70390a5074db371fb48fcb1ee6599ac5161014333a72bd7b1839895827241247",
+    "scroll_y": 1080
+   },
+   {
+    "file": "closed-02.jpg",
+    "sha256": "3633a9805d8fd569ed10d5be4480adf9bdbad869954613f0131ed6d6071a7190",
+    "scroll_y": 2160
+   },
+   {
+    "file": "closed-03.jpg",
+    "sha256": "66b6dbd0a9e6db6206c988b8d79de0fc35e89702ed93a9a47eb390f60cf09f5f",
+    "scroll_y": 3240
+   },
+   {
+    "file": "closed-04.jpg",
+    "sha256": "bf70a2709d1f8bda00d99438a8c07747d6c16d670deae46027d768df1e952a9e",
+    "scroll_y": 3465
+   }
+  ],
+  "open": [
+   {
+    "file": "open-00.jpg",
+    "sha256": "1682b86878028be182c9ef12e8e64bfaef044c59d1abef2bba7e9cd925ca44cb",
+    "scroll_y": 0
+   },
+   {
+    "file": "open-01.jpg",
+    "sha256": "70390a5074db371fb48fcb1ee6599ac5161014333a72bd7b1839895827241247",
+    "scroll_y": 1080
+   },
+   {
+    "file": "open-02.jpg",
+    "sha256": "3633a9805d8fd569ed10d5be4480adf9bdbad869954613f0131ed6d6071a7190",
+    "scroll_y": 2160
+   },
+   {
+    "file": "open-03.jpg",
+    "sha256": "66b6dbd0a9e6db6206c988b8d79de0fc35e89702ed93a9a47eb390f60cf09f5f",
+    "scroll_y": 3240
+   },
+   {
+    "file": "open-04.jpg",
+    "sha256": "bf70a2709d1f8bda00d99438a8c07747d6c16d670deae46027d768df1e952a9e",
+    "scroll_y": 3465
+   }
+  ],
+  "zoom200": [
+   {
+    "file": "zoom200-00.jpg",
+    "sha256": "5a5feb24f66e216127f30d701a3e22008090077b42fec618144216655f4bd1a2",
+    "scroll_y": 0
+   },
+   {
+    "file": "zoom200-01.jpg",
+    "sha256": "fa8929a1a71211a6793d2fc70e99e75b20ca092772e8f3adc5774c1ccec19662",
+    "scroll_y": 540
+   }
+  ]
+ },
+ "findings": {
+  "status": 200,
+  "console_errors": [],
+  "failed_requests": [],
+  "broken_images": [],
+  "raw_markup": [],
+  "overflow": {
+   "100": [],
+   "100 open": [],
+   "150": [],
+   "200": [],
+   "250": [],
+   "150 open": [],
+   "200 open": [],
+   "250 open": []
+  }
+ },
+ "title": "Case studies | Agentic AI Workflows & Harness Engineering",
+ "screen_count_closed": 5,
+ "sections": [
+  {
+   "heading": "CONTENTS",
+   "top_px": 418,
+   "height_px": 511,
+   "file": "section-00.jpg",
+   "sha256": "e97f78408f8f55b6b4590dc5a2b9f091fd5b89d65c4e2955427456548aa8250a",
+   "scroll_y": 406
+  },
+  {
+   "heading": "Case 1: regulated document generation",
+   "top_px": 929,
+   "height_px": 1015,
+   "file": "section-01.jpg",
+   "sha256": "30f7224fdaff9ace2c58f9826138d38173faf19ce33297b89a100d850a8460f7",
+   "scroll_y": 917
+  },
+  {
+   "heading": "Case 2: this wiki, its slides and a visualization",
+   "top_px": 1944,
+   "height_px": 1013,
+   "file": "section-02.jpg",
+   "sha256": "635ad6a9c42810451878da5f230b3871cef415e71be100b19b4c85365cc2180c",
+   "scroll_y": 1932
+  },
+  {
+   "heading": "Case 3: evalratchet, an eval-loop engine",
+   "top_px": 2956,
+   "height_px": 1033,
+   "file": "section-03.jpg",
+   "sha256": "5308095c8f5f23375c88c9e099290628bab40f29d4eeb06fbf6e023d395e7b19",
+   "scroll_y": 2944
+  },
+  {
+   "heading": "Pitfalls across the three",
+   "top_px": 3989,
+   "height_px": 184,
+   "file": "section-04.jpg",
+   "sha256": "bf70a2709d1f8bda00d99438a8c07747d6c16d670deae46027d768df1e952a9e",
+   "scroll_y": 3465
+  },
+  {
+   "heading": "Sources",
+   "top_px": 4174,
+   "height_px": 323,
+   "file": "section-05.jpg",
+   "sha256": "bf70a2709d1f8bda00d99438a8c07747d6c16d670deae46027d768df1e952a9e",
+   "scroll_y": 3465
+  }
+ ],
+ "blocks_opened": 0,
+ "screen_count_open": 5,
+ "visible_text": "← Previous: Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Case study: document generation in a regulated industry [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-document-generation]\nNext: Agent management science → [link: /ai-harness-engineering/sections/21-agent-management-science/]\n\nLast updated 2026-12-09 · Slide: Case study: document generation in a regulated industry [link: /ai-harness-engineering/talk/slides/#/]\n\nCase studies\n\nPart of Loop engineering and eval-driven loops [link: /ai-harness-engineering/sections/20-loop-engineering/].\n\nThree eval-driven loops from my own work, described in general terms. The first generates regulated documents that must match or exceed documents written by human experts. The second is this wiki, its talk slides and an interactive visualization, improved by a loop whose first graders are deterministic. The third is an open-source engine for running such loops, evalratchet. Each case names its case set, graders, keep rule and human checkpoints, using the parts from Anatomy of an eval-driven loop [link: /ai-harness-engineering/sections/20-loop-engineering/anatomy-of-an-eval-loop.html].\n\nCONTENTS\nCase 1: regulated document generation [link: #case-1-regulated-document-generation]\nThe task [link: #the-task]\nThe loop, as designed [link: #the-loop-as-designed]\nWhat this case teaches [link: #what-this-case-teaches]\nCase 2: this wiki, its slides and a visualization [link: #case-2-this-wiki-its-slides-and-a-visualization]\nThe task [link: #the-task-1]\nThe loop, as it is being set up [link: #the-loop-as-it-is-being-set-up]\nWhat this case teaches [link: #what-this-case-teaches-1]\nCase 3: evalratchet, an eval-loop engine [link: #case-3-evalratchet-an-eval-loop-engine]\nThe task [link: #the-task-2]\nHow it maps to the anatomy [link: #how-it-maps-to-the-anatomy]\nNegative controls and ablations [link: #negative-controls-and-ablations]\nWhat this case teaches [link: #what-this-case-teaches-2]\nPitfalls across the three [link: #pitfalls-across-the-three]\nSources [link: #sources]\nCase 1: regulated document generation\nThe task\n\nA team in a regulated industry produces large document packages for regulatory submission. Subject-matter experts have written these by hand for years. The project generates drafts with an agent pipeline, and the drafts must match or exceed the quality of the historical documents.\n\nThe historical documents make an eval possible. Each one comes with the source material its authors worked from, so a case is: these inputs, and the document experts produced from them.\n\nThe loop, as designed\n\nThe table describes the loop’s design. It reports no results.\n\nPart\n\tIn this project\n\nGenerator\tthe drafting pipeline: an agent that reads the source material, follows a document template and writes each section\nCase set\thistorical documents paired with their inputs, split into development and held-out sets by source project, so no project appears in both\nDeterministic graders\tevery required section is present and in template order; every number in the text traces to a value in a source table; cross-references resolve; required terms use the controlled vocabulary\nModel judge, advisory\ta pairwise comparison of a generated section against the expert-written one, asked one question at a time (“which states the main finding more completely?”), run in both orders, from a model family other than the generator’s\nKeep rule\ta change to the pipeline is kept if no section type gets worse on the deterministic graders and the judge’s win-or-tie rate against the expert documents does not fall\nHuman checkpoints\texperts label a sample of judge verdicts to calibrate the judge; experts review drafts before any use; the team approves changes to the template or case set\nWhat this case teaches\nA historical corpus written by experts is a case set that already exists. The work is pairing each document with its inputs and splitting by the unit that could leak, here the source project.\n“Match or exceed” needs a comparison, not an absolute score. A pairwise judge against the expert document answers it, once its verdicts agree with expert labels.\nTraceability is the strongest grader. A number that cannot be traced to a source table fails, whatever a judge thinks of the prose.\nExpert time is the scarcest input. Spending it on calibration labels and reviews of drafts the graders passed gets more from each hour than reading drafts that have already failed a check.\nCase 2: this wiki, its slides and a visualization\nThe task\n\nThis site, a slide deck for a talk on loop engineering [link: /ai-harness-engineering/talk/loop-engineering/], and an interactive visualization of a loop [link: /ai-harness-engineering/loop-visualization/app/] running step by step. All three are improved over several days, with a daily review by the author.\n\nThe loop, as it is being set up\n\nSome of these graders run today, such as the link and private-content checks. The deck and visualization checks are being added with those artifacts.\n\nPart\n\tIn this project\n\nGenerator\tagent sessions that write and revise pages, slides and the visualization\nCase set\tthe pages and slides themselves, plus a list of things a reader must be able to do after reading, such as “explain why a per-case ratchet refuses a change that raised the average”\nDeterministic graders\tevery internal link and navigation entry resolves to a file; front matter parses; each SVG parses; a scan for known patterns of private names, paths and tracking ids; no banned style patterns such as em dashes; every outside URL on the new pages appears in the verified-source list; the code-comment ratchet passes; the deck builds and no slide overflows\nModel judges, advisory\tone question per check, such as “does each section define its terms before using them?”, from a model family other than the writer’s\nKeep rule\ta revision is kept if no deterministic grader regresses and the judge checks do not get worse\nHuman checkpoints\tthe author reviews the rendered site, deck and visualization daily, and steers what to change next\n\nA scan finds only the patterns it was written for. It cannot prove that no private detail or borrowed idea slipped through, so the author’s review remains the real check for both.\n\nWhat this case teaches\nDeterministic graders for prose exist and are cheap: a script can find broken links, unlisted source URLs, banned phrases and known patterns of private details.\nThe judge questions come from the writing standard, one rule per question, so a failure names the rule.\nThe author’s review catches what no grader was written for, such as a page that is accurate and aimed at the wrong reader. Each such finding becomes a new check where it can.\n\nThe section you are reading was written under these graders: its links, navigation entries and private-content scan were checked by script before it was committed.\n\nCase 3: evalratchet, an eval-loop engine\nThe task\n\nevalratchet [link: https://github.com/sergeiwallace/evalratchet] is an open-source Python package, in early development, that checks changes to a coding-agent harness the way a test suite checks code. It runs a fixed set of recorded agent tasks several times, compares each task with the last kept run, and keeps a change only if no reliable task got worse.\n\nHow it maps to the anatomy\nPart\tIn evalratchet\n\nConfiguration\tone TOML file per repository naming the suites, runners, budget and sealing tier, read at every command\nCase set\tone folder per case with a case.toml; suites are marked regression or capability, development or sealed\nRunners\ta plain subprocess for deterministic cases, a headless coding-agent CLI, Claude Code’s plugin eval runner, or Inspect AI\nGraders\tdeterministic graders first; a model judge is advisory unless a recorded policy says otherwise\nRatchet\tcompare returns keep, hold for confirmation, or revert, case by case; a hold runs more trials to settle a reliable case that failed\nComparability\ta key built from the model, effort, harness version and other settings; runs with different keys are not compared\nReliability\teach case’s report states the one-sided 95 percent bound on its failure rate that its pass count supports\nBudget\ta cost is reserved before any paid model call, and a round that would exceed the hard limit is refused\nRecord\tappend-only, hash-chained records, so a later edit to an earlier line breaks the chain and verify reports it\nSealing\ttrials run in a fresh clone, and agent trials in a sandbox, so the agent cannot read the cases’ expected results or other trials\nIntegrations\ta CLI, an MCP server, a Claude Code plugin and OpenTelemetry export\nNegative controls and ablations\n\nThe design reserves a negative-control suite and per-clause ablation results in its record format; at the time of writing they are named in the contract and not yet built. The plugin runner already runs each case with and without the plugin, which is the simplest ablation: it shows whether the plugin helped at all.\n\nWhat this case teaches\nAn engine is mostly refusals. It refuses to compare unlike runs or to spend past a budget. It refuses to keep a change that broke a reliable case, or a record whose chain is broken.\nThe trial tools already exist. The engine adds the gate around them, and builds on them rather than replacing them.\nPitfalls across the three\nA case set built from the easy examples. In each case the cases come from real documents, real reader tasks or real agent failures.\nA model judge promoted to a gate before it was calibrated. All three keep judges advisory until their agreement with a person is measured.\nA loop the person stops looking at. Each case has a fixed review point, not only a final one.\nSources\nThe engine’s design, contract and status: Sergei Wallace and contributors, evalratchet: eval-driven hill climbing for coding-agent harnesses [link: https://github.com/sergeiwallace/evalratchet], its README and docs/contracts.md. Verified 2026-12-09.\nInspect AI: UK AI Security Institute and Meridian Labs, Inspect [link: https://inspect.aisi.org.uk/]. Verified 2026-12-09.\nClaude Code’s plugin eval runner with a no-plugin baseline: Anthropic, Test plugins with evals [link: https://code.claude.com/docs/en/plugin-evals]. Verified 2026-12-09.\nCases 1 and 2 describe the author’s own projects in general terms.\n← Previous: Long-running autonomy with a person in the loop [link: /ai-harness-engineering/sections/20-loop-engineering/long-running-autonomy.html]\nTable of contents [link: /ai-harness-engineering/#contents] · Slide: Case study: document generation in a regulated industry [link: /ai-harness-engineering/talk/loop-engineering/slides/#/case-document-generation]\nNext: Agent management science → [link: /ai-harness-engineering/sections/21-agent-management-science/]\n\nBack to the landing page [link: /ai-harness-engineering/]. Prose on this site is licensed under CC BY 4.0, and code under Apache-2.0."
+}

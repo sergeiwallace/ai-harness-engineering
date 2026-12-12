@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="470" viewBox="0 0 1200 470" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>How much to check, by measured pass rate of each task type</title>
+<desc>Four task types, each with a bar for its measured pass rate and the checking it gets. Rename a function: 50 of 50, tests pass and skim the diff. Fix a bug with a failing test: 44 of 50, tests pass and read the diff. Add a feature touching more than 5 files: 31 of 50, read the diff and run it by hand. Change authentication code: not measured, a person reviews every line; this row is emphasised. Illustrative numbers.</desc>
+<rect width="1200" height="470" fill="#ffffff"/>
+<text x="30" y="44" font-size="28" fill="#1f2a44">Check as much as the measured pass rate warrants</text>
+<text x="30" y="92" font-size="22" fill="#5b6474">Task type</text>
+<text x="440" y="92" font-size="22" fill="#5b6474">Measured pass rate</text>
+<text x="790" y="92" font-size="22" fill="#5b6474">What you check</text>
+<text x="30" y="143" font-size="24" fill="#1f2a44">Rename a function</text>
+<rect x="440" y="110" width="300" height="50" rx="6" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="454" y="143" font-size="22" fill="#1f2a44">50 of 50</text>
+<text x="790" y="143" font-size="22" fill="#1f2a44">tests pass; skim the diff</text>
+<text x="30" y="221" font-size="24" fill="#1f2a44">Fix a bug with a failing test</text>
+<rect x="440" y="188" width="264" height="50" rx="6" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="454" y="221" font-size="22" fill="#1f2a44">44 of 50</text>
+<text x="790" y="221" font-size="22" fill="#1f2a44">tests pass; read the diff</text>
+<text x="30" y="299" font-size="24" fill="#1f2a44">Feature touching over 5 files</text>
+<rect x="440" y="266" width="186" height="50" rx="6" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="454" y="299" font-size="22" fill="#1f2a44">31 of 50</text>
+<text x="790" y="299" font-size="22" fill="#1f2a44">read the diff and run it by hand</text>
+<text x="30" y="377" font-size="24" fill="#1f2a44">Change authentication code</text>
+<rect x="440" y="344" width="300" height="50" rx="6" fill="#fff7f2" stroke="#c2410c" stroke-width="5" stroke-dasharray="12 8"/>
+<text x="454" y="377" font-size="22" fill="#1f2a44">not measured</text>
+<text x="790" y="377" font-size="22" fill="#1f2a44">a person reviews every line</text>
+<text x="30" y="442" font-size="26" fill="#1f2a44">No measurement means the most checking. Illustrative numbers.</text>
+</svg>

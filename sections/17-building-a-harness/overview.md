@@ -4,7 +4,7 @@ nav_order: 27
 has_children: true
 has_toc: false
 permalink: /sections/17-building-a-harness/
-last_updated: "2026-12-09"
+last_updated: "2026-12-11"
 talk_stop: "12"
 stop_minutes: "5"
 ---
@@ -53,12 +53,17 @@ The model and everything around it form one system. When the output is wrong, so
 
 A harness has four layers. The first guides the model; the other three enforce.
 
+<style>
+  @media (max-width: 1000px) { .main-content table.fit-narrow .tf-spacer { width: 0 !important; } }
+</style>
+
 | Layer | What it contains | How it acts | Reliability over a long session |
 |---|---|---|---|
 | 1. Instructions | Context files, prompts, and the guidance text in skills | Guides the model while it reads them | Applied inconsistently when the model juggles several things, switches tasks or has a nearly full context window |
 | 2. Workflows and tools | Commands and skills that run fixed steps, scripts, templates | Builds the right steps into how the work is done | Holds whenever the workflow is used |
 | 3. Hooks, scripts and linters | Checks at the moment of action | Applies your conventions (formatting, structure, required sections) and refuses or flags a wrong action as it happens | Runs on every matching event |
 | 4. Validation and tests | Test suites, merge gates, review | Checks that the result meets your standard, and catches what slipped through, before it lands | Runs before every change lands |
+{: .fit-narrow }
 
 Layers 2 to 4 do the enforcing. Layer 1 is the second line of defence: a context-file line can tell the agent about a guard, or cover knowledge that no check can encode, such as taste.
 
@@ -119,11 +124,11 @@ Start with a list:
 An illustrative log:
 
 ```text
-date        what happened                                     seen   cost
-2026-11-02  agent pushed straight to main                      2      high
-2026-11-03  agent forgot to run the tests before saying done   4      medium
-2026-11-04  I retyped the same review prompt again             6      low each, adds up
-2026-11-05  agent edited a generated file instead of its source 1     medium
+date        what happened                                     seen  cost
+2026-11-02  agent pushed straight to main                     2     high
+2026-11-03  agent forgot to run the tests before saying done  4     medium
+2026-11-04  I retyped the same review prompt again            6     low, adds up
+2026-11-05  agent edited a generated file, not its source     1     medium
 ```
 
 ### 2.2 Find the part of the system that let it through
@@ -196,14 +201,17 @@ Each guard has a cost:
 In a mature harness, an agent files the bug, writes the fix, adds the check and opens the pull request, and you review the result. An illustrative exchange, shortened:
 
 ```text
-> This is the second time a session said "done" with a failing test. Fix the harness so it cannot happen again.
+> This is the second time a session said "done" with a failing test.
+  Fix the harness so it cannot happen again.
 
   Reading the last two transcripts...
   Both sessions ran the tests, then edited a file and did not re-run them.
-  CLAUDE.md already has the rule, so another line there will not help. I will add a Stop hook
-  that refuses to finish while any edit is newer than the last passing test run.
+  CLAUDE.md already has the rule, so another line there will not help.
+  I will add a Stop hook that refuses to finish while any edit is newer
+  than the last passing test run.
 
-  Wrote: the hook script, its settings entry, and a test that feeds the hook a stale stamp.
+  Wrote: the hook script, its settings entry, and a test that feeds the
+  hook a stale stamp.
   Test: the hook exits 2 on a stale stamp and 0 on a fresh one. Both pass.
   Shortened the CLAUDE.md line to point at the hook.
   Opened a pull request with the diff and the test output for your review.
@@ -250,6 +258,8 @@ Harness changes alone can move results a long way. LangChain kept the model fixe
 |---|---|---|---|
 | Before | gpt-5.2-codex | Original | 52.8% |
 | After | gpt-5.2-codex | Changed, including a verification step before the agent may finish | 66.5% |
+
+A wider comparison points at cost: across eight models in three harnesses, for a fixed model the harness changed the success rate little and the cost a lot.
 
 One study of automatic harness changes found a weaker result: they did no better than simply running the model more.
 
@@ -332,6 +342,7 @@ To start: keep a friction log for one week before you build anything.
 - Self-improving harness research (mine failures, propose small bounded edits, keep only changes that do not regress, keep the evaluator outside the thing being changed): sources listed on [Self-improving harness research]({{ '/sections/17-building-a-harness/self-improving-harnesses.html' | relative_url }}); not yet verified against the primary sources.
 - Automatic harness changes doing no better than running the model more: [Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227), verified 2026-11-09.
 - LangChain's Terminal Bench 2.0 result with the model fixed: [LangChain, Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) (2026-02-17), verified 2026-11-09. Found through [ShipWithAI's Complete Claude Code Harness Engineering Guide](https://dev.to/shipwithaiio/the-complete-claude-code-harness-engineering-guide-5-layers-8-deep-dives-3d4j).
+- Eight models in three harnesses, success against cost: Melissa Z. Pan et al., [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657), arXiv, 2026-12-03. Verified 2026-12-11.
 - Claude Code hooks, including the `Stop` event, `timeout` and exit code 2: [Claude Code docs: Hooks](https://code.claude.com/docs/en/hooks.md), not re-checked for this page.
 
 {% include page_nav.html %}

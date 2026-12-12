@@ -10,9 +10,6 @@
 - url: "/talk/loop-engineering/run-sheet.html"
   title: "Presenter run sheet"
   level: 1
-- url: "/loop-visualization/"
-  title: "Loop visualization"
-  level: 0
 - url: "/sections/01-agentic-ai-fundamentals/"
   title: "Agentic AI fundamentals"
   level: 0
@@ -388,6 +385,9 @@
 - url: "/sections/20-loop-engineering/self-improving-systems.html"
   title: "Self-improving systems"
   level: 1
+- url: "/sections/20-loop-engineering/self-improving-harness.html"
+  title: "The self-improving harness"
+  level: 2
 - url: "/sections/20-loop-engineering/long-running-autonomy.html"
   title: "Long-running autonomy with a person in the loop"
   level: 1
@@ -396,6 +396,9 @@
   level: 1
 - url: "/sections/20-loop-engineering/start-monday.html"
   title: "How to start on Monday"
+  level: 1
+- url: "/sections/20-loop-engineering/further-reading.html"
+  title: "Further reading: loops, evals and self-improving harnesses"
   level: 1
 - url: "/sections/24-evaluations/"
   title: "Evaluations"
@@ -411,6 +414,9 @@
   level: 1
 - url: "/sections/24-evaluations/controls-and-ablations.html"
   title: "Negative controls and ablations"
+  level: 1
+- url: "/sections/24-evaluations/case-study-green-checks-broken-page.html"
+  title: "Case study: green checks, broken page"
   level: 1
 - url: "/sections/24-evaluations/benchmarks.html"
   title: "Benchmarks and saturation"
@@ -468,4 +474,10 @@
   level: 1
 - url: "/sections/23-harness-subsystems-as-packages/the-packages.html"
   title: "The packages"
+  level: 1
+- url: "/appendix/"
+  title: "Appendix: work in progress"
+  level: 0
+- url: "/loop-visualization/"
+  title: "Loop visualization"
   level: 1

@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/17-building-a-harness/self-improving-harnesses.html",
+ "title": "Self-improving harness research | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "d475654a67507f5c63a07a8e40d722a8aa30c1d3f6209004d0c97745ff4c687f",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "4c15e9a3238207a3d64ab12beb6b0f71a15417bff8bf7db82e46bff03f66db68",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "fd4ed5b3ffd9adbdd0a099a702ee0a9959cdc11a6945170180c6d8453aedb112",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "74030fd514b278bbfea844674533e331e0bbc8770d7f9ba7a07f3b591fe36ac9",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line summary, five short key points and a fully labelled pass-rate diagram, with no paragraph before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "11e0e12cfd4aa12c82c9b0e04bebed162cd5418c7ed2cbfdb231acb79767e0a5",
+   "verdict": "pass",
+   "reason": "The interval chart (screen 1) and the loop sequence diagram (screen 3) are undistorted and fully labelled, with matching arrowheads, a legend, and each explains an idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "e603b9123023ec72b5aed5602a5b9b92b1f42a267f224e4f60867f1ac4c2ec59",
+   "verdict": "pass",
+   "reason": "Across all nine screens, the longest paragraphs run to two lines, such as the screen 4 diagram caption and the screen 6 note on deterministic checks."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "5ef1349cfd6dfe877da0022ed421bd1443802b7c8059d59851bf950b55778675",
+   "verdict": "pass",
+   "reason": "Every counted section fits one screen; the tallest, 'The common shape', is 1066 px. Each pairs its heading with one table, labelled diagram or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "556ef691fd2ad0c690ce0ade2ef4e7f144a92ed054c3d8714ee18e6d0c0269c7",
+   "verdict": "pass",
+   "reason": "Every section, from 'Words on this page' to 'Sources', opens on a table, list, diagram or callout, with at most one two-line sentence before it, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "c894cdad4b887d09f3d48af60fd2675431be8cb7509b53668966b40f53ee3c1e",
+   "verdict": "pass",
+   "reason": "Every content section from Why it matters through What goes wrong ends with a Read more line, and the long figures and quotes sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "f7c8ec9fbe0d714d5118196f71fea327df07c900dcc53f6ce2252e06b04680ca",
+   "verdict": "pass",
+   "reason": "The sample-size section's computation block works the numbers (p = 0.8, n = 20 gives 0.175), the chat-app section has a comparison table, and 'What goes wrong' has its table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "ee6be546a7ae953a40ca075bfc9426c31e5385c0c089862d4cb5750f22832321",
+   "verdict": "fail",
+   "reason": "Terms a chat-app user would not know go unexplained at first use: 'normal approximation' in the first-screen figure caption and 'mean resolve rate' in the context-files table."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "c682169739d580c18f8beeff000dd8483616fac830a39ac83ec40cef5e12d45c",
+   "verdict": "pass",
+   "reason": "Every outside number, quotation and named finding comes from a named study or system listed in Sources; the sample-size figures are marked as the site's own."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "2d30def47ac3f543c6727c9f36beaf175e9d1af402469bee898f1fb6ee5448ce",
+   "verdict": "pass",
+   "reason": "The page opens with key points and definitions, then Why it matters, then how it works from The common shape onward, then What goes wrong, Try it, and Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 17943,
+  "output_tokens": 3786,
+  "cache_read_tokens": 66931,
+  "cache_write_tokens": 44283,
+  "cost_usd": 0.420523
+ }
+}

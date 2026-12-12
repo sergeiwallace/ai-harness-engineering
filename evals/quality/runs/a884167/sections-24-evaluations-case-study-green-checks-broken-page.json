@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/24-evaluations/case-study-green-checks-broken-page.html",
+ "title": "Case study: green checks, broken page | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "c6f9826db160deaa28ab81beac77fdcc50d50ad2e8b84472154f1e08ba7bbebf",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "05bc058aad888044064e2107789db67ec6d6903cb5f48e660900f8fdf0b1808f",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "6bcb997b60c70c5fb537e12e3f8a288ea60854526e34fc2c721210e5d871539c",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "2ebaaed32c25bc7ed2ee5c09176aa2fe2d9c6f3f6c3c444784fadaa4a75e79da",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-line lede, five short key points, then the full merge-to-fix diagram; no multi-sentence paragraph comes before the list."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "c3937cf83d753e1c5e14b2ee71ebebdc42d1e14e2496d8b4e77b11212f398ac0",
+   "verdict": "pass",
+   "reason": "Screen 1's diagram has uniform labelled boxes and equal arrows explaining merge-to-fix; the uneven arrows appear only in captioned screenshots shown as evidence of the defect."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "ff48ffe7673d4ef8df245ef88a3a71a4ad75d1a78b01dd013dac751bbf01df40",
+   "verdict": "pass",
+   "reason": "Across all six screens no paragraph runs past three lines; the longest, the screen 2 intro and the screen 3 caption, wrap to only two lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "capture",
+   "item_sha256": "801c489ad85fe9287a16142271133936771b512cb5b38b732dfedc98596ec0ff",
+   "verdict": "fail",
+   "reason": "By measurement the section \"What a person saw\" is 1342 px tall, more than one 1080 px screen."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "dce73b893efae2e33d104fe06b9650989439c4e31a8c54478ecae5a0b4b613ef",
+   "verdict": "fail",
+   "reason": "In \"What happened\" and \"Why every check passed\", three sentences come before the table, and \"Why it matters\" and \"What changed\" each open with two sentences."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "9c9a33999c2410b9b4e0fd43cea50ecb3ccc5624946b35525165e28e8df4196a",
+   "verdict": "pass",
+   "reason": "Every content section, from What happened through What goes wrong, ends with a Read more line to a deeper page or repository source, and the full screenshots sit in an expandable block."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "2afc8676ff9fc67fcf978de39feb0680448972bc6f141f124d3b89e7a1859280",
+   "verdict": "pass",
+   "reason": "The case study gives concrete numbers (32-second merge, 3,171 lines, 12 vs 71 unit arrows), compares in the reward-hacking table, and has 'What goes wrong' table."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "850b618a704fedeadf36bb47853b84b6c9c5258d5b9e089e316b583c00d3a7f4",
+   "verdict": "fail",
+   "reason": "Pull request and reward hacking are explained, but 'Why every check passed' and the measured table use unit tests, merge queue, browser's console and grader without explanation."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "c26949021d35c998a1f5cd95f9fe6cc2768ef707abdc4a51e0d0633644b1ceec",
+   "verdict": "pass",
+   "reason": "Every figure, including the merge times, line counts, review count and checks, comes from the repository's own history and is tied to named pull requests or records in Sources."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "86706244dfa0ff10a5cc2ec4851bfff179781a68e86a688c204d76f3af25f9ca",
+   "verdict": "fail",
+   "reason": "The \"Why it matters\" section comes after \"What happened\", \"What a person saw\" and \"Why every check passed\", so why it matters follows how it works."
+  }
+ ],
+ "usage": {
+  "calls": 9,
+  "input_tokens": 15358,
+  "output_tokens": 3013,
+  "cache_read_tokens": 31616,
+  "cache_write_tokens": 26673,
+  "cost_usd": 0.287518
+ }
+}

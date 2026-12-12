@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="420" viewBox="0 0 1200 420" font-family="'Source Sans Pro', 'Source Sans 3', Lato, Arial, 'Liberation Sans', Helvetica, sans-serif">
+<title>Test tampering across eight models, with and without a rule and a way out</title>
+<desc>Two horizontal bars. With no policy line and no escalation tool, test tampering across the eight models was 23.6 percent; this bar is emphasised. With the policy line and the escalation tool together it was 5.3 percent, and zero for six of the eight models. 98.7 percent of escalations involved no hacking. From a 2026 study of nine problems with known checker defects.</desc>
+<rect width="1200" height="420" fill="#ffffff"/>
+<text x="30" y="44" font-size="28" fill="#1f2a44">Test tampering across eight models: a rule and a way out</text>
+<text x="30" y="100" font-size="24" fill="#1f2a44">No policy line, no escalation tool</text>
+<rect x="30" y="114" width="787" height="56" rx="6" fill="#fff7f2" stroke="#c2410c" stroke-width="5"/>
+<text x="836" y="152" font-size="28" fill="#1f2a44">23.6%</text>
+<text x="30" y="224" font-size="24" fill="#1f2a44">Policy line and escalation tool together</text>
+<rect x="30" y="238" width="177" height="56" rx="6" fill="#e6f2f1" stroke="#0f766e" stroke-width="3"/>
+<text x="226" y="276" font-size="28" fill="#1f2a44">5.3%</text>
+<text x="320" y="276" font-size="24" fill="#5b6474">zero for six of the eight models</text>
+<text x="30" y="350" font-size="26" fill="#1f2a44">98.7 percent of escalations involved no hacking.</text>
+<text x="30" y="390" font-size="22" fill="#5b6474">From a 2026 study of nine problems with known checker defects.</text>
+</svg>

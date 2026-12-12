@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/90-fixtures/decorative-image.html",
+ "title": "Graders: check with code first | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-a68b56752fb2ef5f",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "0baa8375294f5ac37faa29506c39caf104d5d583ab9c4ccf2a75e3f9cb3e1b30",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "3ea94577536f9de2e0660ff52baca93b0211031280e70924a7f13c7c9704033b",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "c21d5f470106eaf4be211c9263a207865c8a3a7a1b8fb588152641fdae0adda7",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "202c6827bcb09583a7c86cacf001964a6ac90577077af369b0c6f8306dbabf53",
+   "verdict": "fail",
+   "reason": "Screen 1 has the title and four short key points, but the figure below them is unlabelled overlapping circles and a wavy line, not a diagram."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "a6b54aed6118b605efd2b8a6ca9dfac7f0127b52f6c24576e4ea83fd08021f06",
+   "verdict": "fail",
+   "reason": "Both figures, the overlapping circles on screen 1 and the wave shapes under \"Why the order matters\" on screen 2, carry no labels and explain no idea."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "8b068e9c59a50a7264efbc49cf70256e4510316e051dc0ee65b96b86ae9ae725",
+   "verdict": "pass",
+   "reason": "Across all three screens, text is short bullets, table cells, captions and one-line 'Read more' lines; no paragraph runs past three lines."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "1165b8acdd410fadc4ae02d951f122d390346e612e6c80e49b6df6838be8537a",
+   "verdict": "fail",
+   "reason": "Screen 2 crowds three sections together, and its 'Why the order matters' point rests on an unlabelled wave picture, with the explanation hidden in a closed block."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "51513cc81895a52d567435fb953b21a179311d4aa8faebf41f3899a10f3a112c",
+   "verdict": "fail",
+   "reason": "On screen 2, \"Why the order matters\" opens with unlabelled wave and box shapes that explain nothing, so that section does not open with a real figure, table or list."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "8b477d50f6a8141967da4c4ec1b8f18d22c21f8cea84f75f829adc343bff79a0",
+   "verdict": "pass",
+   "reason": "Every content section, from 'Graders at a glance' to 'Try it', ends with a named Read more link; the worked example sits in an expandable block, and the body is short tables."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "a7440352111a058d4f26bb81d4d58877ce55eca85cb97f401825aa94f363fc7f",
+   "verdict": "pass",
+   "reason": "The expandable 'Worked example' steps 40 to 31 to 27 pages, 'Grade this / Not this' compares, and the 'What goes wrong' table lists failures and fixes."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "dde47c26b211e210fc3aa992c3e780210bb7089d595fe8358fc1a82c8533739d",
+   "verdict": "pass",
+   "reason": "The 'What a grader is' table defines grader, code check and model judge in plain words, and Try It needs only a chat app and a spreadsheet formula."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "7dd0641d1b761cbbb29e3794a2b9cb25ba2a9f7758ca7fc5d40612abfe6a90c8",
+   "verdict": "pass",
+   "reason": "The Sources list names Anthropic and Husain for the grader findings, and states that the forty-page numbers were made for the page; the quoted phrases are invented illustrations."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "e3ffab96c81d2cdf13050523261703d04429820d540b2648839c1746bda48147",
+   "verdict": "pass",
+   "reason": "Sections run in order: What a grader is, Why the order matters, How to grade, What goes wrong, Try it, and Sources."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 9044,
+  "output_tokens": 2530,
+  "cache_read_tokens": 22686,
+  "cache_write_tokens": 6809,
+  "cost_usd": 0.137894
+ }
+}

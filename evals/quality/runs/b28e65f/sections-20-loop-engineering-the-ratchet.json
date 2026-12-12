@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "page": "/sections/20-loop-engineering/the-ratchet.html",
+ "title": "The ratchet | Agentic AI Workflows & Harness Engineering",
+ "judge": {
+  "id": "judge-593e49d653fa75cd",
+  "mode": "criterion",
+  "model": "us.anthropic.claude-opus-5-5"
+ },
+ "manifest_sha256": "b8ec4fabcd8f9022ad064b48a6dbc0d6d4c15bdfb46481740ebeb91852f3b77d",
+ "criteria": [
+  {
+   "id": 1,
+   "name": "Renders",
+   "decided_by": "capture",
+   "item_sha256": "e73391cafb18f7428e636460e5a003c48c9034625593ec4d2690528e0ac27b5d",
+   "verdict": "pass",
+   "reason": "The capture found no failed load, console error, failed request, broken image, raw markup or overflow at 100 percent."
+  },
+  {
+   "id": 2,
+   "name": "Reflows under zoom",
+   "decided_by": "capture",
+   "item_sha256": "521419f525f55e0f42a8a08bc1076c648b63558110b40a6c542ca2ccc2d72c58",
+   "verdict": "pass",
+   "reason": "The capture measured no sideways overflow at 150, 200 or 250 percent zoom."
+  },
+  {
+   "id": 3,
+   "name": "First screen",
+   "decided_by": "judge",
+   "item_sha256": "96ad5beab2ffc32a79e16654707a843909c1fcf6636ad0e1099fdbfd26eeedd6",
+   "verdict": "pass",
+   "reason": "Screen 1 shows the title, a one-sentence definition rather than a paragraph, four short key points, and the full labelled ratchet chart."
+  },
+  {
+   "id": 4,
+   "name": "Visual quality",
+   "decided_by": "judge",
+   "item_sha256": "e9f245c201e3a1da35157fca921d6d359c59c508a35b62f2389bfeb5ec7b7329",
+   "verdict": "pass",
+   "reason": "The step chart on screen 1 and the ten-round chart on screen 3 are undistorted, consistently styled, and have labelled axes, legends and annotations explaining the ratchet."
+  },
+  {
+   "id": 5,
+   "name": "Block text",
+   "decided_by": "judge",
+   "item_sha256": "37482ae952c77c142d9283599988012450007b6e7828133a237e9dc1453bbe72",
+   "verdict": "pass",
+   "reason": "Across all seven screens the longest prose runs two lines, such as the chart caption on screen 3 and the 'Record these settings' paragraph on screen 5."
+  },
+  {
+   "id": 6,
+   "name": "Skimmable",
+   "decided_by": "judge",
+   "item_sha256": "737a86cac4e86783a045c95b930b8cd3e139dc16bf8da4ddd87516452240fd96",
+   "verdict": "pass",
+   "reason": "Every counted section, from 'Words on this page' to 'Try it', is under 1080 px tall and carries one point through its heading and a single table, chart or short list."
+  },
+  {
+   "id": 7,
+   "name": "Structure",
+   "decided_by": "judge",
+   "item_sha256": "d9b97ab86bff55dd027e3ddba2d4182d1d50db0fb2cf8015cd4e66b1699e6c9e",
+   "verdict": "pass",
+   "reason": "Every section opens on its first screen with a table, figure or list, preceded by at most one one-line sentence, and blocks are clearly spaced."
+  },
+  {
+   "id": 8,
+   "name": "Detail behind links",
+   "decided_by": "judge",
+   "item_sha256": "a4299963ce4614214089b67651bc017708767f78abc1a1c2f83034c2ac0a1f0b",
+   "verdict": "pass",
+   "reason": "Every content section, from Words on this page to What goes wrong, ends with a Read more line, and the derivation, per-round arithmetic and run-cost setup sit in expandable blocks."
+  },
+  {
+   "id": 9,
+   "name": "Depth",
+   "decided_by": "judge",
+   "item_sha256": "139e082cc36a33b2b9a70296ace88ccab56631a716e02bf3c022a7e361c10aa7",
+   "verdict": "pass",
+   "reason": "The ten-round example gives concrete scores and run arithmetic, \"Keep, hold or revert\" and \"How published loops write the rule\" are comparison tables, and \"What goes wrong\" tabulates pitfalls."
+  },
+  {
+   "id": 10,
+   "name": "Audience fit",
+   "decided_by": "judge",
+   "item_sha256": "a1c992af68eab285c55f7ffd28ba1fd4d1e84c97ce6b9984267dd524dd113cfd",
+   "verdict": "fail",
+   "reason": "The 'How published loops write the rule' and 'What goes wrong' sections use 'hill-climbing', 'climb' and 'eval' without ever explaining them, and the word list omits them."
+  },
+  {
+   "id": 11,
+   "name": "Source support",
+   "decided_by": "judge",
+   "item_sha256": "622e1df553220f9544fbe1bf797433a25da8adcec8ea2bf8b568fd27baa43911",
+   "verdict": "pass",
+   "reason": "In the 'How published loops write the rule' and 'Compare like with like' sections, each outside rule or number, including autoresearch's five minutes and 12 an hour, matches a named Sources entry."
+  },
+  {
+   "id": 12,
+   "name": "Story order",
+   "decided_by": "judge",
+   "item_sha256": "1fb9366dc1c00fdcfc450b4cab13f37fa457b177f0771daba0c0084b4009bf33",
+   "verdict": "pass",
+   "reason": "The page opens with a definition and terms, then runs Why it matters, the rule and worked rounds, What goes wrong, Try it and Sources, in that order."
+  }
+ ],
+ "usage": {
+  "calls": 10,
+  "input_tokens": 15477,
+  "output_tokens": 3233,
+  "cache_read_tokens": 52085,
+  "cache_write_tokens": 31796,
+  "cost_usd": 0.325562
+ }
+}
