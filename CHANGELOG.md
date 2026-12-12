@@ -15,6 +15,26 @@ change to a rendered file that has no matching version and entry. Before pushing
 scripts/site_version.py check --base origin/main`, which also refuses a rewritten digest that
 carries no new version.
 
+## [0.12.0] - 2026-12-12T01:18:56Z
+
+[Pull request #24](https://github.com/sergeiwallace/ai-harness-engineering/pull/24): The loop visualization runs a real spam-rule hill-climb: the steps go around the loop in order, and the chart shows development and held-out scores per round.
+
+### Added
+
+- `assets/images/loop-visualization/round-2-reverted.png`
+- `loop-visualization/app/assets/index-BSJoGg2v.js`
+- `loop-visualization/app/assets/index-DTU08kKr.css`
+
+### Changed
+
+- `loop-visualization/app/index.html`
+- Loop visualization (`loop-visualization/index.md`)
+
+### Removed
+
+- `loop-visualization/app/assets/index-CqMO-llb.css`
+- `loop-visualization/app/assets/index-DCE45M8Y.js`
+
 ## [0.11.9] - 2026-12-11T16:29:45Z
 
 [Pull request #75](https://github.com/sergeiwallace/ai-harness-engineering/pull/75): The sequence diagram on the self-improving harness research page fills the content column, and its labels read at 12 px or more at 1920 wide.

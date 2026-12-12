@@ -1,0 +1,24 @@
+schema_version = 1
+case_id = "numbers"
+summary = "The built loop visualization at loop-visualization/app/, served over local HTTP and opened in headless Chromium at 1920x1080 and at 1280x720, shows a step counter reading 'Step N of M' that starts at step 1, and each press of Next (a click on the Next button at 1920x1080, the right arrow key at 1280x720) moves it to the next step until step M, with M the same on every step, and the step counter is visible as defined below; on every step at both sizes both case lists are shown, and the two tallies, the negative control line, the budget line, every rule word, every case's message, label and call and every cell of the rounds log are visible, meaning displayed, not hidden or fully transparent, with a size, on screen, painted, not covered by another element (for page elements), and with a contrast against its background, after its own and its ancestors' opacity and its colour's alpha are composited over that background, of at least 4.5:1 for text and 3:1 for shapes (a disabled button is exempt from the contrast floor, as in WCAG); results appear only while a rule is shown, each shown case's call reads 'flagged' or 'passed' followed by a tick (✓) or a cross (✗), the call matches whether a word of the shown rule is one of the message's words, and its mark is a tick exactly when that call agrees with its visible label, and every label reads exactly 'spam' or 'not spam'; each tally reads 'N of M right (F)' with N the shown cases the shown rule gets right, M the shown cases and F equal to N/M to two places, or reads 'not run this round' with every call 'not run'; the negative control line ends 'not run yet.' or reads exactly 'Negative control, \"flag every message\": N of M development cases right (F).' with N the development cases labelled spam, M the development cases and F equal to N/M to two places; each row of the rounds log has exactly five cells (round, rule, development, held-out and ratchet), its round cell reads 'Baseline' on the first row and the row's position minus one on later rows, counts out of the shown development and held-out cases, shows the counts its rule gets on them, and shows the verdict of the ratchet rule (a round is kept when it is the first or when it gets more development cases right than the last kept round and no fewer held-out cases); the budget line reads 'Budget: N of M rounds used' with N the log's rows and the meter's filled marks; and on a ratchet step the diagram's verdict equals the log's last verdict. On the 1920x1080 walk at least one round after the first is kept and one is reverted, every loop node drawn in the diagram is reached, the walk ends on the human checkpoint, and the negative control gets fewer development cases right than the first round"
+kind = "regression"
+runner = "command"
+origin = { type = "lesson", ref = "docs/adr/0008-loop-visualization-library.md" }
+author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
+prompt = "Run app_check.py numbers on the site at this commit."
+workspace = { repo = "@self", commit = "@candidate" }
+
+[command]
+argv = ["python3", "-I", "scripts/app_check.py", "numbers"]
+requires = ["python3"]
+env = ["PLAYWRIGHT_BROWSERS_PATH"]
+
+[[graders]]
+type = "exit_code"
+spec = { equals = 0 }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^numbers: [1-9]\\d* states, 0 findings$" }
+blocking = true

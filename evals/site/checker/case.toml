@@ -1,15 +1,15 @@
 schema_version = 1
 case_id = "checker"
-summary = "scripts/site_check.py at this commit has the SHA-256 digest written in this case, so a change to the script the other cases run fails here until the same change updates the digest"
+summary = "scripts/site_check.py and scripts/app_check.py at this commit each have the SHA-256 digest written in this case, so a change to either script the other cases run fails here until the same change updates its digest"
 kind = "regression"
 runner = "command"
 origin = { type = "lesson", ref = "docs/adr/0007-site-quality-loop-on-eval-ratchet.md" }
 author = { id = "site-maintainer-agent", kind = "agent", family = "claude" }
-prompt = "Print the SHA-256 digest of scripts/site_check.py at this commit."
+prompt = "Print the SHA-256 digests of scripts/site_check.py and scripts/app_check.py at this commit."
 workspace = { repo = "@self", commit = "@candidate" }
 
 [command]
-argv = ["python3", "-I", "-c", "import hashlib; print(hashlib.sha256(open('scripts/site_check.py', 'rb').read()).hexdigest())"]
+argv = ["python3", "-I", "-c", "import hashlib; [print(hashlib.sha256(open(p, 'rb').read()).hexdigest()) for p in ('scripts/site_check.py', 'scripts/app_check.py')]"]
 requires = ["python3"]
 
 [[graders]]
@@ -19,7 +19,12 @@ blocking = true
 
 [[graders]]
 type = "regex"
-spec = { target = "stdout", pattern = "^6d50240ac3ac02cfb59e576cee3e9d481be3c3050f0637339bd0720188715219$" }
+spec = { target = "stdout", pattern = "^48bc2c536b4ce5a4d32d0ef98f69c4b6c164faa55028c17c654ea4358ff6aa63$" }
+blocking = true
+
+[[graders]]
+type = "regex"
+spec = { target = "stdout", pattern = "^0644c8de8f12087032f43f19e7d8e5b04782e4c7c89dc7627fe33399a17862a2$" }
 blocking = true
 
 [validation]

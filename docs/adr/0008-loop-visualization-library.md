@@ -5,14 +5,23 @@ Governs `viz/loop/`, the source of the animated loop visualization, and its stat
 
 ## Decision
 
-The visualization is a plain Vite page with no UI framework. It draws the loop diagram and the
-round timeline as inline SVG and keeps every step in `viz/loop/src/scenario.json`. It animates the
-change between steps with the vanilla `animate()` function from
+The visualization is a plain Vite page with no UI framework. It draws the loop diagram as inline
+SVG and animates the change between steps with the vanilla `animate()` function from
 [Motion](https://motion.dev) (the `motion` package, MIT). Motion's React peers are optional, so
 the page does not load React.
 
-A step is the unit of the page. Moving to a step sets the active node, the caption, the score
-line and the budget meter from that step's `state` object, then Motion tweens the visible
+The page runs a real loop on a toy problem in the browser, so nothing on screen is typed in.
+`viz/loop/src/problem.js` holds the labelled cases, the agent's proposed rules (a scripted stand-in
+for a model) and the scoring function. `viz/loop/src/loop.js` runs the loop: it scores each rule on
+the development and held-out cases, runs a negative control, applies the ratchet, spends the
+budget and checks the stop rule, and writes every step, its caption included, from the computed
+results. `viz/loop/src/graph.js` lays the diagram out on a two-row grid, so every arrow is
+horizontal or vertical, and draws each arrowhead as a polygon of one fixed size in the diagram's
+own units rather than as an SVG marker, whose size follows the stroke. Each step moves the highlight
+along one drawn arrow.
+
+A step is the unit of the page. Moving to a step sets the active node, the rule, the case
+results, the rounds log and the budget from that step's state, then Motion tweens the visible
 change. With `prefers-reduced-motion: reduce` the page sets the end state at once and starts no
 tween, so every step stays readable without motion.
 
@@ -41,8 +50,8 @@ The page needs a step timeline with captions, keyboard control, a reduced-motion
 static build that GitHub Pages can serve from a subfolder. Motion meets each need. It is under
 an OSI licence and was published the day before this record. Its `animate()` function tweens SVG
 attributes and CSS values from plain JavaScript, and a Vite build of it is a few static files with
-relative paths. Motion only moves things, so the step data, the controls and the accessibility
-stay in our own small module, where the eval check in ADR 0007 can read them.
+relative paths. Motion only moves things, so the loop, the controls and the accessibility stay in our own
+small modules, and the end-to-end cases in ADR 0007 drive the built page itself.
 
 The two runners-up were close. D3 with d3-transition is the lightest option and is ISC
 licensed, but its selection and data-join model is more than a fixed diagram needs. anime.js 5
